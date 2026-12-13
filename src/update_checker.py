@@ -10,7 +10,7 @@ from PySide6.QtNetwork import QNetworkAccessManager, QNetworkRequest, QNetworkRe
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel,
     QPushButton, QTextEdit, QListWidget, QListWidgetItem,
-    QMessageBox, QWidget,
+    QMessageBox, QProgressBar, QWidget,
 )
 
 
@@ -165,6 +165,9 @@ class _DownloadProgressDialog(QDialog):
         self._label = QLabel(_("Downloading update files, please wait..."))
         self._label.setWordWrap(True)
         layout.addWidget(self._label)
+        self._progress = QProgressBar()
+        self._progress.setAccessibleName(_("Update download progress"))
+        layout.addWidget(self._progress)
 
         minimize_btn = QPushButton(_("Minimize"))
         minimize_btn.clicked.connect(self.showMinimized)
@@ -176,8 +179,18 @@ class _DownloadProgressDialog(QDialog):
         btn_row.addWidget(cancel_btn)
         layout.addLayout(btn_row)
 
-    def set_message(self, msg: str):
-        self._label.setText(msg)
+    def set_progress(self, items, completed):
+        received = sum(item.downloaded_size for item in items)
+        totals = [item.total_size or item.metadata["asset_size"] for item in items]
+        total = sum(totals) if all(totals) else 0
+        self._progress.setRange(0, 100 if total else 0)
+        if total:
+            self._progress.setValue(min(100, received * 100 // total))
+        self._label.setText(
+            _("Downloaded {size:.1f} MB · {finished} of {expected} files").format(
+                size=received / (1024 * 1024), finished=completed, expected=len(items)
+            )
+        )
 
     def _on_cancel(self):
         self.cancelled.emit()
@@ -387,27 +400,23 @@ class UpdateChecker(QObject):
         self._update_downloader.download_finished.connect(self._on_update_file_finished)
         self._update_downloader.all_finished.connect(self._on_all_update_files_finished)
 
-        self._update_downloader.add_download(
-            manifest_asset["browser_download_url"],
-            destination=temp_dir_str,
-            filename=manifest_name,
-        )
-        self._update_downloader.add_download(
-            zip_asset["browser_download_url"],
-            destination=temp_dir_str,
-            filename=zip_asset["name"],
-        )
+        self._download_items = []
+        for asset in (manifest_asset, zip_asset):
+            item = self._update_downloader.add_download(
+                asset["browser_download_url"], destination=temp_dir_str, filename=asset["name"],
+                metadata={"asset_size": asset.get("size") or 0},
+                progress_callback=self._update_progress,
+            )
+            self._download_items.append(item)
 
         self._progress_dialog = _DownloadProgressDialog(self._parent_widget)
         self._progress_dialog.cancelled.connect(self._cancel_update_download)
-        self._progress_dialog.set_message(
-            _(
-                "Downloading update files...\n"
-                "  - {manifest}\n"
-                "  - {archive}"
-            ).format(manifest=manifest_name, archive=zip_asset["name"])
-        )
+        self._update_progress()
         self._progress_dialog.show()
+
+    def _update_progress(self, *_progress):
+        if self._progress_dialog is not None:
+            self._progress_dialog.set_progress(self._download_items, self._finished_count)
 
     @Slot(object, bool)
     def _on_update_file_finished(self, item, success: bool):
@@ -415,13 +424,7 @@ class UpdateChecker(QObject):
             self._download_failed = True
 
         self._finished_count += 1
-        if self._progress_dialog:
-            self._progress_dialog.set_message(
-                _("Downloaded {finished} / {expected} files...").format(
-                    finished=self._finished_count,
-                    expected=self._expected_count,
-                )
-            )
+        self._update_progress()
 
     @Slot()
     def _on_all_update_files_finished(self):
