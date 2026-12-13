@@ -1,6 +1,4 @@
-import os
-
-from utilities.functions import get_parent_dir
+from utilities.functions import get_bin_dir
 from utilities.formats import formats as media_formats
 from .misc import screenshot_formats
 
@@ -21,7 +19,7 @@ prefs = {
 "device_name": "",
 "default path": "",
 "ffmpeg_binary": "",
-"ffmpeg_path": os.path.join(get_parent_dir(), "bin"),
+"ffmpeg_path": get_bin_dir(),
 "image_format": screenshot_formats[1],
 "color_theme": "system",
 "language":"en",
@@ -31,11 +29,11 @@ prefs = {
 "youtube_cookies": "",
 "mpv_extra_options": "",
 "yt-dlp_binary": "",
-"yt-dlp_path": os.path.join(get_parent_dir(), "bin"),
+"yt-dlp_path": get_bin_dir(),
 "deno_binary": "",
-"deno_path": os.path.join(get_parent_dir(), "bin"),
+"deno_path": get_bin_dir(),
 "mediacap_binary": "",
-"mediacap_path": os.path.join(get_parent_dir(), "bin"),
+"mediacap_path": get_bin_dir(),
 # Dev-only metadata cross-check oracle (media_core.metaparser.exiftool_bridge);
 # deliberately not surfaced in the Preferences dialog.
 "exiftool_binary": "",
