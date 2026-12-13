@@ -2,13 +2,13 @@ import json
 import logging
 import os
 
-from utilities.functions import get_app_path
+from utilities.functions import get_data_dir
 
 # Legacy per-effect-id directory tree, only kept around for the one-shot
 # migration in _migrate_legacy_presets() -- presets themselves now live in
 # the user_presets table (user.sqlite3), one row per (kind, name) where
 # kind is "mpv_effect:<effect_id>".
-LEGACY_PRESETS_ROOT = os.path.join(get_app_path(), "data", "presets", "audio_effects")
+LEGACY_PRESETS_ROOT = os.path.join(get_data_dir(), "presets", "audio_effects")
 _migrated_legacy = False
 
 
