@@ -63,6 +63,7 @@ def _base_args(output_dir, debug_build=False) -> list[str]:
         #"--low-memory",
         "--no-debug-immortal-assumptions",
         "--include-package-data=qdarkstyle",
+        "--include-package-data=tools.transcription:models.json",
         "--nofollow-import-to=ffmpeg_binary",
         "--nofollow-import-to=assets_rc",
         "--nofollow-import-to=media_core",
