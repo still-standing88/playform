@@ -4,7 +4,7 @@ from PySide6.QtCore import QObject, Signal
 
 from utilities import signal_manager
 from utilities.announcement_categories import AnnouncementCategory
-from utilities.functions import get_app_path
+from utilities.functions import get_data_dir
 from utilities.download_paths import default_download_dir
 from downloader.downloader import Downloader
 from app_db.catalog_worker import CatalogWorker
@@ -147,7 +147,7 @@ class SingletonDialogsManager:
         from media_core.ytdlp_download.engine import YtDlpDownloadEngine
         mw = self.main_window
         if mw._ytdlp_engine is None:
-            persist_path = os.path.join(get_app_path(), "data", "ytdlp_downloads.json")
+            persist_path = os.path.join(get_data_dir(), "ytdlp_downloads.json")
             mw._ytdlp_engine = YtDlpDownloadEngine(persist_path=persist_path)
             mw._ytdlp_engine.start()
             mw._ytdlp_finish_bridge = YtDlpFinishBridge()
