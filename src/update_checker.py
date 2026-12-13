@@ -70,6 +70,7 @@ class UpdateAvailableDialog(QDialog):
         tag = release.get("tag_name", "")
         title = release.get("name") or tag
         self.setWindowTitle(_("Update Available - {title}").format(title=title))
+        self.setWindowFlag(Qt.WindowType.WindowMinimizeButtonHint)
         self.setModal(True)
         self.setMinimumSize(560, 420)
         self.resize(640, 500)
@@ -450,7 +451,8 @@ class UpdateChecker(QObject):
                 self._update_downloader.cancel_download(item)
 
     def _apply_update_and_restart(self):
-        app_path = Path(_get_app_path())
+        from utilities.functions import get_parent_dir
+        app_path = Path(get_parent_dir())
         temp_dir = self._pending_temp_dir or str(app_path / "update_temp")
         zip_name = getattr(self, "_pending_zip_name", "update.zip")
 
