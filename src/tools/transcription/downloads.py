@@ -106,19 +106,27 @@ class ModelDownloadJob(QThread):
         self.message.emit("Whisper CPU runtime installed (MIT): https://github.com/ggml-org/whisper.cpp")
 
     def run(self):
-        success = True
-        try:
-            for model in self.models:
-                self._check_cancel()
+        errors = []
+        for model in self.models:
+            if self.isInterruptionRequested():
+                break
+            try:
                 if model.installed():
-                    self.message.emit(f"Already downloaded: {model.label}")
                     continue
                 self.message.emit(f"Downloading {model.label}")
                 self._download(model.url, model.path, model.sha256, model.size)
-                self.message.emit(f"Verified and installed: {model.label}")
-            if self.include_runtime:
+            except Exception as exc:
+                errors.append(f"{model.label}: {exc}")
+        if self.include_runtime and not self.isInterruptionRequested():
+            try:
+                self.message.emit("Downloading the whisper.cpp runtime...")
                 self._install_runtime()
-        except Exception as exc:
-            success = False
-            self.message.emit(str(exc))
-        self.completed.emit(success)
+            except Exception as exc:
+                errors.append(f"whisper.cpp: {exc}")
+        if self.isInterruptionRequested():
+            self.message.emit("Download cancelled")
+        elif errors:
+            self.message.emit("\n".join(errors))
+        else:
+            self.message.emit("Downloads verified and installed.")
+        self.completed.emit(not errors and not self.isInterruptionRequested())
