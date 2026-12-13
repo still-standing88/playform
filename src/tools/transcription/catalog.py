@@ -55,12 +55,17 @@ class Model:
         return self.path.is_file() and self.path.stat().st_size == self.size
 
     def description(self):
-        return (f"{self.label}\nDownload: {self.size / 1024**2:.1f} MiB\n"
+        if self.english_only:
+            purpose = _("Optimized for English speech. Language selection is automatic.")
+        elif "turbo" in self.id:
+            purpose = _("Faster multilingual transcription. English translation is unavailable.")
+        else:
+            purpose = _("Detects the spoken language or uses your selection. Can translate to English.")
+        return (f"{self.label}\n{purpose}\nDownload: {self.size / 1024**2:.1f} MiB\n"
                 f"Approximate RAM guidance (unquantized baseline): {self.memory_mb} MB\n"
                 "Offline CPU transcription with whisper.cpp. Quantized weights reduce disk use. "
                 "Larger models generally improve accuracy and require more memory/time.\n"
-                "Supports segment timestamps, token probabilities, and English translation "
-                "(except Turbo, which is intended for transcription). Probabilities are estimates, "
+                "Supports segment timestamps and confidence colors. Probabilities are estimates, "
                 "not calibrated accuracy scores.\nSupported languages: "
                 + ", ".join(self.languages.values()) + "\nLicense: MIT\n"
                 "https://huggingface.co/ggerganov/whisper.cpp")
