@@ -2,12 +2,12 @@ import json
 import logging
 import os
 
-from utilities.functions import get_app_path
+from utilities.functions import get_data_dir
 
 KIND = "ffmpeg_batch"
 # Legacy directory, only kept around for the one-shot migration below --
 # presets themselves now live in the user_presets table (user.sqlite3).
-LEGACY_PRESETS_DIR = os.path.join(get_app_path(), "data", "presets", "batch_converter")
+LEGACY_PRESETS_DIR = os.path.join(get_data_dir(), "presets", "batch_converter")
 _migrated_legacy = False
 
 
