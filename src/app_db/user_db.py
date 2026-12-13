@@ -84,7 +84,10 @@ class UserFiles(BaseDatabaseHandler):
 
     SCHEMA_VERSION = 4
 
-    def __init__(self, db_path: str = os.path.join("data", "user.sqlite3"), simple_mode: bool = False):
+    def __init__(self, db_path: str | None = None, simple_mode: bool = False):
+        if db_path is None:
+            from utilities.functions import get_data_dir
+            db_path = os.path.join(get_data_dir(), "user.sqlite3")
         full_schema = (self.USER_FILES_SCHEMA + self.APP_SETTINGS_SCHEMA
                         + self.USER_PRESETS_SCHEMA + self.DOWNLOAD_QUEUE_SCHEMA
                         + self.DOWNLOAD_HISTORY_SCHEMA)
