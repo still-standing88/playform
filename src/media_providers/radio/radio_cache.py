@@ -4,7 +4,7 @@ import hashlib
 from pathlib import Path
 from datetime import datetime, timedelta
 from typing import Any, Optional
-from utilities.functions import get_app_path
+from utilities.functions import get_app_path, get_cache_dir
 
 
 class RadioCache:
@@ -12,7 +12,7 @@ class RadioCache:
         # Lives under data/cache/ alongside the podcast cache -- a single
         # shared cache root under data/ instead of scattered per-feature
         # top-level cache/ directories.
-        self.cache_dir = Path(get_app_path()) / "data" / "cache" / "radio"
+        self.cache_dir = Path(get_cache_dir()) / "radio"
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         legacy_cache_dir = Path(get_app_path()) / "cache" / "radio"
         if legacy_cache_dir.exists() and legacy_cache_dir != self.cache_dir:
