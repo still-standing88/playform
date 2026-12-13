@@ -49,7 +49,8 @@ def _candidate_paths() -> list:
         candidates.append(configured_path / _EXE_NAME if configured_path.is_dir() else configured_path)
 
     try:
-        from utilities.functions import get_parent_dir
+        from utilities.functions import get_parent_dir, get_bin_dir
+        candidates.append(Path(get_bin_dir()) / _EXE_NAME)
         candidates.append(Path(get_parent_dir()) / "bin" / _EXE_NAME)
     except Exception:
         pass
