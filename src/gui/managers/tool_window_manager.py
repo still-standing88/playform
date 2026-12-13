@@ -47,6 +47,15 @@ class ToolWindowManager:
         from tools.speech_converter.ui import SpeechConverterUI
         self.open_tool_dialog("speech_converter", SpeechConverterUI(), _("Speech Converter"))
 
+    def open_transcription(self, paths=()):
+        from tools.transcription.ui import TranscriptionUI
+        existing = self.main_window.tool_dialogs.get("transcription")
+        widget = existing.tool_widget if existing else TranscriptionUI()
+        if paths:
+            widget.files.add_files(paths)
+            widget.tabs.setCurrentWidget(widget.files)
+        self.open_tool_dialog("transcription", widget, _("Audio Transcription"))
+
     def open_audiobook_tools(self):
         from tools.m4b_tools.audiobook_tools.ui import AudiobookToolsUI
         if not ensure_ffmpeg_available(self.main_window, show_message=True, min_major=6):
