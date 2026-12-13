@@ -177,8 +177,8 @@ def _app_bin_dir() -> str:
     layout (repo-root bin/, one level above src/) and the frozen layout
     (bin/ beside the exe) differ, so both are probed."""
     try:
-        from utilities.functions import get_parent_dir
-        candidate = os.path.join(get_parent_dir(), "bin")
+        from utilities.functions import get_bin_dir
+        candidate = get_bin_dir()
         if os.path.isdir(candidate):
             return candidate
     except Exception:
