@@ -8,11 +8,11 @@ import json
 import os
 
 from media_core.av_capture.models import output_formats
-from utilities.functions import get_app_path
+from utilities.functions import get_data_dir
 
 SETTINGS_KEY = "multi_device_capture_settings"
 # Legacy path only kept around for the one-shot migration in load().
-LEGACY_SETTINGS_FILE = os.path.join(get_app_path(), "data", "multi_device_capture_settings.json")
+LEGACY_SETTINGS_FILE = os.path.join(get_data_dir(), "multi_device_capture_settings.json")
 
 DEFAULT_SETTINGS = {
     "audio": {
