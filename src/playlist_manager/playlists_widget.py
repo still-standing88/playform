@@ -15,7 +15,7 @@ import os
 import json
 import re
 
-from utilities.functions import get_app_path
+from utilities.functions import get_data_dir
 from utilities import signal_manager
 from utilities.announcement_categories import AnnouncementCategory
 
@@ -80,8 +80,8 @@ class PlaylistsWidget(QWidget):
         layout.addWidget(splitter)
         
     def setup_data_paths(self):
-        app_dir = get_app_path()
-        self.data_dir = os.path.join(app_dir, "data")
+        app_dir = get_data_dir()
+        self.data_dir = app_dir
         self.playlists_dir = os.path.join(self.data_dir, "playlists")
         self.playlists_json_path = os.path.join(self.data_dir, "playlists.json")
         
