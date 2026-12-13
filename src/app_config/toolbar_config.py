@@ -14,6 +14,7 @@ class ToolbarConfig:
 
         self.available_tools = {
             'batch_converter': 'Batch Converter',
+            'transcription': 'Audio Transcription',
             'extractor': 'Media Extractor',
             'tag_editor': 'Tag Editor',
             'thumbnail_generator': 'Thumbnail Generator',
