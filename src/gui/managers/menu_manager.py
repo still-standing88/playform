@@ -307,6 +307,11 @@ class MenuManager:
         self.main_window.speech_converter_action.triggered.connect(self.main_window.tool_manager.open_speech_converter)
         self.main_window.tools_menu.addAction(self.main_window.speech_converter_action)
 
+        self.main_window.transcription_action = QAction(_("&Audio Transcription..."), self.main_window)
+        self.main_window.transcription_action.triggered.connect(
+            lambda: self.main_window.tool_manager.open_transcription())
+        self.main_window.tools_menu.addAction(self.main_window.transcription_action)
+
         self.main_window.multi_device_capture_action = QAction(_("Multi &Device Capture..."), self.main_window)
         self.main_window.multi_device_capture_action.triggered.connect(self.main_window.tool_manager.open_multi_device_capture)
         self.main_window.tools_menu.addAction(self.main_window.multi_device_capture_action)
