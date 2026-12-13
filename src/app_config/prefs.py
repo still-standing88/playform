@@ -1,12 +1,12 @@
 import os, sys, shutil, json
 
-from utilities.functions import get_parent_dir, hexify,dehexify, user_path, get_app_path
+from utilities.functions import get_parent_dir, hexify,dehexify, user_path, get_app_path, get_data_dir
 from app_constance import prefs_dict
 
 prefs = prefs_dict.prefs.copy()
 current_path = get_app_path()
 sc_path = f"{current_path}/Screenshots/"
-data_path = f"{current_path}/data/"
+data_path = get_data_dir() + os.sep
 #marks_path = f"{data_path}/file_marks/"
 playlist_path = f"{data_path}/playlists"
 prefs_file = os.path.join(data_path, "prefs.json")
