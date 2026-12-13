@@ -157,8 +157,8 @@ class _DownloadProgressDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setWindowTitle(_("Downloading Update"))
-        self.setModal(True)
-        self.setFixedSize(380, 120)
+        self.setWindowFlag(Qt.WindowType.WindowMinimizeButtonHint)
+        self.setMinimumWidth(420)
         self.setWindowFlag(Qt.WindowType.WindowCloseButtonHint, False)
 
         layout = QVBoxLayout(self)
@@ -166,10 +166,13 @@ class _DownloadProgressDialog(QDialog):
         self._label.setWordWrap(True)
         layout.addWidget(self._label)
 
+        minimize_btn = QPushButton(_("Minimize"))
+        minimize_btn.clicked.connect(self.showMinimized)
         cancel_btn = QPushButton(_("Cancel"))
         cancel_btn.clicked.connect(self._on_cancel)
         btn_row = QHBoxLayout()
         btn_row.addStretch()
+        btn_row.addWidget(minimize_btn)
         btn_row.addWidget(cancel_btn)
         layout.addLayout(btn_row)
 
@@ -222,6 +225,12 @@ class UpdateChecker(QObject):
         QTimer.singleShot(_CHECK_DELAY_MS, self.check_now)
 
     def check_now(self, *, silent: bool = True):
+        if self._progress_dialog is not None:
+            if not silent:
+                self._progress_dialog.showNormal()
+                self._progress_dialog.raise_()
+                self._progress_dialog.activateWindow()
+            return
         if not self._repo:
             return
         if self._reply and not self._reply.isFinished():
