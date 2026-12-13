@@ -9,14 +9,12 @@ from utilities.functions import get_app_path, get_cache_dir
 
 class RadioCache:
     def __init__(self):
-        # Lives under data/cache/ alongside the podcast cache -- a single
-        # shared cache root under data/ instead of scattered per-feature
-        # top-level cache/ directories.
         self.cache_dir = Path(get_cache_dir()) / "radio"
         self.cache_dir.mkdir(parents=True, exist_ok=True)
-        legacy_cache_dir = Path(get_app_path()) / "cache" / "radio"
-        if legacy_cache_dir.exists() and legacy_cache_dir != self.cache_dir:
-            self._migrate_legacy_cache_dir(legacy_cache_dir)
+        root = Path(get_app_path())
+        for legacy in (root / "cache" / "radio", root / "data" / "cache" / "radio"):
+            if legacy != self.cache_dir and legacy.is_dir():
+                self._migrate_legacy_cache_dir(legacy)
         
         self.cache_expiry = {
             "stats": 24,
@@ -31,7 +29,8 @@ class RadioCache:
         try:
             for cache_file in legacy_cache_dir.glob("*.pkl"):
                 try:
-                    cache_file.replace(self.cache_dir / cache_file.name)
+                    if not (self.cache_dir / cache_file.name).exists():
+                        cache_file.replace(self.cache_dir / cache_file.name)
                 except Exception:
                     pass
             try:
