@@ -8,6 +8,7 @@ _LAZY_TOOL_UIS = {
     "SubtitleConverterUI": "tools.subtitles.converter_ui",
     "SubtitleEditorUI": "tools.subtitles.editor_ui",
     "SpeechConverterUI": "tools.speech_converter.ui",
+    "TranscriptionUI": "tools.transcription.ui",
     "AudiobookToolsUI": "tools.m4b_tools.audiobook_tools.ui",
     "AudiobookCombinerUI": "tools.m4b_tools.combiner.ui",
 }
