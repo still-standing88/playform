@@ -5,13 +5,14 @@ from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout,
     QListWidget, QListWidgetItem,
     QTextEdit, QPushButton, QLabel,
-    QMessageBox,
+    QMessageBox, QTabWidget, QWidget,
 )
 from PySide6.QtCore import Qt, Signal, Slot
 
 from downloader.downloader import Downloader
 from utilities.functions import get_bin_dir
 from .tool_registry import ALL_TOOLS, ToolDef
+from .models_tab import ModelsTab
 from .tool_fetcher import ToolFetcher
 from .install_manager import install_tool
 
@@ -20,7 +21,7 @@ class UtilityDownloadDialog(QDialog):
 
     def __init__(self, downloader: Optional[Downloader] = None, parent=None):
         super().__init__(parent)
-        self.setWindowTitle(_("Download Utilities"))
+        self.setWindowTitle(_("Utility Center"))
         self.setModal(True)
         self.setMinimumSize(520, 420)
         self.resize(600, 480)
@@ -38,7 +39,14 @@ class UtilityDownloadDialog(QDialog):
         self._connect_signals()
 
     def _build_ui(self):
-        layout = QVBoxLayout(self)
+        outer = QVBoxLayout(self)
+        self.tabs = QTabWidget()
+        utilities = QWidget()
+        self.models = ModelsTab()
+        self.tabs.addTab(utilities, _("Utilities"))
+        self.tabs.addTab(self.models, _("Transcription Models"))
+        outer.addWidget(self.tabs)
+        layout = QVBoxLayout(utilities)
         layout.setSpacing(8)
         layout.setContentsMargins(12, 12, 12, 12)
 
@@ -66,7 +74,7 @@ class UtilityDownloadDialog(QDialog):
         self._close_btn = QPushButton(_("Close"))
         self._close_btn.setFixedWidth(90)
         self._close_btn.clicked.connect(self.reject)
-        btn_row.addWidget(self._close_btn)
+        outer.addWidget(self._close_btn, alignment=Qt.AlignmentFlag.AlignRight)
 
         self._download_btn = QPushButton(_("Download"))
         self._download_btn.setFixedWidth(90)
@@ -75,6 +83,13 @@ class UtilityDownloadDialog(QDialog):
         btn_row.addWidget(self._download_btn)
 
         layout.addLayout(btn_row)
+
+    def reject(self):
+        if self.models.busy():
+            self.models.cancel_download()
+            return
+        if self._close_btn.isEnabled():
+            super().reject()
 
     def _populate_list(self):
         for tool in ALL_TOOLS:
