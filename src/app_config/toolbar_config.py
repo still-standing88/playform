@@ -1,5 +1,5 @@
 import os
-from utilities.functions import get_app_path
+from utilities.functions import get_data_dir
 
 
 class ToolbarConfig:
@@ -9,7 +9,7 @@ class ToolbarConfig:
     def __init__(self):
         # Legacy path only kept around for the one-shot migration below --
         # the toolbar config itself now lives in app_settings (user.sqlite3).
-        self._legacy_config_file = os.path.join(get_app_path(), 'data', 'toolbar_config.json')
+        self._legacy_config_file = os.path.join(get_data_dir(), 'toolbar_config.json')
         self.default_tools = []
 
         self.available_tools = {
