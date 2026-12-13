@@ -18,6 +18,11 @@ def build_path_context_menu(controls, parent_widget) -> QMenu:
     copy_action.triggered.connect(lambda: _copy_current_path(controls))
 
     if is_local_file(controls._current_file):
+        path = controls._current_file
+        player = controls._player_widget
+        transcribe = menu.addAction(_("Transcribe..."))
+        transcribe.triggered.connect(lambda: player._main_window.tool_manager.open_transcription([path]))
+
         if sys.platform == "win32":
             explorer_action = menu.addAction(_("Open in Explorer"))
             explorer_action.triggered.connect(lambda p=controls._current_file: open_file_location(p) if p else None)
