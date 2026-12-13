@@ -8,7 +8,7 @@ from PySide6.QtWidgets import QMessageBox, QWidget
 
 from app_config import prefs as app_prefs
 from app_constance import prefs_dict
-from utilities.functions import get_parent_dir
+from utilities.functions import get_bin_dir
 from utilities.cli_binaries import (
     BinaryCheckResult, check_deno, check_mediacap,
     resolve_deno_binary_path, resolve_mediacap_binary_path,
@@ -158,7 +158,7 @@ def _locate_ffmpeg(prefs: dict) -> Tuple[Optional[str], Optional[str]]:
         if _verify_binary_exists(ffprobe_candidate):
             ffprobe_path = ffprobe_candidate
 
-    app_bin_dir = os.path.join(get_parent_dir(), "bin")
+    app_bin_dir = get_bin_dir()
     if os.path.isdir(app_bin_dir):
         ffmpeg_candidate = os.path.join(app_bin_dir, ffmpeg_name + _get_bin_ext())
         ffprobe_candidate = os.path.join(app_bin_dir, ffprobe_name + _get_bin_ext())
