@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import Dict, Any, List
 from datetime import datetime
-from utilities.functions import get_app_path
+from utilities.functions import get_data_dir
 
 
 class FavoritesManager:
@@ -11,7 +11,7 @@ class FavoritesManager:
     def __init__(self):
         # Legacy path only kept around for the one-shot migration in
         # _load() -- radio favorites now live in app_settings (user.sqlite3).
-        self._legacy_favorites_file = Path(get_app_path()) / "data" / "radio_stations.json"
+        self._legacy_favorites_file = Path(get_data_dir()) / "radio_stations.json"
         self.favorites: Dict[str, Dict[str, Any]] = self._load()
 
     def _load(self) -> Dict[str, Dict[str, Any]]:
