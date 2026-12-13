@@ -137,18 +137,39 @@ def is_dev_mode():
     return not is_frozen()
 
 def get_app_path() -> str:
-    if is_frozen():
-        BASE_DIR = Path(sys.argv[0]).resolve().parent
-    else:
-        #BASE_DIR = Path(__file__).parent.parent
-        BASE_DIR = Path(get_parent_dir())
-    return str(BASE_DIR)
+    """Writable storage root; a sibling data directory opts into portable mode."""
+    if not is_frozen() or is_portable_mode():
+        return get_parent_dir()
+    return str(Path.home() / ".playform")
+
+
+def is_portable_mode() -> bool:
+    return is_frozen() and (Path(get_parent_dir()) / "data").is_dir()
+
+
+def get_data_dir() -> str:
+    """Settings/databases use Roaming on Windows, other storage uses get_app_path."""
+    if not is_frozen() or is_portable_mode():
+        return str(Path(get_parent_dir()) / "data")
+    if sys.platform == "win32":
+        roaming = Path(os.environ.get("APPDATA") or Path.home() / "AppData" / "Roaming")
+        return str(roaming / "joybytes" / "playform")
+    return get_app_path()
+
+
+def get_cache_dir() -> str:
+    root = Path(get_data_dir()) if not is_frozen() else Path(get_app_path())
+    return str(root / "cache")
+
+
+def get_bin_dir() -> str:
+    return str(Path(get_app_path()) / "bin")
 
 def get_script_parent_dir():
     return Path(__file__).parent.parent.parent
 
 def get_assets_dir() -> str:
-    return str(Path(get_app_path()) / "assets")
+    return str(Path(get_parent_dir()) / "assets")
 
 def get_exe_parent_dir():
     return Path(sys.argv[0]).resolve().parent if is_frozen() else Path(sys.executable).parent
