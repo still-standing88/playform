@@ -6,11 +6,11 @@ from pathlib import Path
 import tarfile
 import tempfile
 
-from utilities.functions import get_parent_dir
+from utilities.functions import get_bin_dir
 
 
 def _get_bin_dir() -> Path:
-    return Path(get_parent_dir()) / "bin"
+    return Path(get_bin_dir())
 
 
 def install_tool(
