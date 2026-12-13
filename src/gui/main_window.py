@@ -233,6 +233,7 @@ class MainWindow(QMainWindow):
             playlist_callback=self.add_to_playlist,
             create_playlist_callback=self.create_playlist_from_folder,
             catalog_folder_callback=self.queue_folder_for_catalog,
+            transcribe_callback=self.tool_manager.open_transcription,
             enqueue_files_callback=self.enqueue_files
         )
         self.explorer_widget.setObjectName("explorerWidget")
