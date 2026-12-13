@@ -181,9 +181,13 @@ class _DownloadProgressDialog(QDialog):
 
     def set_progress(self, items, completed):
         received = sum(item.downloaded_size for item in items)
-        totals = [item.total_size or item.metadata["asset_size"] for item in items]
+        totals = [item.total_size or item.metadata.get("asset_size", 0) for item in items]
         total = sum(totals) if all(totals) else 0
         self._progress.setRange(0, 100 if total else 0)
+        title = _("Downloading Update")
+        if total:
+            title += f" ({min(100, received * 100 // total)}%)"
+        self.setWindowTitle(title)
         if total:
             self._progress.setValue(min(100, received * 100 // total))
         self._label.setText(
