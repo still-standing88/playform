@@ -13,7 +13,7 @@ from urllib.parse import urlparse
 from datetime import datetime
 from time import mktime
 
-from utilities.functions import get_app_path
+from utilities.functions import get_app_path, get_cache_dir
 from app_constance.styles import border_color
 from media_core.podcasts.feed_manager import FeedManager
 from media_providers.podcasts.entry_detail_dialog import EntryDetailDialog
@@ -56,7 +56,7 @@ class FeedWidget(QWidget):
         # Lives under data/cache/ alongside the radio cache -- a single
         # shared cache root under data/ instead of a top-level-of-data
         # podcast_cache/ directory.
-        cache_dir = os.path.join(get_app_path(), 'data', 'cache', 'podcasts')
+        cache_dir = os.path.join(get_cache_dir(), 'podcasts')
         legacy_cache_dir = os.path.join(get_app_path(), 'data', 'podcast_cache')
         self._migrate_legacy_cache_dir(legacy_cache_dir, cache_dir)
         self.feed_mgr = FeedManager(cache_dir=cache_dir)
