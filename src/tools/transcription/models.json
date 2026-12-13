@@ -1,0 +1,79 @@
+{
+  "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+  "license": "MIT",
+  "source": "https://huggingface.co/ggerganov/whisper.cpp",
+  "models": [
+    {
+      "id": "tiny.en-q5_1",
+      "label": "Tiny English Q5",
+      "filename": "ggml-tiny.en-q5_1.bin",
+      "size": 32166155,
+      "sha256": "c77c5766f1cef09b6b7d47f21b546cbddd4157886b3b5d6d4f709e91e66c7c2b",
+      "memory_mb": 273,
+      "english_only": true
+    },
+    {
+      "id": "tiny-q5_1",
+      "label": "Tiny Multilingual Q5",
+      "filename": "ggml-tiny-q5_1.bin",
+      "size": 32152673,
+      "sha256": "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7",
+      "memory_mb": 273,
+      "english_only": false
+    },
+    {
+      "id": "base.en-q5_1",
+      "label": "Base English Q5",
+      "filename": "ggml-base.en-q5_1.bin",
+      "size": 59721011,
+      "sha256": "4baf70dd0d7c4247ba2b81fafd9c01005ac77c2f9ef064e00dcf195d0e2fdd2f",
+      "memory_mb": 388,
+      "english_only": true
+    },
+    {
+      "id": "base-q5_1",
+      "label": "Base Multilingual Q5",
+      "filename": "ggml-base-q5_1.bin",
+      "size": 59707625,
+      "sha256": "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898",
+      "memory_mb": 388,
+      "english_only": false
+    },
+    {
+      "id": "small.en-q5_1",
+      "label": "Small English Q5",
+      "filename": "ggml-small.en-q5_1.bin",
+      "size": 190098681,
+      "sha256": "bfdff4894dcb76bbf647d56263ea2a96645423f1669176f4844a1bf8e478ad30",
+      "memory_mb": 852,
+      "english_only": true
+    },
+    {
+      "id": "small-q5_1",
+      "label": "Small Multilingual Q5",
+      "filename": "ggml-small-q5_1.bin",
+      "size": 190085487,
+      "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
+      "memory_mb": 852,
+      "english_only": false
+    },
+    {
+      "id": "large-v3-turbo-q5_0",
+      "label": "Turbo Q5",
+      "filename": "ggml-large-v3-turbo-q5_0.bin",
+      "size": 574041195,
+      "sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+      "memory_mb": 3000,
+      "english_only": false
+    },
+    {
+      "id": "large-v3-q5_0",
+      "label": "Large v3 Q5",
+      "filename": "ggml-large-v3-q5_0.bin",
+      "size": 1081140203,
+      "sha256": "d75795ecff3f83b5faa89d1900604ad8c780abd5739fae406de19f23ecd98ad1",
+      "memory_mb": 3900,
+      "english_only": false
+    }
+  ]
+}
