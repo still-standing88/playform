@@ -20,7 +20,7 @@ from app_constance.styles import (PLAYER_CONTROLS_STYLE, button_style, slider_st
                                    TIME_LABEL_STYLE, TRACK_LABEL_STYLE, toolbutton_style,
                                    controls_separator_style,
                                    get_repeat_button_active_style)
-from utilities.functions import get_app_path
+from utilities.functions import get_data_dir
 from .core.playback_state_manager import PlaybackStateManager
 from utilities.functions import is_youtube_url, is_local_file, open_file_location
 from utilities.icon_loader import load_icon, load_pixmap
@@ -109,7 +109,7 @@ class PlayerControls(QWidget):
         self._last_loop_trigger_time: float = 0.0
         self._last_known_position: float = 0.0
         self._is_user_seeking: bool = False
-        self._data_dir = os.path.join(get_app_path(), "data")
+        self._data_dir = get_data_dir()
         os.makedirs(self._data_dir, exist_ok=True)
 
         self._state = PlaybackStateManager(self._data_dir)
