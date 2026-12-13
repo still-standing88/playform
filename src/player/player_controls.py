@@ -616,9 +616,10 @@ class PlayerControls(QWidget):
         for widget in [self.play_pause_btn, self.previous_btn, self.backward_btn,
                       self.forward_btn, self.next_btn, self.repeat_btn, self.shuffle_btn,
                       self.mute_btn, self.seek_slider, self.volume_slider, self.goto_btn,
-                      self.bookmarks_btn, self.screenshot_btn, self.more_btn,
+                      self.bookmarks_btn, self.screenshot_btn,
                       self.playlist_view_btn, self.queue_view_btn]:
             widget.setEnabled(enabled)
+        self.more_btn.setEnabled(enabled and self.has_loaded_media())
 
     @Slot(int)
     def _on_seek_value_changed(self, position):
@@ -640,6 +641,7 @@ class PlayerControls(QWidget):
             self.save_last_position()
 
         self._current_file = file_path
+        self.more_btn.setEnabled(self.has_loaded_media())
         self._current_bookmark_index = -1
         self._current_loop_index = -1
         self._last_known_position = 0.0
