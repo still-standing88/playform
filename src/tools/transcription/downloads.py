@@ -52,15 +52,13 @@ class ModelDownloadJob(QThread):
         part = destination.with_suffix(destination.suffix + ".part")
         self._check_cancel()
         try:
-            expected = expected_size or int(urllib.request.urlopen(
-                urllib.request.Request(url, method="HEAD"), timeout=30).headers.get("Content-Length", 0))
-            if expected and shutil.disk_usage(destination.parent).free < expected + 16 * 1024**2:
-                raise OSError("Insufficient disk space for download")
             sha = hashlib.sha256()
             received = 0
             req = urllib.request.Request(url, headers={"User-Agent": "PlayForm"})
             with urllib.request.urlopen(req, timeout=30) as response, part.open("wb") as out:
                 total = expected_size or int(response.headers.get("Content-Length", 0))
+                if total and shutil.disk_usage(destination.parent).free < total + 16 * 1024**2:
+                    raise OSError("Insufficient disk space for download")
                 while chunk := response.read(256 * 1024):
                     self._check_cancel()
                     out.write(chunk)
