@@ -6,7 +6,7 @@ import subprocess
 import sys
 from dataclasses import dataclass
 
-from utilities.functions import get_parent_dir
+from utilities.functions import get_parent_dir, get_bin_dir
 
 
 @dataclass(frozen=True)
@@ -103,7 +103,7 @@ def _candidates(tool_name: str, prefs: dict, bin_dir: str | None) -> list[str]:
     elif prefs.get(f"{tool_name}_binary"):
         local_paths.append(str(prefs[f"{tool_name}_binary"]))
     bundled = os.fspath(bin_dir) if bin_dir is not None else os.path.join(get_parent_dir(), "bin")
-    bundled_paths = [os.path.join(bundled, name) for name in names]
+    bundled_paths = [os.path.join(directory, name) for directory in (get_bin_dir(), bundled) for name in names]
     # MediaCap explicitly prefers a working global installation. Deno follows
     # the other utilities' configured-path-first policy.
     ordered = (global_paths + local_paths + bundled_paths if tool_name == "mediacap"
