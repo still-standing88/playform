@@ -1,6 +1,6 @@
 import os
 from typing import Optional
-from utilities.functions import get_app_path
+from utilities.functions import get_data_dir
 
 
 class DockPanelSession:
@@ -10,7 +10,7 @@ class DockPanelSession:
     def __init__(self):
         # Legacy path only kept around for the one-shot migration below --
         # dock session state itself now lives in app_settings (user.sqlite3).
-        self._legacy_session_file = os.path.join(get_app_path(), 'data', 'dock_session.json')
+        self._legacy_session_file = os.path.join(get_data_dir(), 'dock_session.json')
         self.default_config = {
             'recents_favorites': True,
             'explorer': False,
