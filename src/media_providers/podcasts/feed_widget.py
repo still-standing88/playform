@@ -41,7 +41,8 @@ class FeedWidget(QWidget):
                 src = os.path.join(legacy_cache_dir, name)
                 dst = os.path.join(cache_dir, name)
                 try:
-                    os.replace(src, dst)
+                    if not os.path.exists(dst):
+                        os.replace(src, dst)
                 except Exception:
                     pass
             try:
@@ -53,12 +54,9 @@ class FeedWidget(QWidget):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        # Lives under data/cache/ alongside the radio cache -- a single
-        # shared cache root under data/ instead of a top-level-of-data
-        # podcast_cache/ directory.
         cache_dir = os.path.join(get_cache_dir(), 'podcasts')
-        legacy_cache_dir = os.path.join(get_app_path(), 'data', 'podcast_cache')
-        self._migrate_legacy_cache_dir(legacy_cache_dir, cache_dir)
+        for legacy in ('podcast_cache', os.path.join('cache', 'podcasts')):
+            self._migrate_legacy_cache_dir(os.path.join(get_app_path(), 'data', legacy), cache_dir)
         self.feed_mgr = FeedManager(cache_dir=cache_dir)
         self.current_feed_url = None
         self.all_entries = []
