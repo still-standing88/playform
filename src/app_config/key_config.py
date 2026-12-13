@@ -2,7 +2,7 @@ import os
 import re
 import configparser as cfgp
 
-from utilities.functions import get_app_path, get_data_dir
+from utilities.functions import get_data_dir
 from app_constance import default_keys
 
 key_dict = default_keys.key_dict.copy()
@@ -131,8 +131,7 @@ def saveConfig():
 
 
 def load_keys():
-    current_path = get_data_dir()
-    key_config_file = f"{current_path}/key_config.cfg"
+    key_config_file = os.path.join(get_data_dir(), "key_config.cfg")
     if os.path.exists(key_config_file):
         key_config.read(key_config_file)
         if not is_valid_config():
