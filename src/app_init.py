@@ -74,9 +74,9 @@ def _allow_foreground() -> None:
 
 
 def setup_environment():
-    from utilities.functions import get_parent_dir
+    from utilities.functions import get_bin_dir
 
-    bin_dir = os.path.join(get_parent_dir(), "bin")
+    bin_dir = get_bin_dir()
     if os.path.isdir(bin_dir):
         existing = os.environ.get("PATH", "")
         os.environ["PATH"] = bin_dir + os.pathsep + existing
