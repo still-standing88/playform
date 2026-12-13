@@ -220,6 +220,7 @@ class PlayerControls(QWidget):
 
         self.more_btn = QPushButton("⋯", self)
         self.more_btn.setFixedSize(36, 36)
+        self.more_btn.setEnabled(False)
         self.more_btn.setToolTip(_("More Options"))
 
         self.volume_slider = QSlider(Qt.Orientation.Horizontal, self)
@@ -615,7 +616,7 @@ class PlayerControls(QWidget):
         for widget in [self.play_pause_btn, self.previous_btn, self.backward_btn,
                       self.forward_btn, self.next_btn, self.repeat_btn, self.shuffle_btn,
                       self.mute_btn, self.seek_slider, self.volume_slider, self.goto_btn,
-                      self.bookmarks_btn, self.screenshot_btn,
+                      self.bookmarks_btn, self.screenshot_btn, self.more_btn,
                       self.playlist_view_btn, self.queue_view_btn]:
             widget.setEnabled(enabled)
 
