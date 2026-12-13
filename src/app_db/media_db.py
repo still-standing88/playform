@@ -22,7 +22,10 @@ class MediaDatabase(BaseDatabaseHandler):
     CREATE INDEX IF NOT EXISTS idx_catalog_roots_path ON catalog_roots(path);
     """
 
-    def __init__(self, db_path: str = os.path.join("data", "media.sqlite3"), simple_mode: bool = False, index_db_path: str = None):
+    def __init__(self, db_path: str | None = None, simple_mode: bool = False, index_db_path: str = None):
+        if db_path is None:
+            from utilities.functions import get_data_dir
+            db_path = os.path.join(get_data_dir(), "media.sqlite3")
         super().__init__(db_path, self.MEDIA_SCHEMA, simple_mode)
         self.index_db_path = index_db_path or os.path.join(os.path.dirname(db_path) or ".", "media_index.sqlite3")
 
