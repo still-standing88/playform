@@ -18,6 +18,7 @@
     <file alias="seek.svg">icons/seek.svg</file>
     <file alias="shuffle.svg">icons/shuffle.svg</file>
     <file alias="stop.svg">icons/stop.svg</file>
+    <file alias="transcription.svg">icons/transcription.svg</file>
     <file alias="volume.svg">icons/volume.svg</file>
   </qresource>
   <qresource prefix="app">
