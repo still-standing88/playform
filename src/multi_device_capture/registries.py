@@ -5,15 +5,15 @@ from __future__ import annotations
 import os
 from typing import Optional
 
-from utilities.functions import get_app_path
+from utilities.functions import get_data_dir
 
 from .models import CaptureSource, Session
 
 SOURCES_KEY = "multi_device_capture_sources"
 SESSIONS_KEY = "multi_device_capture_sessions"
 # Legacy paths only kept around for the one-shot migration in load().
-LEGACY_SOURCES_FILE = os.path.join(get_app_path(), "data", "multi_device_capture_sources.json")
-LEGACY_SESSIONS_FILE = os.path.join(get_app_path(), "data", "multi_device_capture_sessions.json")
+LEGACY_SOURCES_FILE = os.path.join(get_data_dir(), "multi_device_capture_sources.json")
+LEGACY_SESSIONS_FILE = os.path.join(get_data_dir(), "multi_device_capture_sessions.json")
 
 
 class SourceRegistry:
