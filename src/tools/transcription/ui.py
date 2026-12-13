@@ -25,11 +25,19 @@ class TranscriptionUI(QWidget):
         self.files.changed.connect(self._update_begin)
         self.begin.clicked.connect(self._start)
         layout.addWidget(self.begin)
+        self.view_results = QPushButton(_("View Results"))
+        self.view_results.hide()
+        self.view_results.clicked.connect(self._view_results)
+        layout.addWidget(self.view_results)
         QApplication.instance().aboutToQuit.connect(self.shutdown)
 
     def _update_begin(self):
         self.begin.setEnabled(bool(self.files.files.count()) and
                               (self.thread is None or not self.thread.isRunning()))
+
+    def _view_results(self):
+        self.progress_dialog.tabs.setCurrentIndex(2)
+        self.progress_dialog.show()
 
     def _start(self):
         options = self.settings.options()
@@ -50,6 +58,8 @@ class TranscriptionUI(QWidget):
         self.thread = TranscriptionJob(self.files.paths(), options, ffmpeg, self)
         self.progress_dialog = ResultsDialog(self.thread, self)
         self.thread.finished.connect(self._update_begin)
+        self.thread.finished.connect(self.view_results.show)
+        self.view_results.hide()
         self.begin.setEnabled(False)
         self.progress_dialog.show()
         self.thread.start()
