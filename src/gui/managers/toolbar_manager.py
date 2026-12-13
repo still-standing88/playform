@@ -231,6 +231,7 @@ class ToolbarManager:
         selected_tools = toolbar_config.load_config()
         self.main_window.tool_actions_map = {
             'batch_converter': self.main_window.batch_converter_action,
+            'transcription': self.main_window.transcription_action,
             'extractor': self.main_window.extractor_action,
             'tag_editor': self.main_window.tag_editor_action,
             'thumbnail_generator': self.main_window.thumbnail_generator_action,
