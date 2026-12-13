@@ -483,6 +483,7 @@ class ExplorerView(QListWidget):
             menuItem(menu, _("Add to playlist"), self.add_to_playlist, self)
             if os.path.splitext(full_path or "")[1].lower() in media_extensions:
                 menuItem(menu, _("Add to Queue"), self.add_selection_to_queue, self)
+                self._add_transcribe_action(menu)
             menuItem(menu, _("Open in Explorer"), self.open_in_explorer, self)
             menuItem(menu, _("Add to favorites"), self.add_to_favorites, self)
             menu.addSeparator()
@@ -517,6 +518,7 @@ class ExplorerView(QListWidget):
                 menuItem(menu, _("Add to playlist"), self.add_to_playlist, self)
                 if os.path.splitext(self._focused_item_path or "")[1].lower() in media_extensions:
                     menuItem(menu, _("Add to Queue"), self.add_selection_to_queue, self)
+                    self._add_transcribe_action(menu)
                 menuItem(menu, _("Open in Explorer"), self.open_in_explorer, self)
                 menuItem(menu, _("Add to favorites"), self.add_to_favorites, self)
 
@@ -597,6 +599,11 @@ class ExplorerView(QListWidget):
         if not fmt:
             return
         self._set_filter("custom", fmt)
+
+    def _add_transcribe_action(self, menu):
+        action = menu.addAction(_("Transcribe..."))
+        action.triggered.connect(
+            lambda: self._execute_callback("transcribe_callback", self._selected_media_paths()))
 
     def add_selection_to_queue(self):
         paths = self._selected_media_paths()
