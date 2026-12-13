@@ -1,4 +1,5 @@
 bin/
+/models/whisper/
 lib/
 dist/
 data/
