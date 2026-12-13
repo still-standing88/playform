@@ -2,7 +2,7 @@ import os
 from media_core.ffmpeg import FFmpeg
 from media_core.ffmpeg.asyncio import FFmpeg as AsyncFFmpeg
 
-from utilities.functions import get_parent_dir
+from utilities.functions import get_parent_dir, get_bin_dir
 from player.util.utilities import resolve_ffmpeg_binary_path
 from app_config import prefs
 
@@ -32,7 +32,7 @@ class FFmpegHandler:
         # this at their own build expects that build to be used.
         pref_dir = str(prefs.prefs.get('ffmpeg_path', '') or '')
         bin_dir = os.path.join(get_parent_dir(), 'bin')
-        for directory in (pref_dir, bin_dir):
+        for directory in (pref_dir, get_bin_dir(), bin_dir):
             if not directory:
                 continue
             ffmpeg_candidate = os.path.join(directory, ffmpeg_exe_name)
