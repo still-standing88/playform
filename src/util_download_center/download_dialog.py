@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt, Signal, Slot
 
 from downloader.downloader import Downloader
-from utilities.functions import get_parent_dir
+from utilities.functions import get_bin_dir
 from .tool_registry import ALL_TOOLS, ToolDef
 from .tool_fetcher import ToolFetcher
 from .install_manager import install_tool
@@ -150,7 +150,7 @@ class UtilityDownloadDialog(QDialog):
             self._download_btn.setEnabled(True)
             return
 
-        self._temp_dir = str(Path(get_parent_dir()) / "bin" / "_tmp_util")
+        self._temp_dir = str(Path(get_bin_dir()) / "_tmp_util")
         Path(self._temp_dir).mkdir(parents=True, exist_ok=True)
 
         dl = self._shared_downloader
