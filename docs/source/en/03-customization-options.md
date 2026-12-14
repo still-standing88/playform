@@ -6,7 +6,7 @@
 
 ## 3.1. Shortcuts
 
-PlayForm has **99 configurable keyboard shortcuts** organized into six categories: **Global**, **Main interface**, **Explorer**, **Player**, **Multi Device Capture**, and **Speech Converter**. All shortcuts can be remapped via the Hotkeys dialog (**Options > Manage Hotkeys**, F4).
+PlayForm has **101 configurable keyboard shortcuts** organized into six categories: **Global**, **Main interface**, **Explorer**, **Player**, **Multi Device Capture**, and **Speech Converter**. All shortcuts can be remapped via the Hotkeys dialog (**Options > Manage Hotkeys**, F4).
 
 > **Note:** The Multi Device Capture and Speech Converter shortcuts are dialog-scoped: they only work while that tool's window has focus, unlike the Global shortcuts.
 
@@ -77,6 +77,8 @@ These shortcuts control the main window, menus, and panel visibility.
 | Focus player | Alt+P |
 | Documentation | F1 |
 | Hotkeys dialog | F4 |
+| Configure Touch Gestures | F7 |
+| Check for Updates | F8 |
 | Preferences dialog | Ctrl+P |
 | Restart application | Ctrl+Shift+R |
 
@@ -176,6 +178,8 @@ Preferences are stored in `data/prefs.json`. If the file is missing or corrupted
 - **Screenshot Format** — JPG, PNG, or TIFF (PNG by default) for screenshots taken with Ctrl+S.
 - **Theme** — System, Light, or Dark. Changes apply immediately, without a restart.
 - **Auto Check for Updates** — automatically checks for newer versions of PlayForm at startup (on by default).
+- **Minimize to tray when closing the window** — keeps PlayForm running when you use the window's close button or Alt+F4. Use **File > Exit** or the tray icon's **Exit** to quit.
+- **Start minimized to tray** — starts PlayForm with the main window hidden when the system tray is available. Opening a file or link from outside PlayForm brings the window forward.
 - **Save URLs** — keeps URLs you enter across sessions for quick re-access (off by default).
 
 ### Media Tab
@@ -183,6 +187,7 @@ Preferences are stored in `data/prefs.json`. If the file is missing or corrupted
 - **Volume Offset** — how much the volume changes per step when adjusted via shortcuts or the menu (1–20, default 5).
 - **Seek Offset** — how far seeking forward/backward jumps per step, in seconds (1–60, default 5).
 - **Audio Device** — the output audio device, populated with all available devices on your system.
+- **Load last played media on startup** — opens the saved track, playlist, and playback queue when PlayForm starts. Playback starts paused at the saved position if the media supports seeking. This is off by default.
 
 ### Subtitles Tab
 
@@ -211,11 +216,10 @@ Preferences are stored in `data/prefs.json`. If the file is missing or corrupted
 - **Extra MPV Options** — custom command-line options passed to the media backend; the syntax is checked when you leave the field.
 
 **yt-dlp Settings:**
-- **Path Setting** — a list of the three configurable paths; select one to edit it in the **Path** field below, filled in with **Browse** (a file picker for the cookies file, a folder picker for the two paths):
-  - **YouTube Cookies File** — a `cookies.txt` file exported from your browser, used for accessing authenticated content on YouTube and other sites. The file is copied into the app's data folder, and each yt-dlp run is given a throwaway copy of that — your own file is never modified.
-  - **yt-dlp Path** — the yt-dlp binary's folder. Normally managed automatically via the utility downloader, but can be set manually.
-  - **FFmpeg Path** — the FFmpeg binary's folder. Normally managed automatically, but can be set manually if you have a custom FFmpeg installation.
+- **YouTube Cookies File** — enter the path or browse for a `cookies.txt` file exported from your browser. PlayForm uses a copy of the file for authenticated content.
 - **yt-dlp Logging** — enables debug output from yt-dlp. While it's on, a **Verbose Output** checkbox appears for full detail.
+
+Use **Utility Paths…** to set the directories for FFmpeg, Deno, yt-dlp, and MediaCap. Select a utility, then type a path or use **Browse**. Click **OK** to keep the paths in the Preferences draft, then **Apply** or **OK** in Preferences to save them.
 
 ### Database Tab
 
@@ -261,7 +265,7 @@ A cataloging scan runs in the background; progress is shown in a dialog on top o
 
 ## 3.4. Touch Gestures
 
-Open **Options > Manage Touch Gestures…**, immediately below **Manage Hotkeys**, to configure touchscreen controls. Gestures apply to the video display area, including its audio-only placeholder. Playlist scrolling, sliders, and other panels keep their usual controls.
+Open **Options > Configure Touch Gestures…**, immediately below **Manage Hotkeys**, to configure touchscreen controls. Gestures apply to the video display area, including its audio-only placeholder. Playlist scrolling, sliders, and other panels keep their usual controls.
 
 ### Default Gestures
 
@@ -285,8 +289,7 @@ Single taps wait briefly for a possible double tap, so a double tap does not als
 1. Choose **Video (default)**, **Audiobooks / Podcasts**, or keep your **Custom** mappings. The audio preset uses a 30-second forward skip, assigns long press to Add bookmark, and disables brightness, zoom, and pan.
 2. In **Mappings**, select a gesture and choose its action in the field below the list. Choose **Disabled** to turn off an individual gesture. Taps and holds can be assigned to playback, fullscreen, bookmarks, repeat-loop markers, subtitles, screenshots, playlist, or queue actions. Continuous gestures offer actions suitable for their movement.
 3. In **Behavior**, adjust skip distances, swipe sensitivity, maximum volume, tap and hold timing, and the movement required before a swipe starts. You can limit gestures to fullscreen or disable visual feedback.
-4. Use **Practice** to try the current draft on a touchscreen. The practice area reports what it recognizes without changing playback.
-5. Choose **Apply** to save without closing, or **OK** to save and close. **Cancel** discards changes made since the last Apply. **Reset to Default** changes the draft; it is saved only when you choose Apply or OK.
+4. Choose **Apply** to save without closing, or **OK** to save and close. **Cancel** discards changes made since the last Apply. **Reset to Default** changes the draft; it is saved only when you choose Apply or OK.
 
 The optional long-press action **Temporary fast playback while held** uses the speed selected in Behavior, then restores the previous speed when you release or the touch is canceled. Interrupting a swipe cancels its pending seek and restores any volume, brightness, zoom, or pan adjustment made during that gesture.
 
