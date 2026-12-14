@@ -17,6 +17,7 @@ from app_db import app_settings
 from .player_controls import PlayerControls
 from .widgets.subtitles_widget import SubtitlesWidget
 from .widgets.video_display_widget import VideoDisplayWidget
+from .core.cast_controller import CastController
 from .core.touch_actions import PlayerTouchActions
 from .timeline import SegmentTimelineWidget
 from gui_controls.player_key_event_filter import KeyEventFilter
@@ -130,6 +131,7 @@ class PlayerWidget(QWidget):
 
 
         self._init_player()
+        self.casting = CastController(self, _announce)
         self.connect_signals()
         self.apply_styles()
         self.set_shortcuts()
@@ -282,6 +284,7 @@ class PlayerWidget(QWidget):
         self._fileLoadedFromMpv.connect(self._on_file_loaded)
         # mpv provides chapters and embedded subtitles after opening the file.
         self._fileLoadedFromMpv.connect(self._track_loader.load_subtitles_for_current_track)
+        self._fileLoadedFromMpv.connect(self.casting.load)
 
         self.player.set_queue_changed_callback(self._queueChangedFromMonitor.emit)
 
@@ -519,8 +522,9 @@ class PlayerWidget(QWidget):
         if instance:
             try:
                 instance.set_volume(float(volume))
-                prefs.prefs["player_volume"] = volume
-                prefs.save()
+                if not self.player.remote:
+                    prefs.prefs["player_volume"] = volume
+                    prefs.save()
             except av_play.AVError as e:
                 msg = _("Volume error: {details}").format(details=getattr(e, 'message', str(e)))
                 QMessageBox.critical(self, _("Volume Error"), msg)
@@ -533,8 +537,9 @@ class PlayerWidget(QWidget):
                 current_volume = instance.get_volume()
                 new_volume = min(300, current_volume + prefs.prefs["offset"]["volume"])
                 instance.set_volume(new_volume)
-                prefs.prefs["player_volume"] = new_volume
-                prefs.save()
+                if not self.player.remote:
+                    prefs.prefs["player_volume"] = new_volume
+                    prefs.save()
             except av_play.AVError as e:
                 msg = _("Volume error: {details}").format(details=getattr(e, 'message', str(e)))
                 QMessageBox.critical(self, _("Volume Error"), msg)
@@ -546,8 +551,9 @@ class PlayerWidget(QWidget):
                 current_volume = instance.get_volume()
                 new_volume = max(0, current_volume - prefs.prefs["offset"]["volume"])
                 instance.set_volume(new_volume)
-                prefs.prefs["player_volume"] = new_volume
-                prefs.save()
+                if not self.player.remote:
+                    prefs.prefs["player_volume"] = new_volume
+                    prefs.save()
             except av_play.AVError as e:
                 msg = _("Volume error: {details}").format(details=getattr(e, 'message', str(e)))
                 QMessageBox.critical(self, _("Volume Error"), msg)
@@ -629,7 +635,10 @@ class PlayerWidget(QWidget):
     def _on_fullscreen_toggled(self, enabled):
         self.player_controls.set_fullscreen_state(enabled)
         old_window = int(self.video_display.winId())
-        self.video_display.set_fullscreen(enabled)
+        self.video_display.set_fullscreen(enabled, self.casting.screen)
+        if not enabled and self.casting.screen is not None:
+            self.casting.screen = None
+            self.casting.activeChanged.emit(False)
         try:
             window = int(self.video_display.winId())
             if window != old_window:
@@ -639,6 +648,9 @@ class PlayerWidget(QWidget):
             pass
 
     def _on_reverse_toggled(self, enabled):
+        if self.player.remote:
+            self.player_controls.sync_reverse_state(False)
+            return
         if self.player:
             try:
                 self.player.set_reverse_playback(enabled)
@@ -662,6 +674,9 @@ class PlayerWidget(QWidget):
         self.player_controls.sync_reverse_state(False)
 
     def _on_screenshot(self):
+        if self.player.remote:
+            _announce(_("Return to this computer to take a screenshot."))
+            return
         try:
             image_format = prefs.prefs.get("image_format", "png")
             file_date = str(dt.datetime.now().strftime("%y-%d-%m-%I-%M-%S%p"))
@@ -685,6 +700,7 @@ class PlayerWidget(QWidget):
             if self.player.primary_instance is not None:
                 self._capture_session_position()
                 self.player_controls.save_last_position()
+                self.casting.disconnect_tv(False)
                 self.player.stop_playlist()
                 self.player.release()
                 self._init_player()
@@ -784,7 +800,7 @@ class PlayerWidget(QWidget):
             self.player_controls.set_volume(int(float(snapshot.get('volume') or 0)))
             try:
                 audio_only = self.player.vid_is_audio_only(snapshot.get('vid'))
-                self.player_controls.set_reverse_available(audio_only)
+                self.player_controls.set_reverse_available(audio_only and not self.player.remote)
                 self.player_controls.set_video_available(not audio_only)
             except Exception:
                 pass
@@ -823,6 +839,15 @@ class PlayerWidget(QWidget):
                 if snapshot.get("time_pos") is not None:
                     self._record_session_position(instance.file_path, pos, length)
 
+            if self.player.remote:
+                self.player_controls.set_controls_enabled(True)
+                self.player_controls.screenshot_btn.setEnabled(False)
+                seekable = bool(length and self.player.remote.status.seekable)
+                for control in (self.player_controls.seek_slider, self.player_controls.goto_btn,
+                                self.player_controls.forward_btn, self.player_controls.backward_btn):
+                    control.setEnabled(seekable)
+                if not length:
+                    self.player_controls.set_time_text(_("Live"))
             current_subtitle = self.subtitle_manager.get_subtitle_at(seconds_to_microseconds(pos))
 
             self.subtitles_widget.highlight_subtitle_at_time(seconds_to_microseconds(pos))
@@ -1271,6 +1296,7 @@ class PlayerWidget(QWidget):
         if hasattr(self, "_touch_actions"):
             self._touch_actions.cancel()
         try:
+            self.casting.disconnect_tv(False, shutdown=True)
             self._track_loader.cleanup()
             self._info_dialogs.cleanup()
 
