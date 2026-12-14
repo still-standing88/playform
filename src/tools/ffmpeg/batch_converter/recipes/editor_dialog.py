@@ -1,12 +1,14 @@
 from copy import deepcopy
 from uuid import uuid4
 
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
-    QDialog, QLineEdit, QComboBox, QCheckBox, QFormLayout, QHBoxLayout,
+    QDialog, QLabel, QPlainTextEdit, QLineEdit, QComboBox, QCheckBox, QFormLayout, QHBoxLayout,
     QInputDialog, QListWidget, QMessageBox, QPushButton, QVBoxLayout,
 )
 from gui_controls.effect_dialogs import EffectEditDialog
 from media_core.ffmpeg.effects_catalog import EFFECTS, EFFECTS_BY_ID
+from .compiler import CHANGES_TIME, compile_recipe
 from .schema import step
 from .validation import validate
 
@@ -76,6 +78,7 @@ class RecipeEditor(QDialog):
         self.button(row, _("Clear steps"), self.clear_steps)
         self.undo_button = self.button(row, _("Undo step change"), self.undo)
         row.addStretch()
+        self.button(row, _("Details…"), self.details)
         self.button(row, _("Preview…"), lambda: self.finish("preview"))
         row = QHBoxLayout()
         layout.addLayout(row)
@@ -83,7 +86,51 @@ class RecipeEditor(QDialog):
         self.button(row, _("Apply once"), lambda: self.finish("apply"))
         self.button(row, _("Save and apply"), lambda: self.finish("save"))
         self.button(row, _("Cancel"), self.reject)
+        self.status = QLabel()
+        self.status.setTextFormat(Qt.TextFormat.PlainText)
+        self.status.setWordWrap(True)
+        layout.insertWidget(layout.count() - 1, self.status)
+        self.output.currentIndexChanged.connect(self.check)
+        self.name.textChanged.connect(self.check)
         self.refresh(0, focus=False)
+
+    def draft(self):
+        return dict(self.data, name=self.name.text().strip(), description=self.description.text(),
+                    convert=self.output.currentData())
+
+    def check(self):
+        data = self.draft()
+        try:
+            chain = validate(data)
+        except ValueError as error:
+            self.status.setText(str(error))
+            return
+        state = data["convert"] or self.convert
+        message = _("{count} active steps • {format}").format(count=len(chain), format=self.format_name(state))
+        if state["mode"] == "video" and any(key in CHANGES_TIME for key, _values in chain):
+            message += " — " + _("Audio length may change. Video timing stays unchanged.")
+        self.status.setText(message)
+
+    def details(self):
+        data = self.draft()
+        try:
+            plan = compile_recipe(data, data["convert"] or self.convert)
+        except ValueError as error:
+            QMessageBox.warning(self, _("Check recipe"), str(error))
+            return
+        dialog = QDialog(self)
+        dialog.setWindowTitle(_("Processing and output details"))
+        layout = QVBoxLayout(dialog)
+        details = QPlainTextEdit()
+        details.setReadOnly(True)
+        details.setAccessibleName(dialog.windowTitle())
+        details.setPlainText("\n".join([self.status.text(), *plan.describe(), "",
+                                        *(f"{k} = {v}" for k, v in plan.options)]))
+        layout.addWidget(details)
+        self.button(layout, _("Close"), dialog.accept)
+        dialog.resize(540, 340)
+        dialog.exec()
+        dialog.deleteLater()
 
     @staticmethod
     def format_name(state):
@@ -115,13 +162,17 @@ class RecipeEditor(QDialog):
         self.listing.clear()
         for i, item in enumerate(self.steps, 1):
             effect = EFFECTS_BY_ID.get(item["effect"])
-            name = effect.label if effect else _("Unavailable — ") + item["effect"]
+            name = f"{effect.category} — {effect.label}" if effect else _("Unavailable — ") + item["effect"]
             if not item["enabled"]:
                 name = _("Off — ") + name
-            values = ", ".join(f"{k}={v}" for k, v in item["params"].items() if v is not None)
+            values = ", ".join(
+                f"{p.label} {item['params'][p.key]}{p.suffix}" for p in effect.params
+                if item["params"].get(p.key) is not None
+            ) if effect else ""
             self.listing.addItem(" · ".join(filter(None, (f"{i}. {name}", values, item.get("note")))))
         self.listing.setCurrentRow(min(index, len(self.steps) - 1))
         self.undo_button.setEnabled(bool(self.history))
+        self.check()
         if focus:
             self.listing.setFocus()
 
@@ -206,8 +257,7 @@ class RecipeEditor(QDialog):
 
     def finish(self, action):
         try:
-            self.data.update(name=self.name.text().strip(), description=self.description.text(),
-                             convert=self.output.currentData())
+            self.data = self.draft()
             validate(self.data)
             if action == "preview":
                 self.preview(self, self.data)
