@@ -33,12 +33,12 @@ def plan(source: Source, streams: list[dict]) -> Plan:
                   or (ext in (".mp4", ".m4v") and video_ok and (not audio or audio_ok)))
     if source.mode == "direct" and source.audio:
         raise CastError(_("Separate audio and video require automatic or converted playback."))
-    if source.mode == "direct" or (web and not source.duration and not source.audio) or (
+    if source.mode == "direct" or (
             source.mode == "auto" and compatible and not web
             and not (source.audio or source.video_filters or source.audio_filters)):
         return Plan(direct.get(ext, "video/mp4" if source.video else "audio/mpeg"), ext)
     if not source.duration:
-        raise CastError(_("Live sources require a compatible direct stream or an extended display."))
+        raise CastError(_("For live media choose Original media or direct URL, or use an extended display."))
     if source.video:
         return Plan("video/mp4", ".mp4", True,
                     video_ok and not source.video_filters and source.mode != "convert",
