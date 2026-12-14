@@ -1,7 +1,7 @@
 from dataclasses import replace
 from pathlib import Path
 
-from PySide6.QtCore import QObject, Qt, Signal, Slot
+from PySide6.QtCore import QObject, QSignalBlocker, Qt, Signal, Slot
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QLabel, QMessageBox
 
@@ -28,7 +28,7 @@ class CastController(QObject):
         self.banner.setTextFormat(Qt.TextFormat.PlainText)
         self.banner.setWordWrap(True)
         self.banner.hide()
-        widget.main_layout.insertWidget(0, self.banner)
+        widget.media_scroll.widget().layout().insertWidget(1, self.banner)
         self.received.connect(self.receive, Qt.ConnectionType.QueuedConnection)
         QGuiApplication.instance().screenRemoved.connect(self.screen_removed)
 
@@ -76,6 +76,9 @@ class CastController(QObject):
         self.session = Session(device, self.received.emit)
         p.remote = RemotePlayback(p, self.submit, lambda: self.disconnect_tv(False))
         instance.pause()
+        slider = self.widget.player_controls.volume_slider
+        with QSignalBlocker(slider):
+            slider.setMaximum(100)
         self.session.start()
         self.activeChanged.emit(True)
         self.load(start, paused)
@@ -170,6 +173,7 @@ class CastController(QObject):
         status = p.remote.status
         p.remote = None
         self.banner.hide()
+        self.widget.player_controls.volume_slider.setMaximum(300)
         self.activeChanged.emit(False)
         if shutdown:
             session.join(timeout=7)
