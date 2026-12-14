@@ -162,12 +162,8 @@ class ToolbarManager:
             float_action.setChecked(dock.isFloating())
             dock.topLevelChanged.connect(lambda floating: self._sync_toggle(float_action, floating))
 
-            # A hidden pane shouldn't be floatable - track dock.isVisible()
-            # directly (ground truth) rather than show_action's checked
-            # state, since Player's show_action (minimize_player_action) uses
-            # inverted checked semantics (checked == minimized/hidden).
-            float_action.setEnabled(dock.isVisible())
-            dock.visibilityChanged.connect(float_action.setEnabled)
+            float_action.setEnabled(not dock.isHidden())
+            dock.visibilityChanged.connect(lambda _visible: float_action.setEnabled(not dock.isHidden()))
         else:
             # Lazily-created docks (Radio/Podcasts) don't exist yet - nothing
             # to float until they're first shown. DockManager's
