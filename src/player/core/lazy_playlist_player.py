@@ -561,9 +561,16 @@ class LazyPlaylistPlayer(av_play.VideoPlayer):
         if self._current_playlist is not None and len(self._current_playlist) > 0:
             self._schedule_preload_ahead(self._current_playlist_index)
 
+    def _play_queue_track(self, location):
+        if self.remote:
+            self.remote.submit("clear", None)
+        super()._play_queue_track(location)
+
     def _play_playlist_track(self):
         if self._current_playlist is None:
             return
+        if self.remote:
+            self.remote.submit("clear", None)
 
         idx = self._current_playlist_index
         if 0 <= idx < len(self._current_playlist) and not self.is_loaded(idx):
