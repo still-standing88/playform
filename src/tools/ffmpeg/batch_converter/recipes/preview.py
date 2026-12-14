@@ -24,18 +24,20 @@ def preview(parent, entries, plan, binaries):
         before, after = [Path(tmp) / name for name in ("before.wav", "after.wav")]
 
         def prepare(task):
-            media = probe(binaries[1], path)
+            media = probe(binaries[1], path, watch=task.watch)
             for output in (before, after):
                 render(binaries[0], path, output, plan, media.rate,
                        seconds=15, original=output == before, watch=task.watch)
-            return True
+            return media
 
-        if not run_task(parent, _("Rendering preview. Some effects read the full file."), prepare):
+        media = run_task(parent, _("Rendering preview. Some effects read the full file."), prepare)
+        if not media:
             return
         dialog = QDialog(parent)
         dialog.setWindowTitle(_("Compare original and processed audio"))
         layout = QVBoxLayout(dialog)
-        layout.addWidget(QLabel(Path(path).name))
+        layout.addWidget(QLabel(f"{Path(path).name} — {media.channels} ch, {media.rate} Hz"))
+        layout.addWidget(QLabel(_("Preview output — stereo WAV")))
         status = QLabel(_("First 15 seconds of each version, before final encoding."))
         layout.addWidget(status)
         row = QHBoxLayout()
