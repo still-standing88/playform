@@ -108,8 +108,9 @@ class CastController(QObject):
         try:
             path = local.file_path
             self.current = path
-            video = not p.is_audio_only()
-            duration = local.get_length() or 0
+            snapshot = p.local_snapshot()
+            video = not (p.vid_is_audio_only(snapshot["vid"]) if snapshot.get("ok") else p.is_audio_only())
+            duration = snapshot.get("duration") or local.get_length() or 0
             p.remote.video = video
             p.remote.status = Status("buffering", start, duration)
             stream = None if p.is_queue_track_active() else p.get_streaming_url(p.get_current_track_index())
