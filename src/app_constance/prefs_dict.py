@@ -26,6 +26,9 @@ prefs = {
 "should_restart": False,
 "subtitle-language":"en-US",
 "auto_check_for_updates": True,
+"minimize_to_tray_on_close": True,
+"start_minimized_to_tray": False,
+"load_last_media_on_startup": False,
 "youtube_cookies": "",
 "mpv_extra_options": "",
 "yt-dlp_binary": "",
@@ -111,6 +114,7 @@ prefs = {
 # (user.sqlite3, key "runtime_prefs") instead. See app_config/prefs.py.
 DIALOG_PREFS_KEYS = frozenset({
     "language", "image_format", "color_theme", "auto_check_for_updates",
+    "minimize_to_tray_on_close", "start_minimized_to_tray", "load_last_media_on_startup",
     "save_urls", "offset", "device", "device_name",
     "accessibility_feedback", "tts_speech_interrupt", "tts_voice",
     "tts_volume", "tts_rate", "mpv_logging", "debug_level",
