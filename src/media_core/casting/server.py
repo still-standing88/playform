@@ -7,6 +7,14 @@ from urllib.parse import urlsplit
 from aiohttp import web
 
 
+class MediaResponse(web.FileResponse):
+    async def prepare(self, request):
+        # FileResponse normally negotiates adjacent .gz or .br files.
+        headers = request.headers.copy()
+        headers.popall("Accept-Encoding", None)
+        return await super().prepare(request.clone(headers=headers))
+
+
 def local_address(host):
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
         sock.connect((host, 9))
@@ -33,7 +41,7 @@ async def publish(host, path, mime, captions=""):
             raise web.HTTPMethodNotAllowed(request.method, ["GET", "HEAD"])
         if request.path.endswith(".vtt"):
             return web.Response(text=captions, content_type="text/vtt", headers=headers)
-        return web.FileResponse(path, headers={**headers, "Content-Type": mime,
+        return MediaResponse(path, headers={**headers, "Content-Type": mime,
                                 "transferMode.dlna.org": "Streaming",
                                 "contentFeatures.dlna.org": "DLNA.ORG_OP=01;DLNA.ORG_CI=0"})
 
