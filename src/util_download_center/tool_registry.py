@@ -145,10 +145,8 @@ MEDIACAP = ToolDef(
     name="mediacap",
     label="MediaCap",
     description=N_(
-        "MediaCap records screens, windows, cameras, and audio for PlayForm's "
-        "Multi Device Capture tool. Downloads the standalone CLI binary directly "
-        "for Windows or Linux (x64 or ARM64) and installs it in PlayForm's bin folder. "
-        "A working global installation on PATH is used automatically."
+        "MediaCap records audio and video from any input or output device, including "
+        "applications and windows. It is used by the multi device capture tool."
     ),
     github_repo="still-standing88/media-cap",
     asset_patterns={
