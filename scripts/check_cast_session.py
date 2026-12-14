@@ -14,7 +14,7 @@ import aiohttp
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 builtins._ = builtins.N_ = str
 
-from media_core.casting import Device, Source, Status
+from media_core.casting import CastError, Device, Source, Status
 from media_core.casting.discovery import discover
 from media_core.casting.dlna import Dlna
 from media_core.casting.google import Google
@@ -46,6 +46,53 @@ class Protocols(unittest.IsolatedAsyncioTestCase):
         player.status.content_id = "someone else's media"
         await google.close()
         player.stop.assert_not_called()
+
+    async def test_cast_start_and_exit(self):
+        from pychromecast.controllers.media import MediaController, MediaStatus
+        from uuid import uuid4
+        google = Google()
+        device = Device("Google Cast", "Example", "192.168.1.2", str(uuid4()), 8009)
+        cast = Mock()
+        player = cast.media_controller = unittest.mock.create_autospec(MediaController, instance=True)
+        player.status = MediaStatus()
+        player.status.player_state = "PAUSED"
+        player.status.content_id = "item"
+        cast.status.volume_level = 0.4
+        source = Source("file", "Film", 30, True, 5, True)
+        with patch("pychromecast.get_chromecast_from_host", autospec=True, return_value=cast):
+            await google.load(device, source, "item", "video/mp4", "captions")
+        player.play_media.assert_called_once_with(
+            "item", "video/mp4", title="Film", autoplay=False, current_time=5,
+            stream_type="BUFFERED", subtitles="captions")
+        self.assertEqual((await google.status()).state, "paused")
+        player.status.player_state = "IDLE"
+        player.status.idle_reason = "ERROR"
+        with self.assertRaises(CastError):
+            await google.status()
+        player.status = MediaStatus()
+        self.assertEqual((await google.status()).state, "stopped")
+        await google.close()
+        player.stop.assert_not_called()
+
+    async def test_dlna_handoff(self):
+        from async_upnp_client.profiles.dlna import DmrDevice, TransportState
+        tv = unittest.mock.create_autospec(DmrDevice, instance=True)
+        tv.current_track_uri = "item"
+        tv.transport_state = TransportState.PLAYING
+        tv.media_duration = None
+        tv.volume_level = 0.5
+        tv.can_seek_rel_time = True
+        dlna = Dlna()
+        with patch("media_core.casting.dlna.renderer", return_value=tv):
+            await dlna.load(Device("DLNA", "Example", "192.168.1.2"),
+                            Source("file", "Film", 30, True, 5, True), "item", "video/mp4", None)
+        tv.async_play.assert_not_awaited()
+        tv.async_pause.assert_awaited_once()
+        self.assertEqual(tv.async_seek_rel_time.await_args.args[0].total_seconds(), 5)
+        self.assertEqual((await dlna.status()).duration, 30)
+        tv.current_track_uri = "other"
+        await dlna.close()
+        tv.async_stop.assert_not_awaited()
 
     async def test_dlna(self):
         dlna = Dlna()
@@ -104,6 +151,16 @@ class Worker(unittest.TestCase):
         self.tv.command.assert_awaited_once_with("pause", None)
         self.session.submit(2, "load", self.source)
         self.assertEqual(self.wait_event("status")[0], 2)
+        self.tv.close.assert_awaited_once()
+
+    def test_disconnect_cleans_up(self):
+        self.tv.status.side_effect = ConnectionError()
+        self.session.submit(1, "load", self.source)
+        self.wait_event("info")
+        self.wait_event("info")
+        token, event, message = self.events.get(timeout=5)
+        self.assertEqual((token, event), (1, "error"))
+        self.assertNotIn(self.source.path, message)
         self.tv.close.assert_awaited_once()
 
     def test_cancel_loading(self):
