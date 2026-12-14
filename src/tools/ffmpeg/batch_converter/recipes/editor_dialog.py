@@ -58,6 +58,9 @@ class RecipeEditor(QDialog):
         catalog = QHBoxLayout()
         layout.addLayout(catalog)
         self.picker = QComboBox()
+        for combo in (self.output, self.category, self.picker):
+            combo.setMinimumContentsLength(16)
+            combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
         self.picker.setAccessibleName(_("Matching edits and filters"))
         catalog.addWidget(self.picker, 1)
         self.add_button = self.button(catalog, _("&Add step…"), self.add)
@@ -69,15 +72,18 @@ class RecipeEditor(QDialog):
         row = QHBoxLayout()
         layout.addLayout(row)
         for label, action in ((_("Edit…"), self.edit), (_("On / off"), self.toggle),
-                              (_("Note…"), self.note), (_("Duplicate"), self.duplicate),
+                              (_("Note…"), self.note),
                               (_("Move up"), lambda: self.move(-1)), (_("Move down"), lambda: self.move(1))):
             self.button(row, label, action)
         row = QHBoxLayout()
         layout.addLayout(row)
+        self.button(row, _("Duplicate"), self.duplicate)
         self.button(row, _("Remove"), self.remove)
         self.button(row, _("Clear steps"), self.clear_steps)
         self.undo_button = self.button(row, _("Undo step change"), self.undo)
         row.addStretch()
+        row = QHBoxLayout()
+        layout.addLayout(row)
         self.button(row, _("Details…"), self.details)
         self.button(row, _("Preview…"), lambda: self.finish("preview"))
         row = QHBoxLayout()
