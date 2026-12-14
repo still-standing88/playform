@@ -1,4 +1,5 @@
 """Offline casting integration tests with synthetic media."""
+import asyncio
 import builtins
 import json
 from pathlib import Path
@@ -19,7 +20,7 @@ from media_core.casting.captions import webvtt
 from media_core.casting.filters import audio_graph, picture_graph
 from media_core.casting.planner import plan
 from media_core.casting.server import publish
-from media_core.casting.transcode import prepare
+from media_core.casting.transcode import execute, prepare
 
 
 class Media(unittest.IsolatedAsyncioTestCase):
@@ -38,7 +39,10 @@ class Media(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(mixed.copy_video)
         self.assertFalse(mixed.copy_audio)
         live = Source("https://example.org/radio", "Radio", 0, False)
-        self.assertFalse(plan(live, []).convert)
+        for mode in ("auto", "convert"):
+            with self.assertRaises(CastError):
+                plan(Source(live.path, "Radio", 0, False, mode=mode), [])
+        self.assertFalse(plan(Source(live.path, "Radio", 0, False, mode="direct"), []).convert)
         with self.assertRaises(CastError):
             plan(Source(live.path, "Pair", 100, True, audio=live.path, mode="direct"), [])
 
@@ -72,6 +76,26 @@ class Media(unittest.IsolatedAsyncioTestCase):
         async with publish("127.0.0.2", str(self.file), "video/mp4") as (url, _sub):
             async with aiohttp.ClientSession() as client, client.get(url) as response:
                 self.assertEqual(response.status, 403)
+
+    async def test_exact_file(self):
+        self.file.with_suffix(".mp4.gz").write_bytes(b"unrelated")
+        async with publish("127.0.0.1", str(self.file), "video/mp4") as (url, _):
+            async with aiohttp.ClientSession(auto_decompress=False) as client:
+                async with client.get(url, headers={"Accept-Encoding": "gzip"}) as response:
+                    self.assertEqual(await response.read(), self.file.read_bytes())
+
+    async def test_cancel_process(self):
+        marker = self.root / "started"
+        script = "import sys,time,pathlib; pathlib.Path(sys.argv[1]).touch(); time.sleep(30)"
+        task = asyncio.create_task(execute(sys.executable, "-c", script, str(marker)))
+        for _attempt in range(100):
+            if marker.exists():
+                break
+            await asyncio.sleep(0.05)
+        task.cancel()
+        with self.assertRaises(asyncio.CancelledError):
+            await asyncio.wait_for(task, 4)
+        self.assertTrue(marker.exists())
 
     async def test_process(self):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=s=160x120",
