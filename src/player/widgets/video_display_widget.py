@@ -97,13 +97,16 @@ class VideoDisplayWidget(QWidget):
             self._original_layout.insertWidget(self._original_position, self)
 
 
-    def set_fullscreen(self, enabled: bool):
+    def set_fullscreen(self, enabled: bool, screen=None):
         if enabled == self._fullscreen:
             return
 
         if enabled:
             self.remove_window()
             self.setWindowFlags(Qt.WindowType.Window)
+            if screen is not None:
+                self.setScreen(screen)
+                self.move(screen.geometry().topLeft())
             self.showFullScreen()
             self._fullscreen = True
         else:
@@ -157,7 +160,10 @@ class VideoDisplayWidget(QWidget):
 
     def closeEvent(self, event: QCloseEvent) -> None:
         if self._fullscreen:
-            self.set_fullscreen(False)
+            if self._on_close_callback:
+                self._on_close_callback(False)
+            else:
+                self.set_fullscreen(False)
             event.ignore()
             return
         else:
