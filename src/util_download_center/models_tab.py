@@ -29,7 +29,7 @@ class ModelsTab(QWidget):
         self.description.setTabChangesFocus(True)
         layout.addWidget(self.models)
         layout.addWidget(self.description)
-        self.runtime = QCheckBox(_("Include the whisper.cpp CPU runtime for Windows"))
+        self.runtime = QCheckBox(_("Include the whisper.cpp CPU runtime"))
         self.runtime.setChecked(can_download_runtime() and not find_runtime())
         self.runtime.setVisible(self.runtime.isChecked())
         layout.addWidget(self.runtime)
