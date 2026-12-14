@@ -9,9 +9,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: PlayForm 1.2.0\n"
+"Project-Id-Version: PlayForm 1.3.1\n"
 "Report-Msgid-Bugs-To: support@joybytes.dev\n"
-"POT-Creation-Date: 2026-09-02 23:18+0100\n"
+"POT-Creation-Date: 2026-12-14 16:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Still Standing <support@joybytes.dev>\n"
 "Language-Team: Joybytes <support@joybytes.dev>\n"
@@ -28,10 +28,16 @@ msgstr ""
 msgid " (Max retries reached)"
 msgstr ""
 
+msgid " Hz"
+msgstr ""
+
 msgid " KB/s"
 msgstr ""
 
 msgid " dB"
+msgstr ""
+
+msgid " kbps"
 msgstr ""
 
 msgid " ms"
@@ -40,19 +46,28 @@ msgstr ""
 msgid " s"
 msgstr ""
 
+msgid " — downloaded"
+msgstr ""
+
 msgid "#"
 msgstr ""
 
 msgid "&About PlayForm..."
 msgstr ""
 
-msgid "&Audiobook Tools (Bind/Split/Slide/Labels/Cover)"
+msgid "&Add step…"
+msgstr ""
+
+msgid "&Audio Transcription..."
+msgstr ""
+
+msgid "&Audiobook Tools (Bind/Split/Slide/Labels/Cover)..."
 msgstr ""
 
 msgid "&Backward"
 msgstr ""
 
-msgid "&Batch Converter"
+msgid "&Batch Converter..."
 msgstr ""
 
 msgid "&Bookmarks..."
@@ -67,10 +82,13 @@ msgstr ""
 msgid "&Debug"
 msgstr ""
 
+msgid "&Description"
+msgstr ""
+
 msgid "&Documentation..."
 msgstr ""
 
-msgid "&Download Center"
+msgid "&Download Center..."
 msgstr ""
 
 msgid "&Downloads"
@@ -91,25 +109,34 @@ msgstr ""
 msgid "&Go to Time..."
 msgstr ""
 
+msgid "&Include"
+msgstr ""
+
+msgid "&Language:"
+msgstr ""
+
 msgid "&M4B Tools"
 msgstr ""
 
-msgid "&Manage Hotkeys"
+msgid "&Manage Hotkeys..."
 msgstr ""
 
-msgid "&Manage Preferences"
+msgid "&Manage Preferences..."
 msgstr ""
 
 msgid "&Media"
 msgstr ""
 
-msgid "&Media Extractor"
+msgid "&Media Extractor..."
 msgstr ""
 
 msgid "&Minimize Player"
 msgstr ""
 
-msgid "&Minimize to Taskbar"
+msgid "&Minimize to Tray"
+msgstr ""
+
+msgid "&Model:"
 msgstr ""
 
 msgid "&Mute/Unmute"
@@ -145,7 +172,10 @@ msgstr ""
 msgid "&Restart Application"
 msgstr ""
 
-msgid "&Speech Converter"
+msgid "&Speech Converter..."
+msgstr ""
+
+msgid "&Spoken language:"
 msgstr ""
 
 msgid "&Status Bar"
@@ -157,10 +187,10 @@ msgstr ""
 msgid "&Subtitle Tools"
 msgstr ""
 
-msgid "&Tag Editor"
+msgid "&Tag Editor..."
 msgstr ""
 
-msgid "&Thumbnail Generator"
+msgid "&Thumbnail Generator..."
 msgstr ""
 
 msgid "&Toolbar"
@@ -172,7 +202,7 @@ msgstr ""
 msgid "&View"
 msgstr ""
 
-msgid "&View Logs…"
+msgid "&View Logs..."
 msgstr ""
 
 msgid "&Window"
@@ -300,16 +330,26 @@ msgstr ""
 msgid "Abort Downloads"
 msgstr ""
 
-msgid "About"
-msgstr ""
-
 msgid "Accessibility"
 msgstr ""
 
 msgid "Action"
 msgstr ""
 
+msgid "Action for selected gesture"
+msgstr ""
+
+msgid "Action for selected gesture:"
+msgstr ""
+
+#, python-brace-format
+msgid "Action for {gesture}:"
+msgstr ""
+
 msgid "Active Tools"
+msgstr ""
+
+msgid "Active — "
 msgstr ""
 
 msgid "Add"
@@ -363,13 +403,16 @@ msgstr ""
 msgid "Add Folder..."
 msgstr ""
 
-msgid "Add From Link File..."
+msgid "Add From Text File..."
 msgstr ""
 
 msgid "Add Prefix/Suffix"
 msgstr ""
 
 msgid "Add Tracks"
+msgstr ""
+
+msgid "Add a source file or folder before previewing."
 msgstr ""
 
 msgid "Add an audio effect"
@@ -387,7 +430,7 @@ msgstr ""
 msgid "Add at least one file to combine."
 msgstr ""
 
-msgid "Add existing path"
+msgid "Add audio or video"
 msgstr ""
 
 msgid "Add new"
@@ -453,6 +496,9 @@ msgstr ""
 msgid "Album"
 msgstr ""
 
+msgid "Album artist"
+msgstr ""
+
 msgid "All"
 msgstr ""
 
@@ -465,7 +511,13 @@ msgstr ""
 msgid "All available effects have already been added."
 msgstr ""
 
+msgid "All categories"
+msgstr ""
+
 msgid "All formats"
+msgstr ""
+
+msgid "All languages"
 msgstr ""
 
 msgid "Allow ReplayGain clipping"
@@ -498,6 +550,9 @@ msgstr ""
 msgid "Announcements..."
 msgstr ""
 
+msgid "Application audio"
+msgstr ""
+
 msgid "Application was minimized to tray"
 msgstr ""
 
@@ -528,6 +583,9 @@ msgstr ""
 msgid "Apply filters button"
 msgstr ""
 
+msgid "Apply once"
+msgstr ""
+
 msgid "Are you sure you want to clear all favorites?"
 msgstr ""
 
@@ -552,9 +610,6 @@ msgstr ""
 msgid "Audio Device:"
 msgstr ""
 
-msgid "Audio Files"
-msgstr ""
-
 msgid ""
 "Audio Files (*.mp3 *.flac *.m4a *.aac *.aiff *.dsf *.ogg *.opus *.wav *.wv)"
 msgstr ""
@@ -566,6 +621,13 @@ msgid "Audio Filters"
 msgstr ""
 
 msgid "Audio Sync"
+msgstr ""
+
+msgid "Audio Transcription"
+msgstr ""
+
+#, python-brace-format
+msgid "Audio and video ({patterns})"
 msgstr ""
 
 msgid "Audio bitrate"
@@ -586,6 +648,9 @@ msgstr ""
 msgid "Audio input"
 msgstr ""
 
+msgid "Audio length may change. Video timing stays unchanged."
+msgstr ""
+
 msgid "Audio only"
 msgstr ""
 
@@ -595,7 +660,10 @@ msgstr ""
 msgid "Audio output"
 msgstr ""
 
-msgid "Audiobook Co&mbiner (Combine/Metadata Dump)"
+msgid "Audio-only format"
+msgstr ""
+
+msgid "Audiobook Co&mbiner (Combine/Metadata Dump)..."
 msgstr ""
 
 msgid "Audiobook Combiner"
@@ -625,10 +693,16 @@ msgstr ""
 msgid "Audiobook split finished"
 msgstr ""
 
+msgid "Audiobooks / Podcasts"
+msgstr ""
+
 msgid "Audiobooks combined successfully"
 msgstr ""
 
 msgid "Author"
+msgstr ""
+
+msgid "Auto"
 msgstr ""
 
 msgid "Auto Play"
@@ -638,6 +712,9 @@ msgid "Auto Updates:"
 msgstr ""
 
 msgid "Auto check for updates"
+msgstr ""
+
+msgid "Automatic"
 msgstr ""
 
 msgid "Automatic Thumbnail Filter"
@@ -666,8 +743,17 @@ msgstr ""
 msgid "Available Tools:"
 msgstr ""
 
+msgid "Available transcription models"
+msgstr ""
+
 #, python-brace-format
 msgid "Available: {vars}"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Back to setup"
 msgstr ""
 
 msgid "Background Colour:"
@@ -698,6 +784,9 @@ msgid "Batch conversion started"
 msgstr ""
 
 msgid "Begin"
+msgstr ""
+
+msgid "Behavior"
 msgstr ""
 
 msgid "Bind"
@@ -736,6 +825,10 @@ msgstr ""
 msgid "Brightness"
 msgstr ""
 
+#, python-brace-format
+msgid "Brightness: {value}%"
+msgstr ""
+
 msgid "Browse"
 msgstr ""
 
@@ -749,6 +842,9 @@ msgid "Browse for podcasts folder"
 msgstr ""
 
 msgid "Browse..."
+msgstr ""
+
+msgid "Browse…"
 msgstr ""
 
 msgid "Buffering"
@@ -778,6 +874,15 @@ msgstr ""
 msgid "Camera"
 msgstr ""
 
+msgid "Camera frame rate"
+msgstr ""
+
+msgid "Camera pixel format"
+msgstr ""
+
+msgid "Camera resolution"
+msgstr ""
+
 msgid "Cancel"
 msgstr ""
 
@@ -790,24 +895,52 @@ msgstr ""
 msgid "Cancelled."
 msgstr ""
 
+msgid "Cancelling download..."
+msgstr ""
+
 msgid "Cancelling..."
 msgstr ""
 
-msgid "Cannot open file for writing"
+msgid "Cannot start recipe"
 msgstr ""
 
 msgid "Capture Finished"
 msgstr ""
 
-msgid ""
-"Capture cursor by default (each Monitor/Window source can still override "
-"this)"
+msgid "Capture Processing…"
+msgstr ""
+
+msgid "Capture and encoding settings"
+msgstr ""
+
+msgid "Capture device"
+msgstr ""
+
+msgid "Capture did not start"
 msgstr ""
 
 msgid "Capture error"
 msgstr ""
 
-msgid "Capture mouse cursor"
+msgid "Capture finished"
+msgstr ""
+
+msgid "Capture interval"
+msgstr ""
+
+msgid "Capture key"
+msgstr ""
+
+msgid "Capture progress and output files"
+msgstr ""
+
+msgid "Capture sessions"
+msgstr ""
+
+msgid "Capture settings"
+msgstr ""
+
+msgid "Capture sources"
 msgstr ""
 
 msgid "Case Sensitive"
@@ -871,7 +1004,13 @@ msgstr ""
 msgid "Chapters shifted successfully"
 msgstr ""
 
+msgid "Check"
+msgstr ""
+
 msgid "Check at least one video to download."
+msgstr ""
+
+msgid "Check recipe"
 msgstr ""
 
 msgid ""
@@ -882,7 +1021,16 @@ msgstr ""
 msgid "Check whether each source's device is still connected/available."
 msgstr ""
 
-msgid "Checking available devices..."
+msgid "Checking available sources…"
+msgstr ""
+
+msgid "Checking camera resolutions…"
+msgstr ""
+
+msgid "Checking files and output names…"
+msgstr ""
+
+msgid "Choose a capture source"
 msgstr ""
 
 msgid "Choose a destination folder."
@@ -1004,10 +1152,10 @@ msgstr ""
 msgid "Clear library"
 msgstr ""
 
-msgid "Click Count"
+msgid "Clear steps"
 msgstr ""
 
-msgid "Click above to preview this device."
+msgid "Click Count"
 msgstr ""
 
 msgid "Click already in progress"
@@ -1076,6 +1224,9 @@ msgstr ""
 msgid "Combining audiobooks..."
 msgstr ""
 
+msgid "Comment"
+msgstr ""
+
 msgid "Comments"
 msgstr ""
 
@@ -1083,13 +1234,25 @@ msgstr ""
 msgid "Comments saved to {path}"
 msgstr ""
 
+msgid "Compare original and processed audio"
+msgstr ""
+
 msgid "Completed"
 msgstr ""
 
-msgid "Configure Voice:"
+msgid "Composer"
 msgstr ""
 
-msgid "Configure settings"
+msgid "Confidence estimates: red below 50%, amber below 80%, green otherwise."
+msgstr ""
+
+msgid "Configure FFmpeg before using recipes."
+msgstr ""
+
+msgid "Configure Touch &Gestures..."
+msgstr ""
+
+msgid "Configure Voice:"
 msgstr ""
 
 msgid "Confirm"
@@ -1099,6 +1262,9 @@ msgid "Confirm Clear All"
 msgstr ""
 
 msgid "Confirm Removal"
+msgstr ""
+
+msgid "Confirm destination options — "
 msgstr ""
 
 msgid "Console"
@@ -1111,9 +1277,6 @@ msgid "Console output. Tab key won't insert tabs inside editor."
 msgstr ""
 
 msgid "Container"
-msgstr ""
-
-msgid "Container format"
 msgstr ""
 
 msgid "Contrast"
@@ -1152,10 +1315,16 @@ msgstr ""
 msgid "Copy Path"
 msgstr ""
 
+msgid "Copy Source URI"
+msgstr ""
+
 msgid "Copy Stream URL"
 msgstr ""
 
 msgid "Copy URL"
+msgstr ""
+
+msgid "Copy of "
 msgstr ""
 
 msgid "Copy to Clipboard"
@@ -1168,7 +1337,7 @@ msgid "Copyright"
 msgstr ""
 
 #, python-brace-format
-msgid "Could not check devices: {error}"
+msgid "Could not check sources: {error}"
 msgstr ""
 
 msgid "Could not find a downloadable media link for this episode"
@@ -1189,9 +1358,6 @@ msgstr ""
 msgid "Could not load {file}: {error}"
 msgstr ""
 
-msgid "Could not open the default audio output device for preview."
-msgstr ""
-
 #, python-brace-format
 msgid ""
 "Could not reach the update server:\n"
@@ -1205,6 +1371,12 @@ msgstr ""
 msgid ""
 "Could not resolve links for the following utilities:\n"
 "\n"
+msgstr ""
+
+msgid "Could not save capture settings."
+msgstr ""
+
+msgid "Could not save gestures"
 msgstr ""
 
 msgid "Could not split the playlist with the current settings"
@@ -1251,7 +1423,7 @@ msgstr ""
 msgid "Created and loaded playlist '{playlist_name}' with {track_count} tracks"
 msgstr ""
 
-msgid "Created new playlist"
+msgid "Current Convert settings — "
 msgstr ""
 
 msgid "Current File"
@@ -1326,9 +1498,6 @@ msgstr ""
 msgid "Date (Oldest First)"
 msgstr ""
 
-msgid "Date modified"
-msgstr ""
-
 msgid "Deband"
 msgstr ""
 
@@ -1357,13 +1526,19 @@ msgstr ""
 msgid "Default Download Folder:"
 msgstr ""
 
-msgid "Default container format"
+msgid "Default audio-only format"
 msgstr ""
 
 msgid "Default download folder"
 msgstr ""
 
-msgid "Default output directory"
+msgid "Default output folder"
+msgstr ""
+
+msgid "Default size"
+msgstr ""
+
+msgid "Default video format"
 msgstr ""
 
 msgid "Deinterlace"
@@ -1392,6 +1567,15 @@ msgstr ""
 msgid "Delete preset \"{name}\"?"
 msgstr ""
 
+msgid "Delete recipe"
+msgstr ""
+
+msgid "Delete saved recipe?"
+msgstr ""
+
+msgid "Delete saved recipe…"
+msgstr ""
+
 msgid "Delete selected"
 msgstr ""
 
@@ -1410,6 +1594,9 @@ msgstr ""
 
 #, python-brace-format
 msgid "Deleted playlist '{name}'"
+msgstr ""
+
+msgid "Deno"
 msgstr ""
 
 msgid ""
@@ -1437,7 +1624,17 @@ msgstr ""
 msgid "Detail View"
 msgstr ""
 
+msgid "Details…"
+msgstr ""
+
+msgid ""
+"Detects the spoken language or uses your selection. Can translate to English."
+msgstr ""
+
 msgid "Device"
+msgstr ""
+
+msgid "Device default"
 msgstr ""
 
 msgid "Dialogs & Windows"
@@ -1452,7 +1649,16 @@ msgid ""
 "{media_url}"
 msgstr ""
 
+msgid "Disable"
+msgstr ""
+
 msgid "Disable All"
+msgstr ""
+
+msgid "Disable or remove this step to continue."
+msgstr ""
+
+msgid "Disc number"
 msgstr ""
 
 msgid "Displays the contents of the selected log file"
@@ -1505,7 +1711,7 @@ msgstr ""
 msgid "Download Finished"
 msgstr ""
 
-msgid "Download From &Link File..."
+msgid "Download From &Text File..."
 msgstr ""
 
 msgid "Download Info:"
@@ -1532,6 +1738,9 @@ msgstr ""
 msgid "Download Manager restored"
 msgstr ""
 
+msgid "Download Models..."
+msgstr ""
+
 msgid "Download Now"
 msgstr ""
 
@@ -1544,10 +1753,10 @@ msgstr ""
 msgid "Download Subtitle..."
 msgstr ""
 
-msgid "Download Utilities"
+msgid "Download Videos"
 msgstr ""
 
-msgid "Download Videos"
+msgid "Download a transcription model and select it first."
 msgstr ""
 
 msgid "Download categories"
@@ -1556,14 +1765,14 @@ msgstr ""
 msgid "Download speed limit"
 msgstr ""
 
+msgid "Download the runtime or select whisper-cli."
+msgstr ""
+
 msgid "Download this channel's videos, its shorts, or both?"
 msgstr ""
 
-msgid "Downloaded"
-msgstr ""
-
 #, python-brace-format
-msgid "Downloaded {finished} / {expected} files..."
+msgid "Downloaded {size:.1f} MB · {finished} of {expected} files"
 msgstr ""
 
 msgid "Downloading"
@@ -1573,16 +1782,6 @@ msgid "Downloading Update"
 msgstr ""
 
 msgid "Downloading subtitle..."
-msgstr ""
-
-msgid "Downloading update files, please wait..."
-msgstr ""
-
-#, python-brace-format
-msgid ""
-"Downloading update files...\n"
-"  - {manifest}\n"
-"  - {archive}"
 msgstr ""
 
 #, python-brace-format
@@ -1632,10 +1831,18 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
+msgid "Duplicate recipe…"
+msgstr ""
+
 msgid "Duration"
 msgstr ""
 
 msgid "Duration (s) / Timestamp"
+msgstr ""
+
+msgid ""
+"During horizontal seeking, move your finger vertically to seek more "
+"precisely. Brightness changes the video, not the display hardware."
 msgstr ""
 
 msgid "Edit"
@@ -1647,10 +1854,25 @@ msgstr ""
 msgid "Edit Playlist"
 msgstr ""
 
+msgid "Edit each convolution step to choose its impulse response."
+msgstr ""
+
+msgid "Edit library path"
+msgstr ""
+
+msgid "Edit recipe"
+msgstr ""
+
+msgid "Edit recipe…"
+msgstr ""
+
 msgid "Edit session"
 msgstr ""
 
 msgid "Edit source"
+msgstr ""
+
+msgid "Edit source…"
 msgstr ""
 
 #, python-brace-format
@@ -1660,6 +1882,16 @@ msgstr ""
 msgid "Edit..."
 msgstr ""
 
+#, python-brace-format
+msgid "Editing: {action} in {category}"
+msgstr ""
+
+msgid "Edit…"
+msgstr ""
+
+msgid "Effect category"
+msgstr ""
+
 msgid ""
 "Effects that will be applied to this conversion, in order. Use Add Edit or "
 "Add Filter to add more; open the context menu on an entry to edit, remove, "
@@ -1667,6 +1899,9 @@ msgid ""
 msgstr ""
 
 msgid "Empty"
+msgstr ""
+
+msgid "Enable"
 msgstr ""
 
 msgid "Enable All"
@@ -1690,10 +1925,10 @@ msgstr ""
 msgid "Enable Verbose Output"
 msgstr ""
 
-msgid "Enable live preview"
+msgid "Enable speech accessibility feedback"
 msgstr ""
 
-msgid "Enable speech accessibility feedback"
+msgid "Enable touchscreen gestures on the video area"
 msgstr ""
 
 msgid "Enable yt-dlp Logging"
@@ -1769,14 +2004,8 @@ msgstr ""
 msgid "Error"
 msgstr ""
 
-msgid "Error Details"
-msgstr ""
-
 #, python-brace-format
 msgid "Error fetching comments: {error}"
-msgstr ""
-
-msgid "Error fetching video information:"
 msgstr ""
 
 #, python-brace-format
@@ -1820,6 +2049,9 @@ msgstr ""
 msgid "Exit"
 msgstr ""
 
+msgid "Exit fullscreen"
+msgstr ""
+
 msgid "Explorer"
 msgstr ""
 
@@ -1827,6 +2059,12 @@ msgid "Explorer Toolbar"
 msgstr ""
 
 msgid "Export Chapters → Labels"
+msgstr ""
+
+msgid "Export JSON…"
+msgstr ""
+
+msgid "Export as a new file"
 msgstr ""
 
 msgid "Extension"
@@ -1862,6 +2100,9 @@ msgstr ""
 msgid "Extracting URL..."
 msgstr ""
 
+msgid "Extracting audio"
+msgstr ""
+
 msgid "Extracting..."
 msgstr ""
 
@@ -1890,13 +2131,16 @@ msgstr ""
 msgid "FAILED: {error}"
 msgstr ""
 
+msgid "FFmpeg"
+msgstr ""
+
 msgid "FFmpeg Not Available"
 msgstr ""
 
-msgid "FFmpeg Path"
+msgid "FFmpeg is available and meets the minimum version requirement."
 msgstr ""
 
-msgid "FFmpeg is available and meets the minimum version requirement."
+msgid "FFmpeg is required to extract audio from this file."
 msgstr ""
 
 msgid ""
@@ -1905,8 +2149,8 @@ msgstr ""
 
 msgid ""
 "FFmpeg provides ffmpeg and ffprobe binaries used by PlayForm tools for media "
-"conversion, extraction, and thumbnail generation. The download installs only "
-"the ffmpeg and ffprobe executables into PlayForm's bin folder."
+"conversion, extraction, and thumbnail generation. The download installs the "
+"full ffmpeg package into PlayForm's bin folder."
 msgstr ""
 
 #, python-brace-format
@@ -2030,6 +2274,9 @@ msgstr ""
 msgid "Failed: {filename} — {message}"
 msgstr ""
 
+msgid "Faster multilingual transcription. English translation is unavailable."
+msgstr ""
+
 #, python-brace-format
 msgid "Favorite Station: {name}. Country: {country}. Language: {language}."
 msgstr ""
@@ -2091,7 +2338,14 @@ msgstr ""
 msgid "File Name"
 msgstr ""
 
+msgid "File Not Found"
+msgstr ""
+
 msgid "File loaded successfully"
+msgstr ""
+
+#, python-brace-format
+msgid "File not found: {path}"
 msgstr ""
 
 msgid "File path or http(s):// URL"
@@ -2121,6 +2375,9 @@ msgid ""
 "Files in processing order. Use the Move Up/Move Down buttons to reorder."
 msgstr ""
 
+msgid "Files to transcribe"
+msgstr ""
+
 msgid "Files with errors:"
 msgstr ""
 
@@ -2146,6 +2403,9 @@ msgstr ""
 msgid "Filtering by {filter_type}: {filter_value}..."
 msgstr ""
 
+msgid "Find an edit or filter"
+msgstr ""
+
 msgid "Find and Replace"
 msgstr ""
 
@@ -2154,6 +2414,9 @@ msgstr ""
 
 #, python-brace-format
 msgid "Finished: {path}"
+msgstr ""
+
+msgid "First 15 seconds of each version, before final encoding."
 msgstr ""
 
 msgid "Flip Horizontal"
@@ -2228,12 +2491,6 @@ msgid ""
 "{speed:.2f}x"
 msgstr ""
 
-msgid "Friendly name"
-msgstr ""
-
-msgid "Friendly name shown in lists"
-msgstr ""
-
 msgid "From FPS:"
 msgstr ""
 
@@ -2249,19 +2506,16 @@ msgstr ""
 msgid "From Playback (MPV)..."
 msgstr ""
 
-msgid "Full Entry Data"
-msgstr ""
-
 msgid "Full Entry Details"
-msgstr ""
-
-msgid "Full Path"
 msgstr ""
 
 msgid "Full Playlist"
 msgstr ""
 
 msgid "Fullscreen"
+msgstr ""
+
+msgid "Gain"
 msgstr ""
 
 msgid "Gamma"
@@ -2280,6 +2534,12 @@ msgid "Generic families such as sans-serif and monospace are accepted"
 msgstr ""
 
 msgid "Genre"
+msgstr ""
+
+msgid "Gesture"
+msgstr ""
+
+msgid "Gesture cancelled"
 msgstr ""
 
 msgid "Get/Update &Utilities..."
@@ -2362,20 +2622,35 @@ msgstr ""
 msgid "Import Failed"
 msgstr ""
 
+msgid "Import JSON…"
+msgstr ""
+
 msgid "Import Labels → Chapters"
 msgstr ""
 
 msgid "Import Playlist"
 msgstr ""
 
+msgid "Import recipe"
+msgstr ""
+
 #, python-brace-format
 msgid "Imported playlist '{name}'"
+msgstr ""
+
+msgid "Impulse response — "
 msgstr ""
 
 msgid "Include all subfolders"
 msgstr ""
 
 msgid "Include cover art in each segment"
+msgstr ""
+
+msgid "Include segment timestamps"
+msgstr ""
+
+msgid "Include the whisper.cpp CPU runtime"
 msgstr ""
 
 msgid "Index Statistics"
@@ -2397,6 +2672,11 @@ msgid "Input File Encoding:"
 msgstr ""
 
 msgid "Install Error"
+msgstr ""
+
+msgid ""
+"Install whisper-cli and add it to PATH or select it in Transcription "
+"Settings."
 msgstr ""
 
 msgid "Interpolation Scaler"
@@ -2435,6 +2715,9 @@ msgstr ""
 msgid "Invalid feed format"
 msgstr ""
 
+msgid "Invalid shortcut"
+msgstr ""
+
 msgid "Job Progress"
 msgstr ""
 
@@ -2454,9 +2737,6 @@ msgid "Keep Scanning"
 msgstr ""
 
 msgid "Keep all HTML tags (input)"
-msgstr ""
-
-msgid "Keep intermediate segment files after a paused session"
 msgstr ""
 
 msgid "Keep temporary files (debugging)"
@@ -2507,12 +2787,6 @@ msgstr ""
 msgid "Link Fetch Errors"
 msgstr ""
 
-msgid "Link File"
-msgstr ""
-
-msgid "Link file"
-msgstr ""
-
 msgid "List Control"
 msgstr ""
 
@@ -2554,6 +2828,9 @@ msgstr ""
 msgid "Load File"
 msgstr ""
 
+msgid "Load last played media on startup"
+msgstr ""
+
 msgid "Load media before viewing playback properties."
 msgstr ""
 
@@ -2575,9 +2852,6 @@ msgstr ""
 
 #, python-brace-format
 msgid "Loaded {count} subtitle events"
-msgstr ""
-
-msgid "Loading URL:"
 msgstr ""
 
 #, python-brace-format
@@ -2602,9 +2876,6 @@ msgstr ""
 
 #, python-brace-format
 msgid "Loading {filter_type}..."
-msgstr ""
-
-msgid "Loading:"
 msgstr ""
 
 #, python-brace-format
@@ -2649,8 +2920,8 @@ msgid "M4B Audiobook (*.m4b)"
 msgstr ""
 
 msgid ""
-"MP3 Audio (*.mp3);;WAV Audio (*.wav);;OGG Audio (*.ogg);;FLAC Audio "
-"(*.flac);;All Files (*.*)"
+"MP3 Audio (*.mp3);;WAV Audio (*.wav);;OGG Audio (*.ogg);;FLAC Audio (*."
+"flac);;All Files (*.*)"
 msgstr ""
 
 msgid "MPV Logging:"
@@ -2689,8 +2960,14 @@ msgstr ""
 msgid "Manual Frame Selection"
 msgstr ""
 
+msgid "Mappings"
+msgstr ""
+
 #, python-brace-format
 msgid "Mark {index}: {minutes:02d}:{seconds:02d}"
+msgstr ""
+
+msgid "Matching edits and filters"
 msgstr ""
 
 msgid "Max Parallel Downloads:"
@@ -2708,6 +2985,9 @@ msgstr ""
 msgid "Media"
 msgstr ""
 
+msgid "Media Controls"
+msgstr ""
+
 msgid "Media Extractor"
 msgstr ""
 
@@ -2718,6 +2998,20 @@ msgid "Media Metadata (MPV)"
 msgstr ""
 
 msgid "Media Preview"
+msgstr ""
+
+msgid "MediaCap"
+msgstr ""
+
+msgid "MediaCap Not Available"
+msgstr ""
+
+msgid "MediaCap could not read camera resolutions. You can use the default."
+msgstr ""
+
+msgid ""
+"MediaCap records audio and video from any input or output device, including "
+"applications and windows. It is used by the multi device capture tool."
 msgstr ""
 
 msgid "Merge"
@@ -2745,10 +3039,19 @@ msgstr ""
 msgid "MicroDVD"
 msgstr ""
 
+msgid "Microphone"
+msgstr ""
+
+msgid "Microphone and system mix"
+msgstr ""
+
 msgid "Minimize"
 msgstr ""
 
 msgid "Minimize Controls"
+msgstr ""
+
+msgid "Minimize to tray when closing the window"
 msgstr ""
 
 msgid "Minimize/Maximize Controls"
@@ -2763,13 +3066,31 @@ msgstr ""
 msgid "Missing Playlist"
 msgstr ""
 
+msgid "Mixed audio"
+msgstr ""
+
+msgid "Model download progress"
+msgstr ""
+
+msgid "Model required"
+msgstr ""
+
+msgid "Model specifications and languages"
+msgstr ""
+
 msgid "Monitor"
 msgstr ""
 
 msgid "Mono"
 msgstr ""
 
+msgid "More"
+msgstr ""
+
 msgid "More Options"
+msgstr ""
+
+msgid "More playback options..."
 msgstr ""
 
 msgid "Motion Interpolation"
@@ -2781,7 +3102,13 @@ msgstr ""
 msgid "Move Up"
 msgstr ""
 
-msgid "Multi &Device Capture"
+msgid "Move down"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
+msgid "Multi &Device Capture..."
 msgstr ""
 
 msgid "Multi Device Capture"
@@ -2819,10 +3146,10 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-msgid "Name (A–Z)"
+msgid "Name (A\\u2013Z)"
 msgstr ""
 
-msgid "Name (Z–A)"
+msgid "Name (Z\\u2013A)"
 msgstr ""
 
 msgid "Name:"
@@ -2843,22 +3170,28 @@ msgstr ""
 msgid "Network Proxy"
 msgstr ""
 
-msgid "Network error"
-msgstr ""
-
 msgid "Never"
 msgstr ""
 
 msgid "New Preset"
 msgstr ""
 
+msgid "New empty recipe…"
+msgstr ""
+
 msgid "New playlist name:"
+msgstr ""
+
+msgid "New recipe"
 msgstr ""
 
 msgid "New session"
 msgstr ""
 
 msgid "New session..."
+msgstr ""
+
+msgid "New session…"
 msgstr ""
 
 msgid "New..."
@@ -2934,20 +3267,7 @@ msgstr ""
 msgid "No active download — {summary}"
 msgstr ""
 
-msgid ""
-"No cameras found. Make sure one is connected and allowed under your system's "
-"camera privacy settings, then Refresh."
-msgstr ""
-
-msgid ""
-"No capturable windows found right now. Open the window you want to capture, "
-"then Refresh."
-msgstr ""
-
 msgid "No changes to save."
-msgstr ""
-
-msgid "No default audio output device is available to preview through."
 msgstr ""
 
 msgid "No direct media link found for this entry."
@@ -2980,14 +3300,14 @@ msgstr ""
 msgid "No media loaded"
 msgstr ""
 
+msgid "No models downloaded"
+msgstr ""
+
 msgid "No output from yt-dlp"
 msgstr ""
 
 #, python-brace-format
 msgid "No platform manifest found for '{platform}' in this release."
-msgstr ""
-
-msgid "No playable entries found in playlist"
 msgstr ""
 
 msgid "No playable formats found"
@@ -3020,10 +3340,21 @@ msgstr ""
 msgid "No results found"
 msgstr ""
 
+msgid "No saved recipes."
+msgstr ""
+
 msgid "No session"
 msgstr ""
 
 msgid "No sources"
+msgstr ""
+
+msgid ""
+"No sources of this type are available. Connect the device or open the "
+"target, then refresh."
+msgstr ""
+
+msgid "No speech detected."
 msgstr ""
 
 #, python-brace-format
@@ -3069,13 +3400,19 @@ msgstr ""
 msgid "Not Supported"
 msgstr ""
 
+msgid "Note"
+msgstr ""
+
+msgid "Note…"
+msgstr ""
+
 msgid "Notifications"
 msgstr ""
 
-msgid "Notify (system tray) when a capture finishes"
+msgid "Notify when a download finishes"
 msgstr ""
 
-msgid "Notify when a download finishes"
+msgid "Notify when capture finishes"
 msgstr ""
 
 #, python-brace-format
@@ -3114,16 +3451,25 @@ msgstr ""
 msgid "Off"
 msgstr ""
 
+msgid "Off — "
+msgstr ""
+
 msgid "Oldest first"
 msgstr ""
 
 msgid "Omit FPS declaration (output)"
 msgstr ""
 
+msgid "On / off"
+msgstr ""
+
 msgid "On-Video Rendering"
 msgstr ""
 
 msgid "One or more update files failed to download. Please try again later."
+msgstr ""
+
+msgid "Only in fullscreen"
 msgstr ""
 
 msgid "Open"
@@ -3168,10 +3514,10 @@ msgstr ""
 msgid "Open in Explorer"
 msgstr ""
 
-msgid "Opened"
+msgid "Opens the network proxy settings dialog."
 msgstr ""
 
-msgid "Opens the network proxy settings dialog."
+msgid "Optimized for English speech. Language selection is automatic."
 msgstr ""
 
 msgid "Optional if the CSV specifies output_path"
@@ -3181,6 +3527,9 @@ msgid "Options"
 msgstr ""
 
 msgid "Ordered file list"
+msgstr ""
+
+msgid "Ordered steps. Activate to edit."
 msgstr ""
 
 msgid "Original format"
@@ -3234,10 +3583,17 @@ msgstr ""
 msgid "Output folder path"
 msgstr ""
 
+#, python-brace-format
+msgid "Output folder: {path}"
+msgstr ""
+
+msgid "Output frame rate"
+msgstr ""
+
 msgid "Output must be a different file from the source."
 msgstr ""
 
-msgid "Over 100% boosts gain (ffmpeg's volume filter, e.g. 200% ~= +6dB)."
+msgid "Output resolution"
 msgstr ""
 
 msgid "Overall progress"
@@ -3247,6 +3603,10 @@ msgid "Overwrite existing files (not recommended)"
 msgstr ""
 
 msgid "Page Link"
+msgstr ""
+
+#, python-brace-format
+msgid "Pan: {x:+.2f}, {y:+.2f}"
 msgstr ""
 
 msgid "Panels"
@@ -3264,19 +3624,10 @@ msgid ""
 "Part 2: tracks {b}-{c}"
 msgstr ""
 
-msgid "Passthrough"
-msgstr ""
-
 msgid "Password:"
 msgstr ""
 
 msgid "Path"
-msgstr ""
-
-msgid "Path && Search"
-msgstr ""
-
-msgid "Path Setting:"
 msgstr ""
 
 msgid "Path already exists."
@@ -3286,9 +3637,6 @@ msgid "Path in Library"
 msgstr ""
 
 msgid "Path not found."
-msgstr ""
-
-msgid "Path setting to edit"
 msgstr ""
 
 msgid "Path:"
@@ -3311,12 +3659,6 @@ msgstr ""
 msgid "Paused — {label}"
 msgstr ""
 
-msgid ""
-"Pausing splits a recording into segments that are joined into one file on "
-"Stop. Enable this to keep the individual segment files as a backup instead "
-"of deleting them."
-msgstr ""
-
 msgid "Per-file results"
 msgstr ""
 
@@ -3336,6 +3678,12 @@ msgid "Play Entry"
 msgstr ""
 
 msgid "Play Station"
+msgstr ""
+
+msgid "Play original"
+msgstr ""
+
+msgid "Play processed"
 msgstr ""
 
 msgid "Play/Pause"
@@ -3363,11 +3711,6 @@ msgid "Player"
 msgstr ""
 
 msgid "Playing"
-msgstr ""
-
-msgid ""
-"Playing this back would create an audio feedback loop, so there is no 'hear "
-"it' preview for a loopback source - level meter only."
 msgstr ""
 
 #, python-brace-format
@@ -3528,6 +3871,15 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
+msgid "Preview finished. Select Preview to run it again."
+msgstr ""
+
+msgid "Preview output — stereo WAV"
+msgstr ""
+
+msgid "Preview this source"
+msgstr ""
+
 #, python-brace-format
 msgid "Preview unavailable: {error}"
 msgstr ""
@@ -3536,8 +3888,7 @@ msgstr ""
 msgid "Previewing {device}"
 msgstr ""
 
-#, python-brace-format
-msgid "Previewing {device} - you should hear it."
+msgid "Preview…"
 msgstr ""
 
 msgid "Previous Line"
@@ -3552,14 +3903,27 @@ msgstr ""
 msgid "Primaries"
 msgstr ""
 
+msgid "Processed files"
+msgstr ""
+
+#, python-brace-format
+msgid "Processed {count} files. Failed: {failed}."
+msgstr ""
+
 msgid "Processing"
 msgstr ""
 
 msgid "Processing Error"
 msgstr ""
 
+msgid "Processing and output details"
+msgstr ""
+
 #, python-brace-format
 msgid "Processing file {current} of {total}: {filename}"
+msgstr ""
+
+msgid "Processing only — leave Convert unchanged"
 msgstr ""
 
 msgid "Processing subtitle file"
@@ -3677,7 +4041,31 @@ msgstr ""
 msgid "Recents/Favorites"
 msgstr ""
 
+msgid "Recipe"
+msgstr ""
+
+msgid "Recipe &name"
+msgstr ""
+
+msgid "Recipe steps and per-file results"
+msgstr ""
+
+msgid "Recipe to review and apply"
+msgstr ""
+
+msgid "Recipes"
+msgstr ""
+
+msgid "Record the next key combination you press instead of typing it."
+msgstr ""
+
 msgid "Recording"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Recording for {action}. Press the desired key combination; releasing it "
+"accepts. Escape cancels."
 msgstr ""
 
 msgid "Refresh"
@@ -3707,6 +4095,9 @@ msgstr ""
 msgid "Register Click"
 msgstr ""
 
+msgid "Relink audio"
+msgstr ""
+
 msgid "Remember Explorer search history"
 msgstr ""
 
@@ -3720,6 +4111,9 @@ msgid "Remove File"
 msgstr ""
 
 msgid "Remove Selected"
+msgstr ""
+
+msgid "Remove Selected Files"
 msgstr ""
 
 msgid "Remove Selected..."
@@ -3741,6 +4135,9 @@ msgid "Remove from Database"
 msgstr ""
 
 msgid "Remove from Favorites"
+msgstr ""
+
+msgid "Remove from Recents"
 msgstr ""
 
 msgid "Remove from session"
@@ -3778,6 +4175,9 @@ msgstr ""
 msgid "Rename failed"
 msgstr ""
 
+msgid "Rendering preview. Some effects read the full file."
+msgstr ""
+
 #, python-brace-format
 msgid "Rendering speech to {path}..."
 msgstr ""
@@ -3811,6 +4211,9 @@ msgstr ""
 msgid "Replace With:"
 msgstr ""
 
+msgid "Replace recipe"
+msgstr ""
+
 msgid "ReplayGain"
 msgstr ""
 
@@ -3826,19 +4229,25 @@ msgstr ""
 msgid "Reset audio delay to zero"
 msgstr ""
 
+msgid "Reset every preference on these tabs to its default value?"
+msgstr ""
+
+msgid "Reset hotkey"
+msgstr ""
+
 msgid "Reset to Default"
 msgstr ""
 
 msgid "Resolution"
 msgstr ""
 
-msgid "Resolution cap"
-msgstr ""
-
 msgid "Restart Required"
 msgstr ""
 
 msgid "Restart in &Debug Mode..."
+msgstr ""
+
+msgid "Restore Processing and Convert from before the recipe was applied?"
 msgstr ""
 
 msgid "Results"
@@ -3868,12 +4277,6 @@ msgstr ""
 msgid "Retrieving video list..."
 msgstr ""
 
-msgid "Retry"
-msgstr ""
-
-msgid "Retry Count"
-msgstr ""
-
 msgid "Retry Count:"
 msgstr ""
 
@@ -3892,8 +4295,13 @@ msgstr ""
 msgid "Reverse Playback"
 msgstr ""
 
-#, python-brace-format
-msgid "Right-click for Open Text File and Save As. Shortcuts: {shortcuts}."
+msgid "Reversing audio can require memory for the full recording."
+msgstr ""
+
+msgid "Review recipe batch"
+msgstr ""
+
+msgid "Right-click for Open Text File and Save As."
 msgstr ""
 
 msgid "Rotate"
@@ -3912,9 +4320,6 @@ msgid "Sample format"
 msgstr ""
 
 msgid "Sample rate"
-msgstr ""
-
-msgid "Sample rate (Hz)"
 msgstr ""
 
 msgid "Saturation"
@@ -3962,10 +4367,22 @@ msgstr ""
 msgid "Save Subtitle File"
 msgstr ""
 
+msgid "Save Transcript"
+msgstr ""
+
+msgid "Save Transcript..."
+msgstr ""
+
 msgid "Save URLs"
 msgstr ""
 
 msgid "Save URLs:"
+msgstr ""
+
+msgid "Save and apply"
+msgstr ""
+
+msgid "Save failed"
 msgstr ""
 
 msgid "Save location"
@@ -3981,6 +4398,9 @@ msgid "Save..."
 msgstr ""
 
 msgid "Saved"
+msgstr ""
+
+msgid "Saved format — "
 msgstr ""
 
 #, python-brace-format
@@ -4010,9 +4430,6 @@ msgid "Scene Change Threshold (0.0-1.0):"
 msgstr ""
 
 msgid "Scene change detection threshold"
-msgstr ""
-
-msgid "Screen"
 msgstr ""
 
 msgid "Screenshot Format:"
@@ -4048,6 +4465,12 @@ msgstr ""
 msgid "Search failed: {error}"
 msgstr ""
 
+msgid "Search gestures or actions"
+msgstr ""
+
+msgid "Search hotkeys"
+msgstr ""
+
 msgid "Search:"
 msgstr ""
 
@@ -4075,6 +4498,13 @@ msgid "Seek playback to the next subtitle line"
 msgstr ""
 
 msgid "Seek playback to the previous subtitle line"
+msgstr ""
+
+#, python-brace-format
+msgid "Seek: {time}"
+msgstr ""
+
+msgid "Seeking unavailable"
 msgstr ""
 
 msgid "Segment Timeline Widget"
@@ -4119,9 +4549,6 @@ msgstr ""
 msgid "Select Label File"
 msgstr ""
 
-msgid "Select Link File"
-msgstr ""
-
 msgid "Select Log File"
 msgstr ""
 
@@ -4149,6 +4576,9 @@ msgstr ""
 msgid "Select Subtitle Files"
 msgstr ""
 
+msgid "Select Text File"
+msgstr ""
+
 msgid "Select Video File"
 msgstr ""
 
@@ -4163,7 +4593,7 @@ msgstr ""
 msgid "Select at least two playlists to merge, in order:"
 msgstr ""
 
-msgid "Select default output directory"
+msgid "Select default output folder"
 msgstr ""
 
 msgid "Select from Scene Changes"
@@ -4184,19 +4614,25 @@ msgstr ""
 msgid "Select output directory"
 msgstr ""
 
-msgid "Select source"
-msgstr ""
-
 msgid "Select tools to display on the toolbar:"
 msgstr ""
 
-msgid "Select type and device"
+msgid "Select whisper-cli"
+msgstr ""
+
+msgid "Select whisper-cli or download the runtime"
 msgstr ""
 
 msgid "Selected download information"
 msgstr ""
 
+msgid "Selected download progress"
+msgstr ""
+
 msgid "Selected path is not a directory"
+msgstr ""
+
+msgid "Session options…"
 msgstr ""
 
 #, python-brace-format
@@ -4234,11 +4670,6 @@ msgid ""
 msgstr ""
 
 msgid "Shortcut"
-msgstr ""
-
-msgid ""
-"Shortcut editor. Press the desired key combination; releasing it accepts the "
-"shortcut. Press Escape to cancel."
 msgstr ""
 
 msgid "Shorts"
@@ -4289,7 +4720,13 @@ msgstr ""
 msgid "Show YouTube Info"
 msgstr ""
 
+msgid "Show confidence colors"
+msgstr ""
+
 msgid "Show favorites button"
+msgstr ""
+
+msgid "Show gesture feedback on video"
 msgstr ""
 
 msgid "Show more info"
@@ -4420,6 +4857,15 @@ msgstr ""
 msgid "Source folder"
 msgstr ""
 
+msgid "Source for the first 15 seconds"
+msgstr ""
+
+msgid "Source name"
+msgstr ""
+
+msgid "Source size"
+msgstr ""
+
 msgid "Source type"
 msgstr ""
 
@@ -4457,6 +4903,10 @@ msgid "Speed"
 msgstr ""
 
 msgid "Speed Limit:"
+msgstr ""
+
+#, python-brace-format
+msgid "Speed: {speed:g}x"
 msgstr ""
 
 msgid "Split"
@@ -4509,10 +4959,16 @@ msgstr ""
 msgid "Start Time:"
 msgstr ""
 
+msgid "Start batch"
+msgstr ""
+
 msgid "Start capture"
 msgstr ""
 
 msgid "Start download immediately"
+msgstr ""
+
+msgid "Start minimized to tray"
 msgstr ""
 
 msgid "Start time"
@@ -4522,6 +4978,9 @@ msgid "Starting application..."
 msgstr ""
 
 msgid "Starting conversion..."
+msgstr ""
+
+msgid "Starting download..."
 msgstr ""
 
 msgid "Starting extraction"
@@ -4557,6 +5016,9 @@ msgstr ""
 msgid "Stay Silent"
 msgstr ""
 
+msgid "Step note"
+msgstr ""
+
 msgid "Stereo"
 msgstr ""
 
@@ -4567,6 +5029,9 @@ msgid "Stop Error"
 msgstr ""
 
 msgid "Stop and finalize the recording (files already captured are kept)."
+msgstr ""
+
+msgid "Stop and save"
 msgstr ""
 
 #, python-brace-format
@@ -4592,10 +5057,10 @@ msgstr ""
 msgid "Style:"
 msgstr ""
 
-msgid "Subtitle &Converter"
+msgid "Subtitle &Converter..."
 msgstr ""
 
-msgid "Subtitle &Editor"
+msgid "Subtitle &Editor..."
 msgstr ""
 
 msgid "Subtitle Converter"
@@ -4608,8 +5073,8 @@ msgid "Subtitle Editor"
 msgstr ""
 
 msgid ""
-"Subtitle Files (*.ass *.json *.sami *.smi *.srt *.ssa *.sub *.ttml *.txt "
-"*.vtt);;All Files (*)"
+"Subtitle Files (*.ass *.json *.sami *.smi *.srt *.ssa *.sub *.ttml *.txt *."
+"vtt);;All Files (*)"
 msgstr ""
 
 msgid "Subtitle conversion completed"
@@ -4665,10 +5130,13 @@ msgstr ""
 msgid "Summary and description of selected entry"
 msgstr ""
 
-msgid "Supported Media Files"
+msgid "System"
 msgstr ""
 
-msgid "System"
+msgid "System default"
+msgstr ""
+
+msgid "System output"
 msgstr ""
 
 msgid "Tag"
@@ -4706,6 +5174,9 @@ msgstr ""
 msgid "Text Editor"
 msgstr ""
 
+msgid "Text File"
+msgstr ""
+
 msgid "Text Files (*.txt)"
 msgstr ""
 
@@ -4721,6 +5192,12 @@ msgstr ""
 msgid "Text colour"
 msgstr ""
 
+msgid "Text file"
+msgstr ""
+
+msgid "Text files (*.txt)"
+msgstr ""
+
 msgid "Text to speak"
 msgstr ""
 
@@ -4733,13 +5210,14 @@ msgstr ""
 msgid "The batch conversion job has finished."
 msgstr ""
 
-msgid "The default audio output device does not support the preview format."
-msgstr ""
-
 msgid ""
 "The documentation could not be found.\n"
 "\n"
 "Please visit the project website for help."
+msgstr ""
+
+#, python-brace-format
+msgid "The file does not appear to be a valid {name} executable."
 msgstr ""
 
 #, python-brace-format
@@ -4753,11 +5231,14 @@ msgstr ""
 msgid "The multi-device capture has finished."
 msgstr ""
 
+msgid "The saved device is unavailable. Select a device to update this source."
+msgstr ""
+
+msgid "The selected format uses lossy compression."
+msgstr ""
+
 #, python-brace-format
-msgid ""
-"The update has been downloaded.\n"
-"\n"
-"{app_name} needs to restart to apply it. Restart now?"
+msgid "The update has been downloaded. Restart {app_name} to apply it?"
 msgstr ""
 
 #, python-brace-format
@@ -4898,7 +5379,27 @@ msgstr ""
 msgid "Tools"
 msgstr ""
 
+msgid "Total discs"
+msgstr ""
+
 msgid "Total indexed files:"
+msgstr ""
+
+msgid "Total tracks"
+msgstr ""
+
+msgid "Touch Gestures Configuration"
+msgstr ""
+
+msgid "Touch gesture mappings"
+msgstr ""
+
+msgid ""
+"Touch gesture settings could not be saved. Your changes are still available "
+"in this dialog."
+msgstr ""
+
+msgid "Touch gestures updated"
 msgstr ""
 
 msgid "Track"
@@ -4908,6 +5409,12 @@ msgstr ""
 msgid "Track ({type})"
 msgstr ""
 
+msgid "Track number"
+msgstr ""
+
+msgid "Track title"
+msgstr ""
+
 #, python-brace-format
 msgid "Track {id}"
 msgstr ""
@@ -4915,10 +5422,34 @@ msgstr ""
 msgid "Tracks:"
 msgstr ""
 
+msgid "Transcribe..."
+msgstr ""
+
+msgid "Transcribing"
+msgstr ""
+
+msgid "Transcript"
+msgstr ""
+
+msgid "Transcription Models"
+msgstr ""
+
+msgid "Transcription Settings"
+msgstr ""
+
+msgid "Transcription finished"
+msgstr ""
+
+msgid "Transcription messages and errors"
+msgstr ""
+
 msgid "Transfer"
 msgstr ""
 
 msgid "Transfers"
+msgstr ""
+
+msgid "Translate speech to English"
 msgstr ""
 
 msgid ""
@@ -4934,13 +5465,16 @@ msgstr ""
 msgid "Trim silence from segment edges"
 msgstr ""
 
+msgid "Turn off and restore previous settings"
+msgstr ""
+
+msgid "Turn off recipe"
+msgstr ""
+
 msgid "Type a station name and press Enter to search"
 msgstr ""
 
 msgid "Type and press Enter to search entries..."
-msgstr ""
-
-msgid "Type extension"
 msgstr ""
 
 msgid "Type or paste text to speak..."
@@ -4964,20 +5498,28 @@ msgstr ""
 msgid "URL:"
 msgstr ""
 
+msgid "Unavailable — "
+msgstr ""
+
+msgid "Unbind shortcut"
+msgstr ""
+
+msgid "Undo step change"
+msgstr ""
+
 msgid "Unknown"
 msgstr ""
 
 msgid "Unknown error"
 msgstr ""
 
+msgid "Unknown step"
+msgstr ""
+
 msgid "Unlimited"
 msgstr ""
 
 msgid "Unmute"
-msgstr ""
-
-#, python-brace-format
-msgid "Unrecognized path: {path}"
 msgstr ""
 
 msgid "Untitled"
@@ -5005,6 +5547,9 @@ msgstr ""
 msgid "Update Ready"
 msgstr ""
 
+msgid "Update download progress"
+msgstr ""
+
 msgid "Updater Not Found"
 msgstr ""
 
@@ -5023,7 +5568,31 @@ msgstr ""
 msgid "Use pitch parameter through XML tags"
 msgstr ""
 
+msgid "Used for the session when an enabled video source is available."
+msgstr ""
+
 msgid "User:"
+msgstr ""
+
+msgid "Utilities"
+msgstr ""
+
+msgid "Utility"
+msgstr ""
+
+msgid "Utility Center"
+msgstr ""
+
+msgid "Utility Paths"
+msgstr ""
+
+msgid "Utility Paths..."
+msgstr ""
+
+msgid "Utility path"
+msgstr ""
+
+msgid "Utility:"
 msgstr ""
 
 msgid "Validating feed..."
@@ -5038,9 +5607,6 @@ msgstr ""
 msgid "Verbose Output:"
 msgstr ""
 
-msgid "Version"
-msgstr ""
-
 #, python-brace-format
 msgid "Version: {version}"
 msgstr ""
@@ -5052,6 +5618,9 @@ msgid "Vertical position"
 msgstr ""
 
 msgid "Video"
+msgstr ""
+
+msgid "Video (default)"
 msgstr ""
 
 msgid "Video Bit Rate"
@@ -5070,9 +5639,6 @@ msgid "Video Effects"
 msgstr ""
 
 msgid "Video File:"
-msgstr ""
-
-msgid "Video Files"
 msgstr ""
 
 msgid "Video Information"
@@ -5100,6 +5666,9 @@ msgid "Video display area"
 msgstr ""
 
 msgid "Video file input path"
+msgstr ""
+
+msgid "Video format"
 msgstr ""
 
 msgid "Video formats"
@@ -5135,6 +5704,9 @@ msgstr ""
 msgid "View Media Metadata"
 msgstr ""
 
+msgid "View Results"
+msgstr ""
+
 msgid "Views"
 msgstr ""
 
@@ -5167,19 +5739,26 @@ msgstr ""
 msgid "Volume:"
 msgstr ""
 
+#, python-brace-format
+msgid "Volume: {volume}%"
+msgstr ""
+
 msgid "Votes"
 msgstr ""
 
 msgid "Warning"
 msgstr ""
 
-msgid "Website"
-msgstr ""
-
 msgid "What would you like to do?"
 msgstr ""
 
 msgid "When finished:"
+msgstr ""
+
+msgid "Whisper &executable:"
+msgstr ""
+
+msgid "Whisper required"
 msgstr ""
 
 msgid "Window"
@@ -5212,6 +5791,9 @@ msgstr ""
 msgid "YouTube Cookies File"
 msgstr ""
 
+msgid "YouTube Cookies File:"
+msgstr ""
+
 msgid "YouTube Playlists"
 msgstr ""
 
@@ -5230,16 +5812,14 @@ msgstr ""
 msgid "Zoom &Out"
 msgstr ""
 
+#, python-brace-format
+msgid "Zoom: {value}%"
+msgstr ""
+
 msgid "[forced]"
 msgstr ""
 
-msgid "cancel"
-msgstr ""
-
 msgid "command failed"
-msgstr ""
-
-msgid "confirm"
 msgstr ""
 
 msgid "copy path"
@@ -5247,11 +5827,11 @@ msgstr ""
 
 #, python-brace-format
 msgid ""
-"current shortcut: {shortcut}. Press the desired key combination; releasing "
-"it accepts. Escape cancels."
+"current shortcut: {shortcut}. Type a combination such as Ctrl+Shift+P, or "
+"use Capture key to record one."
 msgstr ""
 
-msgid "device not found"
+msgid "delete originals after success"
 msgstr ""
 
 msgid "e.g. 00:01:30 or 90 (optional)"
@@ -5295,24 +5875,10 @@ msgid ""
 "install FFmpeg."
 msgstr ""
 
-msgid "hidden"
-msgstr ""
-
 msgid "https://..."
 msgstr ""
 
 msgid "https://example.com/file.mp3"
-msgstr ""
-
-msgid "is already open. Please close it before opening another tool."
-msgstr ""
-
-msgid ""
-"is currently processing. Please wait for it to complete or cancel the "
-"operation before closing."
-msgstr ""
-
-msgid "is not a valid URL. Check the URL format and try again."
 msgstr ""
 
 #, python-brace-format
@@ -5328,9 +5894,6 @@ msgstr ""
 msgid "none"
 msgstr ""
 
-msgid "path"
-msgstr ""
-
 #, python-brace-format
 msgid "recording - {m:02d}:{s:02d}"
 msgstr ""
@@ -5339,19 +5902,13 @@ msgstr ""
 msgid "recording -> {path}"
 msgstr ""
 
+msgid "replace existing outputs"
+msgstr ""
+
 msgid "seconds, optional"
 msgstr ""
 
 msgid "selected"
-msgstr ""
-
-msgid "size"
-msgstr ""
-
-msgid "source"
-msgstr ""
-
-msgid "status"
 msgstr ""
 
 msgid "stopped"
@@ -5367,7 +5924,7 @@ msgstr ""
 msgid "volume"
 msgstr ""
 
-msgid "waiting..."
+msgid "yt-dlp"
 msgstr ""
 
 msgid "yt-dlp Download &Manager..."
@@ -5394,10 +5951,11 @@ msgstr ""
 msgid "yt-dlp Not Available"
 msgstr ""
 
-msgid "yt-dlp Path"
+msgid "yt-dlp Settings"
 msgstr ""
 
-msgid "yt-dlp Settings"
+#, python-brace-format
+msgid "yt-dlp did not finish within {seconds} seconds"
 msgstr ""
 
 #, python-brace-format
@@ -5454,6 +6012,10 @@ msgstr ""
 
 #, python-brace-format
 msgid "{app} is up to date (version {version})."
+msgstr ""
+
+#, python-brace-format
+msgid "{count} active steps • {format}"
 msgstr ""
 
 #, python-brace-format
@@ -5515,23 +6077,7 @@ msgid "{freq} band gain"
 msgstr ""
 
 #, python-brace-format
-msgid "{key} open"
-msgstr ""
-
-#, python-brace-format
-msgid "{key} parameters"
-msgstr ""
-
-#, python-brace-format
-msgid "{key} save"
-msgstr ""
-
-#, python-brace-format
-msgid "{key} speak/pause"
-msgstr ""
-
-#, python-brace-format
-msgid "{key} stop"
+msgid "{gesture}, action: {action}"
 msgstr ""
 
 #, python-brace-format
@@ -5575,6 +6121,41 @@ msgid "{name} Check"
 msgstr ""
 
 #, python-brace-format
+msgid "{name} could not be accessed: {details}"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} could not be executed: {details}"
+msgstr ""
+
+#, python-brace-format
+msgid "{name} exited with code {code}. See Output for details."
+msgstr ""
+
+#, python-brace-format
+msgid "{name} is available."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"{name} is not executable. Check the file permissions and configured path."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"{name} was not found. Set its path in Preferences > Advanced or download it "
+"from Options > Get/Update Utilities."
+msgstr ""
+
+#, python-brace-format
+msgid "{name} — {size:.1f} MiB downloaded"
+msgstr ""
+
+#, python-brace-format
+msgid "{offset:+d} seconds"
+msgstr ""
+
+#, python-brace-format
 msgid "{rate} Hz"
 msgstr ""
 
@@ -5587,11 +6168,29 @@ msgid "{rate} kbps"
 msgstr ""
 
 #, python-brace-format
+msgid "{ready} ready, {skipped} skipped, {failed} failed checks"
+msgstr ""
+
+#, python-brace-format
 msgid "{resolution} @ {fps}fps"
 msgstr ""
 
 #, python-brace-format
+msgid "{source} gain"
+msgstr ""
+
+#, python-brace-format
+msgid "{speed:g}x while held"
+msgstr ""
+
+#, python-brace-format
 msgid "{tag} tag editor"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"{text} is not a valid key combination for {action}. Enter something like "
+"Ctrl+Shift+P, or use Capture key."
 msgstr ""
 
 #, python-brace-format
