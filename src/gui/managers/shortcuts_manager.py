@@ -32,6 +32,8 @@ class MainWindowShortcuts:
             "Focus player": self.focus_player,
             "Documentation": mw.open_documentation,
             "Hotkeys dialog": mw.open_hotkeys,
+            "Configure Touch Gestures": mw.open_touch_gestures,
+            "Check for Updates": mw.check_for_updates,
             "Prefrences Dialog": mw.open_preferences,
             "Restart application": mw.restart_application,
         }
@@ -125,49 +127,13 @@ class MainWindowShortcuts:
             mw.minimize_player_action.trigger()  # type: ignore
 
     def toggle_playlists_shortcut(self):
-        mw = self.main_window
-        if mw.playlists_dock:
-            is_visible = mw.playlists_dock.isVisible()
-            mw.playlists_dock.setVisible(not is_visible)
-            if mw.show_playlists_action:
-                mw.show_playlists_action.setChecked(not is_visible)
-            if not is_visible and mw.playlists_widget:
-                mw.playlists_widget.setFocus()
+        self.main_window.show_playlists_action.trigger()
 
     def toggle_podcasts_shortcut(self):
-        mw = self.main_window
-        if mw.podcast_dock:
-            is_visible = mw.podcast_dock.isVisible()
-            mw.podcast_dock.setVisible(not is_visible)
-            if mw.show_podcast_action:
-                mw.show_podcast_action.setChecked(not is_visible)
-            if not is_visible and mw.podcast_widget:
-                mw.podcast_widget.setFocus()
-        elif mw.show_podcast_action:
-            # Create dock if it doesn't exist
-            mw.show_podcast_action.setChecked(True)
-            mw.show_podcast_action.trigger()
+        self.main_window.show_podcast_action.trigger()
 
     def toggle_radio_shortcut(self):
-        mw = self.main_window
-        if mw.radio_dock:
-            is_visible = mw.radio_dock.isVisible()
-            mw.radio_dock.setVisible(not is_visible)
-            if mw.show_radio_action:
-                mw.show_radio_action.setChecked(not is_visible)
-            if not is_visible and mw.radio_widget:
-                mw.radio_widget.setFocus()
-        elif mw.show_radio_action:
-            # Create dock if it doesn't exist
-            mw.show_radio_action.setChecked(True)
-            mw.show_radio_action.trigger()
+        self.main_window.show_radio_action.trigger()
 
     def toggle_recents_favorites_shortcut(self):
-        mw = self.main_window
-        if mw.recents_favorites_dock:
-            is_visible = mw.recents_favorites_dock.isVisible()
-            mw.recents_favorites_dock.setVisible(not is_visible)
-            if mw.show_recents_favorites_action:
-                mw.show_recents_favorites_action.setChecked(not is_visible)
-            if not is_visible and mw.recents_and_favorites_widget:
-                mw.recents_and_favorites_widget.setFocus()
+        self.main_window.show_recents_favorites_action.trigger()
