@@ -13,6 +13,7 @@ class DockManager:
         self._clamp_scheduled = False
         self._fitting_screen = False
         self._fit_again = False
+        self._hidden_floating_docks = None
 
     @staticmethod
     def _make_float_a_real_window(dock: QDockWidget):
@@ -22,17 +23,14 @@ class DockManager:
         top-level window once floated."""
         def on_top_level_changed(floating: bool):
             if floating:
-                # setWindowFlags() always hides the widget as a side effect,
-                # regardless of whether the flags actually changed - re-show
-                # it only if it was actually visible beforehand. Without this
-                # guard, a dock restored as floating-but-hidden (e.g. via
-                # QMainWindow.restoreState()) gets forced visible here, which
-                # is why floated panes could reappear on launch even though
-                # they were left hidden last session.
-                was_visible = dock.isVisible()
-                dock.setWindowFlags(dock.windowFlags() | Qt.WindowType.Window)
-                if was_visible:
-                    dock.show()
+                # Changing flags hides the dock. Preserve its open state
+                # independently of the visibility of the main window.
+                flags = dock.windowFlags()
+                if (flags & Qt.WindowType.WindowType_Mask) != Qt.WindowType.Window:
+                    was_hidden = dock.isHidden()
+                    dock.setWindowFlags((flags & ~Qt.WindowType.WindowType_Mask) | Qt.WindowType.Window)
+                    if not was_hidden:
+                        dock.show()
 
         dock.topLevelChanged.connect(on_top_level_changed)
 
@@ -124,59 +122,82 @@ class DockManager:
         self.update_focusable_widgets()
 
     def save_dock_session(self):
-        dock_states = {
-            'recents_favorites': self.main_window.recents_favorites_dock.isVisible(),
-            'explorer': self.main_window.explorer_dock.isVisible(),
-            'player': self.player_dock.isVisible(),
-            'playlists': self.main_window.playlists_dock.isVisible(),
-            'radio': self.main_window.radio_dock.isVisible() if self.main_window.radio_dock else False,
-            'podcast': self.main_window.podcast_dock.isVisible() if self.main_window.podcast_dock else False,
-            'debug_console': self.main_window.debug_console_dock.isVisible() if hasattr(self.main_window, 'debug_console_dock') else False,
-            'sidebar_hidden': self.main_window.player_widget.toggle_accordion_btn.isActuated() if self.main_window.player_widget else False,
-            'controls_minimized': self.main_window.player_widget.player_controls.toggle_controls_btn.isActuated() if self.main_window.player_widget else False
+        if self._hidden_floating_docks is not None:
+            return  # The dock layout was already saved before hiding to the tray.
+
+        mw = self.main_window
+        states = {
+            key: not dock.isHidden()
+            for key, dock in self._session_docks().items()
+            if dock is not None
         }
-        dock_session.save_session(dock_states)
+        states.update(
+            window_geometry=mw.saveGeometry().data().hex(),
+            window_state=mw.saveState().data().hex(),
+            sidebar_hidden=self._loaded_dock_states.get("sidebar_hidden", False),
+            controls_minimized=self._loaded_dock_states.get("controls_minimized", False),
+        )
+        if mw.player_widget is not None:
+            states["sidebar_hidden"] = mw.player_widget.toggle_accordion_btn.isActuated()
+            states["controls_minimized"] = mw.player_widget.player_controls.toggle_controls_btn.isActuated()
+        dock_session.save_session(states)
+
+    def _session_docks(self):
+        mw = self.main_window
+        return {
+            "recents_favorites": mw.recents_favorites_dock,
+            "explorer": mw.explorer_dock,
+            "player": self.player_dock,
+            "playlists": mw.playlists_dock,
+            "radio": mw.radio_dock,
+            "podcast": mw.podcast_dock,
+            "debug_console": mw.debug_console_dock,
+        }
 
     def restore_dock_session(self):
-        dock_states = dock_session.load_session()
-        self._loaded_dock_states = dock_states
+        states = self._loaded_dock_states = dock_session.load_session()
+        mw = self.main_window
+        geometry = states.get("window_geometry", prefs.prefs.get("window_geometry", ""))
+        layout = states.get("window_state", prefs.prefs.get("window_state", ""))
+        try:
+            geometry = bytes.fromhex(geometry)
+        except (TypeError, ValueError):
+            geometry = b""
+        try:
+            layout = bytes.fromhex(layout)
+        except (TypeError, ValueError):
+            layout = b""
 
-        self.main_window.recents_favorites_dock.setVisible(dock_states.get('recents_favorites', True))
-        self.main_window.show_recents_favorites_action.setChecked(dock_states.get('recents_favorites', True))
+        # Qt needs the widgets before restoring their layout. Older sessions
+        # can contain an inactive Radio or Podcasts tab in the Qt state with
+        # a false visibility flag. Qt stores object names as UTF-16.
+        legacy_layout = "window_state" not in states
+        for key, object_name, create_dock in (
+            ("radio", "radioDock", self._create_radio_dock),
+            ("podcast", "podcastDock", self._create_podcast_dock),
+        ):
+            was_created = key in states if not legacy_layout else (
+                states.get(key) or object_name.encode("utf-16-be") in layout
+            )
+            if was_created:
+                create_dock()
 
-        self.main_window.explorer_dock.setVisible(dock_states.get('explorer', False))
-        self.main_window.show_explorer_action.setChecked(dock_states.get('explorer', False))
+        defaults = dock_session.get_default_config()
+        for key, dock in self._session_docks().items():
+            if dock is not None:
+                dock.setVisible(states.get(key, defaults[key]))
 
-        self.player_dock.setVisible(dock_states.get('player', True))
-        self.main_window.minimize_player_action.setChecked(not dock_states.get('player', True))
+        self.had_saved_geometry = bool(geometry and mw.restoreGeometry(geometry))
+        if layout:
+            mw.restoreState(layout)
 
-        if dock_states.get('playlists', False):
-            self.main_window._ensure_playlists_widget()
-        self.main_window.playlists_dock.setVisible(dock_states.get('playlists', False))
-        self.main_window.show_playlists_action.setChecked(dock_states.get('playlists', False))
-
-        if dock_states.get('radio', False):
-            self._create_radio_dock()
-            self.main_window.radio_dock.setVisible(True)
-            if hasattr(self.main_window, 'show_radio_action'):
-                self.main_window.show_radio_action.setChecked(True)
-
-        if dock_states.get('podcast', False):
-            self._create_podcast_dock()
-            self.main_window.podcast_dock.setVisible(True)
-            if hasattr(self.main_window, 'show_podcast_action'):
-                self.main_window.show_podcast_action.setChecked(True)
-
-        if dock_states.get('debug_console', False) and hasattr(self.main_window, 'debug_console_dock'):
-            self.main_window.debug_console_dock.setVisible(True)
-            if hasattr(self.main_window, 'show_console_dock_action'):
-                self.main_window.show_console_dock_action.setChecked(True)
-
-        if self.main_window.player_widget:
-            self.main_window.player_widget.toggle_accordion_btn.setActuated(dock_states.get('sidebar_hidden', False))
-            self.main_window.player_widget.player_controls.toggle_controls_btn.setActuated(dock_states.get('controls_minimized', False))
-
-        self.update_focusable_widgets()
+        mw.menu_manager.sync_dock_actions()
+        if not mw.explorer_dock.isHidden():
+            mw._ensure_explorer_widget()
+        if not mw.playlists_dock.isHidden():
+            mw._ensure_playlists_widget()
+        self.apply_player_controls_state()
+        self._schedule_clamp_to_screen()
 
     def apply_player_controls_state(self):
         states = getattr(self, '_loaded_dock_states', None)
@@ -259,14 +280,8 @@ class DockManager:
         dock.topLevelChanged.connect(sync)
         action.setChecked(dock.isFloating())
 
-        # A hidden pane shouldn't be floatable - floating an invisible dock
-        # just makes an invisible floating window appear detached from
-        # nothing the user asked to see. Track dock.isVisible() directly
-        # (ground truth) rather than a "show" action's checked state, since
-        # some show actions (e.g. Player's minimize_player_action) use
-        # inverted checked semantics.
-        action.setEnabled(dock.isVisible())
-        dock.visibilityChanged.connect(action.setEnabled)
+        action.setEnabled(not dock.isHidden())
+        dock.visibilityChanged.connect(lambda _visible: action.setEnabled(not dock.isHidden()))
 
     def _create_radio_dock(self):
         if self.main_window.radio_dock is None:
@@ -314,45 +329,6 @@ class DockManager:
             self.main_window.debug_console_dock.raise_()
         else:
             self.main_window.debug_console_dock.hide()
-        self._schedule_clamp_to_screen()
-
-    def save_window_state(self):
-        mw = self.main_window
-        prefs.prefs['window_geometry'] = mw.saveGeometry().data().hex()
-        prefs.prefs['window_state'] = mw.saveState().data().hex()
-        prefs.save()
-
-    def restore_window_state(self):
-        mw = self.main_window
-        self.had_saved_geometry = False
-        if 'window_geometry' in prefs.prefs and prefs.prefs['window_geometry']:
-            try:
-                geometry = bytes.fromhex(prefs.prefs['window_geometry'])
-                mw.restoreGeometry(geometry)
-                self.had_saved_geometry = True
-            except:
-                pass
-
-        if 'window_state' in prefs.prefs and prefs.prefs['window_state']:
-            try:
-                state = bytes.fromhex(prefs.prefs['window_state'])
-                mw.restoreState(state)
-            except:
-                pass
-
-        # player_dock's visible/floating end-state is already authoritative
-        # from restoreState() above (and, before that, restore_dock_session()'s
-        # dock_session.json-based visibility) - just sync the action's
-        # checked-state display from it. A legacy 'player_visible' pref used
-        # to re-force visibility here *after* restoreState(), which silently
-        # discarded whatever floating state restoreState() had just restored
-        # for the player dock specifically (no other dock had this override).
-        if mw.minimize_player_action:
-            mw.minimize_player_action.setChecked(not (self.player_dock.isVisible() if self.player_dock else True))
-
-        if mw.playlists_dock and mw.playlists_dock.isVisible() and mw.playlists_widget is None:
-            mw._ensure_playlists_widget()
-
         self._schedule_clamp_to_screen()
 
     def _schedule_clamp_to_screen(self):
@@ -603,19 +579,19 @@ class DockManager:
         return docks
 
     def hide_floating_docks(self):
-        # A floated QDockWidget is a separate top-level Qt window - hiding
-        # MainWindow (e.g. to the system tray) doesn't hide it too, so it's
-        # left behind, visible, with no main window backing it. Remember
-        # which ones were floating+visible so they can come back exactly as
-        # they were.
-        self._hidden_floating_docks = [d for d in self._all_docks() if d.isFloating() and d.isVisible()]
+        if self._hidden_floating_docks is not None:
+            return
+        self._hidden_floating_docks = [
+            dock for dock in self._all_docks() if dock.isFloating() and not dock.isHidden()
+        ]
         for dock in self._hidden_floating_docks:
             dock.hide()
 
     def restore_floating_docks(self):
-        for dock in getattr(self, '_hidden_floating_docks', []):
+        docks = self._hidden_floating_docks or []
+        self._hidden_floating_docks = None
+        for dock in docks:
             dock.show()
-        self._hidden_floating_docks = []
 
     def update_focusable_widgets(self):
         self.main_window.focusable_widgets = []
