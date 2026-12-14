@@ -95,6 +95,14 @@ class MenuManager:
         self.main_window.stop_action.setIcon(load_icon("stop.svg"))
         self.main_window.stop_action.triggered.connect(self.main_window.stop_playback)
         self.main_window.media_menu.addAction(self.main_window.stop_action)
+
+        window = self.main_window
+        window.cast_action = window.media_menu.addAction(_("Cast to &TV…"))
+        window.return_action = window.media_menu.addAction(_("Return to this &computer"))
+        window.cast_action.setEnabled(False)
+        window.return_action.setEnabled(False)
+        window.cast_action.triggered.connect(lambda: window.player_widget.casting.choose())
+        window.return_action.triggered.connect(lambda: window.player_widget.casting.disconnect_tv())
         
         self.main_window.media_menu.addSeparator()
         
