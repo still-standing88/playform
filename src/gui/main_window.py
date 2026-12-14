@@ -258,6 +258,9 @@ class MainWindow(QMainWindow):
             return
         from player.player_widget import PlayerWidget
         self.player_widget = PlayerWidget(self)
+        self.cast_action.setEnabled(True)
+        self.player_widget.casting.activeChanged.connect(self.cast_action.setDisabled)
+        self.player_widget.casting.activeChanged.connect(self.return_action.setEnabled)
         self.player_widget.setObjectName("playerWidget")
         self.player_dock.set_scrollable_widget(self.player_widget)
         self._wire_player_signals()
@@ -986,6 +989,7 @@ class MainWindow(QMainWindow):
         prefs.save_runtime_prefs()
         if self.player_widget is not None:
             self.player_widget.save_playback_session()
+            self.player_widget.casting.disconnect_tv(False, shutdown=True)
         if self.tray:
             self.tray.cleanup()
         if self.radio_widget:
