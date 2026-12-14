@@ -57,7 +57,7 @@ class AVPlayer(ABC):
         self._queue_changed_callback:Optional[Callable[[], None]] = None
         self._queue_track_active = False
         self._start_next_track_paused = False
-
+        self.remote = None
 
     @property
     def media_type(self):
@@ -72,8 +72,12 @@ class AVPlayer(ABC):
         return self._config
 
     @property
+    def local_instance(self):
+        return self._primary_instance
+
+    @property
     def primary_instance(self):
-            return self._primary_instance
+        return self.remote if self.remote and self._primary_instance else self._primary_instance
 
     @property
     def current_playlist(self):
@@ -207,7 +211,10 @@ class AVPlayer(ABC):
             self._primary_instance.load_file(location)
         else:
             self._primary_instance.load_url(location)
-        self._primary_instance.play()
+        if self.remote:
+            self._primary_instance.pause()
+        else:
+            self._primary_instance.play()
         self._playlist_state = AVPlaylistState.PLAYING
 
     def set_reverse_stopped_callback(self, callback:Optional[Callable[[], None]]):
@@ -361,9 +368,10 @@ class AVPlayer(ABC):
                 (time.monotonic() - self._track_load_started_at) < self.LOAD_GRACE_PERIOD)
 
     def _monitor_playback(self):
-        while self._monitor_running and self._auto_play_enabled:
+        while (self._monitor_running and self._auto_play_enabled
+               and threading.current_thread() is self._monitor_thread):
             try:
-                if self._primary_instance:
+                if self._primary_instance and self.remote is None:
                     state = self._primary_instance.get_playback_state()
 
                     if state == AVPlaybackState.AV_STATE_PLAYING:
@@ -396,6 +404,8 @@ class AVPlayer(ABC):
                                         self._reverse_stopped_callback()
                             else:
                                 with self._advance_lock:
+                                    if self.remote is not None or threading.current_thread() is not self._monitor_thread:
+                                        continue
                                     self._advance_track()
                                     # Fire with the *new* current index (post-advance),
                                     # not the one that just ended -- and only if it's
@@ -430,7 +440,7 @@ class AVPlayer(ABC):
                 self._primary_instance.load_file(instance_path)
             else:
                 self._primary_instance.load_url(instance_path, entry.audio_url)
-            if self._start_next_track_paused:
+            if self.remote or self._start_next_track_paused:
                 self._start_next_track_paused = False
                 self._primary_instance.pause()
             else:
@@ -468,5 +478,3 @@ class AVPlayer(ABC):
 
     def get_current_device(self) -> int:
         return self._controler.get_current_device()
-
-
