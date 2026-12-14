@@ -26,7 +26,7 @@ class PreferencesDialog(QDialog):
         # Stored explicitly - self.parent() isn't reliable once this dialog
         # (or its tabs) get reparented by a layout.
         self._main_window = parent
-        self.audio_devices = audio_devices or [[]]
+        self.audio_devices = audio_devices or []
         self.audio_device_callback = audio_device_callback
         self.setWindowTitle(_("Preferences"))
         self.setWindowModality(Qt.WindowModality.WindowModal)
@@ -189,11 +189,11 @@ class PreferencesDialog(QDialog):
         return restart_requested
 
     def _request_application_restart(self):
-        from PySide6.QtWidgets import QApplication
-
-        app = QApplication.instance()
-        if app is not None:
-            app.closeAllWindows()
+        if self._main_window is not None:
+            self._main_window.close_application()
+        else:
+            from PySide6.QtWidgets import QApplication
+            QApplication.closeAllWindows()
 
     def reset_to_default(self):
         reply = QMessageBox.question(
