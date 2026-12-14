@@ -63,7 +63,7 @@ def check_convert(state):
             raise ValueError(f"Unsupported {key}")
 
 
-def validate(data, *, require_files=True):
+def validate(data, *, require_files=True, allow_unknown=False):
     check_shape(data)
     if data.get("convert") is not None:
         check_convert(data["convert"])
@@ -72,14 +72,26 @@ def validate(data, *, require_files=True):
         key = item["effect"]
         effect = EFFECTS_BY_ID.get(key)
         if not effect:
-            if item["enabled"]:
+            if item["enabled"] and not allow_unknown:
                 raise ValueError(f"Step {index} ({key}) is unavailable. Disable or remove it.")
             continue
         try:
             values = parameters(effect.params, item["params"])
             if not item["enabled"]:
                 continue
+            # Some catalog endpoints are outside FFmpeg's accepted domain.
+            if key == "limiter" and values["limit_db"] < 20 * math.log10(0.0625):
+                raise ValueError("Use a limit of at least -24.082 dB")
+            if key == "phaser" and (values["speed"] > 2 or not values["delay_ms"]):
+                raise ValueError("Choose a positive delay and speed up to 2 Hz")
+            if key == "echo" and not values["delay_ms"]:
+                raise ValueError("Choose a positive echo delay")
+            if key in {"echo", "reverb_simple"} and values["decay"] < 0.001:
+                raise ValueError("Choose a decay of at least 0.001")
             if key == "trim":
+                # The shared numeric form represents an unset end with zero.
+                if values.get("end_time") == 0:
+                    values.pop("end_time")
                 start = values.get("start_time", 0)
                 if values["mode"] == "start_duration":
                     if not values.get("duration"):
@@ -94,4 +106,3 @@ def validate(data, *, require_files=True):
         except (ValueError, OSError) as error:
             raise ValueError(f"Step {index} ({effect.label}) — {error}") from error
     return chain
-
