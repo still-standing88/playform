@@ -73,12 +73,14 @@ class SpeechEngine(QObject):
         self.engine_name = pick_engine_name()
         self.tts = QTextToSpeech(self.engine_name)
         self.tts.stateChanged.connect(self._on_state_changed)
+        self._rate = self.tts.rate()
+        self._volume = self.tts.volume()
 
         self._using_sapi_direct = False
         self._sapi_voice = None
         self._direct_text = ""
         self._direct_prefix = 0
-        self._direct_pitch = 0
+        self._direct_pitch = None
         self._direct_remainder = ""
         self._qt_text = ""
         self._qt_word_start = None
@@ -102,7 +104,9 @@ class SpeechEngine(QObject):
             self._sapi_voice = None
 
     def supports_pause_resume(self) -> bool:
-        return bool(self.tts.engineCapabilities() & QTextToSpeech.Capability.PauseResume)
+        return self._sapi_voice is not None or bool(
+            self.tts.engineCapabilities() & QTextToSpeech.Capability.PauseResume
+        )
 
     def supports_pitch_xml(self) -> bool:
         return self._sapi_voice is not None
@@ -184,20 +188,26 @@ class SpeechEngine(QObject):
 
     def set_rate(self, value: float):
         self.tts.setRate(value)
+        self._rate = self.tts.rate()
+        if self._sapi_voice is not None:
+            self._sapi_voice.Rate = round(self._rate * 10)
 
     def set_pitch(self, value: float):
         self.tts.setPitch(value)
 
     def set_volume(self, value: float):
         self.tts.setVolume(value)
+        self._volume = self.tts.volume()
+        if self._sapi_voice is not None:
+            self._sapi_voice.Volume = round(self._volume * 100)
 
     def speak(self, text: str, use_pitch_xml: bool = False, pitch_middle: int = 0):
         if not text:
             return
 
-        if use_pitch_xml and self._sapi_voice is not None:
+        if self._sapi_voice is not None:
             try:
-                self._speak_direct(text, pitch_middle)
+                self._speak_direct(text, pitch_middle if use_pitch_xml else None)
             except Exception as error:
                 self.error_occurred.emit(str(error))
             return
@@ -208,13 +218,32 @@ class SpeechEngine(QObject):
         self._qt_remainder = ""
         self.tts.say(text)
 
-    def _speak_direct(self, text: str, pitch_middle: int):
-        xml_text = wrap_pitch_xml(text, pitch_middle)
-        self._sapi_voice.Speak(xml_text, 1 | 2 | 8)  # Async | PurgeBeforeSpeak | IsXML
+    @staticmethod
+    def _sapi_audio_format():
+        from win32com.client import constants, gencache
+
+        audio_format = gencache.EnsureDispatch("SAPI.SpAudioFormat")
+        # SAPI's highest standard PCM format is 48 kHz, 16-bit stereo.
+        audio_format.Type = constants.SAFT48kHz16BitStereo
+        return audio_format
+
+    def _speak_direct(self, text: str, pitch_middle: int | None):
+        # Qt's SAPI backend exposes no output-format setting. Use SpVoice for
+        # both pitch modes and prevent SAPI from reverting to a voice's default
+        # (often 16 kHz mono) when the output stream is assigned.
+        output = self._sapi_voice.AudioOutputStream
+        output.Format = self._sapi_audio_format()
+        self._sapi_voice.AllowAudioOutputFormatChangesOnNextSet = False
+        self._sapi_voice.AudioOutputStream = output
+
+        use_pitch_xml = pitch_middle is not None
+        speak_text = wrap_pitch_xml(text, pitch_middle) if use_pitch_xml else text
+        flags = 1 | 2 | (8 if use_pitch_xml else 16)  # Async | Purge | IsXML/IsNotXML
+        self._sapi_voice.Speak(speak_text, flags)
         self._direct_text = text
         # The XML markup is part of the spoken string, so SAPI reports word
         # positions as offsets into it, not into the plain text.
-        self._direct_prefix = xml_text.find(text)
+        self._direct_prefix = speak_text.find(text)
         self._direct_pitch = pitch_middle
         self._direct_remainder = ""
         self._using_sapi_direct = True
@@ -346,6 +375,8 @@ class SpeechEngine(QObject):
         try:
             voice = gencache.EnsureDispatch("SAPI.SpVoice")
             self._select_sapi_voice(voice, self._voice_name)
+            voice.Rate = round(self._rate * 10)
+            voice.Volume = round(self._volume * 100)
 
             wav_path = output_path
             needs_transcode = not output_path.lower().endswith(".wav")
@@ -355,11 +386,10 @@ class SpeechEngine(QObject):
 
             stream = gencache.EnsureDispatch("SAPI.SpFileStream")
             try:
-                audio_format = gencache.EnsureDispatch("SAPI.SpAudioFormat")
-                audio_format.Type = win32com.client.constants.SAFT44kHz16BitStereo
-                stream.Format = audio_format
+                stream.Format = self._sapi_audio_format()
                 stream.Open(wav_path, win32com.client.constants.SSFMCreateForWrite, False)
 
+                voice.AllowAudioOutputFormatChangesOnNextSet = False
                 voice.AudioOutputStream = stream
 
                 speak_text = wrap_pitch_xml(text, pitch_middle) if use_pitch_xml else text
