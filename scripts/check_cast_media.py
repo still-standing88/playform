@@ -77,7 +77,7 @@ class Media(unittest.IsolatedAsyncioTestCase):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=s=160x120",
                         "-f", "lavfi", "-i", "sine", "-t", "1", "-c:v", "libx264", "-c:a", "aac",
                         str(self.file)], check=True)
-        eq = MPVEqualizerFilter([2.0] * 10, preamp=-2)
+        eq = MPVEqualizerFilter([2.0] * 10, preamp=-2.0)
         graph, skipped = audio_graph([eq, eq], 0.05)
         self.assertFalse(skipped)
         self.assertEqual(graph.count("equalizer="), 10)
