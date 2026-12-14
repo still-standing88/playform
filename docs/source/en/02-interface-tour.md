@@ -36,7 +36,9 @@ The menubar contains six menus: **File**, **Media**, **View**, **Tools**, **Down
 | Menu Item | Description |
 |---|---|
 | **Play/Pause** | Toggles between playing and pausing the current track. |
-| **Stop** | Stops playback completely. |
+| **Stop** | Stops playback. During network casting, disconnects and leaves local playback paused. |
+| **Cast to TV…** | Sends the open media to a connected display, Google Cast receiver or DLNA MediaRenderer. |
+| **Return to this computer** | Ends TV playback or cancels preparation and returns control to the local player. |
 | *separator* | |
 | **Mute/Unmute** | Toggles audio mute on or off. |
 | *separator* | |
@@ -49,6 +51,28 @@ The menubar contains six menus: **File**, **Media**, **View**, **Tools**, **Down
 | **Toggle Repeat** | Cycles the repeat mode through three states. The menu label updates to show the current state: **Toggle Repeat: Off**, **Toggle Repeat: All**, or **Toggle Repeat: One**. |
 | **Bookmarks…** | Opens the Bookmarks dialog for the current file (see [Bookmarks](#bookmarks)). |
 | **Go to Time…** | Jumps to a specific playback position; opens a small dialog where you enter a timestamp. |
+
+##### Playing on a TV
+
+Open a file or stream and choose **Media → Cast to TV…**. Select a device with the arrow keys and choose **Connect**. Use **Refresh** after turning on a TV or connecting a display.
+
+**For the full set of mpv features**, connect the TV by HDMI or as a wireless display. On Windows, press **Windows+P** and choose **Extend**. Keep PlayForm on the computer screen and select the TV under **Connected display**. Choose the TV as the audio output if needed. The computer still renders the video, so changes to filters, subtitle styling and other local controls take effect immediately.
+
+**For Google Cast or DLNA**, connect both devices to the same trusted private network. Enable casting or MediaRenderer support on the TV. Keep PlayForm running and the computer awake. Select a network playback mode before connecting.
+
+| Mode | When to use it |
+|---|---|
+| **Automatic** | Start here for local files. PlayForm sends compatible media directly and uses FFmpeg when it needs to combine streams, apply supported effects or change formats. |
+| **Original media or direct URL** | Use for compatible files or live streams. The TV decodes the original media without PlayForm filters. For online media, the receiver gets the full URL, which can include temporary access tokens. Only share URLs with a trusted device. |
+| **Convert for compatibility** | Try this if the TV rejects a file. PlayForm prepares an MP4 with H.264 video and AAC audio, or an MP3 for audio alone. |
+
+When FFmpeg is needed, PlayForm finishes a temporary, seekable copy before playback starts. Allow time and disk space for the entire item. Conversion uses the first video and audio streams, with stereo sound. Set the equalizer, supported audio effects and picture adjustments before connecting. Reconnect to apply changes. For live streams that require sign-in, separate audio or special headers, use a connected display.
+
+**Controls and subtitles.** Use PlayForm to pause, play, change tracks and manage the queue. Seeking, bookmarks, volume and mute depend on receiver support. Google Cast can also request playback speed changes. For Google Cast subtitles, load and show timed text before connecting and leave **Send loaded text subtitles to Google Cast** checked. The TV controls their appearance. Use an extended display for precise loops, screenshots, reverse playback, embedded subtitle styling or subtitles on a DLNA TV.
+
+**Returning and troubleshooting.** Choose **Media → Return to this computer** to resume at the last reported position for seekable media. Paused media stays paused. **Stop** or a lost network connection leaves local playback paused. PlayForm closes the temporary HTTP server and removes temporary copies when the session ends. Local files and captions travel over unencrypted HTTP using temporary links restricted to the selected receiver's address.
+
+If the TV is missing, check that both devices can communicate over IPv4 and that the network allows multicast discovery. Guest Wi-Fi often isolates devices. If the TV appears but playback fails, check that the firewall allows PlayForm on the private network and try **Convert for compatibility** with a short local video.
 
 #### View Menu
 
