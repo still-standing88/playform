@@ -34,6 +34,9 @@ msgstr ""
 msgid " KB/s"
 msgstr ""
 
+msgid " Some effects need a connected display."
+msgstr ""
+
 msgid " dB"
 msgstr ""
 
@@ -77,6 +80,9 @@ msgid "&Check for Updates..."
 msgstr ""
 
 msgid "&Close Media"
+msgstr ""
+
+msgid "&Connect"
 msgstr ""
 
 msgid "&Debug"
@@ -142,6 +148,9 @@ msgstr ""
 msgid "&Mute/Unmute"
 msgstr ""
 
+msgid "&Network playback"
+msgstr ""
+
 msgid "&Next"
 msgstr ""
 
@@ -167,6 +176,9 @@ msgid "&Previous"
 msgstr ""
 
 msgid "&Recent Files"
+msgstr ""
+
+msgid "&Refresh"
 msgstr ""
 
 msgid "&Restart Application"
@@ -740,6 +752,9 @@ msgstr ""
 msgid "Available Filters"
 msgstr ""
 
+msgid "Available TVs and connected displays"
+msgstr ""
+
 msgid "Available Tools:"
 msgstr ""
 
@@ -944,6 +959,16 @@ msgid "Capture sources"
 msgstr ""
 
 msgid "Case Sensitive"
+msgstr ""
+
+msgid "Cast to &TV…"
+msgstr ""
+
+msgid "Cast to TV"
+msgstr ""
+
+#, python-brace-format
+msgid "Casting to {name}"
 msgstr ""
 
 msgid "Catalog audio files"
@@ -1267,6 +1292,16 @@ msgstr ""
 msgid "Confirm destination options — "
 msgstr ""
 
+msgid "Connect HDMI or a wireless display in Extend mode for full mpv effects. Select TV audio in PlayForm’s audio device settings."
+msgstr ""
+
+#, python-brace-format
+msgid "Connected display — {name}"
+msgstr ""
+
+msgid "Connecting to the TV…"
+msgstr ""
+
 msgid "Console"
 msgstr ""
 
@@ -1297,6 +1332,9 @@ msgid "Conversion Options"
 msgstr ""
 
 msgid "Convert"
+msgstr ""
+
+msgid "Convert for compatibility"
 msgstr ""
 
 #, python-brace-format
@@ -1336,6 +1374,9 @@ msgstr ""
 msgid "Copyright"
 msgstr ""
 
+msgid "Could not cast. Check the network, receiver and media format."
+msgstr ""
+
 #, python-brace-format
 msgid "Could not check sources: {error}"
 msgstr ""
@@ -1356,6 +1397,9 @@ msgstr ""
 
 #, python-brace-format
 msgid "Could not load {file}: {error}"
+msgstr ""
+
+msgid "Could not prepare the selected track for the TV."
 msgstr ""
 
 #, python-brace-format
@@ -1647,6 +1691,9 @@ msgstr ""
 msgid ""
 "Direct media link copied to clipboard:\n"
 "{media_url}"
+msgstr ""
+
+msgid "Direct playback"
 msgstr ""
 
 msgid "Disable"
@@ -2147,6 +2194,9 @@ msgid ""
 "FFmpeg path is not configured. Use Get/Update Utilities to download FFmpeg."
 msgstr ""
 
+msgid "FFmpeg produced an empty file."
+msgstr ""
+
 msgid ""
 "FFmpeg provides ffmpeg and ffprobe binaries used by PlayForm tools for media "
 "conversion, extraction, and thumbnail generation. The download installs the "
@@ -2454,6 +2504,9 @@ msgstr ""
 msgid "Font:"
 msgstr ""
 
+msgid "For live media choose Original media or direct URL, or use an extended display."
+msgstr ""
+
 msgid "Format"
 msgstr ""
 
@@ -2489,6 +2542,9 @@ msgstr ""
 msgid ""
 "Frame: {frame} | Time: {time} | Bitrate: {bitrate:.2f} kbps | Speed: "
 "{speed:.2f}x"
+msgstr ""
+
+msgid "Free up space for a temporary media copy."
 msgstr ""
 
 msgid "From FPS:"
@@ -2674,6 +2730,9 @@ msgstr ""
 msgid "Install Error"
 msgstr ""
 
+msgid "Install the casting dependencies from requirements-runtime.txt."
+msgstr ""
+
 msgid ""
 "Install whisper-cli and add it to PATH or select it in Transcription "
 "Settings."
@@ -2816,6 +2875,9 @@ msgstr ""
 msgid "List of recently opened media files"
 msgstr ""
 
+msgid "Live"
+msgstr ""
+
 msgid "Live Log"
 msgstr ""
 
@@ -2907,7 +2969,13 @@ msgstr ""
 msgid "Logs folder: {path}"
 msgstr ""
 
+msgid "Looking for Google Cast and DLNA TVs…"
+msgstr ""
+
 msgid "Loop"
+msgstr ""
+
+msgid "Lost the Google Cast connection."
 msgstr ""
 
 msgid "Lyrics tag editor"
@@ -2998,6 +3066,9 @@ msgid "Media Metadata (MPV)"
 msgstr ""
 
 msgid "Media Preview"
+msgstr ""
+
+msgid "Media preparation failed. Check FFmpeg, disk space and stream availability."
 msgstr ""
 
 msgid "MediaCap"
@@ -3270,6 +3341,9 @@ msgstr ""
 msgid "No changes to save."
 msgstr ""
 
+msgid "No devices found. Check that your TV is on the same network."
+msgstr ""
+
 msgid "No direct media link found for this entry."
 msgstr ""
 
@@ -3514,6 +3588,12 @@ msgstr ""
 msgid "Open in Explorer"
 msgstr ""
 
+msgid "Open media first."
+msgstr ""
+
+msgid "Opening the next track…"
+msgstr ""
+
 msgid "Opens the network proxy settings dialog."
 msgstr ""
 
@@ -3533,6 +3613,9 @@ msgid "Ordered steps. Activate to edit."
 msgstr ""
 
 msgid "Original format"
+msgstr ""
+
+msgid "Original media or direct URL"
 msgstr ""
 
 msgid "Other Videos"
@@ -3848,6 +3931,12 @@ msgid "Preferred subtitle language"
 msgstr ""
 
 msgid "Prefix:"
+msgstr ""
+
+msgid "Preparing TV playback…"
+msgstr ""
+
+msgid "Preparing a seekable copy with FFmpeg. Long videos can take several minutes."
 msgstr ""
 
 msgid "Preparing..."
@@ -4292,6 +4381,12 @@ msgstr ""
 msgid "Retry delay"
 msgstr ""
 
+msgid "Return to this &computer"
+msgstr ""
+
+msgid "Return to this computer to take a screenshot."
+msgstr ""
+
 msgid "Reverse Playback"
 msgstr ""
 
@@ -4582,6 +4677,12 @@ msgstr ""
 msgid "Select Video File"
 msgstr ""
 
+msgid "Select a device and choose Connect."
+msgstr ""
+
+msgid "Select a local media file or an HTTP stream."
+msgstr ""
+
 msgid "Select a playlist to add the file to:"
 msgstr ""
 
@@ -4630,6 +4731,12 @@ msgid "Selected download progress"
 msgstr ""
 
 msgid "Selected path is not a directory"
+msgstr ""
+
+msgid "Send loaded text subtitles to Google Cast"
+msgstr ""
+
+msgid "Separate audio and video require automatic or converted playback."
 msgstr ""
 
 msgid "Session options…"
@@ -4971,6 +5078,9 @@ msgstr ""
 msgid "Start minimized to tray"
 msgstr ""
 
+msgid "Start normal forward playback first."
+msgstr ""
+
 msgid "Start time"
 msgstr ""
 
@@ -5139,6 +5249,9 @@ msgstr ""
 msgid "System output"
 msgstr ""
 
+msgid "TV playback ended."
+msgstr ""
+
 msgid "Tag"
 msgstr ""
 
@@ -5201,10 +5314,22 @@ msgstr ""
 msgid "Text to speak"
 msgstr ""
 
+msgid "The DLNA renderer could not start this media."
+msgstr ""
+
 msgid "The MPV options are not valid. Please check the syntax."
 msgstr ""
 
 msgid "The Subtitles panel's text list is shown either way"
+msgstr ""
+
+msgid "The TV could not apply this control."
+msgstr ""
+
+msgid "The TV could not play this format. Try conversion."
+msgstr ""
+
+msgid "The TV did not start playback. Check the firewall or try conversion."
 msgstr ""
 
 msgid "The batch conversion job has finished."
@@ -5229,6 +5354,9 @@ msgid ""
 msgstr ""
 
 msgid "The multi-device capture has finished."
+msgstr ""
+
+msgid "The next track could not be opened for TV playback."
 msgstr ""
 
 msgid "The saved device is unavailable. Select a device to update this source."
@@ -5256,6 +5384,9 @@ msgid "There aren't any log files yet."
 msgstr ""
 
 msgid "There is no text to speak."
+msgstr ""
+
+msgid "This DLNA device does not support that control."
 msgstr ""
 
 msgid ""
@@ -5498,6 +5629,10 @@ msgstr ""
 msgid "URL:"
 msgstr ""
 
+#, python-brace-format
+msgid "Unavailable providers — {names}"
+msgstr ""
+
 msgid "Unavailable — "
 msgstr ""
 
@@ -5562,10 +5697,16 @@ msgstr ""
 msgid "Use Variable Bit Rate (Quality)"
 msgstr ""
 
+msgid "Use a connected screen for authenticated media."
+msgstr ""
+
 msgid "Use filenames as chapter titles"
 msgstr ""
 
 msgid "Use pitch parameter through XML tags"
+msgstr ""
+
+msgid "Use trusted TVs only. Direct online playback shares the media URL. Conversion takes time and temporary disk space. Reconnect to apply changed effects."
 msgstr ""
 
 msgid "Used for the session when an enabled video source is available."
