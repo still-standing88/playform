@@ -1,28 +1,14 @@
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QFormLayout, QCheckBox,
                                QSpinBox, QTextEdit, QLineEdit, QPushButton,
-                               QHBoxLayout, QFileDialog, QMessageBox, QGroupBox,
-                               QListWidget, QListWidgetItem)
+                               QHBoxLayout, QFileDialog, QMessageBox, QGroupBox, QLabel,
+                               QDialog, QDialogButtonBox, QListWidget, QListWidgetItem)
 from PySide6.QtCore import Qt
 from utilities.functions import is_valid_mpv_options
 
 class AdvancedPanel(QWidget):
-    # Each entry: (settings key, dialog kind). dialog kind "file" ->
-    # QFileDialog.getOpenFileName, "dir" -> getExistingDirectory. Display
-    # labels are built in setup_ui() (via _path_labels) so _() resolves
-    # after translations are installed, not at class-definition time.
-    PATH_ENTRIES = [
-        ("youtube_cookies", "file"),
-        ("yt-dlp_path", "dir"),
-        ("ffmpeg_path", "dir"),
-        ("deno_path", "dir"),
-        ("mediacap_path", "dir"),
-    ]
-
     def __init__(self, parent=None):
         super().__init__(parent)
-        # Labels built lazily in setup_ui() so _() is resolved after
-        # translations are installed, not at class-definition time.
-        self._path_values = {key: "" for key, _kind in self.PATH_ENTRIES}
+        self._utility_paths = {}
         self.setup_ui()
 
     def setup_ui(self):
@@ -55,42 +41,19 @@ class AdvancedPanel(QWidget):
 
         layout.addWidget(mpv_group)
 
-        ytdlp_group = QGroupBox(_("Utility Paths and yt-dlp Settings"))
+        ytdlp_group = QGroupBox(_("yt-dlp Settings"))
         self.ytdlp_layout = QFormLayout(ytdlp_group)
 
-        # One shared path field + Browse button, driven by whichever entry
-        # is selected in the list.
-        self._path_labels = {
-            "youtube_cookies": _("YouTube Cookies File"),
-            "yt-dlp_path": _("yt-dlp Path"),
-            "ffmpeg_path": _("FFmpeg Path"),
-            "deno_path": _("Deno Path"),
-            "mediacap_path": _("MediaCap Path"),
-        }
-
-        self.path_list = QListWidget()
-        self.path_list.setMaximumHeight(130)
-        self.path_list.setAccessibleName(_("Path setting to edit"))
-        for key, _kind in self.PATH_ENTRIES:
-            item = QListWidgetItem(self._path_labels[key])
-            item.setData(Qt.ItemDataRole.UserRole, key)
-            self.path_list.addItem(item)
-        self.path_list.currentItemChanged.connect(self._on_path_selection_changed)
-        self.ytdlp_layout.addRow(_("Path Setting:"), self.path_list)
-
-        path_row = QWidget()
-        path_row_layout = QHBoxLayout(path_row)
-        path_row_layout.setContentsMargins(0, 0, 0, 0)
-        self.path_value_edit = QLineEdit()
-        self.path_value_edit.setReadOnly(True)
-        self.path_browse_btn = QPushButton(_("Browse"))
-        self.path_browse_btn.clicked.connect(self.browse_selected_path)
-        self.path_check_btn = QPushButton(_("Check"))
-        self.path_check_btn.clicked.connect(self.check_selected_path)
-        path_row_layout.addWidget(self.path_value_edit)
-        path_row_layout.addWidget(self.path_browse_btn)
-        path_row_layout.addWidget(self.path_check_btn)
-        self.ytdlp_layout.addRow(_("Path:"), path_row)
+        cookies_row = QHBoxLayout()
+        self.cookies_edit = QLineEdit()
+        self.cookies_edit.setAccessibleName(_("YouTube Cookies File"))
+        cookies_btn = QPushButton(_("Browse"))
+        cookies_btn.clicked.connect(self.browse_cookies_file)
+        cookies_row.addWidget(self.cookies_edit)
+        cookies_row.addWidget(cookies_btn)
+        cookies_label = QLabel(_("YouTube Cookies File:"))
+        cookies_label.setBuddy(self.cookies_edit)
+        self.ytdlp_layout.addRow(cookies_label, cookies_row)
 
         self.ytdlp_logging_check = QCheckBox(_("Enable yt-dlp Logging"))
         self.ytdlp_logging_check.toggled.connect(self.toggle_ytdlp_logging_options)
@@ -101,9 +64,10 @@ class AdvancedPanel(QWidget):
         self.ytdlp_verbose_row = self.ytdlp_layout.rowCount() - 1
 
         layout.addWidget(ytdlp_group)
+        paths_btn = QPushButton(_("Utility Paths..."))
+        paths_btn.clicked.connect(self.open_utility_paths)
+        layout.addWidget(paths_btn)
         layout.addStretch()
-
-        self.path_list.setCurrentRow(0)
 
     def toggle_mpv_logging_options(self, checked):
         mpv_group = self.findChild(QGroupBox, "mpvGroupBox")
@@ -134,58 +98,26 @@ class AdvancedPanel(QWidget):
             return False
         return True
 
-    def _selected_path_key(self):
-        item = self.path_list.currentItem()
-        return item.data(Qt.ItemDataRole.UserRole) if item else None
-
-    def _on_path_selection_changed(self, current, previous):
-        key = current.data(Qt.ItemDataRole.UserRole) if current else None
-        self.path_value_edit.setText(self._path_values.get(key, "") if key else "")
-        self.path_check_btn.setVisible(key in ("deno_path", "mediacap_path"))
-
-    def check_selected_path(self):
-        from utilities.cli_binaries import check_deno, check_mediacap
-        from player.util.utilities import show_binary_check_result
-        from app_config import prefs
-
-        key = self._selected_path_key()
-        check = {"deno_path": check_deno, "mediacap_path": check_mediacap}.get(key)
-        if check is None:
-            return
-        values = prefs.prefs.copy()
-        values.update(self._path_values)
-        values.pop(key.replace("_path", "_binary"), None)
-        show_binary_check_result(self, check(values))
-
-    def _dialog_kind_for(self, key):
-        for entry_key, kind in self.PATH_ENTRIES:
-            if entry_key == key:
-                return kind
-        return "dir"
-
-    def browse_selected_path(self):
-        key = self._selected_path_key()
-        if not key:
-            return
-
-        if self._dialog_kind_for(key) == "file":
-            path, __ = QFileDialog.getOpenFileName(self, _("Select Cookies File"),
-                                                     "", _("Text Files (*.txt);;All Files (*)"))
-        else:
-            path = QFileDialog.getExistingDirectory(self, _("Select Directory"))
-
+    def browse_cookies_file(self):
+        path, _selected_filter = QFileDialog.getOpenFileName(
+            self, _("Select Cookies File"), self.cookies_edit.text(),
+            _("Text Files (*.txt);;All Files (*)")
+        )
         if path:
-            self._path_values[key] = path
-            self.path_value_edit.setText(path)
+            self.cookies_edit.setText(path)
+
+    def open_utility_paths(self):
+        dialog = UtilityPathsDialog(self._utility_paths, self)
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            self._utility_paths = dialog.paths
 
     def load_settings(self, prefs):
         self.mpv_logging_check.setChecked(prefs["mpv_logging"])
         self.debug_level_spin.setValue(prefs["debug_level"])
         self.mpv_options_edit.setPlainText(prefs["mpv_extra_options"])
 
-        for key, _kind in self.PATH_ENTRIES:
-            self._path_values[key] = prefs.get(key, "")
-        self._on_path_selection_changed(self.path_list.currentItem(), None)
+        self.cookies_edit.setText(prefs.get("youtube_cookies", ""))
+        self._utility_paths = {key: prefs.get(key, "") for key in UtilityPathsDialog.PATH_KEYS}
 
         self.ytdlp_logging_check.setChecked(prefs["yt-dlp_logging"])
         self.ytdlp_verbose_check.setChecked(prefs["yt-dlp_verbose_output"])
@@ -197,10 +129,85 @@ class AdvancedPanel(QWidget):
         prefs["mpv_logging"] = self.mpv_logging_check.isChecked()
         prefs["debug_level"] = self.debug_level_spin.value()
         prefs["mpv_extra_options"] = self.mpv_options_edit.toPlainText().strip()
-        for key, _kind in self.PATH_ENTRIES:
-            value = self._path_values[key]
-            if key.endswith("_path") and value != prefs.get(key):
+        prefs["youtube_cookies"] = self.cookies_edit.text().strip()
+        for key, value in self._utility_paths.items():
+            if value != prefs.get(key):
                 prefs[key.replace("_path", "_binary")] = ""
             prefs[key] = value
         prefs["yt-dlp_logging"] = self.ytdlp_logging_check.isChecked()
         prefs["yt-dlp_verbose_output"] = self.ytdlp_verbose_check.isChecked()
+
+
+class UtilityPathsDialog(QDialog):
+    PATH_KEYS = ("ffmpeg_path", "deno_path", "yt-dlp_path", "mediacap_path")
+
+    def __init__(self, paths, parent=None):
+        super().__init__(parent)
+        self.paths = paths.copy()
+        self.setWindowTitle(_("Utility Paths"))
+        self.resize(540, 240)
+
+        layout = QFormLayout(self)
+        self.path_list = QListWidget()
+        self.path_list.setAccessibleName(_("Utility"))
+        for key, label in zip(self.PATH_KEYS, (_("FFmpeg"), _("Deno"), _("yt-dlp"), _("MediaCap"))):
+            item = QListWidgetItem(label)
+            item.setData(Qt.ItemDataRole.UserRole, key)
+            self.path_list.addItem(item)
+        layout.addRow(_("Utility:"), self.path_list)
+
+        path_row = QHBoxLayout()
+        self.path_value_edit = QLineEdit()
+        self.path_value_edit.setAccessibleName(_("Utility path"))
+        self.path_value_edit.textEdited.connect(self._path_edited)
+        browse_btn = QPushButton(_("Browse"))
+        browse_btn.clicked.connect(self.browse_selected_path)
+        self.path_check_btn = QPushButton(_("Check"))
+        self.path_check_btn.clicked.connect(self.check_selected_path)
+        path_row.addWidget(self.path_value_edit)
+        path_row.addWidget(browse_btn)
+        path_row.addWidget(self.path_check_btn)
+        path_label = QLabel(_("Path:"))
+        path_label.setBuddy(self.path_value_edit)
+        layout.addRow(path_label, path_row)
+
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
+        buttons.accepted.connect(self.accept)
+        buttons.rejected.connect(self.reject)
+        layout.addRow(buttons)
+
+        self.path_list.currentItemChanged.connect(self._on_path_selection_changed)
+        self.path_list.setCurrentRow(0)
+
+    def _selected_path_key(self):
+        item = self.path_list.currentItem()
+        return item.data(Qt.ItemDataRole.UserRole) if item else None
+
+    def _on_path_selection_changed(self, current, previous):
+        key = self._selected_path_key()
+        self.path_value_edit.setText(self.paths.get(key, ""))
+        self.path_check_btn.setVisible(key in ("deno_path", "mediacap_path"))
+
+    def _path_edited(self, path):
+        key = self._selected_path_key()
+        if key is not None:
+            self.paths[key] = path.strip()
+
+    def browse_selected_path(self):
+        path = QFileDialog.getExistingDirectory(self, _("Select Directory"), self.path_value_edit.text())
+        if path:
+            self.path_value_edit.setText(path)
+            self._path_edited(path)
+
+    def check_selected_path(self):
+        from utilities.cli_binaries import check_deno, check_mediacap
+        from player.util.utilities import show_binary_check_result
+        from app_config import prefs
+
+        key = self._selected_path_key()
+        check = {"deno_path": check_deno, "mediacap_path": check_mediacap}.get(key)
+        if check is None:
+            return
+        values = prefs.prefs | self.paths
+        values.pop(key.replace("_path", "_binary"), None)
+        show_binary_check_result(self, check(values))
