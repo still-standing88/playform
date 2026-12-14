@@ -2,33 +2,37 @@ import sys
 
 from PySide6.QtWidgets import QApplication, QMenu
 
-from utilities.functions import is_youtube_url, is_local_file, open_file_location
+from utilities.functions import is_local_file, is_youtube_url, open_file_location
 from ..util.url import is_url_supported
 
 
 def build_path_context_menu(controls, parent_widget) -> QMenu:
-    """Build the Copy Path / Open in Explorer / Show YouTube Info menu shared
-    by PlayerControls' own track-label context menu and PlayerWidget's,
-    extracted out of PlayerControls.build_path_context_menu."""
+    """Build the context menu shared by the track label and video area."""
     menu = QMenu(parent_widget)
-    if not controls._current_file:
+    player = controls._player_widget
+    path = player.media_path if player else None
+    source = player.media_source_uri if player else None
+    if not (path or source):
         return menu
 
-    copy_action = menu.addAction(_("Copy Path"))
-    copy_action.triggered.connect(lambda: _copy_current_path(controls))
+    copy_menu = QMenu(_("Copy"), menu)
+    menu.addMenu(copy_menu)
+    if path:
+        action = copy_menu.addAction(_("Copy Path"))
+        action.triggered.connect(lambda: QApplication.clipboard().setText(path))
+    if source:
+        action = copy_menu.addAction(_("Copy Source URI"))
+        action.triggered.connect(lambda: QApplication.clipboard().setText(source))
 
-    if is_local_file(controls._current_file):
-        path = controls._current_file
-        player = controls._player_widget
+    if is_local_file(path):
         transcribe = menu.addAction(_("Transcribe..."))
         transcribe.triggered.connect(lambda: player._main_window.tool_manager.open_transcription([path]))
 
-        if sys.platform == "win32":
-            explorer_action = menu.addAction(_("Open in Explorer"))
-            explorer_action.triggered.connect(lambda p=controls._current_file: open_file_location(p) if p else None)
+    if path and sys.platform == "win32":
+        explorer_action = menu.addAction(_("Open in Explorer"))
+        explorer_action.triggered.connect(lambda: open_file_location(path))
 
-    source = controls._source_url or controls._current_file
-    if is_youtube_url(source):
+    if source and is_youtube_url(source):
         menu.addSeparator()
         yt_info_action = menu.addAction(_("Show YouTube Info"))
         yt_info_action.triggered.connect(lambda: _show_youtube_info_dialog(controls))
@@ -39,7 +43,7 @@ def build_path_context_menu(controls, parent_widget) -> QMenu:
         comments_action = menu.addAction(_("View Comments..."))
         comments_action.triggered.connect(lambda: _view_youtube_comments(controls))
 
-    if is_local_file(controls._current_file) or is_url_supported(source):
+    if path or (source and is_url_supported(source)):
         menu.addSeparator()
         metadata_menu = menu.addMenu(_("View Media Metadata"))
         # Two different sources rather than one merged view: ffprobe/yt-dlp
@@ -72,12 +76,6 @@ def _download_subtitle_file(controls):
 def _view_youtube_comments(controls):
     if controls._player_widget and hasattr(controls._player_widget, 'view_youtube_comments'):
         controls._player_widget.view_youtube_comments()  # type: ignore
-
-
-def _copy_current_path(controls):
-    if controls._current_file:
-        clipboard = QApplication.clipboard()
-        clipboard.setText(controls._current_file)
 
 
 def _show_youtube_info_dialog(controls):
