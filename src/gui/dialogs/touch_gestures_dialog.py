@@ -1,33 +1,12 @@
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QPainter, QPalette, QPen
 from PySide6.QtWidgets import (
-    QCheckBox, QComboBox, QDialog, QDoubleSpinBox, QFormLayout, QFrame,
+    QCheckBox, QComboBox, QDialog, QDoubleSpinBox, QFormLayout,
     QHBoxLayout, QHeaderView, QLabel, QLineEdit, QMessageBox, QPushButton,
     QScrollArea, QSpinBox, QTabWidget, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
 )
 
 from app_config.touch_config import touch_config
 from app_constance.touch_gestures import ACTION_LABELS, GESTURES, SETTING_RANGES, default_settings
-from gui_controls.touch_gesture_controller import TouchGestureController
-
-
-class PracticeSurface(QFrame):
-    def __init__(self, parent=None):
-        super().__init__(parent)
-        self.setFrameShape(QFrame.Shape.StyledPanel)
-        self.setMinimumSize(240, 180)
-        self.setAccessibleName(_("Touch gesture practice area"))
-        self.setAccessibleDescription(_("Use touchscreen gestures here. Playback is not changed."))
-
-    def paintEvent(self, event):
-        super().paintEvent(event)
-        painter = QPainter(self)
-        painter.setPen(QPen(self.palette().color(QPalette.ColorRole.Mid)))
-        for x in (self.width() // 3, self.width() * 2 // 3):
-            painter.drawLine(x, 12, x, self.height() - 12)
-        painter.setPen(self.palette().color(QPalette.ColorRole.Text))
-        for i, text in enumerate((_("Left"), _("Centre"), _("Right"))):
-            painter.drawText(i * self.width() // 3, 0, self.width() // 3, self.height(), Qt.AlignmentFlag.AlignCenter, text)
 
 
 class TouchGesturesDialog(QDialog):
@@ -146,23 +125,6 @@ class TouchGesturesDialog(QDialog):
         scroll.setWidget(behavior)
         tabs.addTab(scroll, _("Behavior"))
 
-        practice = QWidget()
-        practice_layout = QVBoxLayout(practice)
-        explanation = QLabel(_("Try your gestures in this area using a touchscreen. Your draft settings are used, and playback is not changed."))
-        explanation.setWordWrap(True)
-        practice_layout.addWidget(explanation)
-        self.practice_surface = PracticeSurface()
-        practice_layout.addWidget(self.practice_surface, 1)
-        self.practice_result = QLabel(_("Waiting for a gesture..."))
-        self.practice_result.setWordWrap(True)
-        self.practice_result.setAccessibleName(_("Recognized gesture"))
-        practice_layout.addWidget(self.practice_result)
-        self.practice_controller = TouchGestureController(self.practice_surface, self._draft)
-        self.practice_controller.triggered.connect(lambda key, point: self._practice_result(key))
-        self.practice_controller.started.connect(self._practice_result)
-        self.practice_controller.finished.connect(lambda key, cancelled: self.practice_result.setText(_("Gesture cancelled")) if cancelled else None)
-        tabs.addTab(practice, _("Practice"))
-
         buttons = QHBoxLayout()
         reset = QPushButton(_("Reset to Default"))
         reset.clicked.connect(self.reset_defaults)
@@ -196,7 +158,6 @@ class TouchGesturesDialog(QDialog):
             self.tree.setCurrentItem(self.rows["tap"])
         else:
             self._select_gesture(self.tree.currentItem(), None)
-        self.practice_controller.set_settings(self._draft)
         self._filter(self.search_edit.text())
 
     def _refresh_row(self, key):
@@ -229,7 +190,6 @@ class TouchGesturesDialog(QDialog):
         self._draft["bindings"][key] = self.action_combo.currentData()
         self.preset_combo.setCurrentIndex(0)
         self._refresh_row(key)
-        self.practice_controller.set_settings(self._draft)
         self._filter(self.search_edit.text())
 
     def _set_option(self, key, value):
@@ -237,7 +197,6 @@ class TouchGesturesDialog(QDialog):
             return
         self._draft[key] = value
         self.preset_combo.setCurrentIndex(0)
-        self.practice_controller.set_settings(self._draft)
 
     def _select_preset(self, index):
         preset = self.preset_combo.itemData(index)
@@ -258,10 +217,6 @@ class TouchGesturesDialog(QDialog):
             category = self.tree.topLevelItem(index)
             category.setHidden(all(category.child(i).isHidden() for i in range(category.childCount())))
 
-    def _practice_result(self, key):
-        self.practice_result.setText(_("{gesture}: {action}").format(
-            gesture=_(GESTURES[key][1]), action=_(ACTION_LABELS[self._draft["bindings"][key]])))
-
     def apply_changes(self):
         if not self.config.save(self._draft):
             QMessageBox.warning(self, _("Could not save gestures"), _("Touch gesture settings could not be saved. Your changes are still available in this dialog."))
@@ -272,7 +227,3 @@ class TouchGesturesDialog(QDialog):
     def accept(self):
         if self.apply_changes():
             super().accept()
-
-    def done(self, result):
-        self.practice_controller.cancel()
-        super().done(result)
