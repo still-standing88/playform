@@ -161,7 +161,7 @@ class YtDlpDownloaderDialog(QDialog):
 
         bottom_row = QHBoxLayout()
         bottom_row.addStretch()
-        self.add_link_file_button = QPushButton(_("Add From Link File..."), self)
+        self.add_link_file_button = QPushButton(_("Add From Text File..."), self)
         self.add_link_file_button.setToolTip(
             _("Queue every YouTube video link listed in a text file"))
         self.add_link_file_button.clicked.connect(self.open_link_file)
@@ -537,7 +537,7 @@ class YtDlpDownloaderDialog(QDialog):
         than expanded, so a link file only ever yields single videos."""
         if not path:
             path, _selected = QFileDialog.getOpenFileName(
-                self, _("Select Link File"), "",
+                self, _("Select Text File"), "",
                 _("Text Files (*.txt);;All Files (*.*)"))
             if not path:
                 return
@@ -545,20 +545,20 @@ class YtDlpDownloaderDialog(QDialog):
             with open(path, "r", encoding="utf-8", errors="replace") as handle:
                 text = handle.read()
         except OSError as exc:
-            QMessageBox.warning(self, _("Link File"),
+            QMessageBox.warning(self, _("Text File"),
                                 _("Could not read the file: {error}").format(error=exc))
             return
 
         urls, skipped = parse_link_file(text)
         if not urls:
             QMessageBox.information(
-                self, _("Link File"),
+                self, _("Text File"),
                 _("No usable YouTube video links were found in this file.\n\n"
                   "{count} line(s) were skipped.").format(count=len(skipped)))
             return
         if skipped:
             QMessageBox.information(
-                self, _("Link File"),
+                self, _("Text File"),
                 _("{found} video link(s) found. {skipped} line(s) were skipped "
                   "because they were not single-video links.").format(
                     found=len(urls), skipped=len(skipped)))
@@ -585,7 +585,7 @@ class YtDlpDownloaderDialog(QDialog):
         }
         category = categories.get(kind, CATEGORY_OTHER)
         if kind == "link_file":
-            parent_name = source_name or _("Link file")
+            parent_name = source_name or _("Text file")
         else:
             parent_name = dialog.source_title() or self._derive_parent_name(url, kind)
 
