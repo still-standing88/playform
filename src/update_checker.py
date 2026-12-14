@@ -3,6 +3,8 @@ import sys
 import json
 import platform as _platform_mod
 import subprocess
+import shutil
+import tempfile
 from pathlib import Path
 
 from PySide6.QtCore import QObject, Signal, Slot, QTimer, QUrl, Qt
@@ -10,7 +12,7 @@ from PySide6.QtNetwork import QNetworkAccessManager, QNetworkRequest, QNetworkRe
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel,
     QPushButton, QTextEdit, QListWidget, QListWidgetItem,
-    QMessageBox, QProgressBar, QWidget,
+    QApplication, QMessageBox, QProgressBar, QWidget,
 )
 
 
@@ -143,8 +145,8 @@ class UpdateAvailableDialog(QDialog):
         layout.addLayout(btn_row)
 
     def _on_now(self):
-        self.download_now.emit(self._release)
         self.accept()
+        self.download_now.emit(self._release)
 
     def _on_later(self):
         self.download_later.emit()
@@ -158,11 +160,11 @@ class _DownloadProgressDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle(_("Downloading Update"))
         self.setWindowFlag(Qt.WindowType.WindowMinimizeButtonHint)
-        self.setMinimumWidth(420)
         self.setWindowFlag(Qt.WindowType.WindowCloseButtonHint, False)
+        self.setMinimumWidth(420)
 
         layout = QVBoxLayout(self)
-        self._label = QLabel(_("Downloading update files, please wait..."))
+        self._label = QLabel()
         self._label.setWordWrap(True)
         layout.addWidget(self._label)
         self._progress = QProgressBar()
@@ -172,7 +174,7 @@ class _DownloadProgressDialog(QDialog):
         minimize_btn = QPushButton(_("Minimize"))
         minimize_btn.clicked.connect(self.showMinimized)
         cancel_btn = QPushButton(_("Cancel"))
-        cancel_btn.clicked.connect(self._on_cancel)
+        cancel_btn.clicked.connect(self.reject)
         btn_row = QHBoxLayout()
         btn_row.addStretch()
         btn_row.addWidget(minimize_btn)
@@ -196,9 +198,8 @@ class _DownloadProgressDialog(QDialog):
             )
         )
 
-    def _on_cancel(self):
+    def reject(self):
         self.cancelled.emit()
-        self.reject()
 
 
 class UpdateChecker(QObject):
@@ -226,13 +227,13 @@ class UpdateChecker(QObject):
 
         self._nam = QNetworkAccessManager(self)
         self._reply: QNetworkReply | None = None
-        self._download_nam = QNetworkAccessManager(self)
 
         self._update_downloader = None
         self._progress_dialog: _DownloadProgressDialog | None = None
-        self._pending_release: dict | None = None
-        self._expected_count = 0
-        self._finished_count = 0
+        self._download_items = []
+        self._pending_temp_dir: Path | None = None
+        self._pending_zip_name = ""
+        self._ready_to_install = False
 
         self._timer = QTimer(self)
         self._timer.setInterval(_12H_MS)
@@ -240,13 +241,24 @@ class UpdateChecker(QObject):
         self._timer.start()
 
         QTimer.singleShot(_CHECK_DELAY_MS, self.check_now)
+        app = QApplication.instance()
+        if app is not None:
+            app.aboutToQuit.connect(self._cancel_update_download)
 
     def check_now(self, *, silent: bool = True):
+        if silent:
+            from app_config import prefs
+            if not prefs.prefs["auto_check_for_updates"]:
+                return
         if self._progress_dialog is not None:
             if not silent:
                 self._progress_dialog.showNormal()
                 self._progress_dialog.raise_()
                 self._progress_dialog.activateWindow()
+            return
+        if self._ready_to_install:
+            if not silent:
+                self._ask_to_restart()
             return
         if not self._repo:
             return
@@ -320,7 +332,9 @@ class UpdateChecker(QObject):
             tag = release["tag_name"]
             if _is_newer(tag, self._version):
                 self.update_available.emit(release)
-                self._show_update_dialog(release)
+                if (not self._silent or self._parent_widget is None
+                        or self._parent_widget.isVisible()):
+                    self._show_update_dialog(release)
             else:
                 self.no_update.emit()
                 if not getattr(self, "_silent", True):
@@ -343,7 +357,7 @@ class UpdateChecker(QObject):
 
     @Slot(dict)
     def _start_download(self, release: dict):
-        if not _is_frozen():
+        if not _is_frozen() or self._progress_dialog is not None or self._ready_to_install:
             return
 
         assets = release.get("assets", [])
@@ -381,77 +395,99 @@ class UpdateChecker(QObject):
             )
             return
 
-        temp_dir = Path(_get_app_path()) / "update_temp"
-        temp_dir.mkdir(parents=True, exist_ok=True)
-        temp_dir_str = str(temp_dir)
-
-        self._pending_release = release
-        self._pending_zip_name = zip_asset["name"]
-        self._pending_temp_dir = temp_dir_str
-        self._expected_count = 2
-        self._finished_count = 0
-        self._download_failed = False
-
         from downloader.downloader import Downloader
 
-        if self._update_downloader is not None:
-            try:
-                self._update_downloader.deleteLater()
-            except Exception:
-                pass
-
-        self._update_downloader = Downloader(destination=temp_dir_str, max_concurrent=2)
-        self._update_downloader.download_finished.connect(self._on_update_file_finished)
-        self._update_downloader.all_finished.connect(self._on_all_update_files_finished)
-
-        self._download_items = []
-        for asset in (manifest_asset, zip_asset):
-            item = self._update_downloader.add_download(
-                asset["browser_download_url"], destination=temp_dir_str, filename=asset["name"],
-                metadata={"asset_size": asset.get("size") or 0},
-                progress_callback=self._update_progress,
-            )
-            self._download_items.append(item)
+        files = [manifest_asset, zip_asset]
+        signature = next((asset for asset in assets if asset["name"] == zip_asset["name"] + ".sig"), None)
+        if signature:
+            files.append(signature)
+        try:
+            staging = Path(_get_app_path()) / "update_temp"
+            staging.mkdir(parents=True, exist_ok=True)
+            self._pending_temp_dir = Path(tempfile.mkdtemp(prefix="download-", dir=staging))
+            self._pending_zip_name = zip_asset["name"]
+            self._update_downloader = Downloader(destination=self._pending_temp_dir, max_concurrent=2, persist=False)
+            self._update_downloader.pause_queue()
+            for asset in files:
+                item = self._update_downloader.add_download(
+                    asset["browser_download_url"], filename=asset["name"],
+                    metadata={"asset_size": asset.get("size") or 0},
+                    progress_callback=self._update_progress,
+                )
+                item.max_retries = 0
+                item.status_changed.connect(self._on_update_status_changed, Qt.ConnectionType.QueuedConnection)
+                self._download_items.append(item)
+        except OSError as error:
+            self._finish_download(success=False, error=str(error))
+            return
 
         self._progress_dialog = _DownloadProgressDialog(self._parent_widget)
         self._progress_dialog.cancelled.connect(self._cancel_update_download)
         self._update_progress()
         self._progress_dialog.show()
+        self._update_downloader.resume_queue()
 
     def _update_progress(self, *_progress):
+        from downloader.downloader import DownloadStatus
+
         if self._progress_dialog is not None:
-            self._progress_dialog.set_progress(self._download_items, self._finished_count)
+            completed = sum(item.status == DownloadStatus.COMPLETED for item in self._download_items)
+            self._progress_dialog.set_progress(self._download_items, completed)
 
-    @Slot(object, bool)
-    def _on_update_file_finished(self, item, success: bool):
-        if not success:
-            self._download_failed = True
+    @Slot(object)
+    def _on_update_status_changed(self, _status):
+        from downloader.downloader import DownloadStatus
 
-        self._finished_count += 1
-        self._update_progress()
-
-    @Slot()
-    def _on_all_update_files_finished(self):
-        if self._progress_dialog:
-            self._progress_dialog.accept()
-            self._progress_dialog = None
-
-        if self._download_failed:
-            QMessageBox.critical(
-                self._parent_widget,
-                _("Update Failed"),
-                _("One or more update files failed to download. Please try again later."),
-            )
+        if self._update_downloader is None:
             return
+        statuses = {item.status for item in self._download_items}
+        if DownloadStatus.FAILED in statuses:
+            self._finish_download(success=False)
+        elif statuses == {DownloadStatus.COMPLETED}:
+            self._finish_download(success=True)
+        else:
+            self._update_progress()
 
+    def _finish_download(self, *, success: bool, cancelled=False, error=""):
+        downloader, self._update_downloader = self._update_downloader, None
+        if downloader is not None:
+            downloader.pause_queue()
+            downloads = downloader.get_all_downloads()
+            for item in list(downloads["active"]):
+                downloader.pause_download(item)
+            for item in list(downloads["paused"] + downloads["queue"]):
+                downloader.cancel_download(item)
+            downloader.deleteLater()
+        self._download_items.clear()
+        if self._progress_dialog is not None:
+            dialog, self._progress_dialog = self._progress_dialog, None
+            dialog.accept()
+            dialog.deleteLater()
+
+        if success:
+            self._ready_to_install = True
+            self.download_ready.emit(str(self._pending_temp_dir), self._pending_zip_name)
+            self._ask_to_restart()
+        else:
+            if self._pending_temp_dir is not None:
+                shutil.rmtree(self._pending_temp_dir, ignore_errors=True)
+                self._pending_temp_dir = None
+            if not cancelled:
+                QMessageBox.critical(
+                    self._parent_widget, _("Update Failed"),
+                    error or _("One or more update files failed to download. Please try again later."),
+                )
+
+    def _ask_to_restart(self):
+        if self._parent_widget is not None and (
+            not self._parent_widget.isVisible() or self._parent_widget.isMinimized()
+        ):
+            self._parent_widget.bring_to_front()
         app_name = os.environ.get("APP_NAME", "PlayForm")
         reply = QMessageBox.question(
             self._parent_widget,
             _("Update Ready"),
-            _(
-                "The update has been downloaded.\n\n"
-                "{app_name} needs to restart to apply it. Restart now?"
-            ).format(app_name=app_name),
+            _("The update has been downloaded. Restart {app_name} to apply it?").format(app_name=app_name),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.Yes,
         )
@@ -459,18 +495,17 @@ class UpdateChecker(QObject):
             self._apply_update_and_restart()
 
     def _cancel_update_download(self):
-        if self._update_downloader:
-            all_dl = self._update_downloader.get_all_downloads()
-            for item in list(all_dl["active"]):
-                self._update_downloader.cancel_download(item)
-            for item in list(all_dl["queue"]):
-                self._update_downloader.cancel_download(item)
+        if self._pending_temp_dir is not None:
+            self._ready_to_install = False
+            self._finish_download(success=False, cancelled=True)
 
     def _apply_update_and_restart(self):
         from utilities.functions import get_parent_dir
         app_path = Path(get_parent_dir())
-        temp_dir = self._pending_temp_dir or str(app_path / "update_temp")
-        zip_name = getattr(self, "_pending_zip_name", "update.zip")
+        temp_dir = str(self._pending_temp_dir)
+        zip_name = self._pending_zip_name
+        if self._parent_widget is not None and not self._parent_widget.confirm_close_with_active_tools():
+            return
 
         if sys.platform == "win32":
             updater_exe = app_path / "updater.exe"
@@ -518,6 +553,8 @@ class UpdateChecker(QObject):
             )
             return
 
-        from PySide6.QtWidgets import QApplication
-
-        QApplication.quit()
+        self._pending_temp_dir = None  # The updater owns the staged files now.
+        if self._parent_widget is not None:
+            self._parent_widget.close_application(confirm=False)
+        else:
+            QApplication.quit()
