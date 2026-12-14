@@ -28,7 +28,7 @@ The menubar contains six menus: **File**, **Media**, **View**, **Tools**, **Down
 | *separator* | |
 | **Recent Files ▶** | A submenu listing up to 10 recently played files. Hovering over an entry shows its full path as a tooltip. Selecting one plays it immediately. Shows "No recent files" (disabled) when the list is empty. |
 | *separator* | |
-| **Minimize to Taskbar** | Hides the main window to the system tray. |
+| **Minimize to Tray** | Hides the main window to the system tray. |
 | **Exit** | Closes the application entirely. |
 
 #### Media Menu
@@ -83,7 +83,7 @@ The menubar contains six menus: **File**, **Media**, **View**, **Tools**, **Down
 | Menu Item | Description |
 |---|---|
 | **Add Download…** | Opens the Add Download dialog: enter a direct http(s) link, a destination folder, and an optional filename. A link whose filename doesn't end in a media extension PlayForm recognizes is routed to the yt-dlp Download Manager automatically. |
-| **Download From Link File…** | Imports every link found in a text file into the yt-dlp Download Manager, after a review step. |
+| **Download From Text File…** | Imports every link found in a text file into the yt-dlp Download Manager, after a review step. |
 | *separator* | |
 | **Download Center…** | Opens the Download Manager (see [Section 2.7.1](#271-download-manager)). |
 | **yt-dlp Download Manager…** | Opens the yt-dlp Download Manager (see [Section 2.7.2](#272-yt-dlp-download-manager)). |
@@ -92,14 +92,14 @@ The menubar contains six menus: **File**, **Media**, **View**, **Tools**, **Down
 
 | Menu Item | Description |
 |---|---|
-| **Manage Preferences** | Opens the Preferences dialog. |
-| **Manage Database…** | Opens the Manage Database dialog (see [Section 3.3](03-customization-options.md#33-manage-database)). |
-| **Manage Hotkeys** | Opens the Hotkeys configuration dialog where all keyboard shortcuts can be remapped. |
-| **Manage Touch Gestures…** | Opens the touchscreen gesture configuration dialog, directly below Manage Hotkeys (see [Section 3.4](03-customization-options.md#34-touch-gestures)). |
 | **Customize Toolbar…** | Opens the Toolbar Customization dialog (see below). |
+| **Manage Preferences** | Opens the Preferences dialog. |
+| **Manage Hotkeys** | Opens the Hotkeys configuration dialog where all keyboard shortcuts can be remapped. |
+| **Configure Touch Gestures…** | Opens the touchscreen gesture configuration dialog, directly below Manage Hotkeys (see [Section 3.4](03-customization-options.md#34-touch-gestures)). |
+| **Manage Database…** | Opens the Manage Database dialog (see [Section 3.3](03-customization-options.md#33-manage-database)). |
 | **About PlayForm…** | Opens the About dialog with version and license information. |
 | *separator* | |
-| **Check for Updates…** | Checks for a newer version of PlayForm. |
+| **Check for Updates…** | Checks for a newer version of PlayForm. You can minimize the download dialog and keep using PlayForm. When the download finishes, PlayForm asks whether to restart and apply the update. |
 | **Get/Update Utilities…** | Opens the utility download dialog (for downloading or updating FFmpeg and yt-dlp). |
 | *separator* | |
 | **Documentation…** | Opens this documentation in your web browser. |
@@ -197,7 +197,7 @@ The Player panel is the heart of PlayForm. It is divided into these areas, from 
 
 The transport bar is organized into three rows:
 
-**Row 1 — Track Info:** The current track's filename is displayed on the left. Right-clicking it — or the video display — opens a context menu: **Copy Path** and **Open in Explorer** (local files only); for YouTube sources **Show YouTube Info**, **Download Subtitle…**, and **View Comments…**; and for local files or supported URLs, **View Media Metadata ▶** with **From File (ffprobe)…** for on-disk metadata or **From Playback (MPV)…** for what the player knows about the stream.
+**Row 1 — Track Info:** The current track's filename is displayed on the left. Right-clicking it — or the video display — opens a context menu: **Copy** contains **Copy Path** for a local file or **Copy Source URI** for a stream. Local files also offer **Open in Explorer**. For YouTube sources **Show YouTube Info**, **Download Subtitle…**, and **View Comments…**; and for local files or supported URLs, **View Media Metadata ▶** with **From File (ffprobe)…** for on-disk metadata or **From Playback (MPV)…** for what the player knows about the stream.
 
 **Row 2 — Seek bar:** A full-width slider showing the playback position. Drag it to seek anywhere in the track.
 
@@ -278,11 +278,11 @@ The Explorer panel is split into two main sections:
 
 | Sub-panel | Description |
 |---|---|
-| **Path bar** | Displays the current directory path. You can type or paste a new path and press Enter to navigate there directly. The **Parent Directory** button moves up one folder level. |
-| **Search box** | Searches the current folder (and its subfolders) for matching files; if the folder has been cataloged, the database is used for the search (see [Section 3.3](03-customization-options.md#33-manage-database)). |
+| **Path** | Displays the current directory path. Type or paste a path and press Enter to navigate there. The **Parent Directory** button moves up one folder level. |
+| **Search** | Searches the current folder and its subfolders for matching files. If the folder has been cataloged, Explorer uses the database (see [Section 3.3](03-customization-options.md#33-manage-database)). |
 | **Files list** | Lists all folders first, then all supported media files. Double-click a folder to enter it; double-click a media file to play it in the main player, or an image to open it in an image preview dialog (titled "Image Preview"). Press Space to play/pause a selected file, and Backspace to navigate up one directory. |
 | **Image preview** | When a file with an image extension (.png, .jpg, .bmp, etc.) is selected, a scaled preview is shown to the right. Hidden when a non-image file is selected. |
-| **Media preview** | A small preview player that can play audio and video files directly within the Explorer panel without affecting the main player. |
+| **Media Preview** | Displays video when a video file is selected. |
 
 The panel's toolbar offers **List View** and **Icon View** buttons, a **Refresh** action (F5), and **Add Current Folder to Database**, which queues the currently open folder for cataloging so its files become searchable (see [Section 3.3](03-customization-options.md#33-manage-database)).
 
@@ -309,7 +309,7 @@ When a file is selected, the Explorer displays its type extension, date modified
 
 ### Preview Player Bar
 
-The Player Bar at the bottom of the Explorer is a compact transport control for the in-panel preview player:
+The **Media Controls** group below the file browser contains the Player Bar for Explorer's audio and video previews.
 
 - **Click center area:** Play/Pause toggle.
 - **Click left of center:** Seek backward.
@@ -506,7 +506,7 @@ The left pane groups downloads by category — **YouTube Videos**, **YouTube Pla
 There are two ways to add work:
 
 - **Add Download…** — enter a URL. If the link could be either a single video or a playlist, the manager asks which one you meant. Channel links additionally ask whether you want **Videos**, **Shorts**, or **Both**.
-- **Add From Link File…** — pick a text file of links.
+- **Add From Text File…** — pick a text file of links.
 
 Playlists, channels, and link files first open a review dialog where you can select exactly which videos to download.
 
