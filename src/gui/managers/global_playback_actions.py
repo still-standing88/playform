@@ -102,8 +102,9 @@ class GlobalPlaybackActions:
                 current_volume = instance.get_volume()
                 new_volume = max(0, current_volume - prefs.prefs["offset"]["volume"])
                 instance.set_volume(new_volume)
-                prefs.prefs["player_volume"] = new_volume
-                prefs.save()
+                if not mw.player_widget.player.remote:
+                    prefs.prefs["player_volume"] = new_volume
+                    prefs.save()
 
     def volume_up(self):
         mw = self.main_window
@@ -113,8 +114,9 @@ class GlobalPlaybackActions:
                 current_volume = instance.get_volume()
                 new_volume = min(300, current_volume + prefs.prefs["offset"]["volume"])
                 instance.set_volume(new_volume)
-                prefs.prefs["player_volume"] = new_volume
-                prefs.save()
+                if not mw.player_widget.player.remote:
+                    prefs.prefs["player_volume"] = new_volume
+                    prefs.save()
 
     def toggle_repeat(self):
         mw = self.main_window
