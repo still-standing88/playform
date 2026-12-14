@@ -1,8 +1,7 @@
 import os
 import sys
 
-from PySide6.QtWidgets import QApplication
-from PySide6.QtCore import QTimer
+from PySide6.QtWidgets import QApplication, QSystemTrayIcon
 from utilities.i18n import install_translation
 from utilities.functions import setup_mpv_binaries, get_logs_dir
 from utilities.crash_handler import install_crash_handler
@@ -42,11 +41,7 @@ def main():
     if should_exit:
         sys.exit(0)
     
-    from loading import LoadingSplash
-    splash = LoadingSplash()
-    splash.show()
-    app.processEvents()
-    
+    splash = None
     try:
         from app_init import (
             setup_environment,
@@ -57,9 +52,19 @@ def main():
             setup_ipc_handlers,
             setup_cleanup
         )
-        
-        BASE_DIR = setup_environment()
+        from loading import LoadingSplash
+
+        setup_environment()
         setup_application_style(app)
+        from app_config import prefs
+        start_in_tray = (
+            len(cli_args) == 1 and prefs.prefs["start_minimized_to_tray"]
+            and QSystemTrayIcon.isSystemTrayAvailable()
+        )
+        splash = LoadingSplash()
+        if not start_in_tray:
+            splash.show()
+            app.processEvents()
         app_db, key_config = initialize_modules(splash)
         window = create_main_window(splash, cli_args)
         window.local_ipc_server = start_local_server(window)
@@ -69,15 +74,21 @@ def main():
         setup_cleanup(app, app_instance, app_db)
         
         splash.update_message(_("Starting application..."))
-        splash.finish(window)
-        window.show_or_maximize()
+        if start_in_tray and window.tray.is_available():
+            window.hide_to_tray(notify=False)
+            splash.close()
+        else:
+            if splash.isVisible():
+                splash.finish(window)
+            window.show_or_maximize()
         window.start_player_warmup()
         if len(cli_args) > 1:
             window.bring_to_front()
         
         exit_code = app.exec()
     except Exception as e:
-        splash.close()
+        if splash is not None:
+            splash.close()
         exc_t = sys.exc_info()[2]
         raise Exception(f"Error: {e}").with_traceback(exc_t)
         exit_code = 1
