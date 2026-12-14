@@ -22,6 +22,16 @@ class Plan:
     def chain(self):
         return [(key, dict(values)) for key, values in self.steps]
 
+    def filters(self):
+        required = {"anull"}
+        for key, params in self.chain():
+            effect = get_effect(key)
+            if effect.needs_analysis_pass:
+                required.add(METERS[effect.needs_analysis_pass])
+            for part in stage_filter(key, params, 48000).split(","):
+                required.add(part.split("=")[0])
+        return required
+
     def describe(self):
         for key, params in self.chain():
             effect = get_effect(key)
@@ -31,7 +41,7 @@ class Plan:
             elif key == "pitch_no_speed":
                 detail = "asetrate → aresample → atempo"
             else:
-                detail = effect.build_filter(params)
+                detail = stage_filter(key, params, 48000)
             yield f"{effect.label}   {detail}"
 
 
@@ -62,6 +72,20 @@ def measurement(kind, lines):
     raise ValueError(f"No usable {kind} measurement from FFmpeg")
 
 
+def stage_filter(key, params, sample_rate):
+    if key == "pitch_no_speed":
+        params = dict(params, _source_sample_rate=sample_rate)
+    stage = get_effect(key).build_filter(params)
+    if key == "silence_trailing":
+        # Stop at the end only, keeping audio after internal pauses.
+        return f"areverse,{stage.replace('stop_', 'start_')},areverse"
+    if key == "loudnorm":
+        return f"{stage},aresample={sample_rate}"
+    if key == "trim" and stage.startswith("atrim=,"):
+        return "anull"
+    return stage
+
+
 def graph(plan, sample_rate, analyze):
     inputs = []
     parts = []
@@ -72,17 +96,10 @@ def graph(plan, sample_rate, analyze):
             kind = effect.needs_analysis_pass
             prefix = ";".join(parts + [source + METERS[kind] + "[out]"])
             params["_measured_db"] = analyze(kind, prefix, tuple(inputs))
-        if key == "pitch_no_speed":
-            params["_source_sample_rate"] = sample_rate
         if effect.needs_secondary_input:
             inputs.append(params["impulse_response_path"])
             source += f"[{len(inputs)}:a:0]"
-        stage = effect.build_filter(params)
-        if key == "silence_trailing":
-            # stop_periods=1 alone would discard everything after an internal pause.
-            stage = f"areverse,{stage.replace('stop_', 'start_')},areverse"
-        if key == "loudnorm":
-            stage += f",aresample={sample_rate}"
+        stage = stage_filter(key, params, sample_rate)
         target = f"[s{index}]"
         parts.append(source + stage + target)
         source = target
