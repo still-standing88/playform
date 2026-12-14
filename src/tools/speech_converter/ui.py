@@ -89,6 +89,7 @@ class SpeechConverterUI(QWidget):
         self.text_edit = SpeechTextEdit(self._open_text_file, self._save_as, self)
         self.text_edit.setPlaceholderText(_("Type or paste text to speak..."))
         self.text_edit.setAccessibleName(_("Text to speak"))
+        self.text_edit.setAccessibleDescription(_("Right-click for Open Text File and Save As."))
         layout.addWidget(self.text_edit, stretch=1)
 
         button_row = QHBoxLayout()
@@ -129,21 +130,6 @@ class SpeechConverterUI(QWidget):
             shortcut.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
             shortcut.activated.connect(callback)
             self._shortcuts.append(shortcut)
-
-        self._update_shortcut_description()
-
-    def _update_shortcut_description(self):
-        parts = [
-            _("{key} speak/pause").format(key=key_config.get_active_hotkey_sequence(HOTKEY_SECTION, "Speak/Pause")),
-            _("{key} stop").format(key=key_config.get_active_hotkey_sequence(HOTKEY_SECTION, "Stop speaking")),
-            _("{key} open").format(key=key_config.get_active_hotkey_sequence(HOTKEY_SECTION, "Open text file")),
-            _("{key} save").format(key=key_config.get_active_hotkey_sequence(HOTKEY_SECTION, "Save as audio")),
-            _("{key} parameters").format(key=key_config.get_active_hotkey_sequence(HOTKEY_SECTION, "Parameters")),
-        ]
-        self.text_edit.setAccessibleDescription(
-            _("Right-click for Open Text File and Save As. Shortcuts: {shortcuts}.").format(
-                shortcuts=", ".join(parts))
-        )
 
     def reset_shortcuts(self):
         self._install_shortcuts()
