@@ -51,7 +51,7 @@ class TrackInfoDialogs:
 
     def show_youtube_info_dialog(self):
         widget = self._widget
-        current_file = widget.player_controls._source_url or widget.player_controls._current_file
+        current_file = widget.media_source_uri
         if not current_file:
             return
 
@@ -111,7 +111,7 @@ class TrackInfoDialogs:
 
     def view_youtube_comments(self):
         widget = self._widget
-        current_file = widget.player_controls._source_url or widget.player_controls._current_file
+        current_file = widget.media_source_uri
         if not current_file or not is_youtube_url(current_file):
             return
 
@@ -121,9 +121,9 @@ class TrackInfoDialogs:
 
     def view_media_metadata(self):
         widget = self._widget
-        current_file = widget.player_controls._current_file
-        source = widget.player_controls._source_url or current_file
-        if not source:
+        current_file = widget.media_path
+        source = widget.media_source_uri
+        if not (current_file or source):
             return
 
         from gui.dialogs.media_metadata_dialog import MediaMetadataDialog
@@ -138,7 +138,7 @@ class TrackInfoDialogs:
                 return
             dialog = MediaMetadataDialog.from_local_metadata(current_file, metadata, parent=widget.window())
             dialog.exec()
-        elif is_url_supported(source):
+        elif source and is_url_supported(source):
             info = self._youtube_info_cache.get(source)
             if info:
                 dialog = MediaMetadataDialog.from_url_info(source, info, parent=widget.window())
