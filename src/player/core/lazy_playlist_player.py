@@ -389,6 +389,7 @@ class LazyPlaylistPlayer(av_play.VideoPlayer):
         playlist: av_play.Playlist,
         auto_play: bool = False,
         start_index: int = 0,
+        *, start_paused: bool = False,
     ):
         if playlist is None or len(playlist) == 0:
             return
@@ -403,13 +404,13 @@ class LazyPlaylistPlayer(av_play.VideoPlayer):
                     self._resolved[idx] = ResolvedStream(location)
 
         target_index = max(0, min(start_index, len(playlist) - 1))
-        if not self._ensure_resolved_blocking(target_index):
+        if not start_paused and not self._ensure_resolved_blocking(target_index):
             raise RuntimeError(
                 f"Failed to resolve playlist entry at index {target_index}"
             )
 
         super().load_playlist(
-            playlist, auto_play=auto_play, start_index=target_index
+            playlist, auto_play=auto_play, start_index=target_index, start_paused=start_paused
         )
 
         self.reapply_audio_chain()
