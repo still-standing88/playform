@@ -284,7 +284,7 @@ class PlayerWidget(QWidget):
         self._fileLoadedFromMpv.connect(self._on_file_loaded)
         # mpv provides chapters and embedded subtitles after opening the file.
         self._fileLoadedFromMpv.connect(self._track_loader.load_subtitles_for_current_track)
-        self._fileLoadedFromMpv.connect(self.casting.load)
+        self._fileLoadedFromMpv.connect(self._cast_loaded_track)
 
         self.player.set_queue_changed_callback(self._queueChangedFromMonitor.emit)
 
@@ -894,6 +894,12 @@ class PlayerWidget(QWidget):
         return instance.file_path if av_play.is_url(instance.file_path) else None
 
     @Slot()
+    def _cast_loaded_track(self):
+        if self.player.remote:
+            saved = self._last_playback_session or {}
+            self.casting.load(saved.get("position", 0))
+
+    @Slot()
     def _on_file_loaded(self):
         instance = self.player.primary_instance
         location = self.media_path or self.media_source_uri
@@ -1003,13 +1009,16 @@ class PlayerWidget(QWidget):
         try:
             self.player_controls.load_last_position()
             if self.player_controls.last_position and self.player_controls.last_position > 0:
-                instance.set_position(self.player_controls.last_position)
+                if not self.player.remote:
+                    instance.set_position(self.player_controls.last_position)
                 return self.player_controls.last_position
         except av_play.AVError:
             pass
         return 0
 
     def _reset_ui_to_default(self):
+        if self.player.remote:
+            self.casting.disconnect_tv(False)
         self.player_controls.set_current_track(_("No media loaded"))
         self.player_controls.set_time_text("00:00 / 00:00")
         self.player_controls.set_seek_range(0, 100)
@@ -1082,6 +1091,8 @@ class PlayerWidget(QWidget):
             # stop_playlist() must run first -- it stops the AVPlayer monitor
             # thread. Releasing primary_instance before that let the monitor
             # keep polling/loading against an instance mid-teardown.
+            if self.player.remote:
+                self.casting.submit("clear", None)
             self.player.stop_playlist()
             if self.player.primary_instance is not None:
                 try:
