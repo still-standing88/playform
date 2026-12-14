@@ -90,7 +90,7 @@
 <td></td>
 </tr>
 <tr>
-<td><strong>Minimize to Taskbar</strong></td>
+<td><strong>Minimize to Tray</strong></td>
 <td>Hides the main window to the system tray.</td>
 </tr>
 <tr>
@@ -274,7 +274,7 @@
 <td>Opens the Add Download dialog: enter a direct http(s) link, a destination folder, and an optional filename. A link whose filename doesn't end in a media extension PlayForm recognizes is routed to the yt-dlp Download Manager automatically.</td>
 </tr>
 <tr>
-<td><strong>Download From Link File…</strong></td>
+<td><strong>Download From Text File…</strong></td>
 <td>Imports every link found in a text file into the yt-dlp Download Manager, after a review step.</td>
 </tr>
 <tr>
@@ -301,24 +301,24 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Manage Preferences</strong></td>
-<td>Opens the Preferences dialog.</td>
+<td><strong>Customize Toolbar…</strong></td>
+<td>Opens the Toolbar Customization dialog (see below).</td>
 </tr>
 <tr>
-<td><strong>Manage Database…</strong></td>
-<td>Opens the Manage Database dialog (see <a href="03-customization-options.html#33-manage-database">Section 3.3</a>).</td>
+<td><strong>Manage Preferences</strong></td>
+<td>Opens the Preferences dialog.</td>
 </tr>
 <tr>
 <td><strong>Manage Hotkeys</strong></td>
 <td>Opens the Hotkeys configuration dialog where all keyboard shortcuts can be remapped.</td>
 </tr>
 <tr>
-<td><strong>Manage Touch Gestures…</strong></td>
+<td><strong>Configure Touch Gestures…</strong></td>
 <td>Opens the touchscreen gesture configuration dialog, directly below Manage Hotkeys (see <a href="03-customization-options.html#34-touch-gestures">Section 3.4</a>).</td>
 </tr>
 <tr>
-<td><strong>Customize Toolbar…</strong></td>
-<td>Opens the Toolbar Customization dialog (see below).</td>
+<td><strong>Manage Database…</strong></td>
+<td>Opens the Manage Database dialog (see <a href="03-customization-options.html#33-manage-database">Section 3.3</a>).</td>
 </tr>
 <tr>
 <td><strong>About PlayForm…</strong></td>
@@ -330,7 +330,7 @@
 </tr>
 <tr>
 <td><strong>Check for Updates…</strong></td>
-<td>Checks for a newer version of PlayForm.</td>
+<td>Checks for a newer version of PlayForm. You can minimize the download dialog and keep using PlayForm. When the download finishes, PlayForm asks whether to restart and apply the update.</td>
 </tr>
 <tr>
 <td><strong>Get/Update Utilities…</strong></td>
@@ -479,7 +479,7 @@
 <p><strong>Audio Sync</strong> holds timing and loudness fixes: <strong>Audio Delay (seconds)</strong> (from –10 to 10, with a Reset button) shifts the soundtrack against the video, and <strong>ReplayGain</strong> can be switched between <strong>Off</strong>, <strong>Track</strong>, and <strong>Album</strong> with a preamp in dB (–15 to 15) and an <strong>Allow ReplayGain clipping</strong> checkbox.</p>
 <h3 id="player-controls-transport-bar">Player Controls (Transport Bar)</h3>
 <p>The transport bar is organized into three rows:</p>
-<p><strong>Row 1 — Track Info:</strong> The current track's filename is displayed on the left. Right-clicking it — or the video display — opens a context menu: <strong>Copy Path</strong> and <strong>Open in Explorer</strong> (local files only); for YouTube sources <strong>Show YouTube Info</strong>, <strong>Download Subtitle…</strong>, and <strong>View Comments…</strong>; and for local files or supported URLs, <strong>View Media Metadata ▶</strong> with <strong>From File (ffprobe)…</strong> for on-disk metadata or <strong>From Playback (MPV)…</strong> for what the player knows about the stream.</p>
+<p><strong>Row 1 — Track Info:</strong> The current track's filename is displayed on the left. Right-clicking it — or the video display — opens a context menu: <strong>Copy</strong> contains <strong>Copy Path</strong> for a local file or <strong>Copy Source URI</strong> for a stream. Local files also offer <strong>Open in Explorer</strong>. For YouTube sources <strong>Show YouTube Info</strong>, <strong>Download Subtitle…</strong>, and <strong>View Comments…</strong>; and for local files or supported URLs, <strong>View Media Metadata ▶</strong> with <strong>From File (ffprobe)…</strong> for on-disk metadata or <strong>From Playback (MPV)…</strong> for what the player knows about the stream.</p>
 <p><strong>Row 2 — Seek bar:</strong> A full-width slider showing the playback position. Drag it to seek anywhere in the track.</p>
 <p><strong>Row 3 — Buttons:</strong> A wrapping row of icon-only buttons, each with a tooltip. They include: minimize/restore the control area; previous track, backward, play/pause, forward, next track; the repeat-mode and shuffle toggles; show playlist and show queue; bookmarks, go to time, and screenshot; and finally mute/unmute followed by a volume slider (0–300), the time display, and the <strong>⋯</strong> button that opens the More Options menu.</p>
 <p><strong>Show playlist</strong> opens a window listing the current playlist with a "Now playing" header; <strong>Show queue</strong> opens the playback queue, where tracks added through the various <strong>Add to Queue</strong> actions wait their turn — queued tracks play before the playlist order resumes. Double-click any entry to jump to it.</p>
@@ -571,12 +571,12 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Path bar</strong></td>
-<td>Displays the current directory path. You can type or paste a new path and press Enter to navigate there directly. The <strong>Parent Directory</strong> button moves up one folder level.</td>
+<td><strong>Path</strong></td>
+<td>Displays the current directory path. Type or paste a path and press Enter to navigate there. The <strong>Parent Directory</strong> button moves up one folder level.</td>
 </tr>
 <tr>
-<td><strong>Search box</strong></td>
-<td>Searches the current folder (and its subfolders) for matching files; if the folder has been cataloged, the database is used for the search (see <a href="03-customization-options.html#33-manage-database">Section 3.3</a>).</td>
+<td><strong>Search</strong></td>
+<td>Searches the current folder and its subfolders for matching files. If the folder has been cataloged, Explorer uses the database (see <a href="03-customization-options.html#33-manage-database">Section 3.3</a>).</td>
 </tr>
 <tr>
 <td><strong>Files list</strong></td>
@@ -587,8 +587,8 @@
 <td>When a file with an image extension (.png, .jpg, .bmp, etc.) is selected, a scaled preview is shown to the right. Hidden when a non-image file is selected.</td>
 </tr>
 <tr>
-<td><strong>Media preview</strong></td>
-<td>A small preview player that can play audio and video files directly within the Explorer panel without affecting the main player.</td>
+<td><strong>Media Preview</strong></td>
+<td>Displays video when a video file is selected.</td>
 </tr>
 </tbody>
 </table>
@@ -608,7 +608,7 @@
 <h3 id="file-info">File Info</h3>
 <p>When a file is selected, the Explorer displays its type extension, date modified, and size.</p>
 <h3 id="preview-player-bar">Preview Player Bar</h3>
-<p>The Player Bar at the bottom of the Explorer is a compact transport control for the in-panel preview player:</p>
+<p>The <strong>Media Controls</strong> group below the file browser contains the Player Bar for Explorer's audio and video previews.</p>
 <ul>
 <li><strong>Click center area:</strong> Play/Pause toggle.</li>
 <li><strong>Click left of center:</strong> Seek backward.</li>
@@ -907,7 +907,7 @@
 <p>There are two ways to add work:</p>
 <ul>
 <li><strong>Add Download…</strong> — enter a URL. If the link could be either a single video or a playlist, the manager asks which one you meant. Channel links additionally ask whether you want <strong>Videos</strong>, <strong>Shorts</strong>, or <strong>Both</strong>.</li>
-<li><strong>Add From Link File…</strong> — pick a text file of links.</li>
+<li><strong>Add From Text File…</strong> — pick a text file of links.</li>
 </ul>
 <p>Playlists, channels, and link files first open a review dialog where you can select exactly which videos to download.</p>
 <p>Closing the window while downloads are running offers to keep them going minimized — the queue is preserved.</p>
