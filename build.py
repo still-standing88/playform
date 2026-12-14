@@ -70,6 +70,10 @@ def _base_args(output_dir, debug_build=False) -> list[str]:
         # media_core is nofollow'd (built separately as media_core.pyd), so
         # packages that only it imports have to be listed here explicitly.
         "--include-package=mpv",
+        "--include-package=pychromecast",
+        "--include-package=async_upnp_client",
+        "--include-package=aiohttp",
+        "--include-package=zeroconf",
         "--include-package=lxml",
         "--include-package=mutagen",
         "--include-package=pyee",
@@ -306,5 +310,3 @@ def compile_updater(c, target_platform=None, debug_build=False):
     cmd = _join_cmd(args)
     print(f"\nNuitka command:\n  {cmd}\n")
     c.run(cmd, pty=False, in_stream=False)
-
-
