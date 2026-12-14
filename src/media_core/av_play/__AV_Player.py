@@ -56,6 +56,7 @@ class AVPlayer(ABC):
         self._playback_queue:List[str] = []
         self._queue_changed_callback:Optional[Callable[[], None]] = None
         self._queue_track_active = False
+        self._start_next_track_paused = False
 
 
     @property
@@ -98,9 +99,12 @@ class AVPlayer(ABC):
             return self._config[name]
         return None
 
-    def load_playlist(self, playlist:Playlist, auto_play:bool = False, start_index = 0):
+    def load_playlist(self, playlist: Playlist, auto_play: bool = False, start_index=0,
+                      *, start_paused: bool = False):
         if playlist is not None:
             self._current_playlist = playlist
+            self._queue_track_active = False
+            self._start_next_track_paused = start_paused
             self._auto_play_enabled = auto_play
             self._playlist_state = AVPlaylistState.STOPPED
 
@@ -426,7 +430,11 @@ class AVPlayer(ABC):
                 self._primary_instance.load_file(instance_path)
             else:
                 self._primary_instance.load_url(instance_path, entry.audio_url)
-            self._primary_instance.play()
+            if self._start_next_track_paused:
+                self._start_next_track_paused = False
+                self._primary_instance.pause()
+            else:
+                self._primary_instance.play()
             self._playlist_state = AVPlaylistState.PLAYING
 
 
