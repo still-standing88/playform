@@ -1,0 +1,55 @@
+from PySide6.QtWidgets import (
+    QDialog, QDialogButtonBox, QLabel, QPlainTextEdit, QVBoxLayout, QCheckBox,
+)
+from media_core.ffmpeg.format_capabilities import get_format
+from .compiler import CHANGES_TIME
+from .preflight import review
+from .tasks import run_task
+
+
+def confirm_run(parent, entries, convert, dest, plan, binaries):
+    items = run_task(parent, _("Checking files and output names…"),
+                     lambda task: review(entries, convert, dest, plan, binaries[1], task.cancelled.is_set))
+    if not items:
+        return
+    dialog = QDialog(parent)
+    dialog.setWindowTitle(_("Review recipe batch"))
+    dialog.resize(670, 440)
+    layout = QVBoxLayout(dialog)
+    skipped = sum(bool(i.skip) for i in items)
+    failed = sum(bool(i.error) for i in items)
+    ready = len(items) - skipped - failed
+    layout.addWidget(QLabel(_("{ready} ready, {skipped} skipped, {failed} failed checks").format(
+        ready=ready, skipped=skipped, failed=failed)))
+    lines = [convert.get("format_label") or get_format(convert["format_id"]).label,
+             *plan.describe(), ""]
+    if plan.video and any(key in CHANGES_TIME for key, values in plan.steps):
+        lines.append(_("Audio length may change. Video timing stays unchanged."))
+    if not plan.video and not get_format(convert["format_id"]).lossless:
+        lines.append(_("The selected format uses lossy compression."))
+    if any(key in ("reverse", "silence_trailing") for key, values in plan.steps):
+        lines.append(_("Reversing audio can require memory for the full recording."))
+    for item in items:
+        lines.extend([item.path, "  → " + item.output, "  " + (item.skip or item.error or item.detail)])
+    details = QPlainTextEdit("\n".join(lines))
+    details.setReadOnly(True)
+    details.setAccessibleName(_("Recipe steps and per-file results"))
+    layout.addWidget(details)
+    buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Cancel)
+    start = buttons.addButton(_("Start batch"), QDialogButtonBox.ButtonRole.AcceptRole)
+    start.setEnabled(bool(ready))
+    if dest.get("delete_originals") or dest.get("overwrite_existing"):
+        warnings = []
+        if dest.get("overwrite_existing"):
+            warnings.append(_("replace existing outputs"))
+        if dest.get("delete_originals"):
+            warnings.append(_("delete originals after success"))
+        consent = QCheckBox(_("Confirm destination options — ") + ", ".join(warnings))
+        layout.addWidget(consent)
+        start.setEnabled(False)
+        consent.toggled.connect(lambda checked: start.setEnabled(bool(ready and checked)))
+    buttons.accepted.connect(dialog.accept)
+    buttons.rejected.connect(dialog.reject)
+    layout.addWidget(buttons)
+    if dialog.exec():
+        return items
