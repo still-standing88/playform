@@ -97,7 +97,7 @@ class TrackMetadataLoader:
         widget._last_subtitle_text = None
         widget.filters_widget.reset_filters()
 
-        source = self._current_track_source()
+        source = widget.media_source_uri
         if source and is_url_supported(source):
             widget.chapters_widget.clear_chapters()
             self._fetch_ytdlp_metadata(source)
@@ -118,7 +118,7 @@ class TrackMetadataLoader:
         runs off file-loaded rather than at load-request time. yt-dlp sources
         keep their own language list in the same combo, so leave them alone."""
         widget = self._widget
-        source = self._current_track_source()
+        source = widget.media_source_uri
         if source and is_url_supported(source):
             return
 
@@ -157,20 +157,6 @@ class TrackMetadataLoader:
             self._widget.player.subtitle_seek(skip)
         except Exception:
             logger.debug("Subtitle seek failed", exc_info=True)
-
-    def _current_track_source(self) -> Optional[str]:
-        """_source_url is set once per load_url() and stays pinned to the
-        original (possibly playlist) URL, so for an extracted playlist the
-        per-track webpage URL is the one metadata should be fetched for."""
-        widget = self._widget
-        try:
-            index = widget.player._current_playlist_index
-            webpage = widget.player.get_webpage_url(index)
-            if webpage and av_play.is_url(webpage):
-                return webpage
-        except Exception:
-            pass
-        return widget.player_controls._source_url
 
     def _fetch_ytdlp_metadata(self, source: str):
         self._current_ytdlp_source = source
@@ -268,7 +254,7 @@ class TrackMetadataLoader:
         if not instance:
             return
 
-        source = self._current_track_source()
+        source = widget.media_source_uri
         if source and is_url_supported(source):
             return
 
