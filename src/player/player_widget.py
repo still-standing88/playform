@@ -13,6 +13,7 @@ from PySide6.QtGui import QCloseEvent, QFont, QPalette, QColor, QShortcut
 from PySide6.QtCore import Qt, Signal, QTimer, QSize, Slot
 
 from app_config import prefs
+from app_db import app_settings
 from .player_controls import PlayerControls
 from .widgets.subtitles_widget import SubtitlesWidget
 from .widgets.video_display_widget import VideoDisplayWidget
@@ -38,7 +39,9 @@ from .dialogs.playback_views_dialog import PlaybackQueueDialog, PlaylistViewDial
 from app_constance.styles import player_widget_style
 
 from utilities.functions import get_app_path, get_parent_dir
-from utilities.media_utils import format_time, seconds_to_microseconds, get_media_files_from_directory
+from utilities.media_utils import (
+    format_time, seconds_to_microseconds, get_media_files_from_directory, is_external_media_url,
+)
 from utilities.formats import formats as media_formats
 from utilities import signal_manager
 from utilities.announcement_categories import AnnouncementCategory
@@ -68,6 +71,8 @@ logger = logging.getLogger(__name__)
 
 
 class PlayerWidget(QWidget):
+
+    PLAYBACK_SESSION_KEY = "last_playback_session"
 
     playbackStateChanged = Signal(bool)
     muteStateChanged = Signal(bool)
@@ -105,6 +110,9 @@ class PlayerWidget(QWidget):
         # clears it so later file-loaded events for that same session don't
         # resume again.
         self._resume_pending_path: Optional[str] = None
+        self._pending_session_seek = None
+        self._last_playback_session = None
+        self._last_loaded_playback_path = None
 
         self._shortcuts_ctrl = PlayerShortcuts(self)
         self._timeline_sync = TimelineSyncController(self)
@@ -271,12 +279,9 @@ class PlayerWidget(QWidget):
         self._trackEndedFromMonitor.connect(self._update_current_track)
         self._queueChangedFromMonitor.connect(self.queueChanged)
         self._reverseStoppedFromMonitor.connect(self._on_reverse_stopped_from_monitor)
-        self._fileLoadedFromMpv.connect(self.seek_to_last)
-        # mpv only knows the chapter list once the file is actually open, so
-        # unlike the previous out-of-band ffprobe read this has to wait for
-        # file-loaded rather than firing at load-request time.
-        self._fileLoadedFromMpv.connect(self._track_loader.load_chapters_for_current_track)
-        self._fileLoadedFromMpv.connect(self._track_loader.load_mpv_subtitle_tracks)
+        self._fileLoadedFromMpv.connect(self._on_file_loaded)
+        # mpv provides chapters and embedded subtitles after opening the file.
+        self._fileLoadedFromMpv.connect(self._track_loader.load_subtitles_for_current_track)
 
         self.player.set_queue_changed_callback(self._queueChangedFromMonitor.emit)
 
@@ -585,6 +590,7 @@ class PlayerWidget(QWidget):
         instance = self.player.primary_instance
         if instance:
             try:
+                self._capture_session_position()
                 self.player_controls.save_last_position()
                 instance.stop()
             except av_play.AVError as e:
@@ -677,13 +683,14 @@ class PlayerWidget(QWidget):
             self._touch_actions.cancel()
         try:
             if self.player.primary_instance is not None:
+                self._capture_session_position()
                 self.player_controls.save_last_position()
                 self.player.stop_playlist()
                 self.player.release()
                 self._init_player()
                 self._reset_ui_to_default()
                 self._had_media = False
-                self.player_controls._source_url = None
+                self._last_loaded_playback_path = None
                 self.player_controls.clear_current_file()
                 self.mediaAvailable.emit(False)
         except Exception as e:
@@ -716,8 +723,6 @@ class PlayerWidget(QWidget):
                 if entry:
                     track_name = entry.title or _display_name(entry.location)
                     self.player_controls.set_current_track(track_name)
-                    self._track_loader.load_subtitles_for_current_track()
-                    self.filters_widget.reset_filters()
                     self.video_effects_widget.reset_effects()
                     self.currentTrackIndexChanged.emit(index)
             except av_play.AVError:
@@ -761,10 +766,7 @@ class PlayerWidget(QWidget):
 
             if state == av_play.AVPlaybackState.AV_STATE_NOTHING and self._last_known_state == av_play.AVPlaybackState.AV_STATE_PLAYING:
                 self._last_known_state = state
-                self._track_loader.load_subtitles_for_current_track()
-                self.filters_widget.reset_filters()
                 self.video_effects_widget.reset_effects()
-                self._update_current_file()
                 return
 
             self._last_known_state = state
@@ -786,8 +788,8 @@ class PlayerWidget(QWidget):
                 self.player_controls.set_video_available(not audio_only)
             except Exception:
                 pass
-            track_name = _display_name(instance.file_path)
-            if self.player.current_playlist is not None:
+            track_name = _display_name(self.media_source_uri or instance.file_path)
+            if self.player.current_playlist is not None and not self.player.is_queue_track_active():
                 try:
                     entry = self.player.current_playlist.get_entry(self.player._current_playlist_index)
                     if entry and entry.title:
@@ -818,6 +820,8 @@ class PlayerWidget(QWidget):
                     self.player_controls.check_loop_position(pos)
 
                 self.player_controls.set_time_text(f"{format_time(pos)} / {format_time(length)}")
+                if snapshot.get("time_pos") is not None:
+                    self._record_session_position(instance.file_path, pos, length)
 
             current_subtitle = self.subtitle_manager.get_subtitle_at(seconds_to_microseconds(pos))
 
@@ -846,6 +850,115 @@ class PlayerWidget(QWidget):
             self.player_controls.set_current_file(instance.file_path)
             self._update_media_player_data()
 
+    @property
+    def media_path(self) -> Optional[str]:
+        instance = self.player.primary_instance
+        path = instance.file_path if instance else ""
+        return os.path.abspath(path) if os.path.isfile(path) else None
+
+    @property
+    def media_source_uri(self) -> Optional[str]:
+        instance = self.player.primary_instance
+        if not instance or self.media_path:
+            return None
+        playlist = self.player.current_playlist
+        if playlist and not self.player.is_queue_track_active():
+            entry = playlist.get_entry(self.player.get_current_track_index())
+            if entry and instance.file_path in (entry.stream_url, entry.location):
+                return entry.location if av_play.is_url(entry.location) else None
+        return instance.file_path if av_play.is_url(instance.file_path) else None
+
+    @Slot()
+    def _on_file_loaded(self):
+        instance = self.player.primary_instance
+        location = self.media_path or self.media_source_uri
+        if not instance or not location:
+            return
+
+        self._update_current_file()
+        pending = self._pending_session_seek
+        if pending and pending[0] == location:
+            self._pending_session_seek = None
+            self._remember_loaded_media(instance.file_path, location, pending[1])
+            try:
+                if 0 < pending[1] < instance.get_length() and self.player.can_seek():
+                    instance.set_position(pending[1])
+            except av_play.AVError:
+                pass
+        else:
+            position = self.seek_to_last() or 0
+            self._remember_loaded_media(instance.file_path, location, position)
+
+    def _remember_loaded_media(self, playback_path, location, position):
+        self._last_loaded_playback_path = playback_path
+        playlist = self.player.current_playlist
+        entries = (
+            [
+                {
+                    "location": os.path.abspath(entry.location) if os.path.isfile(entry.location) else entry.location,
+                    "title": entry.title,
+                }
+                for entry in playlist.entries
+            ]
+            if playlist else []
+        )
+        index = self.player.get_current_track_index()
+        if self.player.is_queue_track_active() or not 0 <= index < len(entries):
+            index = max(0, min(index + 1, len(entries)))
+            entries.insert(index, {"location": location, "title": _display_name(location)})
+        self._last_playback_session = {
+            "title": playlist.title if playlist else "", "entries": entries, "index": index,
+            "position": position,
+        }
+
+    def _record_session_position(self, playback_path, position, duration):
+        if self._last_playback_session and playback_path == self._last_loaded_playback_path and duration > 0:
+            self._last_playback_session["position"] = position if 0 <= position < duration else 0
+
+    def _capture_session_position(self):
+        instance = self.player.primary_instance
+        if instance and instance.file_path == self._last_loaded_playback_path:
+            snapshot = self.player.get_state_snapshot()
+            if snapshot.get("ok") and snapshot.get("time_pos") is not None:
+                self._record_session_position(
+                    instance.file_path, int(snapshot["time_pos"]), int(snapshot.get("duration") or 0)
+                )
+
+    def save_playback_session(self):
+        if not prefs.prefs["load_last_media_on_startup"] or self._last_playback_session is None:
+            return
+        self._capture_session_position()
+        session = self._last_playback_session | {"queue": self.get_queue()}
+        app_settings.set(self.PLAYBACK_SESSION_KEY, session)
+
+    def restore_playback_session(self):
+        session = app_settings.get(self.PLAYBACK_SESSION_KEY)
+        if not isinstance(session, dict):
+            return
+        try:
+            entries = session["entries"]
+            index = session["index"]
+            location = entries[index]["location"]
+            if not 0 <= index < len(entries) or not (os.path.isfile(location) or is_external_media_url(location)):
+                return
+            playlist = av_play.Playlist(title=session.get("title") or "")
+            restored_index = 0
+            for i, entry in enumerate(entries):
+                path = entry["location"]
+                if os.path.isfile(path) or is_external_media_url(path):
+                    if i == index:
+                        restored_index = len(playlist)
+                    playlist.add_entry(av_play.PlaylistEntry(location=path, title=entry.get("title")))
+            queue = [path for path in session.get("queue", []) if os.path.isfile(path) or is_external_media_url(path)]
+            position = max(0, int(session.get("position", 0)))
+        except (KeyError, IndexError, TypeError, ValueError, OverflowError):
+            logger.warning("Could not read the last playback session", exc_info=True)
+            return
+
+        self._pending_session_seek = (location, position)
+        self.player.queue_tracks(queue)
+        self.load_playlist(playlist, start_index=restored_index, start_paused=True)
+
     def seek_to_last(self):
         # Connected to _fileLoadedFromMpv, emitted from mpv's own
         # 'file-loaded' event (see player_init.py) -- not called right after
@@ -860,14 +973,16 @@ class PlayerWidget(QWidget):
         pending = self._resume_pending_path
         self._resume_pending_path = None
         if not pending or os.path.normpath(instance.file_path) != os.path.normpath(pending):
-            return
+            return 0
 
         try:
             self.player_controls.load_last_position()
             if self.player_controls.last_position and self.player_controls.last_position > 0:
                 instance.set_position(self.player_controls.last_position)
+                return self.player_controls.last_position
         except av_play.AVError:
             pass
+        return 0
 
     def _reset_ui_to_default(self):
         self.player_controls.set_current_track(_("No media loaded"))
@@ -885,7 +1000,6 @@ class PlayerWidget(QWidget):
         _announce(
             _("Loading: {filename}").format(filename=os.path.basename(file_path))
         )
-        self.player_controls._source_url = None
         self._resume_pending_path = file_path
         #if self.loading: return
         #self.loading = True
@@ -899,6 +1013,8 @@ class PlayerWidget(QWidget):
             playlist = av_play.Playlist(title=os.path.basename(dir_path))
             start_index = 0
             norm_file_path = os.path.normpath(file_path)
+            if not any(os.path.normpath(path) == norm_file_path for path in media_files):
+                media_files.append(file_path)
             for i, media_file in enumerate(media_files):
                 playlist.add_entry(av_play.PlaylistEntry(location=media_file, title=os.path.basename(media_file)))
                 if os.path.normpath(media_file) == norm_file_path:
@@ -912,14 +1028,23 @@ class PlayerWidget(QWidget):
 
     def load_url(self, url: str):
         _announce(_("Loading URL: {url}").format(url=url))
-        self.player_controls._source_url = url
+        self._pending_session_seek = None
+        self._resume_pending_path = None
         try:
             self.player.load_url(url)
         except Exception as e:
             logger.error(f"Failed to start URL extraction: {e}")
             self._reset_ui_to_default()
 
-    def load_playlist(self, playlist: av_play.Playlist, start_index: int = 0, auto_play: bool = True):
+    def load_playlist(self, playlist: av_play.Playlist, start_index: int = 0, auto_play: bool = True,
+                      *, start_paused: bool = False):
+        if not start_paused:
+            self._pending_session_seek = None
+        if self._resume_pending_path and (
+            not playlist or not 0 <= start_index < len(playlist)
+            or playlist[start_index].location != self._resume_pending_path
+        ):
+            self._resume_pending_path = None
         if playlist is None or len(playlist) == 0:
             self._reset_ui_to_default()
             return
@@ -940,12 +1065,13 @@ class PlayerWidget(QWidget):
                 except Exception as e:
                     pass
             self._loading = True
-            self.player.load_playlist(playlist, auto_play=True, start_index = start_index)
-            #self.player._play_playlist_track()
-            self._track_loader.load_subtitles_for_current_track()
+            self.player.load_playlist(
+                playlist, auto_play=auto_play, start_index=start_index, start_paused=start_paused
+            )
             self._update_current_file()
             self._update_player_state()
         except Exception as e:
+            self._pending_session_seek = None
             self._reset_ui_to_default()
         finally:
             self._loading = False
@@ -1063,7 +1189,6 @@ class PlayerWidget(QWidget):
                 if resolved is None:
                     return
                 path = resolved
-                self.player_controls._source_url = path
                 self.load_url(path)
             elif os.path.isfile(path):
                 ext = path.split('.')[-1].lower()
@@ -1101,7 +1226,6 @@ class PlayerWidget(QWidget):
     def _on_url_extraction_complete(self, _result):
         self.video_display.hide_loading()
         self.player_controls.set_controls_enabled(True)
-        self._track_loader.load_subtitles_for_current_track()
         self._update_current_file()
         self._update_player_state()
 
