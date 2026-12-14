@@ -49,8 +49,10 @@ class Dlna:
             override_dlna_features="*")
         await tv.async_set_transport_uri(url, source.title, metadata)
         self.url = url
+        self.duration = source.duration
         await tv.async_wait_for_can_play()
-        await tv.async_play()
+        if getattr(tv.transport_state, "value", "") != "PLAYING":
+            await tv.async_play()
         for _attempt in range(20):
             await asyncio.sleep(0.3)
             if (await self.status()).state == "playing":
@@ -93,5 +95,9 @@ class Dlna:
             raise CastError(_("This DLNA device does not support that control."))
 
     async def close(self):
-        if self.url and self.tv.current_track_uri in (None, "", self.url):
+        if not self.url:
+            return
+        await self.tv.async_update()
+        active = self.tv.current_track_uri or self.tv.av_transport_uri
+        if active == self.url and getattr(self.tv.transport_state, "value", "") != "STOPPED":
             await self.tv.async_stop()
