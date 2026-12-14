@@ -207,7 +207,8 @@ class PlayerTouchActions(QObject):
                 c.set_seek_position(int(s["value"]))
                 self.feedback(_("Seek: {time}").format(time=format_time(int(s["value"]))))
             elif action == "volume":
-                value = self._clamp(base - delta["y"] * 100 * sensitivity, 0, self.controller.settings["volume_limit"])
+                limit = 100 if getattr(w.player, "remote", None) else self.controller.settings["volume_limit"]
+                value = self._clamp(base - delta["y"] * 100 * sensitivity, 0, limit)
                 s["instance"].set_volume(value)
                 c.set_volume(round(value))
                 s["value"] = value
@@ -254,7 +255,7 @@ class PlayerTouchActions(QObject):
                 value = base if cancelled else s.get("value", base)
                 s["instance"].set_volume(value)
                 c.set_volume(round(value))
-                if not cancelled:
+                if not cancelled and not getattr(w.player, "remote", None):
                     from app_config import prefs
                     prefs.prefs["player_volume"] = value
                     prefs.save()
