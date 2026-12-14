@@ -116,6 +116,33 @@ class LazyPlaylistPlayer(av_play.VideoPlayer):
         self._audio_filter_ids: dict[str, int] = {}
         self._added_effect_order: List[str] = []
 
+    def get_state_snapshot(self):
+        return self.remote.snapshot() if self.remote else super().get_state_snapshot()
+
+    def forward(self, offset):
+        if self.remote:
+            self.remote.set_position(self.remote.get_position() + offset)
+        else:
+            super().forward(offset)
+
+    def backward(self, offset):
+        self.forward(-offset)
+
+    def set_playback_speed(self, speed):
+        if self.remote:
+            self.remote.submit("rate", speed)
+        else:
+            super().set_playback_speed(speed)
+
+    def can_seek(self):
+        return self.remote.status.seekable if self.remote else super().can_seek()
+
+    def cast_audio_effects(self):
+        effects = [self._audio_filter_objects[key] for key in self._audio_filter_ids]
+        if self._equalizer_filter_id is not None:
+            effects.append(self._equalizer_filter)
+        return effects
+
     def get_equalizer_presets(self) -> List[str]:
         return [name for name, _bands in EQUALIZER_PRESETS]
 
