@@ -52,6 +52,7 @@ def import_file(path):
     for item in data["steps"]:
         if item["effect"] == "convolution_reverb":
             item["params"]["impulse_response_path"] = ""
+    validate(data, require_files=False, allow_unknown=True)
     data["id"] = uuid4().hex
     return data
 
