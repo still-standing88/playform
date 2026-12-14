@@ -29,6 +29,8 @@ key_dict = {
 "Focus player": "Alt+P",
 "Documentation":"F1",
 "Hotkeys dialog": "F4",
+"Configure Touch Gestures": "F7",
+"Check for Updates": "F8",
 "Prefrences Dialog":"Ctrl+P",
 "Restart application": "Ctrl+Shift+R"
 },
