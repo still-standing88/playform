@@ -50,7 +50,7 @@
 <hr>
 <h1 id="3-customization-and-options">3. Customization and Options</h1>
 <h2 id="31-shortcuts">3.1. Shortcuts</h2>
-<p>PlayForm has <strong>99 configurable keyboard shortcuts</strong> organized into six categories: <strong>Global</strong>, <strong>Main interface</strong>, <strong>Explorer</strong>, <strong>Player</strong>, <strong>Multi Device Capture</strong>, and <strong>Speech Converter</strong>. All shortcuts can be remapped via the Hotkeys dialog (<strong>Options &gt; Manage Hotkeys</strong>, F4).</p>
+<p>PlayForm has <strong>101 configurable keyboard shortcuts</strong> organized into six categories: <strong>Global</strong>, <strong>Main interface</strong>, <strong>Explorer</strong>, <strong>Player</strong>, <strong>Multi Device Capture</strong>, and <strong>Speech Converter</strong>. All shortcuts can be remapped via the Hotkeys dialog (<strong>Options &gt; Manage Hotkeys</strong>, F4).</p>
 <blockquote>
 <p><strong>Note:</strong> The Multi Device Capture and Speech Converter shortcuts are dialog-scoped: they only work while that tool's window has focus, unlike the Global shortcuts.</p>
 </blockquote>
@@ -222,6 +222,14 @@
 <tr>
 <td>Hotkeys dialog</td>
 <td>F4</td>
+</tr>
+<tr>
+<td>Configure Touch Gestures</td>
+<td>F7</td>
+</tr>
+<tr>
+<td>Check for Updates</td>
+<td>F8</td>
 </tr>
 <tr>
 <td>Preferences dialog</td>
@@ -507,6 +515,8 @@
 <li><strong>Screenshot Format</strong> — JPG, PNG, or TIFF (PNG by default) for screenshots taken with Ctrl+S.</li>
 <li><strong>Theme</strong> — System, Light, or Dark. Changes apply immediately, without a restart.</li>
 <li><strong>Auto Check for Updates</strong> — automatically checks for newer versions of PlayForm at startup (on by default).</li>
+<li><strong>Minimize to tray when closing the window</strong> — keeps PlayForm running when you use the window's close button or Alt+F4. Use <strong>File &gt; Exit</strong> or the tray icon's <strong>Exit</strong> to quit.</li>
+<li><strong>Start minimized to tray</strong> — starts PlayForm with the main window hidden when the system tray is available. Opening a file or link from outside PlayForm brings the window forward.</li>
 <li><strong>Save URLs</strong> — keeps URLs you enter across sessions for quick re-access (off by default).</li>
 </ul>
 <h3 id="media-tab">Media Tab</h3>
@@ -514,6 +524,7 @@
 <li><strong>Volume Offset</strong> — how much the volume changes per step when adjusted via shortcuts or the menu (1–20, default 5).</li>
 <li><strong>Seek Offset</strong> — how far seeking forward/backward jumps per step, in seconds (1–60, default 5).</li>
 <li><strong>Audio Device</strong> — the output audio device, populated with all available devices on your system.</li>
+<li><strong>Load last played media on startup</strong> — opens the saved track, playlist, and playback queue when PlayForm starts. Playback starts paused at the saved position if the media supports seeking. This is off by default.</li>
 </ul>
 <h3 id="subtitles-tab">Subtitles Tab</h3>
 <p><strong>Source:</strong><br>
@@ -537,11 +548,9 @@
 - <strong>MPV Logging</strong> — enables debug logging from the media engine (on by default). While it's on, a <strong>Debug Level</strong> field (0–2, where 2 is the most verbose) appears.<br>
 - <strong>Extra MPV Options</strong> — custom command-line options passed to the media backend; the syntax is checked when you leave the field.</p>
 <p><strong>yt-dlp Settings:</strong><br>
-- <strong>Path Setting</strong> — a list of the three configurable paths; select one to edit it in the <strong>Path</strong> field below, filled in with <strong>Browse</strong> (a file picker for the cookies file, a folder picker for the two paths):<br>
-  - <strong>YouTube Cookies File</strong> — a <code>cookies.txt</code> file exported from your browser, used for accessing authenticated content on YouTube and other sites. The file is copied into the app's data folder, and each yt-dlp run is given a throwaway copy of that — your own file is never modified.<br>
-  - <strong>yt-dlp Path</strong> — the yt-dlp binary's folder. Normally managed automatically via the utility downloader, but can be set manually.<br>
-  - <strong>FFmpeg Path</strong> — the FFmpeg binary's folder. Normally managed automatically, but can be set manually if you have a custom FFmpeg installation.<br>
+- <strong>YouTube Cookies File</strong> — enter the path or browse for a <code>cookies.txt</code> file exported from your browser. PlayForm uses a copy of the file for authenticated content.<br>
 - <strong>yt-dlp Logging</strong> — enables debug output from yt-dlp. While it's on, a <strong>Verbose Output</strong> checkbox appears for full detail.</p>
+<p>Use <strong>Utility Paths…</strong> to set the directories for FFmpeg, Deno, yt-dlp, and MediaCap. Select a utility, then type a path or use <strong>Browse</strong>. Click <strong>OK</strong> to keep the paths in the Preferences draft, then <strong>Apply</strong> or <strong>OK</strong> in Preferences to save them.</p>
 <h3 id="database-tab">Database Tab</h3>
 <ul>
 <li><strong>Catalog audio files</strong> / <strong>Catalog video files</strong> — which file types are indexed when a folder is cataloged for search (both on by default).</li>
@@ -593,7 +602,7 @@
 <p>A cataloging scan runs in the background; progress is shown in a dialog on top of Manage Database, where it can be paused or the whole scan canceled. Minimizing either dialog leaves a restore button in the menu-bar corner (see <a href="02-interface-tour.html#211-menubar">Section 2.1.1</a>).</p>
 <hr>
 <h2 id="34-touch-gestures">3.4. Touch Gestures</h2>
-<p>Open <strong>Options &gt; Manage Touch Gestures…</strong>, immediately below <strong>Manage Hotkeys</strong>, to configure touchscreen controls. Gestures apply to the video display area, including its audio-only placeholder. Playlist scrolling, sliders, and other panels keep their usual controls.</p>
+<p>Open <strong>Options &gt; Configure Touch Gestures…</strong>, immediately below <strong>Manage Hotkeys</strong>, to configure touchscreen controls. Gestures apply to the video display area, including its audio-only placeholder. Playlist scrolling, sliders, and other panels keep their usual controls.</p>
 <h3 id="default-gestures">Default Gestures</h3>
 <table>
 <thead>
@@ -651,7 +660,6 @@
 <li>Choose <strong>Video (default)</strong>, <strong>Audiobooks / Podcasts</strong>, or keep your <strong>Custom</strong> mappings. The audio preset uses a 30-second forward skip, assigns long press to Add bookmark, and disables brightness, zoom, and pan.</li>
 <li>In <strong>Mappings</strong>, select a gesture and choose its action in the field below the list. Choose <strong>Disabled</strong> to turn off an individual gesture. Taps and holds can be assigned to playback, fullscreen, bookmarks, repeat-loop markers, subtitles, screenshots, playlist, or queue actions. Continuous gestures offer actions suitable for their movement.</li>
 <li>In <strong>Behavior</strong>, adjust skip distances, swipe sensitivity, maximum volume, tap and hold timing, and the movement required before a swipe starts. You can limit gestures to fullscreen or disable visual feedback.</li>
-<li>Use <strong>Practice</strong> to try the current draft on a touchscreen. The practice area reports what it recognizes without changing playback.</li>
 <li>Choose <strong>Apply</strong> to save without closing, or <strong>OK</strong> to save and close. <strong>Cancel</strong> discards changes made since the last Apply. <strong>Reset to Default</strong> changes the draft; it is saved only when you choose Apply or OK.</li>
 </ol>
 <p>The optional long-press action <strong>Temporary fast playback while held</strong> uses the speed selected in Behavior, then restores the previous speed when you release or the touch is canceled. Interrupting a swipe cancels its pending seek and restores any volume, brightness, zoom, or pan adjustment made during that gesture.</p>
