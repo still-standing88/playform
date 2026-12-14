@@ -3,13 +3,16 @@ from PySide6.QtWidgets import (
 )
 from media_core.ffmpeg.format_capabilities import get_format
 from .compiler import CHANGES_TIME
-from .preflight import review
+from .preflight import check_tools, review
 from .tasks import run_task
 
 
 def confirm_run(parent, entries, convert, dest, plan, binaries):
-    items = run_task(parent, _("Checking files and output names…"),
-                     lambda task: review(entries, convert, dest, plan, binaries[1], task.cancelled.is_set))
+    def inspect(task):
+        check_tools(binaries[0], plan, task.watch)
+        return review(entries, convert, dest, plan, binaries[1], task.cancelled.is_set, task.watch)
+
+    items = run_task(parent, _("Checking files and output names…"), inspect)
     if not items:
         return
     dialog = QDialog(parent)
@@ -22,7 +25,10 @@ def confirm_run(parent, entries, convert, dest, plan, binaries):
     layout.addWidget(QLabel(_("{ready} ready, {skipped} skipped, {failed} failed checks").format(
         ready=ready, skipped=skipped, failed=failed)))
     lines = [convert.get("format_label") or get_format(convert["format_id"]).label,
-             *plan.describe(), ""]
+             ", ".join(f"{key}={value}" for key, value in plan.options), *plan.describe(), ""]
+    for key, params in plan.chain():
+        if key == "convolution_reverb":
+            lines.append(_("Impulse response — ") + params["impulse_response_path"])
     if plan.video and any(key in CHANGES_TIME for key, values in plan.steps):
         lines.append(_("Audio length may change. Video timing stays unchanged."))
     if not plan.video and not get_format(convert["format_id"]).lossless:
@@ -51,5 +57,7 @@ def confirm_run(parent, entries, convert, dest, plan, binaries):
     buttons.accepted.connect(dialog.accept)
     buttons.rejected.connect(dialog.reject)
     layout.addWidget(buttons)
-    if dialog.exec():
+    accepted = dialog.exec()
+    dialog.deleteLater()
+    if accepted:
         return items
