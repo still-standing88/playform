@@ -1,0 +1,68 @@
+"""A/B playback from temporary WAV files. No destination actions are used."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from PySide6.QtCore import QUrl
+from PySide6.QtMultimedia import QAudioOutput, QMediaPlayer
+from PySide6.QtWidgets import (
+    QDialog, QDialogButtonBox, QHBoxLayout, QInputDialog, QLabel, QPushButton, QVBoxLayout,
+)
+from media_core.ffmpeg.conversion_job import resolve_files_from_entries
+from .render import probe, render
+from .tasks import run_task
+
+
+def preview(parent, entries, plan, binaries):
+    paths = [p for p, root in resolve_files_from_entries(entries)]
+    if not paths:
+        raise ValueError(_("Add a source file or folder before previewing."))
+    path, ok = QInputDialog.getItem(parent, _("Preview"), _("Source for the first 15 seconds"),
+                                    paths, 0, False)
+    if not ok:
+        return
+    with TemporaryDirectory(prefix="playform-preview-") as tmp:
+        before, after = [Path(tmp) / name for name in ("before.wav", "after.wav")]
+
+        def prepare(task):
+            media = probe(binaries[1], path)
+            for output in (before, after):
+                render(binaries[0], path, output, plan, media.rate,
+                       seconds=15, original=output == before, watch=task.watch)
+            return True
+
+        if not run_task(parent, _("Rendering preview. Some effects read the full file."), prepare):
+            return
+        dialog = QDialog(parent)
+        dialog.setWindowTitle(_("Compare original and processed audio"))
+        layout = QVBoxLayout(dialog)
+        layout.addWidget(QLabel(Path(path).name))
+        status = QLabel(_("First 15 seconds of each version, before final encoding."))
+        layout.addWidget(status)
+        row = QHBoxLayout()
+        layout.addLayout(row)
+        player = QMediaPlayer(dialog)
+        audio = QAudioOutput(dialog)
+        player.setAudioOutput(audio)
+        player.errorOccurred.connect(lambda error, message: status.setText(message))
+
+        def play(file):
+            player.stop()
+            player.setSource(QUrl.fromLocalFile(str(file)))
+            player.play()
+
+        for label, file in ((_("Play original"), before), (_("Play processed"), after)):
+            button = QPushButton(label)
+            button.clicked.connect(lambda checked=False, f=file: play(f))
+            row.addWidget(button)
+        stop = QPushButton(_("Stop"))
+        stop.clicked.connect(player.stop)
+        row.addWidget(stop)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        buttons.rejected.connect(dialog.reject)
+        layout.addWidget(buttons)
+        try:
+            dialog.exec()
+        finally:
+            player.stop()
+            player.setSource(QUrl())
+            dialog.deleteLater()
