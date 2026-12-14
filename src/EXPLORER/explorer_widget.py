@@ -101,7 +101,6 @@ class ExplorerWidget(QWidget):
         # already reads "Explorer" right above this, so a second one was
         # just always-visible chrome duplicating it for free.
         main_splitter = QSplitter(qt.Orientation.Horizontal)
-        main_layout.addWidget(main_splitter)
 
         left_panel = QGroupBox(_("Library"))
         left_layout = QVBoxLayout(left_panel)
@@ -111,10 +110,8 @@ class ExplorerWidget(QWidget):
         right_panel = QWidget()
         right_layout = QVBoxLayout(right_panel)
 
-        location_group = QGroupBox(_("Path && Search"))
-        location_layout = QVBoxLayout(location_group)
-
-        path_row = QHBoxLayout()
+        path_group = QGroupBox(_("Path"))
+        path_row = QHBoxLayout(path_group)
         self.parent_btn = QPushButton(_("Parent Directory"))
         self.parent_btn.clicked.connect(self.backward)
         path_row.addWidget(self.parent_btn)
@@ -123,8 +120,10 @@ class ExplorerWidget(QWidget):
         self.path_edit.setAccessibleName(_("Current path"))
         self.path_edit.returnPressed.connect(self.set_path)
         path_row.addWidget(self.path_edit, 1)
-        location_layout.addLayout(path_row)
+        right_layout.addWidget(path_group)
 
+        search_group = QGroupBox(_("Search"))
+        search_layout = QVBoxLayout(search_group)
         self.search_edit = QComboBox()
         self.search_edit.setEditable(True)
         self.search_edit.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
@@ -134,8 +133,8 @@ class ExplorerWidget(QWidget):
             self.search_edit.addItems(prefs.prefs.get("search_history", []))
         self.search_edit.setCurrentText("")
         self.search_edit.lineEdit().returnPressed.connect(self._on_search_submitted)
-        location_layout.addWidget(self.search_edit)
-        right_layout.addWidget(location_group)
+        search_layout.addWidget(self.search_edit)
+        right_layout.addWidget(search_group)
 
         content_splitter = QSplitter(qt.Orientation.Vertical)
         self._content_splitter = content_splitter
@@ -188,9 +187,7 @@ class ExplorerWidget(QWidget):
         self.add_to_database_action.triggered.connect(self._on_add_current_folder_to_database)
         self.toolbar.addAction(self.add_to_database_action)
 
-        # Index 0, not 1 - main_splitter was added first (there's no title
-        # label above it anymore), so this needs to land before it.
-        main_layout.insertWidget(0, self.toolbar)
+        main_layout.addWidget(self.toolbar)
 
         self.image_preview_label = QLabel()
         self.image_preview_label.setAlignment(qt.AlignmentFlag.AlignCenter)
@@ -219,6 +216,7 @@ class ExplorerWidget(QWidget):
         self._preview_group = preview_group
         preview_layout = QVBoxLayout(preview_group)
         self.video_widget = QFrame(self)
+        self.video_widget.setMinimumHeight(self.VIDEO_PREVIEW_MIN_HEIGHT)
         self.vid_palette = self.video_widget.palette()
         self.vid_palette.setColor(QPalette.ColorRole.Window, qt.GlobalColor.black)
         self.video_widget.setPalette(self.vid_palette)
@@ -233,31 +231,27 @@ class ExplorerWidget(QWidget):
         self.video_widget.setAttribute(qt.WidgetAttribute.WA_NativeWindow)
 
         preview_layout.addWidget(self.video_widget, 1)
-        
-        self.player_bar = PlayerBar(self)
-        preview_layout.addWidget(self.player_bar)
-        
+        content_splitter.addWidget(preview_group)
+        content_splitter.setStretchFactor(0, 3)
+        content_splitter.setStretchFactor(1, 2)
+        content_splitter.setCollapsible(1, False)
+        preview_group.hide()
+        main_splitter.addWidget(right_panel)
+
+        media_group = QGroupBox(_("Media Controls"))
+        media_layout = QVBoxLayout(media_group)
+        self.player_bar = PlayerBar(media_group)
+        media_layout.addWidget(self.player_bar)
+
         self.player_bar.playPauseToggled.connect(self.explorer_view.on_playbar_play_pause)
         self.player_bar.forwardTriggered.connect(self.explorer_view.media_forward)
         self.player_bar.backwardTriggered.connect(self.explorer_view.media_backward)
         self.player_bar.seekRequested.connect(self.explorer_view.on_playbar_seek)
         
         self.explorer_view.set_player_bar(self.player_bar)
-        
-        content_splitter.addWidget(preview_group)
-        # QFrame's sizeHint is (-1, -1), so without stretch factors the
-        # preview pane was handed exactly its own sizeHint (the player bar
-        # alone) and video_widget sat at 0px height forever - the Media
-        # Preview group never actually showed picture. Stretch alone isn't
-        # enough either, which is what _set_video_preview_active handles.
-        content_splitter.setStretchFactor(0, 3)
-        content_splitter.setStretchFactor(1, 2)
-        content_splitter.setCollapsible(1, False)
-        main_splitter.addWidget(right_panel)
-        
-        media_row = QWidget()
-        controls_layout = QHBoxLayout(media_row)
-        controls_layout.setContentsMargins(0, 0, 0, 0)
+
+        controls_layout = QHBoxLayout()
+        media_layout.addLayout(controls_layout)
         self.autoplay_cb = QCheckBox(_("Auto Play"))
         self.autoplay_cb.stateChanged.connect(self.autoplayState)
         self.autoplay_cb.setChecked(prefs.prefs["autoplay"])
@@ -280,23 +274,8 @@ class ExplorerWidget(QWidget):
         self.volume_spinbox.valueChanged.connect(self.volumeChange)
         controls_layout.addWidget(self.volume_spinbox)
 
-        # main_splitter's combined content (Library plus Path/Search/Files/
-        # Media Preview, each in its own QGroupBox) has a large minimum
-        # height once every group box's own padding stacks on top of its
-        # content's minimum. Explorer normally docks alongside the Player
-        # dock, which has the exact same problem (already fixed) - both
-        # competing for one shared vertical budget means every pixel of
-        # always-visible chrome on either side directly steals from the
-        # other. So the splitter scrolls, and the floor is a modest 150px
-        # for the same reason as the Player accordion's floor: guarantee
-        # *something* is always reachable without scrolling, not the whole
-        # panel at once. Auto Play/Loop/Volume stay pinned below it as a
-        # frameless row - inside the scroll area they were the last child
-        # and so the first thing to disappear, which is exactly the
-        # "volume isn't on screen" bug; frameless costs ~30px against the
-        # 61px the QGroupBox version cost.
-        splitter_index = main_layout.indexOf(main_splitter)
-        main_layout.removeWidget(main_splitter)
+        # Keep the controls below the scrolling browser so they stay reachable
+        # when Explorer shares a short window with the Player dock.
         scroll_content = QWidget()
         scroll_layout = QVBoxLayout(scroll_content)
         scroll_layout.setContentsMargins(0, 0, 0, 0)
@@ -306,8 +285,8 @@ class ExplorerWidget(QWidget):
         self.splitter_scroll.setWidgetResizable(True)
         self.splitter_scroll.setFrameShape(QFrame.Shape.NoFrame)
         self.splitter_scroll.setMinimumHeight(self.IDEAL_CONTENT_FLOOR)
-        main_layout.insertWidget(splitter_index, self.splitter_scroll, 1)
-        main_layout.addWidget(media_row)
+        main_layout.addWidget(self.splitter_scroll, 1)
+        main_layout.addWidget(media_group)
 
     # Recomputed fresh on every clamp_to_screen() pass (see DockManager) -
     # never mutated cumulatively, so plugging into a bigger screen restores
@@ -485,6 +464,7 @@ class ExplorerWidget(QWidget):
         self._files_splitter.setSizes([max(0, total - width), width])
 
     VIDEO_PREVIEW_HEIGHT = 160
+    VIDEO_PREVIEW_MIN_HEIGHT = 80
     IMAGE_PREVIEW_WIDTH = 200
     IMAGE_PREVIEW_MIN_WIDTH = 80
 
@@ -516,13 +496,7 @@ class ExplorerWidget(QWidget):
         )
 
     def _apply_video_preview_sizes(self):
-        # Only redistributes the vertical splitter - deliberately never
-        # touches video_widget's minimumHeight, so an idle Explorer keeps the
-        # same small minimum height and no new scrolling appears inside
-        # splitter_scroll. Qt takes the extra pixels from the Files pane down
-        # to its own minimum and no further. _video_preview_applied tracks
-        # what was actually written, so switching dock tabs (or focusing a
-        # second video) doesn't undo a manual splitter drag.
+        # Preserve manual splitter adjustments while switching between videos.
         if self._video_preview_applied == self._video_preview_active:
             return
         if not self.isVisible():
@@ -530,16 +504,13 @@ class ExplorerWidget(QWidget):
         total = self._content_splitter.height()
         if total <= 0:
             return
-        # The group box's own minimum is chrome plus the player bar with the
-        # video frame at zero, so it doubles as the overhead to add on top of
-        # a target video height.
-        overhead = self._preview_group.minimumSizeHint().height()
+        self._preview_group.setVisible(self._video_preview_active)
         if self._video_preview_active:
+            preview_floor = self._preview_group.minimumSizeHint().height()
+            preferred = preview_floor + self.VIDEO_PREVIEW_HEIGHT - self.VIDEO_PREVIEW_MIN_HEIGHT
             files_floor = self._content_splitter.widget(0).minimumSizeHint().height()
-            preview = min(overhead + self.VIDEO_PREVIEW_HEIGHT, max(overhead, total - files_floor))
-        else:
-            preview = overhead
-        self._content_splitter.setSizes([max(0, total - preview), preview])
+            preview = min(preferred, max(preview_floor, total - files_floor))
+            self._content_splitter.setSizes([max(0, total - preview), preview])
         self._video_preview_applied = self._video_preview_active
 
     def showEvent(self, event):
