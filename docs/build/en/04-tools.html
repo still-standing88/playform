@@ -79,6 +79,24 @@
 - <strong>Overwrite existing files</strong>, <strong>Delete original files</strong>, and <strong>Create log file</strong> (with a log path picker) options.<br>
 - Output files keep the original base filename with the new format's extension. If a resolved output path would be identical to an input file, or an output file already exists and Overwrite is off, that file is skipped and noted in the log/progress rather than being touched.</p>
 <p><strong>Presets:</strong> <strong>Save</strong> stores the current Convert tab settings and Processing effects chain under a name (prompting for one if the combo is empty); selecting a saved preset loads both back; <strong>Delete</strong> removes the currently named preset. Presets do not capture Source or Destination tab state.</p>
+<h4 id="recipes">Recipes</h4>
+<p>Recipes add a reusable layer above the existing Batch Converter. The Source and Destination tabs remain session-specific, while a recipe stores an ordered set of the current Processing edits and filters and can optionally store Convert settings.</p>
+<p>Use the <strong>Recipe</strong> row to choose <strong>Off</strong>, edit a saved recipe, preview it, or open <strong>Recipes</strong> for these actions:</p>
+<ul>
+<li><strong>New empty recipe</strong> creates a recipe with no processing steps.</li>
+<li><strong>Capture Processing</strong> starts from the current ordered Processing list.</li>
+<li><strong>Duplicate recipe</strong> makes an independent copy.</li>
+<li><strong>Import JSON</strong> and <strong>Export JSON</strong> exchange versioned recipe files. Convolution reverb impulse-response files must be selected again after import.</li>
+<li><strong>Delete saved recipe</strong> removes a recipe from the user preset database.</li>
+<li><strong>Turn off and restore previous settings</strong> returns Processing and Convert to the values from before the recipe was applied.</li>
+</ul>
+<p>The recipe editor supports searching the complete current PlayForm effects catalog, adding and editing steps, moving or duplicating steps, disabling a step without deleting it, adding notes, clearing steps, and undoing step changes. Step order is preserved exactly. The editor validates parameter ranges, output compatibility, required assets, and unsupported effects before applying or saving.</p>
+<p><strong>Preview</strong> renders the first 15 seconds of a selected source to temporary WAV files and provides buttons to play the original and processed audio. Analysis effects can inspect the full source while the preview is prepared. Temporary files are removed when the preview closes.</p>
+<p>Starting a recipe batch opens a preflight review. It checks input streams, sample rates, channel limits, effect requirements, output paths, collisions, existing files, and source protection. Files that are skipped or fail validation are shown individually. The run uses the same FFmpeg binary, effect order, progress callbacks, pause, cancel, logging, overwrite, subfolder, and delete-after-success behavior as the Batch Converter.</p>
+<p>Use <strong>Apply once</strong> to try the recipe, or <strong>Save and apply</strong> to keep it in the Recipe list. You can still change enabled steps from Processing. Choose <strong>Details</strong> in the recipe editor to check the filter order and encoder settings. A trim with an end of zero continues through the end of the file.</p>
+<p>Recipe processing uses the first audio stream. Video output keeps the first video stream and its timing. Trimming or changing audio speed can put it out of sync. Check the preview and the review screen before replacing files. A failed or skipped conversion keeps the original.</p>
+<p>If a filter or encoder is missing, check which FFmpeg installation PlayForm uses. Choose an available format or install a build with the required feature and a matching FFprobe. For an unavailable effect, disable or remove its step. For a missing impulse response, edit the convolution step and browse to a local audio file. Export to a new JSON filename to keep earlier copies.</p>
+<p>Selecting a saved preset loads Convert and Processing through the original Preset row and turns off the active recipe. Saved recipes stay in their own list.</p>
 <p><strong>Running a job:</strong> Click <strong>Begin</strong>. A progress dialog shows an overall progress bar plus <strong>Progress</strong> (per-file OK/Skipped/FAILED results) and <strong>Live Log</strong> (raw FFmpeg output) tabs, a <strong>When finished:</strong> notification choice (system tray notification or stay silent), and <strong>Pause</strong>/<strong>Cancel</strong> buttons — Pause holds the job between files, Cancel finishes the current file then stops; both buttons give way to a <strong>Close</strong> button once the run ends.</p>
 <h3 id="412-media-extractor">4.1.2. Media Extractor</h3>
 <p><strong>Access:</strong> Tools &gt; FFmpeg Tools &gt; Media Extractor</p>
