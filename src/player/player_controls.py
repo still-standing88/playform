@@ -100,7 +100,6 @@ class PlayerControls(QWidget):
         self.speedChanged.connect(self._track_current_speed)
 
         self._current_file: Optional[str] = None
-        self._source_url: Optional[str] = None
         self._bookmarks: Dict[str, List[float]] = {}
         self._last_positions: Dict[str, float] = {}
         self._repeat_loops: Dict[str, List[Tuple[Optional[float], Optional[float]]]] = {}
@@ -827,6 +826,5 @@ class PlayerControls(QWidget):
         menu.exec(self.current_track_label.mapToGlobal(position))
 
     def build_path_context_menu(self, parent_widget) -> QMenu:
-        """Build the Copy Path / Open in Explorer / Show YouTube Info menu shared
-        by PlayerControls' own track-label context menu and PlayerWidget's."""
+        """Build the context menu shared by the track label and player."""
         return _build_path_context_menu(self, parent_widget)
