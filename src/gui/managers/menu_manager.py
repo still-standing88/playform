@@ -77,7 +77,7 @@ class MenuManager:
         
         self.main_window.file_menu.addSeparator()
         
-        self.main_window.minimize_action = QAction(_("&Minimize to Taskbar"), self.main_window)
+        self.main_window.minimize_action = QAction(_("&Minimize to Tray"), self.main_window)
         self.main_window.minimize_action.triggered.connect(self.main_window.hide_to_tray)
         self.main_window.file_menu.addAction(self.main_window.minimize_action)
         
@@ -164,6 +164,7 @@ class MenuManager:
 
     def update_media_available(self, available: bool):
         self._set_media_actions_enabled(available)
+        self.main_window.close_media_action.setEnabled(available)
         if not available:
             self.main_window.play_pause_action.setChecked(False)
             self.main_window.mute_action.setChecked(False)
@@ -347,7 +348,7 @@ class MenuManager:
         self.main_window.add_download_action.triggered.connect(self.main_window.open_add_download_dialog)
         self.main_window.downloads_menu.addAction(self.main_window.add_download_action)
 
-        self.main_window.ytdlp_link_file_action = QAction(_("Download From &Link File..."), self.main_window)
+        self.main_window.ytdlp_link_file_action = QAction(_("Download From &Text File..."), self.main_window)
         self.main_window.ytdlp_link_file_action.triggered.connect(self.main_window.open_ytdlp_link_file)
         self.main_window.downloads_menu.addAction(self.main_window.ytdlp_link_file_action)
 
@@ -362,27 +363,27 @@ class MenuManager:
         self.main_window.downloads_menu.addAction(self.main_window.ytdlp_download_action)
         
     def setup_options_menu(self):
-        self.main_window.preferences_action = QAction(_("&Manage Preferences..."), self.main_window)
-        self.main_window.preferences_action.triggered.connect(self.main_window.open_preferences)
-        self.main_window.options_menu.addAction(self.main_window.preferences_action)
-
-        self.main_window.manage_database_action = QAction(_("Manage &Database..."), self.main_window)
-        self.main_window.manage_database_action.triggered.connect(self.main_window.open_manage_database)
-        self.main_window.options_menu.addAction(self.main_window.manage_database_action)
-
-        self.main_window.hotkeys_action = QAction(_("&Manage Hotkeys..."), self.main_window)
-        self.main_window.hotkeys_action.triggered.connect(self.main_window.open_hotkeys)
-        self.main_window.options_menu.addAction(self.main_window.hotkeys_action)
-
-        self.main_window.touch_gestures_action = QAction(_("Manage Touch &Gestures..."), self.main_window)
-        self.main_window.touch_gestures_action.triggered.connect(self.main_window.open_touch_gestures)
-        self.main_window.options_menu.addAction(self.main_window.touch_gestures_action)
-
         self.main_window.customize_toolbar_action = QAction(_("Customize &Toolbar..."), self.main_window)
         self.main_window.customize_toolbar_action.triggered.connect(
             self.main_window.toolbar_manager.open_toolbar_customize_dialog
         )
         self.main_window.options_menu.addAction(self.main_window.customize_toolbar_action)
+
+        self.main_window.preferences_action = QAction(_("&Manage Preferences..."), self.main_window)
+        self.main_window.preferences_action.triggered.connect(self.main_window.open_preferences)
+        self.main_window.options_menu.addAction(self.main_window.preferences_action)
+
+        self.main_window.hotkeys_action = QAction(_("&Manage Hotkeys..."), self.main_window)
+        self.main_window.hotkeys_action.triggered.connect(self.main_window.open_hotkeys)
+        self.main_window.options_menu.addAction(self.main_window.hotkeys_action)
+
+        self.main_window.touch_gestures_action = QAction(_("Configure Touch &Gestures..."), self.main_window)
+        self.main_window.touch_gestures_action.triggered.connect(self.main_window.open_touch_gestures)
+        self.main_window.options_menu.addAction(self.main_window.touch_gestures_action)
+
+        self.main_window.manage_database_action = QAction(_("Manage &Database..."), self.main_window)
+        self.main_window.manage_database_action.triggered.connect(self.main_window.open_manage_database)
+        self.main_window.options_menu.addAction(self.main_window.manage_database_action)
 
         self.main_window.about_action = QAction(_("&About PlayForm..."), self.main_window)
         self.main_window.about_action.triggered.connect(self.main_window.open_about_dialog)
@@ -419,33 +420,56 @@ class MenuManager:
                 action.triggered.connect(lambda checked=False, path=file_path: self.main_window.play_recent(path))
                 self.main_window.recent_files_menu.addAction(action)
 
-    def update_recents_favorites_menu(self, visible):
+    def sync_dock_actions(self):
+        self.update_recents_favorites_menu()
+        self.update_explorer_menu()
+        self.update_player_menu()
+        self.update_playlists_menu()
+        self.update_radio_menu()
+        self.update_podcast_menu()
+        self.update_console_menu()
+
+    def update_recents_favorites_menu(self, _visible=None):
+        dock = self.main_window.recents_favorites_dock
+        visible = dock is not None and not dock.isHidden()
         self.main_window.show_recents_favorites_action.setChecked(visible)
         self.main_window.dock_manager.update_focusable_widgets()
     
-    def update_explorer_menu(self, visible):
+    def update_explorer_menu(self, _visible=None):
+        dock = self.main_window.explorer_dock
+        visible = dock is not None and not dock.isHidden()
         self.main_window.show_explorer_action.setChecked(visible)
         self.main_window.dock_manager.update_focusable_widgets()
         
-    def update_player_menu(self, visible):
+    def update_player_menu(self, _visible=None):
+        dock = self.main_window.player_dock
+        visible = dock is not None and not dock.isHidden()
         self.main_window.minimize_player_action.setChecked(not visible)
         self.main_window.dock_manager.update_focusable_widgets()
         
-    def update_playlists_menu(self, visible):
+    def update_playlists_menu(self, _visible=None):
+        dock = self.main_window.playlists_dock
+        visible = dock is not None and not dock.isHidden()
         self.main_window.show_playlists_action.setChecked(visible)
         self.main_window.dock_manager.update_focusable_widgets()
     
-    def update_radio_menu(self, visible):
+    def update_radio_menu(self, _visible=None):
+        dock = self.main_window.radio_dock
+        visible = dock is not None and not dock.isHidden()
         if hasattr(self.main_window, 'show_radio_action'):
             self.main_window.show_radio_action.setChecked(visible)
         self.main_window.dock_manager.update_focusable_widgets()
     
-    def update_podcast_menu(self, visible):
+    def update_podcast_menu(self, _visible=None):
+        dock = self.main_window.podcast_dock
+        visible = dock is not None and not dock.isHidden()
         if hasattr(self.main_window, 'show_podcast_action'):
             self.main_window.show_podcast_action.setChecked(visible)
         self.main_window.dock_manager.update_focusable_widgets()
 
-    def update_console_menu(self, visible):
+    def update_console_menu(self, _visible=None):
+        dock = self.main_window.debug_console_dock
+        visible = dock is not None and not dock.isHidden()
         if hasattr(self.main_window, 'show_console_dock_action'):
             self.main_window.show_console_dock_action.setChecked(visible)
         self.main_window.dock_manager.update_focusable_widgets()
