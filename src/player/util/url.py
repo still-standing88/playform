@@ -262,7 +262,10 @@ def _load_extractor_names():
     global _supported_extractor_names
     if _supported_extractor_names is not None:
         return
-    result = _run_ytdlp([YTDLP_PATH, "--extractor-descriptions"], timeout=60.0)
+    try:
+        result = _run_ytdlp([YTDLP_PATH, "--extractor-descriptions"], timeout=60.0, errors="replace")
+    except (OSError, TimeoutError):
+        return
     names = set()
     for line in result.stdout.splitlines():
         name = line.split(":")[0].strip().lower()
