@@ -2,6 +2,7 @@
 
 ### Features
 
+- Batch Converter can save ordered recipes, compare original and processed audio, and review output collisions before conversion. Recipes can include Convert settings and be shared as JSON.
 - Player: Optionally reopen the last playback session on startup, including the current track, playback position, playlist, and queue.
 - App: Start minimized to the system tray, and choose whether closing the main window hides it to the tray or exits.
 - App: Configure touchscreen gestures for playback, seeking, volume, zoom, and other player controls.
