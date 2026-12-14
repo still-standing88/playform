@@ -84,6 +84,7 @@ class RecipeControls(unittest.TestCase):
         settings = self.convert.selected_options()
         presets.save_preset("Shared", settings, [("reverse", {})])
         editor = RecipeEditor(self.bar, capture("Shared", []), settings, self.bar.save, self.bar.listen)
+        self.assertLessEqual(editor.minimumSizeHint().width(), 640)
         editor.find.setText("reverse")
         editor.add()
         editor.duplicate()
