@@ -2,18 +2,21 @@
 from copy import deepcopy
 from uuid import uuid4
 
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QWidget, QHBoxLayout, QLabel, QPushButton, QComboBox, QMenu, QMessageBox, QFileDialog,
 )
 from tools.ffmpeg_handler import FFmpegHandler
 from .compiler import compile_recipe
-from tools.ffmpeg.batch_converter.processing_tab import EFFECT_ID_ROLE
 from .editor_dialog import RecipeEditor
 from .job_adapter import RecipeJob
 from .preflight_dialog import confirm_run
 from .repository import Repository, export_file, import_file
-from .schema import capture
+from .schema import capture, step
 from .validation import validate
+
+
+RECIPE_STEP_ROLE = Qt.ItemDataRole.UserRole + 2
 
 
 def binaries():
@@ -89,11 +92,13 @@ class RecipeBar(QWidget):
         widget = self.host.processing_tab.applied_list
         rows = []
         for i, (key, values) in enumerate(self.host.processing_tab.applied_effects()):
-            old = by_id.get(widget.item(i).data(EFFECT_ID_ROLE))
+            old = by_id.get(widget.item(i).data(RECIPE_STEP_ROLE))
             if old is None:
-                from .schema import step
                 old = step(key, values)
+                if not widget.item(i).data(RECIPE_STEP_ROLE):
+                    widget.item(i).setData(RECIPE_STEP_ROLE, old["id"])
             old["params"] = values
+            old["id"] = widget.item(i).data(RECIPE_STEP_ROLE)
             rows.append(old)
         for i, item in enumerate(data["steps"]):
             if not item["enabled"]:
@@ -125,7 +130,7 @@ class RecipeBar(QWidget):
         self.host.processing_tab.load_applied_effects(chain)
         enabled = (s for s in data["steps"] if s["enabled"])
         for i, item in enumerate(enabled):
-            self.host.processing_tab.applied_list.item(i).setData(EFFECT_ID_ROLE, item["id"])
+            self.host.processing_tab.applied_list.item(i).setData(RECIPE_STEP_ROLE, item["id"])
         self.active = data
         self.reload()
         self.host.tabs.setCurrentWidget(self.host.processing_tab)
@@ -194,6 +199,3 @@ class RecipeBar(QWidget):
                 return RecipeJob(files, plan, dest, tools), len(files)
         except Exception as error:
             QMessageBox.warning(self, _("Cannot start recipe"), str(error))
-
-
-
