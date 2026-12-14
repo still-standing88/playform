@@ -3,6 +3,7 @@ import hashlib
 import os
 import platform
 import shutil
+import tarfile
 import tempfile
 import urllib.request
 import zipfile
@@ -12,7 +13,14 @@ from PySide6.QtCore import QThread, Signal
 from utilities.functions import get_app_path, get_parent_dir, get_cache_dir
 
 RUNTIME_VERSION = "v1.8.3"
-RUNTIME_SHA256 = "d824b1e37599f882b396e73f1ee0bfd5d0529f700314c48311dcbd00b803321d"
+RUNTIME_REPOSITORY = "still-standing88/whisper-cli-runtime"
+RUNTIME_BUILDS = {
+    ("windows", "x64"): ("zip", "97974b171b3b1fb560c91a5845b75f8e5551cad3039940e4968aed19b7861b75"),
+    ("linux", "x64"): ("tar.gz", "54792bfad0c535b1a6d25aae3c4b39a6033b1ff2f857f25c3cb363e0aa91b2a9"),
+    ("linux", "arm64"): ("tar.gz", "2b34e55e5249b3077876cb2142bb22079a6fc3ad541ef2420bbf7f28591671de"),
+    ("macos", "x64"): ("tar.gz", "f2bc4b5a1f80c825a7ed1a8ed04ae310600ab7add1577babf2447b8266e9bb56"),
+    ("macos", "arm64"): ("tar.gz", "bbfc046e38c0881093cf6739b8a71220352e9501397ad53ee8e157ba6fd7694d"),
+}
 
 
 def runtime_dir():
@@ -26,7 +34,30 @@ def find_runtime():
 
 
 def can_download_runtime():
-    return os.name == "nt" and platform.machine().lower() in ("amd64", "x86_64", "arm64", "aarch64")
+    return _runtime_target() in RUNTIME_BUILDS
+
+
+def _runtime_target():
+    system = platform.system().lower()
+    if system == "windows":
+        system = "windows"
+    elif system == "darwin":
+        system = "macos"
+    elif system == "linux":
+        system = "linux"
+    else:
+        return None
+    machine = platform.machine().lower()
+    # Windows on ARM64 can run x64 applications through its built-in emulation.
+    if system == "windows" and machine in ("arm64", "aarch64"):
+        return "windows", "x64"
+    if machine in ("amd64", "x86_64", "x64"):
+        arch = "x64"
+    elif machine in ("arm64", "aarch64"):
+        arch = "arm64"
+    else:
+        return None
+    return system, arch
 
 
 class DownloadCancelled(Exception):
@@ -77,33 +108,46 @@ class ModelDownloadJob(QThread):
     def _install_runtime(self):
         if find_runtime():
             return
-        if not can_download_runtime():
-            raise RuntimeError("Install whisper-cli for your platform and add it to PATH, or select it in transcription settings. Upstream supplies downloadable CLI archives for Windows only.")
+        target = _runtime_target()
+        if target not in RUNTIME_BUILDS:
+            raise RuntimeError("No bundled whisper-cli runtime is available for this platform. Select an installed whisper-cli in Transcription Settings.")
+        archive_type, digest = RUNTIME_BUILDS[target]
+        system, arch = target
+        name = f"whisper-cli-{RUNTIME_VERSION}-{system}-{arch}.{archive_type}"
+        url = f"https://github.com/{RUNTIME_REPOSITORY}/releases/download/{RUNTIME_VERSION}/{name}"
         cache = Path(get_cache_dir()) / "transcription"
         cache.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=cache) as directory:
-            archive = Path(directory) / "whisper-bin-x64.zip"
-            self._download(f"https://github.com/ggml-org/whisper.cpp/releases/download/{RUNTIME_VERSION}/{archive.name}", archive, RUNTIME_SHA256)
+            archive = Path(directory) / name
+            self._download(url, archive, digest)
+            executable = "whisper-cli.exe" if system == "windows" else "whisper-cli"
             extracted = Path(directory) / "runtime"
-            with zipfile.ZipFile(archive) as zf:
-                # Only regular runtime files are needed; never extract arbitrary paths.
-                for info in zf.infolist():
-                    self._check_cancel()
-                    if info.is_dir():
-                        continue
-                    if Path(info.filename).suffix.lower() not in (".exe", ".dll", ".txt", ".md"):
-                        continue
-                    target = extracted / Path(info.filename).name
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    with zf.open(info) as source, target.open("wb") as out:
+            extracted.mkdir()
+            if archive_type == "zip":
+                with zipfile.ZipFile(archive) as package:
+                    member = package.open(f"package/{executable}")
+                    with member, (extracted / executable).open("wb") as out:
+                        shutil.copyfileobj(member, out)
+                    with package.open("package/LICENSE") as source, (extracted / "LICENSE").open("wb") as out:
                         shutil.copyfileobj(source, out)
-            if not (extracted / "whisper-cli.exe").is_file():
-                raise RuntimeError("whisper-cli.exe missing from runtime archive")
-            runtime_dir().parent.mkdir(parents=True, exist_ok=True)
-            if runtime_dir().exists():
+            else:
+                with tarfile.open(archive, "r:gz") as package:
+                    for member_name in (executable, "LICENSE"):
+                        self._check_cancel()
+                        member = package.extractfile(member_name)
+                        if member is None:
+                            raise RuntimeError(f"{member_name} missing from runtime archive")
+                        with member, (extracted / member_name).open("wb") as out:
+                            shutil.copyfileobj(member, out)
+                (extracted / executable).chmod(0o755)
+            if not (extracted / executable).is_file():
+                raise RuntimeError(f"{executable} missing from runtime archive")
+            destination = runtime_dir()
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            if destination.exists():
                 raise RuntimeError("Runtime directory already exists; remove the incomplete runtime before retrying")
-            shutil.move(str(extracted), str(runtime_dir()))
-        self.message.emit("Whisper CPU runtime installed (MIT): https://github.com/ggml-org/whisper.cpp")
+            shutil.move(str(extracted), str(destination))
+        self.message.emit(f"Whisper CPU runtime installed (MIT): https://github.com/{RUNTIME_REPOSITORY}")
 
     def run(self):
         errors = []
