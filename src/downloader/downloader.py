@@ -21,7 +21,7 @@ class DownloadStatus(Enum):
 
 
 class DownloadItem(QObject):
-    progress_changed = Signal(int, int)
+    progress_changed = Signal("qint64", "qint64")
     status_changed = Signal(object)
     speed_changed = Signal(float)
     error_occurred = Signal(str)
