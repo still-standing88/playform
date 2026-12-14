@@ -1,7 +1,7 @@
 from dataclasses import replace
 from pathlib import Path
 
-from PySide6.QtCore import QObject, QSignalBlocker, Qt, Signal, Slot
+from PySide6.QtCore import QObject, QSignalBlocker, Qt, QTimer, Signal, Slot
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QLabel, QMessageBox
 
@@ -24,6 +24,10 @@ class CastController(QObject):
         self.announce = announce
         self.session = self.screen = None
         self.generation = 0
+        self.track_timeout = QTimer(self)
+        self.track_timeout.setSingleShot(True)
+        self.track_timeout.timeout.connect(
+            lambda: self.failed(_("The next track could not be opened for TV playback.")))
         self.banner = QLabel(widget)
         self.banner.setTextFormat(Qt.TextFormat.PlainText)
         self.banner.setWordWrap(True)
@@ -85,11 +89,18 @@ class CastController(QObject):
 
     def submit(self, action, value):
         if self.session:
+            if action == "clear":
+                self.generation += 1
+                self.current = None
+                self.player.remote.status = Status("buffering")
+                self.track_timeout.start(60000)
+                self.message(_("Opening the next track…"))
             self.session.submit(self.generation, action, value)
 
     def load(self, start=0, paused=False):
         if not self.session:
             return
+        self.track_timeout.stop()
         from tools.ffmpeg_handler import FFmpegHandler
         self.generation += 1
         w, p = self.widget, self.player
@@ -113,7 +124,7 @@ class CastController(QObject):
             if video and self.captions and p.get_subtitle_visibility():
                 text = webvtt(w.subtitle_manager.subtitles, p.get_subtitle_delay())
             ffmpeg, ffprobe = FFmpegHandler.get_ffmpeg_binary()
-            source = Source(path, Path(path).name if w.media_path else "PlayForm", duration, video,
+            source = Source(path, Path(path).name if Path(path).is_absolute() else "PlayForm", duration, video,
                             start, paused, separate or "", audio, picture if video else "", text,
                             self.mode, str(ffmpeg), str(ffprobe or "ffprobe"), controls.current_speed)
             self.note = _(" Some effects need a connected display.") if skipped else ""
@@ -167,6 +178,7 @@ class CastController(QObject):
         if not self.session:
             return
         p = self.player
+        self.track_timeout.stop()
         session, self.session = self.session, None
         self.generation += 1
         session.submit(self.generation, "close")
@@ -180,6 +192,7 @@ class CastController(QObject):
             return
         local = p.local_instance
         if local and local.file_path == getattr(self, "current", None):
+            p.set_playback_speed(self.widget.player_controls.current_speed)
             if status.duration and p.can_seek():
                 local.set_position(status.position)
             if resume and status.state == "playing":
