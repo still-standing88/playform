@@ -69,7 +69,14 @@ The recipe editor supports searching the complete current PlayForm effects catal
 
 Starting a recipe batch opens a preflight review. It checks input streams, sample rates, channel limits, effect requirements, output paths, collisions, existing files, and source protection. Files that are skipped or fail validation are shown individually. The run uses the same FFmpeg binary, effect order, progress callbacks, pause, cancel, logging, overwrite, subfolder, and delete-after-success behavior as the Batch Converter.
 
-Recipes do not replace existing Batch Converter presets. Existing presets continue to load Convert and Processing settings through the original Preset row. Recipes use a separate storage namespace and have a versioned JSON schema.
+Use **Apply once** to try the recipe, or **Save and apply** to keep it in the Recipe list. You can still change enabled steps from Processing. Choose **Details** in the recipe editor to check the filter order and encoder settings. A trim with an end of zero continues through the end of the file.
+
+Recipe processing uses the first audio stream. Video output keeps the first video stream and its timing. Trimming or changing audio speed can put it out of sync. Check the preview and the review screen before replacing files. A failed or skipped conversion keeps the original.
+
+If a filter or encoder is missing, check which FFmpeg installation PlayForm uses. Choose an available format or install a build with the required feature and a matching FFprobe. For an unavailable effect, disable or remove its step. For a missing impulse response, edit the convolution step and browse to a local audio file. Export to a new JSON filename to keep earlier copies.
+
+Selecting a saved preset loads Convert and Processing through the original Preset row and turns off the active recipe. Saved recipes stay in their own list.
+
 **Running a job:** Click **Begin**. A progress dialog shows an overall progress bar plus **Progress** (per-file OK/Skipped/FAILED results) and **Live Log** (raw FFmpeg output) tabs, a **When finished:** notification choice (system tray notification or stay silent), and **Pause**/**Cancel** buttons — Pause holds the job between files, Cancel finishes the current file then stops; both buttons give way to a **Close** button once the run ends.
 
 ### 4.1.2. Media Extractor
