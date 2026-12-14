@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from PySide6.QtCore import QEvent, QPoint, Qt
 from PySide6.QtGui import QTouchEvent, QFont, QFontDatabase, QMouseEvent
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QDialog, QMainWindow, QMenu, QWidget
+from PySide6.QtWidgets import QApplication, QDialog, QMainWindow, QMenu, QTabWidget, QWidget
 
 from utilities import functions
 
@@ -249,7 +249,7 @@ class TouchTests(unittest.TestCase):
         self.assertEqual(config.snapshot()["seek_forward_seconds"], 10)
         self.assertEqual(dialog.result(), QDialog.DialogCode.Rejected)
 
-    def test_options_menu_places_touch_gestures_below_hotkeys(self):
+    def test_options_menu_configuration_order(self):
         window = self.keep(QMainWindow())
         window.options_menu = QMenu(window)
         for name in ("open_preferences", "open_manage_database", "open_hotkeys", "open_touch_gestures",
@@ -258,7 +258,14 @@ class TouchTests(unittest.TestCase):
         window.toolbar_manager = SimpleNamespace(open_toolbar_customize_dialog=Mock())
         MenuManager(window).setup_options_menu()
         actions = window.options_menu.actions()
-        self.assertEqual(actions.index(window.touch_gestures_action), actions.index(window.hotkeys_action) + 1)
+        self.assertEqual(actions[:5], [
+            window.customize_toolbar_action,
+            window.preferences_action,
+            window.hotkeys_action,
+            window.touch_gestures_action,
+            window.manage_database_action,
+        ])
+        self.assertEqual(window.touch_gestures_action.text(), "Configure Touch &Gestures...")
         window.touch_gestures_action.trigger()
         window.open_touch_gestures.assert_called_once()
 
@@ -376,7 +383,7 @@ class TouchTests(unittest.TestCase):
             self.assertFalse(widget.player_controls.is_fullscreen)
         self.assertTrue(surface.testAttribute(Qt.WidgetAttribute.WA_AcceptTouchEvents))
 
-    def test_dialog_layout_and_draft_practice(self):
+    def test_dialog_layout_and_mapping_edit(self):
         dialog = self.keep(TouchGesturesDialog(config=TouchConfig(MemoryStore())))
         dialog.resize(480, 420)
         dialog.show()
@@ -388,8 +395,9 @@ class TouchTests(unittest.TestCase):
         dialog.search_edit.clear()
         dialog.tree.setCurrentItem(dialog.rows["tap"])
         dialog.action_combo.setCurrentIndex(dialog.action_combo.findData("bookmark"))
-        dialog._practice_result("tap")
-        self.assertIn("bookmark", dialog.practice_result.text().lower())
+        self.assertIn("bookmark", dialog.rows["tap"].text(1).lower())
+        tabs = dialog.findChild(QTabWidget)
+        self.assertEqual([tabs.tabText(i) for i in range(tabs.count())], ["Mappings", "Behavior"])
         preview = os.environ.get("PLAYFORM_TOUCH_PREVIEW")
         if preview:
             apply_theme("dark", self.app)
