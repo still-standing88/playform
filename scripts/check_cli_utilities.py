@@ -23,8 +23,7 @@ from utilities.i18n import install_translation
 
 install_translation()
 
-from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QDialog
 from app_config import prefs
 from app_constance import prefs_dict
 from utilities import cli_binaries as cli
@@ -32,7 +31,7 @@ from util_download_center import install_manager
 from util_download_center.download_dialog import UtilityDownloadDialog
 from util_download_center.tool_fetcher import ToolFetcher
 from util_download_center.tool_registry import MEDIACAP
-from gui.prefs_panels.advanced_panel import AdvancedPanel
+from gui.prefs_panels.advanced_panel import AdvancedPanel, UtilityPathsDialog
 from media_core.av_capture.capabilities import CaptureCapabilities
 from media_core.av_capture.mediacap import find_mediacap
 from media_core.ytdlp_download.engine import _deno_args
@@ -220,12 +219,22 @@ class CliUtilitiesTests(unittest.TestCase):
         panel = AdvancedPanel()
         panel.load_settings(prefs.prefs)
         path = self.binary("custom/MediaCap.exe")
-        for index in range(panel.path_list.count()):
-            if panel.path_list.item(index).data(Qt.ItemDataRole.UserRole) == "mediacap_path":
-                panel.path_list.setCurrentRow(index)
-        panel._path_values["mediacap_path"] = path
+        def edit_mediacap(dialog, result):
+            dialog.path_list.setCurrentRow(UtilityPathsDialog.PATH_KEYS.index("mediacap_path"))
+            dialog.path_value_edit.setText(path)
+            dialog.path_value_edit.textEdited.emit(path)
+            dialog.check_selected_path()
+            return result
+
         with patch.object(cli.sys, "platform", "win32"), patch("player.util.utilities.show_binary_check_result") as show:
-            panel.check_selected_path()
+            with patch.object(UtilityPathsDialog, "exec", lambda dialog: edit_mediacap(dialog, QDialog.DialogCode.Rejected)):
+                panel.open_utility_paths()
+            discarded = prefs.prefs.copy()
+            panel.save_settings(discarded)
+            self.assertEqual(discarded["mediacap_path"], "")
+
+            with patch.object(UtilityPathsDialog, "exec", lambda dialog: edit_mediacap(dialog, QDialog.DialogCode.Accepted)):
+                panel.open_utility_paths()
             self.assertTrue(show.call_args.args[1].ok)
             self.assertEqual(show.call_args.args[1].path, path)
             self.assertEqual(prefs.prefs["mediacap_path"], "")
