@@ -78,7 +78,7 @@ class Casting(unittest.TestCase):
             path = Path(root.name) / name
             with wave.open(str(path), "wb") as audio:
                 audio.setparams((1, 2, 8000, 0, "NONE", ""))
-                audio.writeframes(b"\\0\\0" * 8000 * 20)
+                audio.writeframes(bytes(2 * 8000 * 20))
             playlist.add_entry(PlaylistEntry(location=str(path), title=name))
         widget.load_playlist(playlist)
         self.wait_for(lambda: widget._last_playback_session is not None)
@@ -111,4 +111,10 @@ class Casting(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    from app_db import user_db, media_db
+    try:
+        unittest.main()
+    finally:
+        user_db.close_connection()
+        media_db.close_connection()
+        root.cleanup()
