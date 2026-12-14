@@ -44,7 +44,11 @@ class Google:
         if media.content_id and media.content_id != self.url:
             return Status("stopped")
         state = media.player_state.lower()
+        if state == "unknown":
+            return Status("stopped")
         if state == "idle":
+            if media.idle_reason == "ERROR":
+                raise CastError(_("The TV could not play this format. Try conversion."))
             state = "finished" if media.idle_reason == "FINISHED" else "stopped"
         info = self.cast.status
         return Status(state, media.adjusted_current_time or 0, media.duration or 0,
