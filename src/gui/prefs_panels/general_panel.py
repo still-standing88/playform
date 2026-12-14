@@ -27,6 +27,12 @@ class GeneralPanel(QWidget):
         self.auto_update_check = QCheckBox(_("Auto check for updates"))
         layout.addRow(_("Auto Updates:"), self.auto_update_check)
         
+        self.minimize_to_tray_check = QCheckBox(_("Minimize to tray when closing the window"))
+        layout.addRow(self.minimize_to_tray_check)
+
+        self.start_in_tray_check = QCheckBox(_("Start minimized to tray"))
+        layout.addRow(self.start_in_tray_check)
+
         self.save_urls_check = QCheckBox(_("Save URLs"))
         layout.addRow(_("Save URLs:"), self.save_urls_check)
         
@@ -44,6 +50,8 @@ class GeneralPanel(QWidget):
         if theme_index >= 0:
             self.theme_combo.setCurrentIndex(theme_index)
         self.auto_update_check.setChecked(prefs["auto_check_for_updates"])
+        self.minimize_to_tray_check.setChecked(prefs["minimize_to_tray_on_close"])
+        self.start_in_tray_check.setChecked(prefs["start_minimized_to_tray"])
         self.save_urls_check.setChecked(prefs["save_urls"])
         
     def save_settings(self, prefs):
@@ -54,6 +62,8 @@ class GeneralPanel(QWidget):
         prefs["image_format"] = self.screenshot_format_combo.currentText()
         prefs["color_theme"] = self.theme_combo.currentData()
         prefs["auto_check_for_updates"] = self.auto_update_check.isChecked()
+        prefs["minimize_to_tray_on_close"] = self.minimize_to_tray_check.isChecked()
+        prefs["start_minimized_to_tray"] = self.start_in_tray_check.isChecked()
         prefs["save_urls"] = self.save_urls_check.isChecked()
         prefs["should_restart"] = prefs.get("should_restart", False) or language_changed
         self._loaded_language = selected_language
