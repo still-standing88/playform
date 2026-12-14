@@ -1,5 +1,4 @@
 import os
-from typing import Optional
 from utilities.functions import get_data_dir
 
 
@@ -23,19 +22,19 @@ class DockPanelSession:
             'controls_minimized': False
         }
 
-    def save_session(self, dock_states: dict[str, bool]) -> bool:
+    def save_session(self, dock_states: dict) -> bool:
         from app_db import app_settings
         return app_settings.set(self.SETTINGS_KEY, dock_states)
 
-    def load_session(self) -> dict[str, bool]:
+    def load_session(self) -> dict:
         from app_db import app_settings
         from app_db.settings_store import migrate_json_file
         data = migrate_json_file(app_settings, self._legacy_session_file, self.SETTINGS_KEY)
-        if not data:
+        if not isinstance(data, dict) or not data:
             return self.default_config.copy()
         return data
 
-    def get_default_config(self) -> dict[str, bool]:
+    def get_default_config(self) -> dict:
         return self.default_config.copy()
 
 
