@@ -1,3 +1,18 @@
+## Unreleased
+
+### Features
+
+- Player: Optionally reopen the last playback session on startup, including the current track, playback position, playlist, and queue.
+- App: Start minimized to the system tray, and choose whether closing the main window hides it to the tray or exits.
+- App: Configure touchscreen gestures for playback, seeking, volume, zoom, and other player controls.
+- Player: Copy the local file path or the original source URI from the playback context menu.
+
+### Bug fixes
+
+- App GUI: Retain inactive tabs and floating panels when restoring the dock layout, including after exiting from the tray.
+- App GUI: Reordered Options, renamed the text-file download command, and moved utility paths into their own dialog.
+- Updater: Shows download progress, can be minimized, and prompts to restart when the update is ready.
+
 ## v1.3.1 Release Notes
 
 ### Bug fixes
