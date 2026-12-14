@@ -116,8 +116,11 @@ class LazyPlaylistPlayer(av_play.VideoPlayer):
         self._audio_filter_ids: dict[str, int] = {}
         self._added_effect_order: List[str] = []
 
+    def local_snapshot(self):
+        return super().get_state_snapshot()
+
     def get_state_snapshot(self):
-        return self.remote.snapshot() if self.remote else super().get_state_snapshot()
+        return self.remote.snapshot() if self.remote else self.local_snapshot()
 
     def forward(self, offset):
         if self.remote:
