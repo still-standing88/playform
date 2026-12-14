@@ -41,13 +41,13 @@ class SystemTrayIcon:
         self.tray_icon.activated.connect(self._on_tray_activated)
         self.tray_icon.show()
     
-    def hide_window_to_tray(self):
+    def hide_window_to_tray(self, *, notify=True):
         if self.tray_icon:
             self.window.dock_manager.hide_floating_docks()
             self.window.hide()
             if self.show_hide_action:
                 self.show_hide_action.setText(_("Show"))
-            if hasattr(self.tray_icon, 'showMessage'):
+            if notify:
                 self.tray_icon.showMessage(
                     self.app_name,
                     _("Application was minimized to tray"),
@@ -69,10 +69,7 @@ class SystemTrayIcon:
 
     def toggle_window_visibility(self):
         if self.window.isVisible() and not self.window.isMinimized():
-            self.window.dock_manager.hide_floating_docks()
-            self.window.hide()
-            if self.show_hide_action:
-                self.show_hide_action.setText(_("Show"))
+            self.window.hide_to_tray()
         else:
             self.show_window()
     
