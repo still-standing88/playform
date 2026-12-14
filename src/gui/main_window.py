@@ -35,7 +35,6 @@ from gui_controls.elided_label import ElidedLabel
 from app_constance.file_filter import file_filter
 from tools.logs_viewer_dialog import LogsViewerDialog
 from tools.debug_console_dock import DebugConsoleDock
-from utilities.session import dock_session
 from app_config.toolbar_config import toolbar_config
 from .dialogs.toolbar_customize_dialog import ToolbarCustomizeDialog
 
@@ -89,6 +88,8 @@ class MainWindow(QMainWindow):
         self.current_player_instance = None
         self.is_player_ready = False
         self._player_warmup_started = False
+        self._quitting = False
+        self._restore_media_on_warmup = prefs.prefs["load_last_media_on_startup"]
         self._pending_external_paths = []
         self._pending_player_actions = []
         self.tool_dialogs = {}
@@ -179,13 +180,13 @@ class MainWindow(QMainWindow):
         self.toolbar_manager.setup_toolbar()
         self.dock_manager.setup_dock_widgets()
         self.toolbar_manager.setup_panels_toolbar()
-        self.dock_manager.restore_dock_session()
         self.tray = SystemTrayIcon(self)
         QApplication.instance()._tray_icon = self.tray.tray_icon
         self.connect_signals()
         self.set_shortcuts()
 
-        self.restore_window_state()
+        self.dock_manager.restore_dock_session()
+        self._restore_bar_visibility()
         self.toolbar_manager.ensure_panels_toolbar_break()
 
         self._mpvWarmupDone.connect(self._on_player_warmup_done)
@@ -263,7 +264,15 @@ class MainWindow(QMainWindow):
         self.dock_manager.apply_player_controls_state()
         self.dock_manager.update_focusable_widgets()
         self.is_player_ready = True
+        restore_media = (
+            self._restore_media_on_warmup
+            and not self._pending_external_paths
+            and not self._pending_player_actions
+        )
+        self._restore_media_on_warmup = False
         self.playerReady.emit()
+        if restore_media:
+            self.player_widget.restore_playback_session()
 
     def _wire_player_signals(self):
         self.urlOpened.connect(self.player_widget.change_path)
@@ -662,7 +671,7 @@ class MainWindow(QMainWindow):
 
         set_restart_debug(debug_mode)
         set_restart_flag(True)
-        QTimer.singleShot(0, QApplication.instance().closeAllWindows)
+        QTimer.singleShot(0, self.close_application)
 
     def _find_device_index(self, player, device_name: str) -> int:
         if not device_name:
@@ -907,18 +916,13 @@ class MainWindow(QMainWindow):
     def _show_minimized_manage_database(self):
         self.singleton_dialogs.show_minimized_manage_database()
 
-    def hide_to_tray(self):
-        # Keep the persisted floating/geometry blob fresh on every hide, not
-        # just on a true exit - otherwise it only reflects whatever the
-        # layout was the last time the user actually quit via close_application(),
-        # which can drift out of sync with dock_session.json's (always-fresh)
-        # visibility flags across a full app restart.
-        self.save_window_state()
-        if self.tray:
-            self.tray.hide_window_to_tray()
+    def hide_to_tray(self, *, notify=True):
+        if self.tray and self.tray.is_available():
+            self.dock_manager.save_dock_session()
+            self.tray.hide_window_to_tray(notify=notify)
         else:
             self.showMinimized()
-            
+
     def toggle_window_visibility(self):
         if self.tray:
             self.tray.toggle_window_visibility()
@@ -946,18 +950,6 @@ class MainWindow(QMainWindow):
         self.raise_()
         self.activateWindow()
     
-    def has_active_tools(self):
-        # Multi Device Capture is a normal ToolDialog now (see
-        # tool_window_manager.open_multi_device_capture) - its activity is
-        # already covered here via MultiDeviceCaptureUI.thread, a QThread
-        # shim whose isRunning() reflects CaptureEngine.is_active() (see
-        # multi_device_capture/ui.py), same as every other tool's ToolDialog
-        # .is_tool_active() -> tool_widget.thread.isRunning() check.
-        for tool_name, dialog in self.tool_dialogs.items():
-            if dialog.is_tool_active():
-                return True
-        return False
-
     def get_active_tool_names(self):
         active_tools = []
         for tool_name, dialog in self.tool_dialogs.items():
@@ -983,43 +975,29 @@ class MainWindow(QMainWindow):
 
         return reply == QMessageBox.StandardButton.Yes
 
-    def close_application(self):
-        # QApplication.quit() below triggers closeEvent() on every visible
-        # top-level window, including this one - and closeEvent(), when the
-        # tray is no longer available (we just cleaned it up), falls through
-        # to calling close_application() again. That second pass used to
-        # re-save dock state after quit() had already un-floated/hidden any
-        # floating docks via their own closeEvent(), silently clobbering the
-        # correct save from this call with the torn-down state. Guard against
-        # running this more than once per real quit.
-        if getattr(self, '_quitting', False):
-            return
-
-        if not get_restart_flag() and self.has_active_tools():
-            if not self.confirm_close_with_active_tools():
-                return
+    def close_application(self, *, confirm=True):
+        if self._quitting:
+            return True
+        if confirm and not get_restart_flag() and not self.confirm_close_with_active_tools():
+            return False
 
         self._quitting = True
-
-        # This is also the exit path for the tray "Exit" action, the File
-        # menu's Exit action, and the Exit hotkey - none of which go through
-        # closeEvent(), which was the only place saving dock_session.json.
-        # Any dock created lazily from that file (Radio, Podcast) would never
-        # get recreated on the next launch if the session was closed this
-        # way, since restoreState() can't restore a dock widget that was
-        # never added back in the first place.
         self.dock_manager.save_dock_session()
-        self.save_window_state()
-
+        prefs.save_runtime_prefs()
+        if self.player_widget is not None:
+            self.player_widget.save_playback_session()
         if self.tray:
             self.tray.cleanup()
-
+        if self.radio_widget:
+            self.radio_widget.close()
+        if self.podcast_widget:
+            self.podcast_widget.close()
         self._shutdown_multi_device_capture()
-
         for dialog in list(self.tool_dialogs.values()):
             dialog.close()
 
         QApplication.quit()
+        return True
 
     def _shutdown_multi_device_capture(self):
         # Explicit rather than relying on ToolDialog.close() above: this
@@ -1034,25 +1012,9 @@ class MainWindow(QMainWindow):
         if dialog is not None and hasattr(dialog.tool_widget, "engine"):
             dialog.tool_widget.engine.shutdown()
         
-    def save_window_state(self):
-        self.dock_manager.save_window_state()
-
     def showEvent(self, event):
         super().showEvent(event)
-        # restore_dock_session()'s dock.setVisible(True) calls happen inside
-        # __init__, before this top-level window has ever been shown - a
-        # child widget's isVisible() reflects the whole ancestor chain, so
-        # it still reports False right after setVisible(True) until the
-        # window itself is actually shown. clamp_to_screen()'s first pass
-        # (scheduled from restore_window_state(), also called from
-        # __init__) runs before that, so it undercounts which docks are
-        # really visible and nothing re-checks once they are. Re-running it
-        # here, once the window is genuinely on-screen, closes that gap.
         self.dock_manager._schedule_clamp_to_screen()
-
-    def restore_window_state(self):
-        self.dock_manager.restore_window_state()
-        self._restore_bar_visibility()
 
     def _restore_bar_visibility(self):
         # Runs after restoreState() so Qt's own toolbar/dock restoration
@@ -1098,40 +1060,16 @@ class MainWindow(QMainWindow):
         self.move(available.left(), available.top())
 
     def closeEvent(self, event):
-        # QApplication.quit() (from close_application()) re-triggers this
-        # very closeEvent() on its way out - without this guard, the
-        # save_dock_session() call below would run a second time here, after
-        # quit() has already un-floated/hidden floating docks via their own
-        # closeEvent(), overwriting the correct save from close_application()
-        # with that torn-down state.
-        if getattr(self, '_quitting', False):
+        if self._quitting:
             event.accept()
-            return
-
-        is_restarting = get_restart_flag()
-
-        if not is_restarting and self.has_active_tools():
-            if not self.confirm_close_with_active_tools():
-                event.ignore()
-                return
-        
-        self.dock_manager.save_dock_session()
-        
-        if self.radio_widget and hasattr(self.radio_widget, 'closeEvent'):
-            self.radio_widget.closeEvent(event)
-        
-        if self.podcast_widget and hasattr(self.podcast_widget, 'close'):
-            self.podcast_widget.close()
-
-        if self.tray and self.tray.is_available() and not is_restarting:
+        elif (not get_restart_flag() and prefs.prefs["minimize_to_tray_on_close"]
+              and self.tray and self.tray.is_available()):
             event.ignore()
             self.hide_to_tray()
+        elif self.close_application():
+            event.accept()
         else:
-            self.close_application()
-            event.accept()
-            event.accept()
-
-
+            event.ignore()
 
     def cli_load_file(self, ipc_msg_data:dict[str, str]):
         path = ipc_msg_data.get("msg_data", "")
