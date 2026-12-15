@@ -6,11 +6,13 @@ from . import dlna, google
 
 def local_host(host):
     try:
-        address = ipaddress.IPv4Address(host)
-    except (ValueError, TypeError):
+        # IPv6 zone identifiers identify the interface for link-local routes;
+        # ip_address parses the address itself without that suffix.
+        address = ipaddress.ip_address(host.split("%", 1)[0])
+    except (ValueError, TypeError, AttributeError):
         return False
-    return address.is_private and not (address.is_loopback or address.is_unspecified
-                                       or address.is_reserved or address.is_multicast)
+    return (address.is_private or address.is_link_local) and not (
+        address.is_loopback or address.is_unspecified or address.is_reserved or address.is_multicast)
 
 
 async def discover():

@@ -17,6 +17,7 @@ builtins._ = builtins.N_ = str
 from media_core.av_play.mpv_audio_filter import MPVEqualizerFilter
 from media_core.casting import CastError, Source
 from media_core.casting.captions import webvtt
+from media_core.casting.discovery import local_host
 from media_core.casting.filters import audio_graph, picture_graph
 from media_core.casting.planner import plan
 from media_core.casting.server import publish
@@ -30,6 +31,14 @@ class Media(unittest.IsolatedAsyncioTestCase):
         self.root = Path(folder.name)
         self.file = self.root / "a movie.mp4"
         self.file.write_bytes(b"0123456789")
+
+    def test_discovery_accepts_local_ipv4_and_ipv6(self):
+        for host in ("192.168.1.20", "fd12::20", "fe80::20%12"):
+            with self.subTest(host=host):
+                self.assertTrue(local_host(host))
+        for host in ("127.0.0.1", "::1", "224.0.0.1", "2001:4860:4860::8888"):
+            with self.subTest(host=host):
+                self.assertFalse(local_host(host))
 
     def test_planning(self):
         source = Source(str(self.file), "Movie", 20, True)

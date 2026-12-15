@@ -37,12 +37,19 @@ class Casting(unittest.TestCase):
             dialog = CastDialog(None, self.app.primaryScreen())
         self.addCleanup(dialog.close)
         dialog.populate([Device("DLNA", "Bedroom", "192.168.1.2"),
-                         Device("Google Cast", "Living", "192.168.1.3")], [])
+                         Device("Google Cast", "Living", "192.168.1.3"),
+                         Device("DLNA", "東京のテレビ", "192.168.1.4")], [])
         self.assertEqual(dialog.target.name, "Bedroom")
+        self.assertEqual(dialog.list.item(2).text(), "東京のテレビ — DLNA (192.168.1.4)")
         self.assertFalse(dialog.captions.isEnabled())
         dialog.list.setCurrentRow(1)
         self.assertTrue(dialog.captions.isEnabled())
         self.assertEqual(dialog.mode.currentData(), "auto")
+
+    def test_device_name_unicode(self):
+        device = Device("DLNA", "Cafe\u0301 — التلفاز", "192.168.1.5")
+        self.assertEqual(device.name, "Café — التلفاز")
+        self.assertEqual(Device("DLNA", "テレビ".encode("utf-8"), "192.168.1.6").name, "テレビ")
 
     def test_screen(self):
         with patch.object(PlayerWidget, "_init_player"):
