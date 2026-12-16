@@ -3,13 +3,17 @@ import json
 import hashlib
 import shutil
 import time
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 import feedparser
 
-from datetime import datetime
 from time import mktime
 
 _PARSED_TIME_SUFFIX = "_parsed"
+FEED_REQUEST_TIMEOUT_SECONDS = 15
+FEED_MAX_RESPONSE_BYTES = 10 * 1024 * 1024
+FEED_RETRY_COUNT = 2
 
 
 def _feed_to_jsonable(obj):
@@ -170,31 +174,17 @@ class FeedManager:
             except Exception:
                 modified = None
 
-        def do_parse(target_url, use_conditionals=True):
-            kwargs = {
-                'etag': etag if use_conditionals else None,
-                'modified': modified if use_conditionals else None,
-                'agent': self.user_agent,
-            }
-            return feedparser.parse(target_url, **kwargs)
-
-        parsed = do_parse(url, use_conditionals=not force)
-
+        parsed = self._fetch_feed(url, None if force else etag, None if force else modified)
         status = getattr(parsed, 'status', None)
-        if status in (301, 302, 307, 308):
-            new_url = getattr(parsed, 'href', None) or url
-            if new_url and new_url != url:
-                if url in self.feeds_meta:
-                    self.remove_feed(url)
-                    self.add_feed(new_url)
-                url = new_url
-                parsed = do_parse(url, use_conditionals=False)
-
+        new_url = getattr(parsed, 'href', None) or url
         if status == 304:
             cached = self._load_feed_data(url)
             if cached is not None:
+                self.feeds_meta[url]["last_refresh"] = datetime.now(timezone.utc).isoformat(timespec='seconds')
+                self.feeds_meta[url]["last_error"] = ''
+                self._save_meta()
                 return cached
-            parsed = do_parse(url, use_conditionals=False)
+            parsed = self._fetch_feed(url, None, None)
 
         new_etag = getattr(parsed, 'etag', None)
         new_modified = getattr(parsed, 'modified', None)
@@ -222,9 +212,60 @@ class FeedManager:
             self.feeds_meta[url]['last_error'] = str(exception or 'Feed could not be parsed')
         self._save_meta()
         if not parsed.get('bozo', 0):
+            if new_url != url and url in self.feeds_meta:
+                self.feeds_meta[new_url] = self.feeds_meta.pop(url)
+                self.feed_data_cache.pop(url, None)
+                old_cache = self._get_cache_path(url)
+                if os.path.exists(old_cache):
+                    os.remove(old_cache)
+                url = new_url
             self._save_feed_data(url, parsed)
             self.feed_data_cache[url] = parsed
         return parsed
+
+    def _fetch_feed(self, url, etag=None, modified=None):
+        headers = {"User-Agent": self.user_agent, "Accept": "application/atom+xml, application/rss+xml, application/xml, text/xml, */*"}
+        if etag:
+            headers["If-None-Match"] = etag
+        if modified:
+            headers["If-Modified-Since"] = modified
+        request = urllib.request.Request(url, headers=headers)
+        last_error = None
+        for attempt in range(FEED_RETRY_COUNT + 1):
+            try:
+                try:
+                    response = urllib.request.urlopen(request, timeout=FEED_REQUEST_TIMEOUT_SECONDS)
+                except urllib.error.HTTPError as exc:
+                    if exc.code == 304:
+                        parsed = feedparser.parse(b"")
+                        parsed.status = 304
+                        parsed.href = url
+                        parsed.etag = etag
+                        parsed.modified = modified
+                        return parsed
+                    if exc.code < 500 and exc.code not in (408, 425, 429) or attempt >= FEED_RETRY_COUNT:
+                        raise
+                    last_error = exc
+                    time.sleep(0.25 * (attempt + 1))
+                    continue
+                with response:
+                    body = response.read(FEED_MAX_RESPONSE_BYTES + 1)
+                    if len(body) > FEED_MAX_RESPONSE_BYTES:
+                        raise ValueError(
+                            f"Podcast feed exceeds the {FEED_MAX_RESPONSE_BYTES // (1024 * 1024)} MB size limit"
+                        )
+                    parsed = feedparser.parse(body)
+                    parsed.status = getattr(response, "status", 200)
+                    parsed.href = response.geturl()
+                    parsed.etag = response.headers.get("ETag")
+                    parsed.modified = response.headers.get("Last-Modified")
+                    return parsed
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                last_error = exc
+                if attempt >= FEED_RETRY_COUNT:
+                    break
+                time.sleep(0.25 * (attempt + 1))
+        raise RuntimeError(f"Could not fetch podcast feed after {FEED_RETRY_COUNT + 1} attempts: {last_error}") from last_error
 
     def refresh_all(self):
         results = {}
