@@ -23,6 +23,7 @@ from media_providers.podcasts.feed_job import FeedJob
 
 class FeedWidget(QWidget):
     play_requested = Signal(str, object)
+    queue_requested = Signal(str, object)
     episode_download_requested = Signal(str, object)
     episode_download_all_requested = Signal(str)
 
@@ -336,6 +337,10 @@ class FeedWidget(QWidget):
         play_entry_action = QAction(_("Play Entry"), self)
         play_entry_action.triggered.connect(lambda: self.play_entry(item))
         menu.addAction(play_entry_action)
+
+        queue_entry_action = QAction(_("Add to Up Next"), self)
+        queue_entry_action.triggered.connect(lambda: self.queue_entry(item))
+        menu.addAction(queue_entry_action)
 
         entry = item.data(0, Qt.ItemDataRole.UserRole)
         episode_id = self._episode_id(entry)
@@ -861,6 +866,27 @@ class FeedWidget(QWidget):
             self.play_requested.emit(media_url, payload)
         else:
             QMessageBox.warning(self, _("No Media"), _("No direct media link found for this entry."))
+
+    def queue_entry(self, item):
+        entry = item.data(0, Qt.ItemDataRole.UserRole)
+        if not entry:
+            return
+        media_url = self.feed_mgr.get_direct_media_url(entry)
+        if not media_url:
+            QMessageBox.warning(self, _("No Media"), _("No direct media link found for this entry."))
+            return
+        episode_id = self._episode_id(entry)
+        state = self.state_store.get(episode_id)
+        feed_url = self._entry_feed_url(entry)
+        title = self.get_entry_value(entry, "title") or _("Untitled")
+        self.queue_requested.emit(media_url, {
+            "episode_id": episode_id,
+            "feed_url": feed_url,
+            "show_title": self._feed_title(feed_url),
+            "title": title,
+            "resume_position": 0.0 if state.get("played") else float(state.get("position") or 0),
+            "from_beginning": bool(state.get("played")),
+        })
 
     def download_entry(self, item):
         entry = item.data(0, Qt.ItemDataRole.UserRole)
