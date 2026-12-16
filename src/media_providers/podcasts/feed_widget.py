@@ -4,7 +4,7 @@ import bleach
 
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QSplitter, QListWidget, QListWidgetItem,
-    QLineEdit, QPushButton, QLabel, QTreeWidget, QTreeWidgetItem, QTextBrowser, QComboBox,
+    QLineEdit, QPushButton, QLabel, QTreeWidget, QTreeWidgetItem, QComboBox,
     QMenu, QMessageBox, QInputDialog, QProgressDialog, QHeaderView, QApplication, QFileDialog
 )
 from PySide6.QtCore import Qt, QUrl, Signal, QTimer
@@ -23,6 +23,7 @@ from media_core.podcasts.opml import import_opml, export_opml
 from media_providers.podcasts.entry_detail_dialog import EntryDetailDialog
 from media_providers.podcasts.feed_job import FeedJob
 from media_providers.podcasts.directory_job import PodcastDirectoryJob
+from media_providers.podcasts.detail_browser import PodcastDetailsBrowser
 
 
 class FeedWidget(QWidget):
@@ -188,7 +189,7 @@ class FeedWidget(QWidget):
         detail_label = QLabel(_("<b>Summary/Description</b>"))
         entry_layout.addWidget(detail_label)
         
-        self.detail_text = QTextBrowser()
+        self.detail_text = PodcastDetailsBrowser()
         self.detail_text.setOpenExternalLinks(True)
         self.detail_text.setTabChangesFocus(True)
         self.detail_text.setTextInteractionFlags(
