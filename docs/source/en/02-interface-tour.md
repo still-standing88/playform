@@ -454,6 +454,7 @@ Right-click in the Feeds list area to access these actions:
 | **Refresh Feeds Daily** | Enables scheduled refreshes. The library interval is configurable from 1 to 168 hours; each show can override it. The first check runs about one minute after the panel opens. |
 | **Pause Feed Refreshes** | Pauses manual and scheduled feed updates. Cached episodes and downloaded videos remain available. |
 | **Set Refresh Interval…** | Sets the automatic refresh period from 1 to 168 hours. |
+| **Set Episode and History Retention…** | Optionally removes dated feed entries and watch-history records older than the selected number of days. Set 0 to disable cleanup. Downloaded files are kept. |
 | **Import OPML… / Export OPML…** | Imports or exports subscriptions while preserving feed URLs and available show names. |
 | **Clear All Feeds** | Removes all feeds and cached data after confirmation. |
 
