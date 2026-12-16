@@ -98,6 +98,28 @@ class PodcastUI(unittest.TestCase):
         widget._toggle_played(widget.entry_tree.topLevelItem(0))
         self.assertEqual(widget.entry_tree.topLevelItem(0).text(3), "Played")
 
+    def test_restored_playback_session_keeps_podcast_identity(self):
+        metadata = {
+            "podcast_episode_id": "episode-key", "podcast_episode_title": "Episode",
+            "podcast_feed_url": "https://example.org/show.xml", "podcast_resume_position": 75,
+        }
+        session = {"entries": [{"location": "https://example.org/episode.mp4",
+                                "title": "Episode", "metadata": metadata}],
+                   "index": 0, "position": 75, "queue": []}
+        loaded = []
+        fake = SimpleNamespace(
+            PLAYBACK_SESSION_KEY=PlayerWidget.PLAYBACK_SESSION_KEY,
+            _pending_session_seek=None,
+            player=SimpleNamespace(queue_tracks=lambda queue: None),
+            load_playlist=lambda playlist, **kwargs: loaded.append((playlist, kwargs)),
+        )
+        with patch("player.player_widget.app_settings.get", return_value=session):
+            PlayerWidget.restore_playback_session(fake)
+        playlist, kwargs = loaded[0]
+        self.assertTrue(kwargs["start_paused"])
+        self.assertEqual(playlist.entries[0].metadata, metadata)
+        self.assertEqual(fake._pending_session_seek, ("https://example.org/episode.mp4", 75))
+
     def test_cross_feed_views_filter_status_and_search_show_name(self):
         store = MemoryState()
         widget = FeedWidget(state_store=store)
@@ -347,12 +369,15 @@ class PodcastUI(unittest.TestCase):
                 metadata={"podcast_episode_id": episode_key(feed_url, entry, media_url)},
                 filepath=str(local_path),
             )
-            widget.downloader = SimpleNamespace(
-                get_all_downloads=lambda: {"completed": [downloaded]}
-            )
+            completed = []
+            widget.downloader = SimpleNamespace(get_all_downloads=lambda: {"completed": completed})
             widget.all_entries = [entry]
             widget.current_view = "all"
             widget.perform_search()
+            row = widget.entry_tree.topLevelItem(0)
+            self.assertEqual(row.text(4), "")
+            completed.append(downloaded)
+            widget.on_download_finished(downloaded)
             row = widget.entry_tree.topLevelItem(0)
             self.assertEqual(row.text(4), "Downloaded")
             self.assertEqual(row.data(0, Qt.ItemDataRole.UserRole + 1), str(local_path))
