@@ -6461,3 +6461,12 @@ msgstr ""
 #, python-brace-format
 msgid "Duration: {duration}"
 msgstr ""
+
+msgid "Set Refresh Interval…"
+msgstr ""
+
+msgid "Podcast Refresh Interval"
+msgstr ""
+
+msgid "Refresh feeds every (hours):"
+msgstr ""
