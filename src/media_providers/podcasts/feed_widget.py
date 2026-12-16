@@ -7,7 +7,7 @@ from PySide6.QtWidgets import (
     QLineEdit, QPushButton, QLabel, QTreeWidget, QTreeWidgetItem, QTextBrowser, QComboBox,
     QMenu, QMessageBox, QInputDialog, QProgressDialog, QHeaderView, QApplication, QFileDialog
 )
-from PySide6.QtCore import Qt, QUrl, Signal
+from PySide6.QtCore import Qt, QUrl, Signal, QTimer
 from PySide6.QtGui import QAction, QDesktopServices
 
 from urllib.parse import urlparse
@@ -76,8 +76,17 @@ class FeedWidget(QWidget):
         self._active_job = None
         self._active_progress = None
         self._last_feed_job_error = None
+        from app_db import app_settings
+        self._settings = app_settings
+        self._scheduled_refresh_enabled = bool(self._settings.get("podcast_daily_refresh_enabled", False))
         self.setup_ui()
         self.load_feeds()
+        self._refresh_timer = QTimer(self)
+        self._refresh_timer.setInterval(24 * 60 * 60 * 1000)
+        self._refresh_timer.timeout.connect(self._run_scheduled_refresh)
+        if self._scheduled_refresh_enabled:
+            self._refresh_timer.start()
+            QTimer.singleShot(60_000, self._run_scheduled_refresh)
 
     def setup_ui(self):
         main_layout = QVBoxLayout(self)
@@ -329,12 +338,31 @@ class FeedWidget(QWidget):
             refresh_all_action = QAction(_("Refresh All Feeds"), self)
             refresh_all_action.triggered.connect(self.refresh_all_feeds)
             menu.addAction(refresh_all_action)
+
+            self.daily_refresh_action = QAction(_("Refresh Feeds Daily"), self)
+            self.daily_refresh_action.setCheckable(True)
+            self.daily_refresh_action.setChecked(self._scheduled_refresh_enabled)
+            self.daily_refresh_action.toggled.connect(self.set_scheduled_refresh_enabled)
+            menu.addAction(self.daily_refresh_action)
             
             clear_action = QAction(_("Clear All Feeds"), self)
             clear_action.triggered.connect(self.clear_all_feeds)
             menu.addAction(clear_action)
         
         menu.exec(self.feed_list.viewport().mapToGlobal(pos))
+
+    def set_scheduled_refresh_enabled(self, enabled):
+        self._scheduled_refresh_enabled = bool(enabled)
+        self._settings.set("podcast_daily_refresh_enabled", self._scheduled_refresh_enabled)
+        if self._scheduled_refresh_enabled:
+            self._refresh_timer.start()
+            QTimer.singleShot(60_000, self._run_scheduled_refresh)
+        else:
+            self._refresh_timer.stop()
+
+    def _run_scheduled_refresh(self):
+        if self._scheduled_refresh_enabled and self.feed_mgr.get_feed_list():
+            self.refresh_all_feeds()
 
     def show_entry_context_menu(self, pos):
         item = self.entry_tree.itemAt(pos)
