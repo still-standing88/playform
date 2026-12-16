@@ -122,6 +122,17 @@ class FeedManager:
             self._save_meta()
         return False
 
+    def set_feed_preference(self, url, key, value):
+        if url not in self.feeds_meta or key not in {"group", "preferred_media", "download_dir"}:
+            return False
+        self.feeds_meta[url][key] = value or ""
+        self._save_meta()
+        return True
+
+    def get_feed_groups(self):
+        return sorted({str(meta.get("group", "")).strip() for meta in self.feeds_meta.values()
+                       if str(meta.get("group", "")).strip()}, key=str.casefold)
+
     def remove_feed(self, url):
         if url in self.feeds_meta:
             del self.feeds_meta[url]
@@ -144,7 +155,8 @@ class FeedManager:
     def update_feed_url(self, old_url, new_url):
         if old_url in self.feeds_meta:
             meta = self.feeds_meta.pop(old_url)
-            self.feeds_meta[new_url] = {'etag': None, 'modified': None}
+            meta.update({'etag': None, 'modified': None})
+            self.feeds_meta[new_url] = meta
             
             if old_url in self.feed_data_cache:
                 del self.feed_data_cache[old_url]
@@ -198,6 +210,7 @@ class FeedManager:
 
         previous_meta = self.feeds_meta.get(url, {})
         self.feeds_meta[url] = {
+            **previous_meta,
             'etag': new_etag,
             'modified': new_modified,
             'title': previous_meta.get('title', ''),
@@ -219,6 +232,7 @@ class FeedManager:
                 if os.path.exists(old_cache):
                     os.remove(old_cache)
                 url = new_url
+                self._save_meta()
             self._save_feed_data(url, parsed)
             self.feed_data_cache[url] = parsed
         return parsed
@@ -243,7 +257,8 @@ class FeedManager:
                         parsed.etag = etag
                         parsed.modified = modified
                         return parsed
-                    if exc.code < 500 and exc.code not in (408, 425, 429) or attempt >= FEED_RETRY_COUNT:
+                    retryable = exc.code >= 500 or exc.code in (408, 425, 429)
+                    if not retryable or attempt >= FEED_RETRY_COUNT:
                         raise
                     last_error = exc
                     time.sleep(0.25 * (attempt + 1))
