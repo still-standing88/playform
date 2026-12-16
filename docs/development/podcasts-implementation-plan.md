@@ -43,8 +43,9 @@ Make PlayForm a dependable podcast library for audio and video, with cross-show 
 
 ## Remaining verification
 
+- [x] Run a live directory search and validate a returned Radiolab RSS feed (20 catalog results; feed parsed with 684 episodes).
 - [ ] Verify real player behavior with representative MP4/WebM, direct HLS and DASH, audio-only, signed/expired enclosures, and deleted feed URLs. Current code recognizes HLS/DASH MIME/extensions and hands the URL to mpv; stream capability and provider-specific errors still require runtime verification.
-- [ ] Exercise directory search and feed validation against the live service, including rate-limit and outage responses.
+- [ ] Exercise directory rate-limit and outage responses against the live service.
 - [ ] Verify artwork image loading in the details view; current view renders feed-provided image URLs, whose remote loading depends on QTextBrowser behavior.
 
 ## Implementation status
