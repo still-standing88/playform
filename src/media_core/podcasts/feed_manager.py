@@ -3,6 +3,7 @@ import json
 import hashlib
 import shutil
 import time
+from datetime import datetime, timezone
 import feedparser
 
 from datetime import datetime
@@ -209,6 +210,8 @@ class FeedManager:
             'etag': new_etag,
             'modified': new_modified,
             'title': self.feeds_meta.get(url, {}).get('title', ''),
+            'last_refresh': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+            'last_error': '',
         }
         self._save_meta()
         self._save_feed_data(url, parsed)
