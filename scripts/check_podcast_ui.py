@@ -120,6 +120,14 @@ class PodcastUI(unittest.TestCase):
         widget.status_filter.setCurrentIndex(widget.status_filter.findData("new"))
         self.assertEqual(widget.entry_tree.topLevelItemCount(), 0)
 
+    def test_imported_show_title_is_used_without_cached_feed(self):
+        widget = FeedWidget(state_store=MemoryState())
+        self.addCleanup(widget.close)
+        url = "https://example.org/imported.xml"
+        widget.feed_mgr.feeds_meta[url] = {"title": "Imported 名称"}
+        widget.feed_mgr.get_feed_data = lambda _url: None
+        self.assertEqual(widget._feed_title(url), "Imported 名称")
+
     def test_multiple_enclosures_prefer_video_and_offer_choice(self):
         widget = FeedWidget(state_store=MemoryState())
         self.addCleanup(widget.close)
