@@ -267,9 +267,12 @@ class FeedWidget(QWidget):
         meta = self.feed_mgr.feeds_meta.get(url, {})
         parts = [url]
         refreshed = meta.get("last_refresh")
+        stale = False
         if refreshed:
             try:
                 refreshed_dt = datetime.fromisoformat(refreshed)
+                stale = (datetime.now(refreshed_dt.tzinfo) - refreshed_dt).total_seconds() > \
+                    self._refresh_interval_hours * 3600 * 1.5
                 refreshed = refreshed_dt.astimezone().strftime("%Y-%m-%d %H:%M %Z")
                 if self._scheduled_refresh_enabled:
                     next_time = datetime.fromtimestamp(
@@ -283,6 +286,8 @@ class FeedWidget(QWidget):
             parts.append(_("First scheduled refresh: about one minute after startup"))
         if self._refresh_paused:
             parts.append(_("Feed refresh is paused"))
+        if stale:
+            parts.append(_("Cached feed may be stale"))
         if meta.get("last_error"):
             parts.append(_("Last refresh issue: {error}").format(error=meta["last_error"]))
         tooltip = "\n".join(parts)
