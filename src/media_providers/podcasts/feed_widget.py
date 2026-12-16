@@ -809,6 +809,10 @@ class FeedWidget(QWidget):
         self.update_entry_tree()
         self.detail_text.setPlainText(_("Loading entries..."))
 
+        if self._refresh_paused:
+            self.detail_text.setPlainText(_("No cached episodes are available while feed refresh is paused."))
+            return
+
         def finished(success):
             if self.current_feed_url != url:
                 return  # a different feed got selected while this was loading
