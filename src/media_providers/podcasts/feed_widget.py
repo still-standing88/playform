@@ -5,7 +5,7 @@ import bleach
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QSplitter, QListWidget, QListWidgetItem,
     QLineEdit, QPushButton, QLabel, QTreeWidget, QTreeWidgetItem, QTextBrowser, QComboBox,
-    QMenu, QMessageBox, QInputDialog, QProgressDialog, QHeaderView, QApplication
+    QMenu, QMessageBox, QInputDialog, QProgressDialog, QHeaderView, QApplication, QFileDialog
 )
 from PySide6.QtCore import Qt, QUrl, Signal
 from PySide6.QtGui import QAction, QDesktopServices
@@ -13,11 +13,13 @@ from PySide6.QtGui import QAction, QDesktopServices
 from urllib.parse import urlparse
 from datetime import datetime
 from time import mktime
+from xml.etree import ElementTree as ET
 
 from utilities.functions import get_app_path, get_cache_dir
 from app_constance.styles import border_color
 from media_core.podcasts.feed_manager import FeedManager
 from media_core.podcasts.episode_state import PodcastEpisodeStateStore, episode_key
+from media_core.podcasts.opml import import_opml, export_opml
 from media_providers.podcasts.entry_detail_dialog import EntryDetailDialog
 from media_providers.podcasts.feed_job import FeedJob
 
@@ -252,6 +254,13 @@ class FeedWidget(QWidget):
         add_action = QAction(_("Add Feed"), self)
         add_action.triggered.connect(self.add_feed)
         menu.addAction(add_action)
+
+        import_action = QAction(_("Import OPML…"), self)
+        import_action.triggered.connect(self.import_subscriptions)
+        menu.addAction(import_action)
+        export_action = QAction(_("Export OPML…"), self)
+        export_action.triggered.connect(self.export_subscriptions)
+        menu.addAction(export_action)
         
         item = self.feed_list.itemAt(pos)
         if item:
@@ -398,6 +407,42 @@ class FeedWidget(QWidget):
                 )
 
         self._run_feed_job("validate_and_add", (url,), progress_text=_("Validating feed..."), on_finished=finished)
+
+    def import_subscriptions(self):
+        path, _selected_filter = QFileDialog.getOpenFileName(
+            self, _("Import Podcast Subscriptions"), "", _("OPML files (*.opml *.xml)")
+        )
+        if not path:
+            return
+        try:
+            subscriptions = import_opml(path)
+            added = [item["url"] for item in subscriptions
+                     if self.validate_url(item["url"]) and self.feed_mgr.add_feed(item["url"])]
+            if added:
+                self.load_feeds()
+                self._last_feed_job_error = None
+                self._run_feed_job(
+                    "refresh_all", tuple(added), progress_text=_("Importing podcast feeds..."),
+                    maximum=len(added), on_finished=lambda _success: self.load_feeds()
+                )
+            else:
+                QMessageBox.information(self, _("Import Complete"), _("No new valid subscriptions were found."))
+        except (ET.ParseError, OSError, ValueError) as exc:
+            QMessageBox.warning(self, _("OPML Import Failed"), str(exc))
+
+    def export_subscriptions(self):
+        path, _selected_filter = QFileDialog.getSaveFileName(
+            self, _("Export Podcast Subscriptions"), "podcasts.opml", _("OPML files (*.opml)")
+        )
+        if not path:
+            return
+        subscriptions = []
+        for url in self.feed_mgr.get_feed_list():
+            subscriptions.append({"url": url, "title": self._feed_title(url) or url})
+        try:
+            export_opml(path, subscriptions)
+        except OSError as exc:
+            QMessageBox.warning(self, _("OPML Export Failed"), str(exc))
 
     def remove_feed(self):
         item = self.feed_list.currentItem()
