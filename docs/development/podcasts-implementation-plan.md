@@ -29,6 +29,7 @@ The Podcasts dock subscribes to RSS/Atom URLs, caches parsed feed data, refreshe
 ### 3. Video episode support
 
 - [x] Prefer video enclosures and offer a format choice when a feed exposes multiple media links.
+- [x] Show publication date, media type, and feed artwork in episode details when supplied.
 - [ ] Resolve formats against player capabilities, including HLS/DASH support.
 - Show episode and show artwork, duration, publication date, and video/audio availability.
 - Handle direct MP4/WebM and common HLS/DASH sources through existing playback paths, with clear errors for unsupported or expired enclosures.
