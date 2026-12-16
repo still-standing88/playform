@@ -87,7 +87,7 @@ class FeedWidget(QWidget):
         self.setup_ui()
         self.load_feeds()
         self._refresh_timer = QTimer(self)
-        self._refresh_timer.setInterval(self._refresh_interval_hours * 60 * 60 * 1000)
+        self._refresh_timer.setInterval(60 * 60 * 1000)
         self._refresh_timer.timeout.connect(self._run_scheduled_refresh)
         if self._scheduled_refresh_enabled:
             self._refresh_timer.start()
@@ -210,7 +210,7 @@ class FeedWidget(QWidget):
         except:
             return False
 
-    def _run_feed_job(self, mode, urls, *, progress_text, maximum=0, on_finished=None):
+    def _run_feed_job(self, mode, urls, *, progress_text, maximum=0, on_finished=None, force=True):
         """Runs a FeedManager operation on a background QThread instead of
         blocking the GUI thread on feedparser.parse() -- see
         media_providers.podcasts.feed_job.FeedJob. `on_finished(success)` is
@@ -224,7 +224,7 @@ class FeedWidget(QWidget):
         progress.setMinimumDuration(0)
         progress.show()
 
-        job = FeedJob(self.feed_mgr, mode, urls)
+        job = FeedJob(self.feed_mgr, mode, urls, force=force)
         self._active_job = job
         self._active_progress = progress
 
@@ -275,12 +275,13 @@ class FeedWidget(QWidget):
         if refreshed:
             try:
                 refreshed_dt = datetime.fromisoformat(refreshed)
+                interval = int(meta.get("refresh_interval_hours") or self._refresh_interval_hours)
                 stale = (datetime.now(refreshed_dt.tzinfo) - refreshed_dt).total_seconds() > \
-                    self._refresh_interval_hours * 3600 * 1.5
+                    interval * 3600 * 1.5
                 refreshed = refreshed_dt.astimezone().strftime("%Y-%m-%d %H:%M %Z")
                 if self._scheduled_refresh_enabled:
                     next_time = datetime.fromtimestamp(
-                        refreshed_dt.timestamp() + self._refresh_interval_hours * 3600
+                        refreshed_dt.timestamp() + interval * 3600
                     ).astimezone().strftime("%Y-%m-%d %H:%M %Z")
                     parts.append(_("Next scheduled refresh: {time}").format(time=next_time))
             except (TypeError, ValueError):
@@ -379,6 +380,11 @@ class FeedWidget(QWidget):
                                                      self.set_feed_download_folder(feed))
             menu.addAction(download_folder_action)
 
+            refresh_interval_action = QAction(_("Set Show Refresh Interval…"), self)
+            refresh_interval_action.triggered.connect(lambda _checked=False, feed=item.data(Qt.ItemDataRole.UserRole):
+                                                     self.set_feed_refresh_interval(feed))
+            menu.addAction(refresh_interval_action)
+
         if self.feed_list.count() > 0:
             menu.addSeparator()
 
@@ -446,13 +452,31 @@ class FeedWidget(QWidget):
             return
         self._refresh_interval_hours = hours
         self._settings.set("podcast_refresh_interval_hours", hours)
-        self._refresh_timer.setInterval(hours * 60 * 60 * 1000)
+        for url in self.feed_mgr.get_feed_list():
+            self._update_feed_status_tooltip(url)
         if self._scheduled_refresh_enabled and not self._refresh_paused:
             self._refresh_timer.start()
 
+    def set_feed_refresh_interval(self, feed_url):
+        current = self.feed_mgr.feeds_meta.get(feed_url, {}).get("refresh_interval_hours", "")
+        try:
+            current = int(current or 0)
+        except (TypeError, ValueError):
+            current = 0
+        hours, accepted = QInputDialog.getInt(
+            self, _("Show Refresh Interval"),
+            _("Refresh this show every 0 (use library setting) to 168 hours:"),
+            current, 0, 168
+        )
+        if accepted:
+            self.feed_mgr.set_feed_preference(feed_url, "refresh_interval_hours", hours or "")
+            self._update_feed_status_tooltip(feed_url)
+
     def _run_scheduled_refresh(self):
-        if self._scheduled_refresh_enabled and not self._refresh_paused and self.feed_mgr.get_feed_list():
-            self.refresh_all_feeds()
+        if self._scheduled_refresh_enabled and not self._refresh_paused:
+            due = self.feed_mgr.get_due_feeds(self._refresh_interval_hours)
+            if due:
+                self.refresh_all_feeds(force=False, urls=due)
 
     def set_refresh_paused(self, paused):
         self._refresh_paused = bool(paused)
@@ -660,7 +684,7 @@ class FeedWidget(QWidget):
 
         self._run_feed_job("refresh_one", (url,), progress_text=_("Refreshing feed..."), on_finished=finished)
 
-    def refresh_all_feeds(self):
+    def refresh_all_feeds(self, *, force=True, urls=None):
         if self._refresh_paused:
             QMessageBox.information(self, _("Feed Refresh Paused"), _("Resume feed refreshes before fetching updates."))
             return
@@ -674,9 +698,13 @@ class FeedWidget(QWidget):
             elif self.current_feed_url:
                 self.load_feed_entries(self.current_feed_url)
 
+        targets = list(urls) if urls is not None else feeds
+        if not targets:
+            return
         self._run_feed_job(
-            "refresh_all", None,
-            progress_text=_("Refreshing feeds..."), maximum=len(feeds), on_finished=finished,
+            "refresh_all", targets,
+            progress_text=_("Refreshing feeds..."), maximum=len(targets), on_finished=finished,
+            force=force,
         )
 
     def update_feed_url(self):
