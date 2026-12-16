@@ -27,6 +27,7 @@ from types import SimpleNamespace
 from PySide6.QtCore import Qt
 from media_core.av_play import Playlist, PlaylistEntry
 from player.player_widget import PlayerWidget
+from media_providers.podcasts.download_manager import PodcastDownloadManager
 
 
 class MemoryState:
@@ -245,6 +246,50 @@ class PodcastUI(unittest.TestCase):
         candidates = widget._media_candidates(entry)
         self.assertEqual(len(candidates), 2)
         self.assertTrue(all(candidate[2] for candidate in candidates))
+
+    def test_per_show_media_preference_avoids_format_prompt(self):
+        widget = FeedWidget(state_store=MemoryState())
+        self.addCleanup(widget.close)
+        feed_url = "https://example.org/show.xml"
+        widget.feed_mgr.feeds_meta[feed_url] = {"preferred_media": "audio"}
+        entry = FeedParserDict({
+            "_source_feed_url": feed_url,
+            "links": [
+                {"rel": "enclosure", "href": "https://example.org/video.mp4", "type": "video/mp4"},
+                {"rel": "enclosure", "href": "https://example.org/audio.mp3", "type": "audio/mpeg"},
+            ],
+        })
+        with patch("media_providers.podcasts.feed_widget.QInputDialog.getItem") as chooser:
+            self.assertEqual(widget._select_media_url(entry), "https://example.org/audio.mp3")
+            chooser.assert_not_called()
+
+    def test_group_filter_does_not_discard_other_cached_feeds(self):
+        widget = FeedWidget(state_store=MemoryState())
+        self.addCleanup(widget.close)
+        first_url, second_url = "https://example.org/one.xml", "https://example.org/two.xml"
+        first = FeedParserDict({"id": "one", "title": "One", "_source_feed_url": first_url})
+        second = FeedParserDict({"id": "two", "title": "Two", "_source_feed_url": second_url})
+        widget.feed_mgr.feeds_meta = {first_url: {"group": "Drama"}, second_url: {"group": "Comedy"}}
+        widget.all_entries = [first, second]
+        widget.group_filter.addItem("Drama", "Drama")
+        widget.group_filter.addItem("Comedy", "Comedy")
+        widget.group_filter.blockSignals(True)
+        widget.group_filter.setCurrentIndex(widget.group_filter.findData("Comedy"))
+        widget.perform_search()
+        self.assertEqual([entry["id"] for entry in widget.filtered_entries], ["two"])
+        widget.group_filter.setCurrentIndex(widget.group_filter.findData(""))
+        widget.perform_search()
+        self.assertEqual(len(widget.filtered_entries), 2)
+
+    def test_per_show_download_folder_is_used(self):
+        with tempfile.TemporaryDirectory() as directory:
+            feed_url = "https://example.org/show.xml"
+            manager = SimpleNamespace(
+                feeds_meta={feed_url: {"download_dir": directory}},
+                get_feed_data=lambda _url: None,
+            )
+            downloads = PodcastDownloadManager(manager, None, str(Path(directory) / "default"))
+            self.assertEqual(downloads._feed_destination(feed_url), str(Path(directory).resolve()))
 
     def test_episode_details_show_artwork_date_and_media_type(self):
         widget = FeedWidget(state_store=MemoryState())
