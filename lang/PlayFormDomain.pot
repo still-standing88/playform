@@ -6489,3 +6489,6 @@ msgstr ""
 
 msgid "Resume feed refreshes before fetching updates."
 msgstr ""
+
+msgid "Cached feed may be stale"
+msgstr ""
