@@ -1177,7 +1177,8 @@ class PlayerWidget(QWidget):
         playlist = self.player.current_playlist if self.player else None
         if playlist is None:
             return False
-        playlist.add_entry(entry)
+        with self.player._advance_lock:
+            playlist.add_entry(entry)
         self.currentTrackIndexChanged.emit(self.player.get_current_track_index())
         dialog = getattr(self, "_playlist_dialog", None)
         if dialog is not None and dialog.isVisible():
@@ -1186,16 +1187,19 @@ class PlayerWidget(QWidget):
 
     def move_playlist_entry(self, from_index: int, to_index: int) -> bool:
         playlist = self.player.current_playlist if self.player else None
-        if playlist is None or not playlist.move_entry(from_index, to_index):
+        if playlist is None:
             return False
-        current = self.player.get_current_track_index()
-        if current == from_index:
-            current = to_index
-        elif from_index < current <= to_index:
-            current -= 1
-        elif to_index <= current < from_index:
-            current += 1
-        self.player._current_playlist_index = current
+        with self.player._advance_lock:
+            if not playlist.move_entry(from_index, to_index):
+                return False
+            current = self.player.get_current_track_index()
+            if current == from_index:
+                current = to_index
+            elif from_index < current <= to_index:
+                current -= 1
+            elif to_index <= current < from_index:
+                current += 1
+            self.player._current_playlist_index = current
         self.currentTrackIndexChanged.emit(current)
         dialog = getattr(self, "_playlist_dialog", None)
         if dialog is not None and dialog.isVisible():
@@ -1205,9 +1209,13 @@ class PlayerWidget(QWidget):
     def remove_playlist_entry(self, index: int) -> bool:
         playlist = self.player.current_playlist if self.player else None
         current = self.player.get_current_track_index() if self.player else -1
-        if playlist is None or index <= current or index >= len(playlist):
+        if playlist is None:
             return False
-        playlist.remove_entry(index)
+        with self.player._advance_lock:
+            current = self.player.get_current_track_index()
+            if index <= current or index >= len(playlist):
+                return False
+            playlist.remove_entry(index)
         dialog = getattr(self, "_playlist_dialog", None)
         if dialog is not None and dialog.isVisible():
             dialog.refresh_playlist()
@@ -1216,10 +1224,14 @@ class PlayerWidget(QWidget):
     def clear_upcoming_playlist_entries(self) -> int:
         playlist = self.player.current_playlist if self.player else None
         current = self.player.get_current_track_index() if self.player else -1
-        if playlist is None or current < 0 or current >= len(playlist):
+        if playlist is None:
             return 0
-        removed = len(playlist) - current - 1
-        del playlist.entries[current + 1:]
+        with self.player._advance_lock:
+            current = self.player.get_current_track_index()
+            if current < 0 or current >= len(playlist):
+                return 0
+            removed = len(playlist) - current - 1
+            del playlist.entries[current + 1:]
         dialog = getattr(self, "_playlist_dialog", None)
         if dialog is not None and dialog.isVisible():
             dialog.refresh_playlist()
