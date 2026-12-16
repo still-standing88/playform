@@ -281,6 +281,16 @@ class PodcastUI(unittest.TestCase):
         widget.perform_search()
         self.assertEqual(len(widget.filtered_entries), 2)
 
+    def test_uncached_feed_does_not_fetch_while_refresh_is_paused(self):
+        widget = FeedWidget(state_store=MemoryState())
+        self.addCleanup(widget.close)
+        widget.current_feed_url = "https://example.org/uncached.xml"
+        widget._refresh_paused = True
+        with patch.object(widget, "_run_feed_job") as run_job:
+            widget.load_feed_entries(widget.current_feed_url)
+        run_job.assert_not_called()
+        self.assertIn("paused", widget.detail_text.toPlainText())
+
     def test_per_show_download_folder_is_used(self):
         with tempfile.TemporaryDirectory() as directory:
             feed_url = "https://example.org/show.xml"
