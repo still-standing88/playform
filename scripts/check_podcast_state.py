@@ -1,6 +1,7 @@
 """Offline checks for stable podcast episode IDs and watch-state persistence."""
 import sys
 import unittest
+from datetime import datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -46,6 +47,15 @@ class PodcastState(unittest.TestCase):
         state = self.store.mark_played(key, "https://feed/a", "Episode 7", played=False)
         self.assertFalse(state["played"])
         self.assertEqual(state["position"], 0)
+
+    def test_retention_prunes_only_expired_watch_history(self):
+        key = episode_key("https://feed/a", {"id": "episode-7"})
+        self.store.record_progress(key, "https://feed/a", "Episode 7", 240, 1000)
+        self.settings.values["podcast_episode_state"][key]["updated_at"] = (
+            (datetime.now() - timedelta(days=730)).isoformat()
+        )
+        self.assertEqual(self.store.prune(365), 1)
+        self.assertNotIn(key, self.settings.values["podcast_episode_state"])
 
 
 if __name__ == "__main__":
