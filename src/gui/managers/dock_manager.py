@@ -304,6 +304,7 @@ class DockManager:
             from media_providers.podcasts.feed_widget import FeedWidget
             self.main_window.podcast_widget = FeedWidget(self.main_window)
             self.main_window.podcast_widget.play_requested.connect(self.main_window.play_podcast_episode)
+            self.main_window.podcast_widget.queue_requested.connect(self.main_window.queue_podcast_episode)
             self.main_window.podcast_widget.episode_download_requested.connect(self.main_window.queue_podcast_episode_download)
             self.main_window.podcast_widget.episode_download_all_requested.connect(self.main_window.queue_podcast_all_download)
             self.main_window.podcast_dock = FloatableDockWidget(_("Podcasts"), self.main_window)
