@@ -778,6 +778,49 @@ class FeedWidget(QWidget):
             )
         else:
             QMessageBox.warning(self, _("Not Found"), _("No direct media link found for this entry."))
+
+    @staticmethod
+    def _media_candidates(entry):
+        get = entry.get if hasattr(entry, "get") else lambda name, default=None: getattr(entry, name, default)
+        candidates = []
+        for source, url_field in ((get("enclosures", []), "href"),
+                                  (get("media_content", []), "url"),
+                                  (get("links", []), "href")):
+            for item in source or []:
+                if not isinstance(item, dict):
+                    continue
+                if item.get("rel") not in (None, "enclosure") and url_field == "href":
+                    continue
+                url = item.get(url_field)
+                if not url or not str(url).lower().startswith(("http://", "https://")):
+                    continue
+                mime = str(item.get("type") or "").lower()
+                if any(existing[0] == url for existing in candidates):
+                    continue
+                is_video = mime.startswith("video/") or str(url).lower().split("?", 1)[0].endswith((".mp4", ".m4v", ".webm", ".m3u8", ".mpd", ".mov"))
+                candidates.append((url, mime, is_video))
+        candidates.sort(key=lambda candidate: (not candidate[2], not candidate[1], candidate[0]))
+        return candidates
+
+    def _select_media_url(self, entry):
+        candidates = self._media_candidates(entry)
+        if not candidates:
+            return self.feed_mgr.get_direct_media_url(entry)
+        if len(candidates) == 1:
+            return candidates[0][0]
+        title = self.get_entry_value(entry, "title") or _("Podcast episode")
+        labels = [
+            f"{_('Video') if is_video else _('Audio') if mime.startswith('audio/') else _('Media')}"
+            f"{f' · {mime}' if mime else ''} · {url}"
+            for url, mime, is_video in candidates
+        ]
+        selected, accepted = QInputDialog.getItem(
+            self, _("Choose Episode Format"),
+            _("Choose a media format for {title}:").format(title=title), labels, 0, False
+        )
+        if not accepted:
+            return None
+        return candidates[labels.index(selected)][0]
     
     def _episode_id(self, entry):
         media_url = self.feed_mgr.get_direct_media_url(entry) if entry else ""
@@ -847,7 +890,9 @@ class FeedWidget(QWidget):
         if not entry:
             return
         
-        media_url = self.feed_mgr.get_direct_media_url(entry)
+        media_url = self._select_media_url(entry)
+        if media_url is None:
+            return
         if media_url:
             episode_id = self._episode_id(entry)
             state = self.state_store.get(episode_id)
@@ -871,7 +916,9 @@ class FeedWidget(QWidget):
         entry = item.data(0, Qt.ItemDataRole.UserRole)
         if not entry:
             return
-        media_url = self.feed_mgr.get_direct_media_url(entry)
+        media_url = self._select_media_url(entry)
+        if media_url is None:
+            return
         if not media_url:
             QMessageBox.warning(self, _("No Media"), _("No direct media link found for this entry."))
             return
