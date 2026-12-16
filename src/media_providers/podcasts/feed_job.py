@@ -61,6 +61,11 @@ class FeedJob(QThread):
         self.feed_started.emit(url)
         try:
             data = self._feed_manager.refresh_feed(url, force=True)
+            if data and data.get("bozo", 0):
+                exception = data.get("bozo_exception")
+                self.feed_error.emit(url, str(exception or _("Feed could not be parsed")))
+                self.finished_all.emit(False)
+                return
             self.feed_updated.emit(url, data)
             self.finished_all.emit(True)
         except Exception as exc:
