@@ -71,6 +71,12 @@ class PodcastUI(unittest.TestCase):
         self.assertEqual(emitted[0][1]["resume_position"], 240)
         self.assertEqual(emitted[0][1]["show_title"], "Example Show")
 
+        queued = []
+        widget.queue_requested.connect(lambda url, episode: queued.append((url, episode)))
+        widget.queue_entry(widget.entry_tree.topLevelItem(0))
+        self.assertEqual(queued[0][0], emitted[0][0])
+        self.assertEqual(queued[0][1]["resume_position"], 240)
+
         widget._toggle_played(widget.entry_tree.topLevelItem(0))
         self.assertEqual(widget.entry_tree.topLevelItem(0).text(3), "Played")
 
