@@ -50,6 +50,7 @@ The Podcasts dock subscribes to RSS/Atom URLs, caches parsed feed data, refreshe
 - [x] Surface last successful refresh and the latest refresh issue in each feed tooltip.
 - [x] Show the next expected refresh in feed tooltips.
 - [x] Mark feed cache stale when its last successful refresh is older than 1.5 configured intervals.
+- [x] Preserve the last good feed cache and refresh timestamp when a response fails to parse.
 - Bound feed size/time, retry transient failures, and keep cached episodes available offline.
 - Add retention options for old feed entries and playback history without deleting downloaded media.
 
