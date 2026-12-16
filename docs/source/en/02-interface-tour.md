@@ -447,6 +447,8 @@ Right-click in the Feeds list area to access these actions:
 | **Download All Episodes** | Queues every episode of the selected feed for download in the Download Manager (see [Section 2.7](#27-downloads)). |
 | **Refresh All Feeds** | Refreshes every subscribed feed. Cancelable via the progress dialog. |
 | **Refresh Feeds Daily** | Opts in to an automatic refresh one minute after the Podcasts panel opens, then every 24 hours. |
+| **Pause Feed Refreshes** | Pauses manual and scheduled feed updates. Cached episodes and downloaded videos remain available. |
+| **Set Refresh Interval…** | Sets the automatic refresh period from 1 to 168 hours. |
 | **Import OPML… / Export OPML…** | Imports or exports subscriptions while preserving feed URLs and available show names. |
 | **Clear All Feeds** | Removes all feeds and cached data after confirmation. |
 
