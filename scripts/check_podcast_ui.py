@@ -22,6 +22,8 @@ from feedparser import FeedParserDict
 from media_providers.podcasts.feed_widget import FeedWidget
 from media_core.podcasts.episode_state import episode_key
 from unittest.mock import patch
+from types import SimpleNamespace
+from PySide6.QtCore import Qt
 
 
 class MemoryState:
@@ -148,6 +150,32 @@ class PodcastUI(unittest.TestCase):
         self.assertIn("Movie episode", rendered)
         self.assertIn("poster.jpg", rendered)
         self.assertIn("Video", rendered)
+
+    def test_completed_download_is_listed_as_playable_copy(self):
+        widget = FeedWidget(state_store=MemoryState())
+        self.addCleanup(widget.close)
+        feed_url = "https://example.org/show.xml"
+        media_url = "https://example.org/episode.mp4"
+        entry = FeedParserDict({
+            "id": "episode", "title": "Downloaded Episode", "_source_feed_url": feed_url,
+            "links": [{"rel": "enclosure", "href": media_url, "type": "video/mp4"}],
+        })
+        with tempfile.TemporaryDirectory() as directory:
+            local_path = Path(directory) / "episode.mp4"
+            local_path.write_bytes(b"media")
+            downloaded = SimpleNamespace(
+                metadata={"podcast_episode_id": episode_key(feed_url, entry, media_url)},
+                filepath=str(local_path),
+            )
+            widget.downloader = SimpleNamespace(
+                get_all_downloads=lambda: {"completed": [downloaded]}
+            )
+            widget.all_entries = [entry]
+            widget.current_view = "all"
+            widget.perform_search()
+            row = widget.entry_tree.topLevelItem(0)
+            self.assertEqual(row.text(4), "Downloaded")
+            self.assertEqual(row.data(0, Qt.ItemDataRole.UserRole + 1), str(local_path))
 
 
 if __name__ == "__main__":
