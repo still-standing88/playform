@@ -71,6 +71,23 @@ class PodcastOPML(unittest.TestCase):
             })):
                 manager.refresh_feed(url, force=True)
             self.assertEqual(manager.feeds_meta[url]["last_refresh"], "2024-01-01T00:00:00+00:00")
+    def test_parse_failure_preserves_last_good_cached_feed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manager = FeedManager(cache_dir=directory)
+            url = "https://example.org/show.xml"
+            manager.add_feed(url, "Show")
+            old = FeedParserDict({"feed": {"title": "Good Show"}, "entries": [{"id": "good"}], "bozo": 0})
+            manager._save_feed_data(url, old)
+            manager.feed_data_cache[url] = old
+            bad = FeedParserDict({
+                "feed": {"title": "Broken"}, "entries": [], "bozo": 1,
+                "bozo_exception": "invalid document",
+            })
+            with patch("media_core.podcasts.feed_manager.feedparser.parse", return_value=bad):
+                manager.refresh_feed(url, force=True)
+            cached = manager.get_feed_data(url)
+            self.assertEqual(cached["feed"]["title"], "Good Show")
+            self.assertEqual(cached["entries"][0]["id"], "good")
 
 
 if __name__ == "__main__":
