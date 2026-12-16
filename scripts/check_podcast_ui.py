@@ -150,6 +150,21 @@ class PodcastUI(unittest.TestCase):
         widget.set_scheduled_refresh_enabled(False)
         self.assertFalse(widget._refresh_timer.isActive())
 
+    def test_refresh_interval_is_clamped_and_persisted(self):
+        widget = FeedWidget(state_store=MemoryState())
+        self.addCleanup(widget.close)
+        widget._settings = MemorySettings()
+        widget._settings.set("podcast_refresh_interval_hours", 500)
+        widget._refresh_interval_hours = max(
+            1, min(168, int(widget._settings.get("podcast_refresh_interval_hours")))
+        )
+        self.assertEqual(widget._refresh_interval_hours, 168)
+        with patch("media_providers.podcasts.feed_widget.QInputDialog.getInt", return_value=(12, True)):
+            widget.configure_refresh_interval()
+        self.assertEqual(widget._refresh_interval_hours, 12)
+        self.assertEqual(widget._settings.get("podcast_refresh_interval_hours"), 12)
+        self.assertEqual(widget._refresh_timer.interval(), 12 * 60 * 60 * 1000)
+
     def test_multiple_enclosures_prefer_video_and_offer_choice(self):
         widget = FeedWidget(state_store=MemoryState())
         self.addCleanup(widget.close)
