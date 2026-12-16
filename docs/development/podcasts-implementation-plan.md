@@ -57,7 +57,7 @@ The Podcasts dock subscribes to RSS/Atom URLs, caches parsed feed data, refreshe
 
 ## Implementation order
 
-Implement Phase 1 first as a complete vertical slice. Keep Phase 2 separate until episode identity and resume behavior are stable; then add video-specific enclosure selection before expanding feed discovery and scheduled refresh. Preserve compatibility with existing subscriptions and the shared download manager throughout.
+Episode identity and resume are implemented. The current work adds cross-feed views and episode actions, followed by video and offline viewing support. Remaining queue management, feed discovery, and refresh reliability work can build on these pieces while retaining compatibility with existing subscriptions and the shared download manager.
 
 ## Work completed
 
@@ -71,5 +71,8 @@ Implement Phase 1 first as a complete vertical slice. Keep Phase 2 separate unti
 - [x] Add cross-feed All Episodes and Continue Watching views with status filters.
 - [x] Search across episode metadata and subscribed show names.
 - [x] Add podcast episodes to the end of the active playlist as Up Next items; they autoplay with episode metadata.
+- [x] Reorder upcoming episodes in the playlist dialog.
+- [x] Display completed downloads and play the local episode copy.
+- [x] Prefer video formats, show episode artwork/details, and import/export OPML subscriptions.
 
-Queue editing controls and standalone queue behavior when the player has no playlist remain to be implemented.
+Dedicated removal and clear controls for podcast episodes remain open, as do player capability checks for HLS/DASH and scheduled feed refresh.
