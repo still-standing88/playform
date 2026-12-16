@@ -429,10 +429,10 @@ The Podcasts panel lets you subscribe to podcast RSS or Atom feeds and browse th
 
 | Section | Description |
 |---|---|
-| **Search row** | A text input with **Search** and **Clear** buttons. Use this to filter episodes by keyword (searches across title, summary, description, and author fields). |
-| **Feeds list** (left) | Lists all subscribed podcast feeds by their title. |
-| **Entries tree** (right) | Shows episodes for the selected feed in three columns: **Title**, **Published**, and **Link**. |
-| **Summary panel** | Displays the full summary/description of the selected episode. External links are clickable. |
+| **Search row** | Search episode titles, summaries, descriptions, authors, or show names. Filter by New, In Progress, Played, or Downloaded. |
+| **Feeds list** (left) | Lists subscribed shows. Choose **Selected Show**, **All Episodes**, or **Continue Watching**. A feed's tooltip shows its last successful refresh and latest refresh issue. |
+| **Entries tree** (right) | Shows the episode title, publication date, show, watch status, download status, and page link. |
+| **Summary panel** | Displays the selected episode's artwork, date, media type, and summary/description when the feed provides them. External links are clickable. |
 
 #### Managing Feeds
 
@@ -446,22 +446,30 @@ Right-click in the Feeds list area to access these actions:
 | **Remove Feed** | Removes the selected feed after confirmation. |
 | **Download All Episodes** | Queues every episode of the selected feed for download in the Download Manager (see [Section 2.7](#27-downloads)). |
 | **Refresh All Feeds** | Refreshes every subscribed feed. Cancelable via the progress dialog. |
+| **Refresh Feeds Daily** | Opts in to an automatic refresh one minute after the Podcasts panel opens, then every 24 hours. |
+| **Import OPML… / Export OPML…** | Imports or exports subscriptions while preserving feed URLs and available show names. |
 | **Clear All Feeds** | Removes all feeds and cached data after confirmation. |
 
 #### Browsing and Playing Episodes
 
-Select a feed to see its episodes in the entries tree, listed with the newest first by default. Right-click an episode to:
+Select a feed or library view to browse episodes, listed newest first by default. In All Episodes and Continue Watching, search and status filters apply across subscriptions. Right-click an episode to:
 
 | Action | Description |
 |---|---|
 | **Sort By ▶** | Sort episodes by Title (A–Z / Z–A) or Date (Newest first / Oldest first). |
 | **Copy ▶** | Copies the **Title**, **Page Link**, or **Direct Media Link** to the clipboard. |
 | **Play Entry** | Extracts the media URL from the episode's enclosure or media link and plays it in the main player. |
+| **Add to Up Next** | Adds the episode after the current playlist. It keeps its podcast progress and plays automatically when earlier items finish. |
+| **Mark as Played / Mark as Unplayed** | Changes the episode's saved watch status. |
+| **Play from Beginning** | Restarts an episode from the start when it has saved progress. |
+| **Play Downloaded Copy** | Opens the completed local download when one is available. |
 | **Download Episode** | Sends the episode to the Download Manager for download. |
 | **View Full Entry Dump** | Opens a dialog showing all raw metadata fields for the episode. |
 | **Open Link in Browser** | Opens the episode's webpage link in your system web browser. |
 
 Downloaded episodes are saved to the Podcasts Folder (each feed gets its own subfolder) — see the [Downloads preferences](03-customization-options.md#downloads-tab).
+
+Use **View > Playlist** to reorder upcoming episodes, remove one upcoming item, or clear the upcoming playlist while the current episode continues playing. Episode progress is saved while playing and when playback stops or changes.
 
 Keyboard shortcuts for navigating the entries tree (select, page, jump to first/last, play) are listed in [Section 3.1](03-customization-options.md#31-shortcuts).
 
