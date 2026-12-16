@@ -22,6 +22,7 @@ from media_core.podcasts.episode_state import PodcastEpisodeStateStore, episode_
 from media_core.podcasts.opml import import_opml, export_opml
 from media_providers.podcasts.entry_detail_dialog import EntryDetailDialog
 from media_providers.podcasts.feed_job import FeedJob
+from media_providers.podcasts.directory_job import PodcastDirectoryJob
 
 
 class FeedWidget(QWidget):
@@ -75,6 +76,7 @@ class FeedWidget(QWidget):
         self.sort_reverse = True
         self._active_job = None
         self._active_progress = None
+        self._directory_job = None
         self._last_feed_job_error = None
         from app_db import app_settings
         self._settings = app_settings
@@ -325,6 +327,10 @@ class FeedWidget(QWidget):
         add_action = QAction(_("Add Feed"), self)
         add_action.triggered.connect(self.add_feed)
         menu.addAction(add_action)
+
+        discover_action = QAction(_("Discover Podcasts…"), self)
+        discover_action.triggered.connect(self.discover_podcasts)
+        menu.addAction(discover_action)
 
         import_action = QAction(_("Import OPML…"), self)
         import_action.triggered.connect(self.import_subscriptions)
@@ -606,6 +612,53 @@ class FeedWidget(QWidget):
                 )
 
         self._run_feed_job("validate_and_add", (url,), progress_text=_("Validating feed..."), on_finished=finished)
+
+    def discover_podcasts(self):
+        term, accepted = QInputDialog.getText(
+            self, _("Discover Podcasts"), _("Search the podcast directory:")
+        )
+        if not accepted or not term.strip():
+            return
+        if self._directory_job is not None and self._directory_job.isRunning():
+            QMessageBox.information(self, _("Busy"), _("A podcast directory search is already running."))
+            return
+        job = PodcastDirectoryJob(term.strip(), self)
+        self._directory_job = job
+        job.results_ready.connect(self._show_directory_results)
+        job.failed.connect(lambda error: QMessageBox.warning(
+            self, _("Directory Search Failed"), error
+        ))
+        job.finished.connect(lambda: setattr(self, "_directory_job", None))
+        job.start()
+
+    def _show_directory_results(self, results):
+        results = [item for item in results if item["url"] not in self.feed_mgr.get_feed_list()]
+        if not results:
+            QMessageBox.information(self, _("No New Shows"), _("No new podcast subscriptions were found."))
+            return
+        labels = [f"{item['title']} — {item['artist']}" if item["artist"] else item["title"] for item in results]
+        selected, accepted = QInputDialog.getItem(
+            self, _("Choose a Podcast"), _("Select a show to subscribe to:"), labels, 0, False
+        )
+        if not accepted:
+            return
+        item = results[labels.index(selected)]
+        self._last_feed_job_error = None
+
+        def finished(success):
+            if success:
+                self.load_feeds()
+                QMessageBox.information(self, _("Success"), _("Podcast subscription added."))
+            else:
+                QMessageBox.warning(
+                    self, _("Subscription Failed"),
+                    self._last_feed_job_error or _("The selected directory feed could not be validated."),
+                )
+
+        self._run_feed_job(
+            "validate_and_add", (item["url"], item["title"]),
+            progress_text=_("Validating selected podcast feed..."), on_finished=finished,
+        )
 
     def import_subscriptions(self):
         path, _selected_filter = QFileDialog.getOpenFileName(
