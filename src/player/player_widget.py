@@ -86,6 +86,7 @@ class PlayerWidget(QWidget):
     _queueChangedFromMonitor = Signal()
     _reverseStoppedFromMonitor = Signal()
     _fileLoadedFromMpv = Signal()
+    _fileEndedFromMpv = Signal(object)
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -283,6 +284,7 @@ class PlayerWidget(QWidget):
         self._queueChangedFromMonitor.connect(self.queueChanged)
         self._reverseStoppedFromMonitor.connect(self._on_reverse_stopped_from_monitor)
         self._fileLoadedFromMpv.connect(self._on_file_loaded)
+        self._fileEndedFromMpv.connect(self._on_mpv_file_ended)
         # mpv provides chapters and embedded subtitles after opening the file.
         self._fileLoadedFromMpv.connect(self._track_loader.load_subtitles_for_current_track)
         self._fileLoadedFromMpv.connect(self._cast_loaded_track)
@@ -978,6 +980,25 @@ class PlayerWidget(QWidget):
         else:
             position = (resume or 0) if podcast else (self.seek_to_last() or 0)
             self._remember_loaded_media(instance.file_path, location, position)
+
+    @Slot(object)
+    def _on_mpv_file_ended(self, event):
+        reason = event.get("reason") if isinstance(event, dict) else None
+        if isinstance(reason, bytes):
+            reason = reason.decode("utf-8", errors="replace")
+        metadata = self._current_podcast_metadata() if reason == "error" else None
+        if not metadata:
+            return
+        raw_error = event.get("file_error") or event.get("error") or ""
+        if isinstance(raw_error, bytes):
+            raw_error = raw_error.decode("utf-8", errors="replace")
+        title = metadata.get("podcast_episode_title") or _("Podcast episode")
+        details = str(raw_error).strip() or _("The media player could not open this enclosure.")
+        QMessageBox.warning(
+            self, _("Podcast Playback Error"),
+            _("Could not play {title}. The enclosure may have expired or use an unsupported format.\n\n{details}")
+            .format(title=title, details=details),
+        )
 
     def _remember_loaded_media(self, playback_path, location, position):
         self._last_loaded_playback_path = playback_path
