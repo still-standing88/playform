@@ -829,19 +829,30 @@ class FeedWidget(QWidget):
         html_parts.append("<div style='padding: 10px; line-height: 1.6;'>")
 
         title = self.get_entry_value(entry, "title") or _("Untitled")
+        feed_url = self._entry_feed_url(entry)
+        show_title = self._feed_title(feed_url)
         published = self.format_date(entry)
         media = self._media_candidates(entry)
         media_types = sorted({
             _("Video") if is_video else _("Audio") if mime.startswith("audio/") else _("Media")
             for _url, mime, is_video in media
         })
-        details = [published] if published and published != _("N/A") else []
+        details = [show_title] if show_title else []
+        if published and published != _("N/A"):
+            details.append(published)
+        duration = self._episode_duration_text(entry)
+        if duration:
+            details.append(_("Duration: {duration}").format(duration=duration))
         details.extend(media_types)
         html_parts.append(f"<h2>{html.escape(str(title))}</h2>")
         if details:
             html_parts.append(f"<p><em>{html.escape(' · '.join(details))}</em></p>")
 
         image = self.get_entry_value(entry, "image") or self.get_entry_value(entry, "thumbnail")
+        if not image and feed_url:
+            feed_data = self.feed_mgr.get_feed_data(feed_url)
+            feed_meta = getattr(feed_data, "feed", {}) if feed_data else {}
+            image = feed_meta.get("image") or feed_meta.get("logo")
         if isinstance(image, dict):
             image = image.get("href") or image.get("url")
         if not image:
@@ -898,6 +909,27 @@ class FeedWidget(QWidget):
             self.detail_text.setHtml(''.join(html_parts))
         else:
             self.detail_text.setHtml(_("<p><em>No summary or description available.</em></p>"))
+
+    def _episode_duration_text(self, entry):
+        value = self.get_entry_value(entry, "itunes_duration") or self.get_entry_value(entry, "duration")
+        if isinstance(value, dict):
+            value = value.get("value")
+        if not value:
+            return ""
+        try:
+            seconds = int(float(value))
+        except (TypeError, ValueError, OverflowError):
+            parts = str(value).strip().split(":")
+            if not 1 <= len(parts) <= 3 or not all(part.isdigit() for part in parts):
+                return ""
+            seconds = 0
+            for part in parts:
+                seconds = seconds * 60 + int(part)
+        if seconds < 0:
+            return ""
+        hours, remainder = divmod(seconds, 3600)
+        minutes, seconds = divmod(remainder, 60)
+        return f"{hours:d}:{minutes:02d}:{seconds:02d}" if hours else f"{minutes:02d}:{seconds:02d}"
 
     def show_full_entry(self, item):
         entry = item.data(0, Qt.ItemDataRole.UserRole)
