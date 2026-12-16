@@ -1173,6 +1173,17 @@ class PlayerWidget(QWidget):
         finally:
             self._loading = False
 
+    def append_to_current_playlist(self, entry: av_play.PlaylistEntry) -> bool:
+        playlist = self.player.current_playlist if self.player else None
+        if playlist is None:
+            return False
+        playlist.add_entry(entry)
+        self.currentTrackIndexChanged.emit(self.player.get_current_track_index())
+        dialog = getattr(self, "_playlist_dialog", None)
+        if dialog is not None and dialog.isVisible():
+            dialog.refresh_playlist()
+        return True
+
     def enqueue_files(self, paths, autoplay_if_idle: bool = True):
         paths = [os.path.normpath(p) for p in paths if p]
         if not paths:
