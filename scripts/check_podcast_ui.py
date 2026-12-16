@@ -3,6 +3,7 @@ import builtins
 import os
 import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 
@@ -240,7 +241,8 @@ class PodcastUI(unittest.TestCase):
             def emit(self, value):
                 self.values.append(value)
 
-        player = SimpleNamespace(current_playlist=playlist, _current_playlist_index=0)
+        player = SimpleNamespace(current_playlist=playlist, _current_playlist_index=0,
+                                 _advance_lock=threading.RLock())
         player.get_current_track_index = lambda: player._current_playlist_index
         widget = SimpleNamespace(player=player, currentTrackIndexChanged=Signal(), _playlist_dialog=None)
         self.assertTrue(PlayerWidget.move_playlist_entry(widget, 2, 1))
@@ -252,7 +254,8 @@ class PodcastUI(unittest.TestCase):
         playlist = Playlist(title="Show")
         for title in ("Current", "Next", "Later"):
             playlist.add_entry(PlaylistEntry(location=f"https://example.org/{title}.mp4", title=title))
-        player = SimpleNamespace(current_playlist=playlist, _current_playlist_index=0)
+        player = SimpleNamespace(current_playlist=playlist, _current_playlist_index=0,
+                                 _advance_lock=threading.RLock())
         player.get_current_track_index = lambda: player._current_playlist_index
         widget = SimpleNamespace(player=player, _playlist_dialog=None)
         self.assertFalse(PlayerWidget.remove_playlist_entry(widget, 0))
