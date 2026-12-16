@@ -33,7 +33,7 @@ The Podcasts dock subscribes to RSS/Atom URLs, caches parsed feed data, refreshe
 - [ ] Resolve formats against player capabilities, including HLS/DASH support.
 - Show episode and show artwork, duration, publication date, and video/audio availability.
 - Handle direct MP4/WebM and common HLS/DASH sources through existing playback paths, with clear errors for unsupported or expired enclosures.
-- Make episode downloads report completed/downloaded state and open the local copy when available.
+- [x] Mark completed episode downloads and play the local copy when available.
 
 ### 4. Subscription management
 
