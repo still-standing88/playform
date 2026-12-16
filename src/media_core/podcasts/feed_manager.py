@@ -309,15 +309,55 @@ class FeedManager:
     def get_feed_data(self, url):
         return self._load_feed_data(url)
 
-    def get_all_entries(self):
+    def get_all_entries(self, *, max_entries_per_feed=None):
         all_entries = []
         for url in self.feeds_meta:
             data = self.get_feed_data(url)
             if data and 'entries' in data:
-                for entry in data.entries:
+                entries = data.entries
+                try:
+                    cap = int(max_entries_per_feed or 0)
+                except (TypeError, ValueError, OverflowError):
+                    cap = 0
+                if cap > 0:
+                    entries = entries[:cap]
+                for entry in entries:
                     entry['_source_feed_url'] = url
                     all_entries.append(entry)
         return all_entries
+
+    def prune_cached_entries(self, older_than_days: int, *, now=None) -> int:
+        """Drop dated feed entries older than the selected retention window."""
+        try:
+            days = int(older_than_days)
+        except (TypeError, ValueError, OverflowError):
+            return 0
+        if days <= 0:
+            return 0
+        now = now or datetime.now(timezone.utc)
+        cutoff = now.timestamp() - days * 86400
+        removed = 0
+        for url in list(self.feeds_meta):
+            data = self.get_feed_data(url)
+            if not data or not hasattr(data, "entries"):
+                continue
+            retained = []
+            for entry in data.entries:
+                get = entry.get if hasattr(entry, "get") else lambda key, default=None: getattr(entry, key, default)
+                published = get("published_parsed") or get("updated_parsed")
+                try:
+                    timestamp = datetime.fromtimestamp(mktime(published), tz=timezone.utc).timestamp() if published else None
+                except (TypeError, ValueError, OverflowError, OSError):
+                    timestamp = None
+                if timestamp is not None and timestamp < cutoff:
+                    removed += 1
+                else:
+                    retained.append(entry)
+            if len(retained) != len(data.entries):
+                data.entries = retained
+                self._save_feed_data(url, data)
+                self.feed_data_cache[url] = data
+        return removed
 
     def filter_entries(self, entries=None, **kwargs):
         if entries is None:
