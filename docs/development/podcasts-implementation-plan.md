@@ -24,7 +24,7 @@ The Podcasts dock subscribes to RSS/Atom URLs, caches parsed feed data, refreshe
 - Add All Episodes and Continue Watching views across subscriptions.
 - Search and filter across all feeds by show, title, status, and downloaded state.
 - [x] Add Up Next insertion, playlist reordering, and autoplay through the existing playlist player.
-- [ ] Add clear and remove controls dedicated to podcast Up Next items.
+- [x] Add clear and remove controls for upcoming playlist items while preserving the active episode.
 - [x] Keep episode identity and progress attached when an item moves from a feed view into the playlist.
 
 ### 3. Video episode support
@@ -75,4 +75,4 @@ Episode identity and resume are implemented. The current work adds cross-feed vi
 - [x] Display completed downloads and play the local episode copy.
 - [x] Prefer video formats, show episode artwork/details, and import/export OPML subscriptions.
 
-Dedicated removal and clear controls for podcast episodes remain open, as do player capability checks for HLS/DASH and scheduled feed refresh.
+Player capability checks for HLS/DASH and scheduled feed refresh remain open.
