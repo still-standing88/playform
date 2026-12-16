@@ -1184,6 +1184,24 @@ class PlayerWidget(QWidget):
             dialog.refresh_playlist()
         return True
 
+    def move_playlist_entry(self, from_index: int, to_index: int) -> bool:
+        playlist = self.player.current_playlist if self.player else None
+        if playlist is None or not playlist.move_entry(from_index, to_index):
+            return False
+        current = self.player.get_current_track_index()
+        if current == from_index:
+            current = to_index
+        elif from_index < current <= to_index:
+            current -= 1
+        elif to_index <= current < from_index:
+            current += 1
+        self.player._current_playlist_index = current
+        self.currentTrackIndexChanged.emit(current)
+        dialog = getattr(self, "_playlist_dialog", None)
+        if dialog is not None and dialog.isVisible():
+            dialog.refresh_playlist()
+        return True
+
     def enqueue_files(self, paths, autoplay_if_idle: bool = True):
         paths = [os.path.normpath(p) for p in paths if p]
         if not paths:
