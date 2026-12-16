@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import math
-from datetime import datetime
+from datetime import datetime, timedelta
 
 
 PODCAST_STATE_KEY = "podcast_episode_state"
@@ -89,3 +89,27 @@ class PodcastEpisodeStateStore:
         states[key] = state
         self.settings.set(PODCAST_STATE_KEY, states)
         return state
+
+    def prune(self, older_than_days: int, *, now=None) -> int:
+        """Remove old playback records, returning the number removed."""
+        try:
+            days = int(older_than_days)
+        except (TypeError, ValueError, OverflowError):
+            return 0
+        if days <= 0:
+            return 0
+        cutoff = (now or datetime.now()).astimezone().replace(tzinfo=None) - timedelta(days=days)
+        states = self._all()
+        expired = []
+        for key, state in states.items():
+            try:
+                updated = datetime.fromisoformat(state.get("updated_at", ""))
+                if updated < cutoff:
+                    expired.append(key)
+            except (TypeError, ValueError):
+                continue
+        for key in expired:
+            del states[key]
+        if expired:
+            self.settings.set(PODCAST_STATE_KEY, states)
+        return len(expired)
