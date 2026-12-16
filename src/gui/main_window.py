@@ -889,6 +889,30 @@ class MainWindow(QMainWindow):
             self.podcast_widget.refresh_episode_status(episode["episode_id"])
         self.close_media_action.setEnabled(True)
 
+    def queue_podcast_episode(self, media_url: str, episode: dict):
+        title = episode.get("title") or _("Untitled")
+        show = episode.get("show_title") or ""
+        metadata = {
+            "podcast_episode_id": episode.get("episode_id", ""),
+            "podcast_episode_title": title,
+            "podcast_feed_url": episode.get("feed_url", ""),
+            "podcast_resume_position": max(0.0, float(episode.get("resume_position") or 0)),
+        }
+        entry = PlaylistEntry(
+            location=media_url, title=title, artist=show, album=show, metadata=metadata
+        )
+        if not self.player_widget or not self.player_widget.append_to_current_playlist(entry):
+            self.play_podcast_episode(media_url, episode)
+            return
+        if episode.get("from_beginning") and self.podcast_widget:
+            episode_id = episode.get("episode_id", "")
+            self.podcast_widget.state_store.mark_played(
+                episode_id, episode.get("feed_url", ""), title, played=False
+            )
+            self._podcast_progress_saved.pop(episode_id, None)
+            self.podcast_widget.refresh_episode_status(episode_id)
+        _announce_playback(_("Added podcast episode to Up Next: {title}").format(title=title))
+
     def _on_podcast_progress(self, progress: dict, force=False):
         if not self.podcast_widget:
             return
