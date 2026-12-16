@@ -75,6 +75,20 @@ class PodcastOPML(unittest.TestCase):
             manager.set_feed_preference(fresh_url, "refresh_interval_hours", 24)
             self.assertEqual(manager.get_due_feeds(24, now), [old_url])
 
+    def test_feed_retention_drops_old_dated_episodes_and_keeps_undated(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manager = FeedManager(cache_dir=directory)
+            url = "https://example.org/show.xml"
+            manager.add_feed(url)
+            old = FeedParserDict({"id": "old", "published_parsed": datetime(2020, 1, 1).timetuple()})
+            undated = FeedParserDict({"id": "undated"})
+            data = FeedParserDict({"feed": {}, "entries": [old, undated], "bozo": 0})
+            manager.feed_data_cache[url] = data
+            manager._save_feed_data(url, data)
+            now = datetime(2026, 1, 1, tzinfo=timezone.utc)
+            self.assertEqual(manager.prune_cached_entries(365, now=now), 1)
+            self.assertEqual([entry["id"] for entry in manager.get_feed_data(url).entries], ["undated"])
+
     def test_successful_refresh_records_timestamp_and_clears_error(self):
         with tempfile.TemporaryDirectory() as directory:
             manager = FeedManager(cache_dir=directory)
