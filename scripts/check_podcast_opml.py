@@ -2,8 +2,9 @@
 import sys
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -51,7 +52,7 @@ class PodcastOPML(unittest.TestCase):
             url = "https://example.org/show.xml"
             manager.add_feed(url, "Show")
             manager.feeds_meta[url]["last_error"] = "previous failure"
-            with patch("media_core.podcasts.feed_manager.feedparser.parse", return_value=FeedParserDict({
+            with patch.object(manager, "_fetch_feed", return_value=FeedParserDict({
                 "feed": {"title": "Show"}, "entries": [], "bozo": 0
             })):
                 manager.refresh_feed(url, force=True)
@@ -65,7 +66,7 @@ class PodcastOPML(unittest.TestCase):
             url = "https://example.org/show.xml"
             manager.add_feed(url, "Show")
             manager.feeds_meta[url]["last_refresh"] = "2024-01-01T00:00:00+00:00"
-            with patch("media_core.podcasts.feed_manager.feedparser.parse", return_value=FeedParserDict({
+            with patch.object(manager, "_fetch_feed", return_value=FeedParserDict({
                 "feed": {"title": "Show"}, "entries": [], "bozo": 1,
                 "bozo_exception": "invalid document",
             })):
@@ -83,11 +84,45 @@ class PodcastOPML(unittest.TestCase):
                 "feed": {"title": "Broken"}, "entries": [], "bozo": 1,
                 "bozo_exception": "invalid document",
             })
-            with patch("media_core.podcasts.feed_manager.feedparser.parse", return_value=bad):
+            with patch.object(manager, "_fetch_feed", return_value=bad):
                 manager.refresh_feed(url, force=True)
             cached = manager.get_feed_data(url)
             self.assertEqual(cached["feed"]["title"], "Good Show")
             self.assertEqual(cached["entries"][0]["id"], "good")
+
+    def test_feed_fetch_retries_transient_errors_with_timeout_and_conditionals(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manager = FeedManager(cache_dir=directory)
+            response = Mock()
+            response.__enter__ = Mock(return_value=response)
+            response.__exit__ = Mock(return_value=False)
+            response.read.return_value = b"<rss version='2.0'><channel><title>Show</title></channel></rss>"
+            response.status = 200
+            response.geturl.return_value = "https://example.org/show.xml"
+            response.headers = {"ETag": "tag-1", "Last-Modified": "Wed, 01 Jan 2025 00:00:00 GMT"}
+            with patch("media_core.podcasts.feed_manager.urllib.request.urlopen",
+                       side_effect=[urllib.error.URLError("temporary"),
+                                    urllib.error.URLError("temporary"), response]) as open_url, \
+                 patch("media_core.podcasts.feed_manager.time.sleep"):
+                parsed = manager._fetch_feed("https://example.org/show.xml", "tag-0", "Tue, 31 Dec 2024 00:00:00 GMT")
+            self.assertFalse(parsed.get("bozo", 0))
+            self.assertEqual(parsed.etag, "tag-1")
+            self.assertEqual(open_url.call_count, 3)
+            request = open_url.call_args.args[0]
+            self.assertEqual(request.get_header("If-none-match"), "tag-0")
+            self.assertEqual(open_url.call_args.kwargs["timeout"], 15)
+
+    def test_feed_fetch_rejects_oversized_response(self):
+        from media_core.podcasts.feed_manager import FEED_MAX_RESPONSE_BYTES
+        with tempfile.TemporaryDirectory() as directory:
+            manager = FeedManager(cache_dir=directory)
+            response = Mock()
+            response.__enter__ = Mock(return_value=response)
+            response.__exit__ = Mock(return_value=False)
+            response.read.return_value = b"x" * (FEED_MAX_RESPONSE_BYTES + 1)
+            with patch("media_core.podcasts.feed_manager.urllib.request.urlopen", return_value=response):
+                with self.assertRaisesRegex(ValueError, "size limit"):
+                    manager._fetch_feed("https://example.org/huge.xml")
 
 
 if __name__ == "__main__":
