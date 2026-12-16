@@ -987,6 +987,8 @@ class PlayerWidget(QWidget):
                 {
                     "location": os.path.abspath(entry.location) if os.path.isfile(entry.location) else entry.location,
                     "title": entry.title,
+                    "metadata": dict(entry.metadata) if isinstance(getattr(entry, "metadata", None), dict)
+                    and entry.metadata.get("podcast_episode_id") else {},
                 }
                 for entry in playlist.entries
             ]
@@ -1038,7 +1040,11 @@ class PlayerWidget(QWidget):
                 if os.path.isfile(path) or is_external_media_url(path):
                     if i == index:
                         restored_index = len(playlist)
-                    playlist.add_entry(av_play.PlaylistEntry(location=path, title=entry.get("title")))
+                    metadata = entry.get("metadata", {})
+                    playlist.add_entry(av_play.PlaylistEntry(
+                        location=path, title=entry.get("title"),
+                        metadata=metadata if isinstance(metadata, dict) else {},
+                    ))
             queue = [path for path in session.get("queue", []) if os.path.isfile(path) or is_external_media_url(path)]
             position = max(0, int(session.get("position", 0)))
         except (KeyError, IndexError, TypeError, ValueError, OverflowError):
