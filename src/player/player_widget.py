@@ -1202,6 +1202,29 @@ class PlayerWidget(QWidget):
             dialog.refresh_playlist()
         return True
 
+    def remove_playlist_entry(self, index: int) -> bool:
+        playlist = self.player.current_playlist if self.player else None
+        current = self.player.get_current_track_index() if self.player else -1
+        if playlist is None or index <= current or index >= len(playlist):
+            return False
+        playlist.remove_entry(index)
+        dialog = getattr(self, "_playlist_dialog", None)
+        if dialog is not None and dialog.isVisible():
+            dialog.refresh_playlist()
+        return True
+
+    def clear_upcoming_playlist_entries(self) -> int:
+        playlist = self.player.current_playlist if self.player else None
+        current = self.player.get_current_track_index() if self.player else -1
+        if playlist is None or current < 0 or current >= len(playlist):
+            return 0
+        removed = len(playlist) - current - 1
+        del playlist.entries[current + 1:]
+        dialog = getattr(self, "_playlist_dialog", None)
+        if dialog is not None and dialog.isVisible():
+            dialog.refresh_playlist()
+        return removed
+
     def enqueue_files(self, paths, autoplay_if_idle: bool = True):
         paths = [os.path.normpath(p) for p in paths if p]
         if not paths:
