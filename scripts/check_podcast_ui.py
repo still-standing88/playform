@@ -45,6 +45,17 @@ class MemoryState:
         return self.values[key]
 
 
+class MemorySettings:
+    def __init__(self):
+        self.values = {}
+
+    def get(self, key, default=None):
+        return self.values.get(key, default)
+
+    def set(self, key, value):
+        self.values[key] = value
+
+
 class PodcastUI(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -127,6 +138,17 @@ class PodcastUI(unittest.TestCase):
         widget.feed_mgr.feeds_meta[url] = {"title": "Imported 名称"}
         widget.feed_mgr.get_feed_data = lambda _url: None
         self.assertEqual(widget._feed_title(url), "Imported 名称")
+
+    def test_daily_refresh_is_opt_in_and_persistent(self):
+        widget = FeedWidget(state_store=MemoryState())
+        self.addCleanup(widget.close)
+        widget._settings = MemorySettings()
+        self.assertFalse(widget._refresh_timer.isActive())
+        widget.set_scheduled_refresh_enabled(True)
+        self.assertTrue(widget._refresh_timer.isActive())
+        self.assertTrue(widget._settings.get("podcast_daily_refresh_enabled"))
+        widget.set_scheduled_refresh_enabled(False)
+        self.assertFalse(widget._refresh_timer.isActive())
 
     def test_multiple_enclosures_prefer_video_and_offer_choice(self):
         widget = FeedWidget(state_store=MemoryState())
