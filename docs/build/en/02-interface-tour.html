@@ -739,19 +739,19 @@
 <tbody>
 <tr>
 <td><strong>Search row</strong></td>
-<td>A text input with <strong>Search</strong> and <strong>Clear</strong> buttons. Use this to filter episodes by keyword (searches across title, summary, description, and author fields).</td>
+<td>Search episode titles, summaries, descriptions, authors, or show names. Filter by New, In Progress, Played, or Downloaded.</td>
 </tr>
 <tr>
 <td><strong>Feeds list</strong> (left)</td>
-<td>Lists all subscribed podcast feeds by their title.</td>
+<td>Lists subscribed shows. Choose <strong>Selected Show</strong>, <strong>All Episodes</strong>, or <strong>Continue Watching</strong>, and filter shows by group. A feed's tooltip shows its last successful refresh, next refresh, stale cache status, and latest refresh issue.</td>
 </tr>
 <tr>
 <td><strong>Entries tree</strong> (right)</td>
-<td>Shows episodes for the selected feed in three columns: <strong>Title</strong>, <strong>Published</strong>, and <strong>Link</strong>.</td>
+<td>Shows the episode title, publication date, show, watch status, download status, and page link.</td>
 </tr>
 <tr>
 <td><strong>Summary panel</strong></td>
-<td>Displays the full summary/description of the selected episode. External links are clickable.</td>
+<td>Displays the selected episode's artwork, date, media type, and summary/description when the feed provides them. External links are clickable.</td>
 </tr>
 </tbody>
 </table>
@@ -770,6 +770,10 @@
 <td>Prompts for a podcast RSS or Atom URL. The URL is validated before the feed is added.</td>
 </tr>
 <tr>
+<td><strong>Discover Podcasts…</strong></td>
+<td>Searches the Apple Podcasts directory, filters shows already subscribed to, then validates the chosen RSS feed before adding it.</td>
+</tr>
+<tr>
 <td><strong>Refresh Feed</strong></td>
 <td>Reloads the selected feed from its source URL. A progress dialog is shown while fetching.</td>
 </tr>
@@ -786,8 +790,44 @@
 <td>Queues every episode of the selected feed for download in the Download Manager (see <a href="#27-downloads">Section 2.7</a>).</td>
 </tr>
 <tr>
+<td><strong>Set Show Group…</strong></td>
+<td>Assigns the feed to a named group for filtering. Leave the group blank to remove it from groups.</td>
+</tr>
+<tr>
+<td><strong>Preferred Episode Format</strong></td>
+<td>Chooses whether to ask each time or automatically prefer video or audio enclosures when several are available.</td>
+</tr>
+<tr>
+<td><strong>Set Show Download Folder…</strong></td>
+<td>Selects the destination folder used for this show's downloads.</td>
+</tr>
+<tr>
+<td><strong>Set Show Refresh Interval…</strong></td>
+<td>Sets this show's scheduled refresh from 1 to 168 hours, or 0 to use the library interval.</td>
+</tr>
+<tr>
 <td><strong>Refresh All Feeds</strong></td>
 <td>Refreshes every subscribed feed. Cancelable via the progress dialog.</td>
+</tr>
+<tr>
+<td><strong>Refresh Feeds Daily</strong></td>
+<td>Enables scheduled refreshes. The library interval is configurable from 1 to 168 hours; each show can override it. The first check runs about one minute after the panel opens.</td>
+</tr>
+<tr>
+<td><strong>Pause Feed Refreshes</strong></td>
+<td>Pauses manual and scheduled feed updates. Cached episodes and downloaded videos remain available.</td>
+</tr>
+<tr>
+<td><strong>Set Refresh Interval…</strong></td>
+<td>Sets the automatic refresh period from 1 to 168 hours.</td>
+</tr>
+<tr>
+<td><strong>Set Episode and History Retention…</strong></td>
+<td>Optionally removes dated feed entries and watch-history records older than the selected number of days. Set 0 to disable cleanup. Downloaded files are kept.</td>
+</tr>
+<tr>
+<td><strong>Import OPML… / Export OPML…</strong></td>
+<td>Imports or exports subscriptions while preserving feed URLs and available show names.</td>
 </tr>
 <tr>
 <td><strong>Clear All Feeds</strong></td>
@@ -796,7 +836,7 @@
 </tbody>
 </table>
 <h4 id="browsing-and-playing-episodes">Browsing and Playing Episodes</h4>
-<p>Select a feed to see its episodes in the entries tree, listed with the newest first by default. Right-click an episode to:</p>
+<p>Select a feed or library view to browse episodes, listed newest first by default. In All Episodes and Continue Watching, search and status filters apply across subscriptions. Right-click an episode to:</p>
 <table>
 <thead>
 <tr>
@@ -818,6 +858,22 @@
 <td>Extracts the media URL from the episode's enclosure or media link and plays it in the main player.</td>
 </tr>
 <tr>
+<td><strong>Add to Up Next</strong></td>
+<td>Adds the episode after the current playlist. It keeps its podcast progress and plays automatically when earlier items finish.</td>
+</tr>
+<tr>
+<td><strong>Mark as Played / Mark as Unplayed</strong></td>
+<td>Changes the episode's saved watch status.</td>
+</tr>
+<tr>
+<td><strong>Play from Beginning</strong></td>
+<td>Restarts an episode from the start when it has saved progress.</td>
+</tr>
+<tr>
+<td><strong>Play Downloaded Copy</strong></td>
+<td>Opens the completed local download and resumes the saved episode position when available.</td>
+</tr>
+<tr>
 <td><strong>Download Episode</strong></td>
 <td>Sends the episode to the Download Manager for download.</td>
 </tr>
@@ -832,6 +888,7 @@
 </tbody>
 </table>
 <p>Downloaded episodes are saved to the Podcasts Folder (each feed gets its own subfolder) — see the <a href="03-customization-options.html#downloads-tab">Downloads preferences</a>.</p>
+<p>Use <strong>View &gt; Playlist</strong> to reorder upcoming episodes, remove one upcoming item, or clear the upcoming playlist while the current episode continues playing. Episode progress is saved while playing and when playback stops or changes.</p>
 <p>Keyboard shortcuts for navigating the entries tree (select, page, jump to first/last, play) are listed in <a href="03-customization-options.html#31-shortcuts">Section 3.1</a>.</p>
 <hr>
 <h3 id="262-radio">2.6.2. Radio</h3>
