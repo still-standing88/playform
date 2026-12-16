@@ -2,6 +2,7 @@ import os
 import platform
 import sys
 import threading
+import time
 import app_guard
 
 from typing import Optional
@@ -92,6 +93,7 @@ class MainWindow(QMainWindow):
         self._restore_media_on_warmup = prefs.prefs["load_last_media_on_startup"]
         self._pending_external_paths = []
         self._pending_player_actions = []
+        self._podcast_progress_saved = {}
         self.tool_dialogs = {}
         self.active_tool_name = None
         self.show_tool_button: QPushButton
@@ -285,6 +287,7 @@ class MainWindow(QMainWindow):
         self.player_widget.mediaAvailable.connect(self.menu_manager.update_media_available)
         self.player_widget.repeatModeChanged.connect(self.menu_manager.update_media_repeat_mode)
         self.player_widget.currentTrackIndexChanged.connect(self._on_current_track_index_changed)
+        self.player_widget.podcastProgressChanged.connect(self._on_podcast_progress)
 
     def start_player_warmup(self):
         if self.is_player_ready or self._player_warmup_started:
@@ -858,6 +861,63 @@ class MainWindow(QMainWindow):
         return PodcastDownloadManager(
             self.podcast_widget.feed_mgr, self._get_shared_downloader(), podcast_download_dir())
 
+    def play_podcast_episode(self, media_url: str, episode: dict):
+        if not self.is_player_ready:
+            self._run_when_player_ready(lambda: self.play_podcast_episode(media_url, episode))
+            return
+        self._save_active_podcast_progress()
+        title = episode.get("title") or _("Untitled")
+        show = episode.get("show_title") or ""
+        metadata = {
+            "podcast_episode_id": episode.get("episode_id", ""),
+            "podcast_episode_title": title,
+            "podcast_feed_url": episode.get("feed_url", ""),
+            "podcast_resume_position": max(0.0, float(episode.get("resume_position") or 0)),
+        }
+        playlist = Playlist(title=show or title)
+        playlist.add_entry(PlaylistEntry(
+            location=media_url, title=title, artist=show, album=show, metadata=metadata
+        ))
+        _announce_playback(_("Loading podcast episode: {title}").format(title=title))
+        signal_manager.media_info_message.emit(media_url)
+        self.player_widget.load_playlist(playlist)
+        if episode.get("from_beginning") and self.podcast_widget:
+            self.podcast_widget.state_store.mark_played(
+                episode["episode_id"], episode.get("feed_url", ""), title, played=False
+            )
+            self._podcast_progress_saved.pop(episode["episode_id"], None)
+            self.podcast_widget.refresh_episode_status(episode["episode_id"])
+        self.close_media_action.setEnabled(True)
+
+    def _on_podcast_progress(self, progress: dict, force=False):
+        if not self.podcast_widget:
+            return
+        key = progress.get("episode_id")
+        if not key:
+            return
+        try:
+            position = max(0.0, float(progress.get("position") or 0))
+            duration = max(0.0, float(progress.get("duration") or 0))
+        except (TypeError, ValueError, OverflowError):
+            return
+        now = time.monotonic()
+        force = force or bool(progress.get("force"))
+        previous_time, previous_position = self._podcast_progress_saved.get(key, (0.0, 0.0))
+        complete = duration > 0 and position >= duration * 0.9
+        if complete and previous_time and previous_position >= duration * 0.9 and now - previous_time < 30:
+            return
+        if not force and not complete and now - previous_time < 10 and abs(position - previous_position) < 20:
+            return
+        self.podcast_widget.state_store.record_progress(
+            key, progress.get("feed_url", ""), progress.get("title", ""), position, duration
+        )
+        self._podcast_progress_saved[key] = (now, position)
+        self.podcast_widget.refresh_episode_status(key)
+
+    def _save_active_podcast_progress(self):
+        if self.player_widget is not None:
+            self.player_widget.save_podcast_progress()
+
     def queue_podcast_episode_download(self, feed_url: str, entry):
         manager = self._get_podcast_download_manager()
         if manager is None:
@@ -988,6 +1048,7 @@ class MainWindow(QMainWindow):
         self.dock_manager.save_dock_session()
         prefs.save_runtime_prefs()
         if self.player_widget is not None:
+            self._save_active_podcast_progress()
             self.player_widget.save_playback_session()
             self.player_widget.casting.disconnect_tv(False, shutdown=True)
         if self.tray:
