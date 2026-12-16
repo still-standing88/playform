@@ -206,13 +206,17 @@ class FeedManager:
                 except Exception:
                     new_modified = None
 
+        previous_meta = self.feeds_meta.get(url, {})
         self.feeds_meta[url] = {
             'etag': new_etag,
             'modified': new_modified,
-            'title': self.feeds_meta.get(url, {}).get('title', ''),
-            'last_refresh': datetime.now(timezone.utc).isoformat(timespec='seconds'),
-            'last_error': '',
+            'title': previous_meta.get('title', ''),
+            'last_refresh': previous_meta.get('last_refresh', ''),
+            'last_error': previous_meta.get('last_error', ''),
         }
+        if not parsed.get('bozo', 0):
+            self.feeds_meta[url]['last_refresh'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
+            self.feeds_meta[url]['last_error'] = ''
         self._save_meta()
         self._save_feed_data(url, parsed)
         self.feed_data_cache[url] = parsed
