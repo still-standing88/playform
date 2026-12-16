@@ -59,6 +59,19 @@ class PodcastOPML(unittest.TestCase):
             self.assertEqual(manager.feeds_meta[url]["last_error"], "")
             self.assertEqual(manager.feeds_meta[url]["title"], "Show")
 
+    def test_parse_failure_does_not_advance_successful_refresh_time(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manager = FeedManager(cache_dir=directory)
+            url = "https://example.org/show.xml"
+            manager.add_feed(url, "Show")
+            manager.feeds_meta[url]["last_refresh"] = "2024-01-01T00:00:00+00:00"
+            with patch("media_core.podcasts.feed_manager.feedparser.parse", return_value=FeedParserDict({
+                "feed": {"title": "Show"}, "entries": [], "bozo": 1,
+                "bozo_exception": "invalid document",
+            })):
+                manager.refresh_feed(url, force=True)
+            self.assertEqual(manager.feeds_meta[url]["last_refresh"], "2024-01-01T00:00:00+00:00")
+
 
 if __name__ == "__main__":
     unittest.main()
