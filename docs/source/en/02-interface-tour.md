@@ -430,7 +430,7 @@ The Podcasts panel lets you subscribe to podcast RSS or Atom feeds and browse th
 | Section | Description |
 |---|---|
 | **Search row** | Search episode titles, summaries, descriptions, authors, or show names. Filter by New, In Progress, Played, or Downloaded. |
-| **Feeds list** (left) | Lists subscribed shows. Choose **Selected Show**, **All Episodes**, or **Continue Watching**. A feed's tooltip shows its last successful refresh and latest refresh issue. |
+| **Feeds list** (left) | Lists subscribed shows. Choose **Selected Show**, **All Episodes**, or **Continue Watching**. A feed's tooltip shows its last successful refresh, next refresh, stale cache status, and latest refresh issue. |
 | **Entries tree** (right) | Shows the episode title, publication date, show, watch status, download status, and page link. |
 | **Summary panel** | Displays the selected episode's artwork, date, media type, and summary/description when the feed provides them. External links are clickable. |
 
