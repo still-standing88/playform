@@ -217,9 +217,13 @@ class FeedManager:
         if not parsed.get('bozo', 0):
             self.feeds_meta[url]['last_refresh'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
             self.feeds_meta[url]['last_error'] = ''
+        else:
+            exception = parsed.get('bozo_exception')
+            self.feeds_meta[url]['last_error'] = str(exception or 'Feed could not be parsed')
         self._save_meta()
-        self._save_feed_data(url, parsed)
-        self.feed_data_cache[url] = parsed
+        if not parsed.get('bozo', 0):
+            self._save_feed_data(url, parsed)
+            self.feed_data_cache[url] = parsed
         return parsed
 
     def refresh_all(self):
