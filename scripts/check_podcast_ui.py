@@ -1,0 +1,120 @@
+"""Offscreen checks for podcast progress labels and episode actions."""
+import builtins
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+builtins._ = builtins.N_ = str
+
+from utilities import functions
+
+root = tempfile.TemporaryDirectory()
+functions.get_app_path = lambda: root.name
+functions.get_data_dir = lambda: root.name
+functions.get_cache_dir = lambda: root.name
+
+from PySide6.QtWidgets import QApplication
+from feedparser import FeedParserDict
+from media_providers.podcasts.feed_widget import FeedWidget
+from media_core.podcasts.episode_state import episode_key
+
+
+class MemoryState:
+    def __init__(self):
+        self.values = {}
+
+    def get(self, key):
+        return dict(self.values.get(key, {}))
+
+    def record_progress(self, key, feed_url, title, position, duration):
+        self.values[key] = {"feed_url": feed_url, "title": title, "position": position,
+                            "duration": duration, "played": position >= duration * 0.9}
+
+    def mark_played(self, key, feed_url, title, played=True):
+        self.values[key] = {"feed_url": feed_url, "title": title,
+                            "position": 0, "duration": 1000, "played": played}
+        return self.values[key]
+
+
+class PodcastUI(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.app = QApplication.instance() or QApplication([])
+
+    def test_resume_status_and_play_payload(self):
+        store = MemoryState()
+        widget = FeedWidget(state_store=store)
+        self.addCleanup(widget.close)
+        feed_url = "https://example.org/show.xml"
+        widget.current_feed_url = feed_url
+        entry = FeedParserDict({
+            "id": "episode-1", "title": "Episode One", "published": "Mon, 01 Jan 2024 00:00:00 GMT",
+            "links": [{"rel": "enclosure", "href": "https://example.org/episode.mp4", "type": "video/mp4"}],
+        })
+        widget.feed_mgr.get_feed_data = lambda _url: FeedParserDict({
+            "feed": FeedParserDict({"title": "Example Show"})
+        })
+        key = episode_key(feed_url, entry, "https://example.org/episode.mp4")
+        store.record_progress(key, feed_url, "Episode One", 240, 1000)
+        widget.filtered_entries = [entry]
+        widget.update_entry_tree()
+
+        self.assertEqual(widget.entry_tree.topLevelItem(0).text(3), "In Progress (24%)")
+        emitted = []
+        widget.play_requested.connect(lambda url, episode: emitted.append((url, episode)))
+        widget.play_entry(widget.entry_tree.topLevelItem(0))
+        self.assertEqual(emitted[0][0], "https://example.org/episode.mp4")
+        self.assertEqual(emitted[0][1]["resume_position"], 240)
+        self.assertEqual(emitted[0][1]["show_title"], "Example Show")
+
+        widget._toggle_played(widget.entry_tree.topLevelItem(0))
+        self.assertEqual(widget.entry_tree.topLevelItem(0).text(3), "Played")
+
+    def test_cross_feed_views_filter_status_and_search_show_name(self):
+        store = MemoryState()
+        widget = FeedWidget(state_store=store)
+        self.addCleanup(widget.close)
+        first_url = "https://example.org/one.xml"
+        second_url = "https://example.org/two.xml"
+        first = FeedParserDict({
+            "id": "first", "title": "First Episode", "published": "Mon, 01 Jan 2024 00:00:00 GMT",
+            "_source_feed_url": first_url,
+        })
+        second = FeedParserDict({
+            "id": "second", "title": "Second Episode", "published": "Mon, 02 Jan 2024 00:00:00 GMT",
+            "_source_feed_url": second_url,
+        })
+        widget.feed_mgr.feeds_meta = {first_url: {}, second_url: {}}
+        widget.feed_mgr.get_all_entries = lambda: [first, second]
+        widget.feed_mgr.get_feed_data = lambda url: FeedParserDict({
+            "feed": FeedParserDict({"title": "Example Show" if url == first_url else "Other Show"})
+        })
+        store.record_progress(episode_key(second_url, second), second_url, "Second Episode", 30, 120)
+
+        widget.view_selector.setCurrentIndex(widget.view_selector.findData("all"))
+        self.assertEqual(widget.entry_tree.topLevelItemCount(), 2)
+        widget.view_selector.setCurrentIndex(widget.view_selector.findData("continue"))
+        self.assertEqual(widget.entry_tree.topLevelItemCount(), 1)
+        self.assertEqual(widget.entry_tree.topLevelItem(0).text(0), "Second Episode")
+
+        widget.search_box.setText("other show")
+        widget.perform_search()
+        self.assertEqual(widget.entry_tree.topLevelItemCount(), 1)
+        self.assertEqual(widget.entry_tree.topLevelItem(0).text(2), "Other Show")
+
+        widget.status_filter.setCurrentIndex(widget.status_filter.findData("new"))
+        self.assertEqual(widget.entry_tree.topLevelItemCount(), 0)
+
+
+if __name__ == "__main__":
+    try:
+        unittest.main()
+    finally:
+        from app_db import user_db, media_db
+        user_db.close_connection()
+        media_db.close_connection()
+        root.cleanup()
