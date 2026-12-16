@@ -80,6 +80,10 @@ class FeedWidget(QWidget):
         self._last_feed_job_error = None
         from app_db import app_settings
         self._settings = app_settings
+        try:
+            self._retention_days = max(0, min(3650, int(self._settings.get("podcast_retention_days", 0))))
+        except (TypeError, ValueError, OverflowError):
+            self._retention_days = 0
         self._scheduled_refresh_enabled = bool(self._settings.get("podcast_daily_refresh_enabled", False))
         self._refresh_paused = bool(self._settings.get("podcast_refresh_paused", False))
         try:
@@ -94,6 +98,8 @@ class FeedWidget(QWidget):
         if self._scheduled_refresh_enabled:
             self._refresh_timer.start()
             QTimer.singleShot(60_000, self._run_scheduled_refresh)
+        if self._retention_days:
+            self._apply_retention()
 
     def setup_ui(self):
         main_layout = QVBoxLayout(self)
@@ -411,6 +417,9 @@ class FeedWidget(QWidget):
             interval_action = QAction(_("Set Refresh Interval…"), self)
             interval_action.triggered.connect(self.configure_refresh_interval)
             menu.addAction(interval_action)
+            retention_action = QAction(_("Set Episode and History Retention…"), self)
+            retention_action.triggered.connect(self.configure_retention)
+            menu.addAction(retention_action)
             
             clear_action = QAction(_("Clear All Feeds"), self)
             clear_action.triggered.connect(self.clear_all_feeds)
@@ -460,6 +469,30 @@ class FeedWidget(QWidget):
         self._settings.set("podcast_refresh_interval_hours", hours)
         for url in self.feed_mgr.get_feed_list():
             self._update_feed_status_tooltip(url)
+
+    def configure_retention(self):
+        days, accepted = QInputDialog.getInt(
+            self, _("Podcast Retention"),
+            _("Remove feed episodes and watch history older than this many days (0 disables cleanup):"),
+            self._retention_days, 0, 3650
+        )
+        if not accepted:
+            return
+        self._retention_days = days
+        self._settings.set("podcast_retention_days", days)
+        self._apply_retention()
+
+    def _apply_retention(self):
+        if not self._retention_days:
+            return
+        self.feed_mgr.prune_cached_entries(self._retention_days)
+        self.state_store.prune(self._retention_days)
+        if self.current_view == "show":
+            item = self.feed_list.currentItem()
+            if item:
+                self.load_feed_entries(item.data(Qt.ItemDataRole.UserRole))
+        else:
+            self.on_view_changed(self.view_selector.currentIndex())
         if self._scheduled_refresh_enabled and not self._refresh_paused:
             self._refresh_timer.start()
 
@@ -480,6 +513,7 @@ class FeedWidget(QWidget):
 
     def _run_scheduled_refresh(self):
         if self._scheduled_refresh_enabled and not self._refresh_paused:
+            self._apply_retention()
             due = self.feed_mgr.get_due_feeds(self._refresh_interval_hours)
             if due:
                 self.refresh_all_feeds(force=False, urls=due)
@@ -1291,6 +1325,11 @@ class FeedWidget(QWidget):
         self._downloaded_paths = paths
         return paths
 
+    def on_download_finished(self, _item=None):
+        """Refresh completed-download badges after the shared downloader changes."""
+        self._downloaded_episode_paths(refresh=True)
+        self.perform_search()
+
     def _update_item_status(self, item, entry, status=None):
         if status is None:
             status = self._episode_status(self.state_store.get(self._episode_id(entry)))
@@ -1320,6 +1359,14 @@ class FeedWidget(QWidget):
             if entry and self._episode_id(entry) == episode_id:
                 self._update_item_status(item, entry)
                 break
+        state = self.state_store.get(episode_id)
+        selected = self.status_filter.currentData()
+        status = "played" if state.get("played") else "progress" if state.get("position") else "new"
+        downloaded = bool(self._downloaded_episode_paths().get(episode_id))
+        if self.current_view == "continue" and (state.get("played") or not state.get("position")):
+            self.perform_search()
+        elif selected == "downloaded" and not downloaded or selected not in ("all", "downloaded") and selected != status:
+            self.perform_search()
 
     def _toggle_played(self, item):
         entry = item.data(0, Qt.ItemDataRole.UserRole)
