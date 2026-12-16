@@ -1,4 +1,5 @@
 import os
+import html
 import bleach
 
 from PySide6.QtWidgets import (
@@ -702,6 +703,33 @@ class FeedWidget(QWidget):
 
         html_parts = []
         html_parts.append("<div style='padding: 10px; line-height: 1.6;'>")
+
+        title = self.get_entry_value(entry, "title") or _("Untitled")
+        published = self.format_date(entry)
+        media = self._media_candidates(entry)
+        media_types = sorted({
+            _("Video") if is_video else _("Audio") if mime.startswith("audio/") else _("Media")
+            for _url, mime, is_video in media
+        })
+        details = [published] if published and published != _("N/A") else []
+        details.extend(media_types)
+        html_parts.append(f"<h2>{html.escape(str(title))}</h2>")
+        if details:
+            html_parts.append(f"<p><em>{html.escape(' · '.join(details))}</em></p>")
+
+        image = self.get_entry_value(entry, "image") or self.get_entry_value(entry, "thumbnail")
+        if isinstance(image, dict):
+            image = image.get("href") or image.get("url")
+        if not image:
+            for item in self.get_entry_value(entry, "media_thumbnail") or []:
+                if isinstance(item, dict) and item.get("url"):
+                    image = item["url"]
+                    break
+        if isinstance(image, str) and image.lower().startswith(("https://", "http://")):
+            html_parts.append(
+                f"<p><img src='{html.escape(image, quote=True)}' alt='{html.escape(str(title), quote=True)}' "
+                "style='max-width: 100%; max-height: 220px;'></p>"
+            )
 
         for field in self.LONG_TEXT_FIELDS:
             val = self.get_entry_value(entry, field)
