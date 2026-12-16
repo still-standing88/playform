@@ -8,7 +8,7 @@ from PySide6.QtWidgets import (
     QMenu, QMessageBox, QInputDialog, QProgressDialog, QHeaderView, QApplication, QFileDialog
 )
 from PySide6.QtCore import Qt, QUrl, Signal, QTimer
-from PySide6.QtGui import QAction, QDesktopServices
+from PySide6.QtGui import QAction, QActionGroup, QDesktopServices
 
 from urllib.parse import urlparse
 from datetime import datetime
@@ -136,6 +136,10 @@ class FeedWidget(QWidget):
         self.view_selector.addItem(_("Continue Watching"), "continue")
         self.view_selector.currentIndexChanged.connect(self.on_view_changed)
         feed_layout.addWidget(self.view_selector)
+
+        self.group_filter = QComboBox()
+        self.group_filter.currentIndexChanged.connect(self.on_group_filter_changed)
+        feed_layout.addWidget(self.group_filter)
         
         self.feed_list = QListWidget()
         self.feed_list.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
@@ -352,6 +356,29 @@ class FeedWidget(QWidget):
             )
             menu.addAction(download_all_action)
 
+            group_action = QAction(_("Set Show Group…"), self)
+            group_action.triggered.connect(lambda _checked=False, feed=item.data(Qt.ItemDataRole.UserRole):
+                                           self.set_feed_group(feed))
+            menu.addAction(group_action)
+
+            media_menu = menu.addMenu(_("Preferred Episode Format"))
+            media_actions = QActionGroup(media_menu)
+            media_actions.setExclusive(True)
+            current_media = self.feed_mgr.feeds_meta.get(item.data(Qt.ItemDataRole.UserRole), {}).get("preferred_media", "ask")
+            for label, value in ((_("Ask Each Time"), "ask"), (_("Prefer Video"), "video"), (_("Prefer Audio"), "audio")):
+                action = QAction(label, media_menu)
+                action.setCheckable(True)
+                action.setChecked(current_media == value)
+                media_actions.addAction(action)
+                media_menu.addAction(action)
+                action.triggered.connect(lambda _checked=False, feed=item.data(Qt.ItemDataRole.UserRole), pref=value:
+                                         self.feed_mgr.set_feed_preference(feed, "preferred_media", pref))
+
+            download_folder_action = QAction(_("Set Show Download Folder…"), self)
+            download_folder_action.triggered.connect(lambda _checked=False, feed=item.data(Qt.ItemDataRole.UserRole):
+                                                     self.set_feed_download_folder(feed))
+            menu.addAction(download_folder_action)
+
         if self.feed_list.count() > 0:
             menu.addSeparator()
 
@@ -387,6 +414,28 @@ class FeedWidget(QWidget):
             QTimer.singleShot(60_000, self._run_scheduled_refresh)
         else:
             self._refresh_timer.stop()
+
+    def set_feed_group(self, feed_url):
+        current = self.feed_mgr.feeds_meta.get(feed_url, {}).get("group", "")
+        group, accepted = QInputDialog.getText(
+            self, _("Set Show Group"), _("Group name (leave blank for no group):"), text=current
+        )
+        if not accepted:
+            return
+        self.feed_mgr.set_feed_preference(feed_url, "group", group.strip())
+        self.load_feeds()
+
+    def set_feed_download_folder(self, feed_url):
+        current = self.feed_mgr.feeds_meta.get(feed_url, {}).get("download_dir", "")
+        directory = QFileDialog.getExistingDirectory(
+            self, _("Choose Show Download Folder"), current or ""
+        )
+        if directory:
+            self.feed_mgr.set_feed_preference(feed_url, "download_dir", directory)
+
+    def on_group_filter_changed(self, _index):
+        if hasattr(self, "feed_mgr"):
+            self.load_feeds()
 
     def configure_refresh_interval(self):
         hours, accepted = QInputDialog.getInt(
@@ -678,10 +727,24 @@ class FeedWidget(QWidget):
             self.load_feeds()
 
     def load_feeds(self):
+        selected_group = self.group_filter.currentData() if hasattr(self, "group_filter") else ""
+        previous_group = selected_group
+        if hasattr(self, "group_filter"):
+            self.group_filter.blockSignals(True)
+            self.group_filter.clear()
+            self.group_filter.addItem(_("All Shows"), "")
+            for group in self.feed_mgr.get_feed_groups():
+                self.group_filter.addItem(group, group)
+            group_index = self.group_filter.findData(previous_group)
+            self.group_filter.setCurrentIndex(max(0, group_index))
+            self.group_filter.blockSignals(False)
+            selected_group = self.group_filter.currentData()
         self.feed_list.clear()
         feeds = self.feed_mgr.get_feed_list()
         
         for url in feeds:
+            if selected_group and self.feed_mgr.feeds_meta.get(url, {}).get("group", "") != selected_group:
+                continue
             data = self.feed_mgr.get_feed_data(url)
             if data and hasattr(data, 'feed'):
                 title = getattr(data.feed, 'title', None) or self._feed_title(url) or url
@@ -760,14 +823,21 @@ class FeedWidget(QWidget):
 
     def perform_search(self):
         self._downloaded_episode_paths(refresh=True)
+        group = self.group_filter.currentData() if hasattr(self, "group_filter") else ""
+        entries = self.all_entries
+        if group:
+            entries = [
+                entry for entry in entries
+                if self.feed_mgr.feeds_meta.get(self._entry_feed_url(entry), {}).get("group", "") == group
+            ]
         query = self.search_box.text().strip()
         if not query:
-            self.filtered_entries = self.all_entries[:]
+            self.filtered_entries = entries[:]
         else:
             self.filtered_entries = self.feed_mgr.search_entries(
                 query, 
                 fields=['title', 'summary', 'description', 'author'],
-                entries=self.all_entries
+                entries=entries
             )
             query_lower = query.casefold()
             matching_shows = {
@@ -776,7 +846,7 @@ class FeedWidget(QWidget):
             }
             known = {self._episode_id(entry) for entry in self.filtered_entries}
             self.filtered_entries.extend(
-                entry for entry in self.all_entries
+                entry for entry in entries
                 if self._entry_feed_url(entry) in matching_shows
                 and self._episode_id(entry) not in known
             )
@@ -841,8 +911,7 @@ class FeedWidget(QWidget):
                 return dt.strftime("%Y-%m-%d %H:%M")
             except:
                 pass
-        
-            return str(date_val) if date_val else _("N/A")
+        return str(date_val) if date_val else _("N/A")
 
     def update_entry_tree(self):
         self.entry_tree.clear()
@@ -1060,6 +1129,15 @@ class FeedWidget(QWidget):
             return self.feed_mgr.get_direct_media_url(entry)
         if len(candidates) == 1:
             return candidates[0][0]
+        preference = self.feed_mgr.feeds_meta.get(self._entry_feed_url(entry), {}).get("preferred_media", "ask")
+        if preference == "video":
+            preferred = [candidate for candidate in candidates if candidate[2]]
+        elif preference == "audio":
+            preferred = [candidate for candidate in candidates if self._candidate_is_audio(candidate)]
+        else:
+            preferred = []
+        if preferred:
+            return preferred[0][0]
         title = self.get_entry_value(entry, "title") or _("Podcast episode")
         labels = [
             f"{_('Video') if is_video else _('Audio') if mime.startswith('audio/') else _('Media')}"
@@ -1073,6 +1151,16 @@ class FeedWidget(QWidget):
         if not accepted:
             return None
         return candidates[labels.index(selected)][0]
+
+    @staticmethod
+    def _candidate_is_audio(candidate):
+        url, mime, is_video = candidate
+        if is_video:
+            return False
+        if mime.startswith("audio/"):
+            return True
+        extension = os.path.splitext(url.split("?", 1)[0])[1].lower().lstrip(".")
+        return extension in {"mp3", "m4a", "m4b", "aac", "ogg", "opus", "wav", "flac", "mp2"}
     
     def _episode_id(self, entry):
         media_url = self.feed_mgr.get_direct_media_url(entry) if entry else ""
