@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from media_core.podcasts.opml import export_opml, import_opml
+from media_core.podcasts.feed_manager import FeedManager
 
 
 class PodcastOPML(unittest.TestCase):
@@ -33,6 +34,14 @@ class PodcastOPML(unittest.TestCase):
             self.assertEqual(import_opml(str(path)), [
                 {"url": "https://example.org/show.xml", "title": "Show"}
             ])
+
+    def test_feed_manager_persists_imported_display_title(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manager = FeedManager(cache_dir=directory)
+            url = "https://example.org/show.xml"
+            self.assertTrue(manager.add_feed(url, "Imported Show"))
+            manager = FeedManager(cache_dir=directory)
+            self.assertEqual(manager.feeds_meta[url]["title"], "Imported Show")
 
 
 if __name__ == "__main__":
