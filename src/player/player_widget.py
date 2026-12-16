@@ -80,6 +80,7 @@ class PlayerWidget(QWidget):
     mediaAvailable = Signal(bool)
     repeatModeChanged = Signal(int)
     currentTrackIndexChanged = Signal(int)
+    podcastProgressChanged = Signal(object)
     queueChanged = Signal()
     _trackEndedFromMonitor = Signal(int)
     _queueChangedFromMonitor = Signal()
@@ -596,6 +597,7 @@ class PlayerWidget(QWidget):
         instance = self.player.primary_instance
         if instance:
             try:
+                self.save_podcast_progress()
                 self._capture_session_position()
                 self.player_controls.save_last_position()
                 instance.stop()
@@ -698,6 +700,7 @@ class PlayerWidget(QWidget):
             self._touch_actions.cancel()
         try:
             if self.player.primary_instance is not None:
+                self.save_podcast_progress()
                 self._capture_session_position()
                 self.player_controls.save_last_position()
                 self.casting.disconnect_tv(False)
@@ -744,6 +747,50 @@ class PlayerWidget(QWidget):
             except av_play.AVError:
                 pass
 
+    def _current_podcast_metadata(self):
+        playlist = self.player.current_playlist
+        if not playlist or self.player.is_queue_track_active():
+            return None
+        entry = playlist.get_entry(self.player.get_current_track_index())
+        instance = self.player.primary_instance
+        if not entry or not instance or instance.file_path not in (entry.location, entry.stream_url):
+            return None
+        metadata = getattr(entry, "metadata", None) if entry else None
+        return metadata if isinstance(metadata, dict) and metadata.get("podcast_episode_id") else None
+
+    def _apply_podcast_resume(self, instance, duration):
+        metadata = self._current_podcast_metadata()
+        if not metadata:
+            return
+        try:
+            resume = max(0.0, float(metadata.get("podcast_resume_position") or 0))
+            length = float(duration or 0)
+            if resume > 0 and length > 0:
+                if resume < length and self.player.can_seek():
+                    if not self.player.remote:
+                        instance.set_position(resume)
+                    metadata["podcast_resume_position"] = 0.0
+                    return resume
+                if resume >= length:
+                    metadata["podcast_resume_position"] = 0.0
+        except (TypeError, ValueError, OverflowError, av_play.AVError):
+            pass
+
+    def save_podcast_progress(self):
+        metadata = self._current_podcast_metadata()
+        if not metadata or metadata.get("podcast_resume_position"):
+            return
+        snapshot = self.player.get_state_snapshot()
+        if snapshot.get("ok") and snapshot.get("time_pos") is not None:
+            self.podcastProgressChanged.emit({
+                "episode_id": metadata["podcast_episode_id"],
+                "feed_url": metadata.get("podcast_feed_url", ""),
+                "title": metadata.get("podcast_episode_title", ""),
+                "position": snapshot["time_pos"],
+                "duration": snapshot.get("duration") or 0,
+                "force": True,
+            })
+
     @Slot()
     def _update_player_state(self):
         instance = self.player.primary_instance
@@ -775,6 +822,16 @@ class PlayerWidget(QWidget):
 
             pos = int(snapshot.get('time_pos') or 0)
             length = int(snapshot.get('duration') or 0)
+            resumed = self._apply_podcast_resume(instance, length)
+            podcast = self._current_podcast_metadata()
+            if podcast and resumed is None and not podcast.get("podcast_resume_position") and snapshot.get("time_pos") is not None:
+                self.podcastProgressChanged.emit({
+                    "episode_id": podcast["podcast_episode_id"],
+                    "feed_url": podcast.get("podcast_feed_url", ""),
+                    "title": podcast.get("podcast_episode_title", ""),
+                    "position": pos,
+                    "duration": length,
+                })
 
             if not self._had_media:
                 self._had_media = True
@@ -907,6 +964,8 @@ class PlayerWidget(QWidget):
             return
 
         self._update_current_file()
+        podcast = self._current_podcast_metadata()
+        resume = self._apply_podcast_resume(instance, instance.get_length() or 0)
         pending = self._pending_session_seek
         if pending and pending[0] == location:
             self._pending_session_seek = None
@@ -917,7 +976,7 @@ class PlayerWidget(QWidget):
             except av_play.AVError:
                 pass
         else:
-            position = self.seek_to_last() or 0
+            position = (resume or 0) if podcast else (self.seek_to_last() or 0)
             self._remember_loaded_media(instance.file_path, location, position)
 
     def _remember_loaded_media(self, playback_path, location, position):
@@ -1061,6 +1120,7 @@ class PlayerWidget(QWidget):
             self._reset_ui_to_default()
 
     def load_url(self, url: str):
+        self.save_podcast_progress()
         _announce(_("Loading URL: {url}").format(url=url))
         self._pending_session_seek = None
         self._resume_pending_path = None
@@ -1072,6 +1132,7 @@ class PlayerWidget(QWidget):
 
     def load_playlist(self, playlist: av_play.Playlist, start_index: int = 0, auto_play: bool = True,
                       *, start_paused: bool = False):
+        self.save_podcast_progress()
         if not start_paused:
             self._pending_session_seek = None
         if self._resume_pending_path and (
