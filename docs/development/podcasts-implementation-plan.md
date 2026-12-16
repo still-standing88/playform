@@ -76,5 +76,6 @@ Episode identity and resume are implemented. The current work adds cross-feed vi
 - [x] Reorder upcoming episodes in the playlist dialog.
 - [x] Display completed downloads and play the local episode copy.
 - [x] Prefer video formats, show episode artwork/details, and import/export OPML subscriptions.
+- [x] Show normalized episode duration and show identity when feed metadata is available.
 
 Player capability checks for HLS/DASH and scheduled feed refresh remain open.
