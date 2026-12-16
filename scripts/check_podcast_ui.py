@@ -24,6 +24,8 @@ from media_core.podcasts.episode_state import episode_key
 from unittest.mock import patch
 from types import SimpleNamespace
 from PySide6.QtCore import Qt
+from media_core.av_play import Playlist, PlaylistEntry
+from player.player_widget import PlayerWidget
 
 
 class MemoryState:
@@ -176,6 +178,26 @@ class PodcastUI(unittest.TestCase):
             row = widget.entry_tree.topLevelItem(0)
             self.assertEqual(row.text(4), "Downloaded")
             self.assertEqual(row.data(0, Qt.ItemDataRole.UserRole + 1), str(local_path))
+
+    def test_reordering_up_next_keeps_active_episode_selected(self):
+        playlist = Playlist(title="Show")
+        for title in ("Current", "Next", "Later"):
+            playlist.add_entry(PlaylistEntry(location=f"https://example.org/{title}.mp4", title=title))
+
+        class Signal:
+            def __init__(self):
+                self.values = []
+
+            def emit(self, value):
+                self.values.append(value)
+
+        player = SimpleNamespace(current_playlist=playlist, _current_playlist_index=0)
+        player.get_current_track_index = lambda: player._current_playlist_index
+        widget = SimpleNamespace(player=player, currentTrackIndexChanged=Signal(), _playlist_dialog=None)
+        self.assertTrue(PlayerWidget.move_playlist_entry(widget, 2, 1))
+        self.assertEqual([entry.title for entry in playlist.entries], ["Current", "Later", "Next"])
+        self.assertEqual(player.get_current_track_index(), 0)
+        self.assertEqual(widget.currentTrackIndexChanged.values, [0])
 
 
 if __name__ == "__main__":
