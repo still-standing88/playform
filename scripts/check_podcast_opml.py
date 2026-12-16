@@ -3,6 +3,7 @@ import sys
 import tempfile
 import unittest
 import urllib.error
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -60,6 +61,19 @@ class PodcastOPML(unittest.TestCase):
             self.assertEqual(manager.feeds_meta[new_url]["group"], "Documentary")
             self.assertEqual(manager.feeds_meta[new_url]["preferred_media"], "video")
             self.assertEqual(manager.feeds_meta[new_url]["download_dir"], directory)
+
+    def test_per_show_refresh_interval_selects_only_due_feeds(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manager = FeedManager(cache_dir=directory)
+            old_url, fresh_url = "https://example.org/old.xml", "https://example.org/fresh.xml"
+            manager.add_feed(old_url)
+            manager.add_feed(fresh_url)
+            now = datetime(2026, 1, 3, tzinfo=timezone.utc)
+            manager.feeds_meta[old_url]["last_refresh"] = (now - timedelta(hours=30)).isoformat()
+            manager.feeds_meta[fresh_url]["last_refresh"] = (now - timedelta(hours=3)).isoformat()
+            manager.set_feed_preference(old_url, "refresh_interval_hours", 12)
+            manager.set_feed_preference(fresh_url, "refresh_interval_hours", 24)
+            self.assertEqual(manager.get_due_feeds(24, now), [old_url])
 
     def test_successful_refresh_records_timestamp_and_clears_error(self):
         with tempfile.TemporaryDirectory() as directory:
