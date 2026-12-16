@@ -174,6 +174,7 @@ class PodcastUI(unittest.TestCase):
         self.addCleanup(widget.close)
         entry = FeedParserDict({
             "title": "Movie episode", "published": "Mon, 01 Jan 2024 00:00:00 GMT",
+            "itunes_duration": "1:02:03",
             "image": {"href": "https://example.org/poster.jpg"},
             "links": [{"rel": "enclosure", "href": "https://example.org/video.mp4", "type": "video/mp4"}],
         })
@@ -182,6 +183,9 @@ class PodcastUI(unittest.TestCase):
         self.assertIn("Movie episode", rendered)
         self.assertIn("poster.jpg", rendered)
         self.assertIn("Video", rendered)
+        self.assertIn("1:02:03", rendered)
+        self.assertEqual(widget._episode_duration_text({"duration": 3661}), "1:01:01")
+        self.assertEqual(widget._episode_duration_text({"duration": "bad"}), "")
 
     def test_completed_download_is_listed_as_playable_copy(self):
         widget = FeedWidget(state_store=MemoryState())
