@@ -6457,3 +6457,7 @@ msgstr ""
 
 msgid "Selected Show"
 msgstr ""
+
+#, python-brace-format
+msgid "Duration: {duration}"
+msgstr ""
