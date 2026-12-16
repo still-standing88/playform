@@ -430,7 +430,7 @@ The Podcasts panel lets you subscribe to podcast RSS or Atom feeds and browse th
 | Section | Description |
 |---|---|
 | **Search row** | Search episode titles, summaries, descriptions, authors, or show names. Filter by New, In Progress, Played, or Downloaded. |
-| **Feeds list** (left) | Lists subscribed shows. Choose **Selected Show**, **All Episodes**, or **Continue Watching**. A feed's tooltip shows its last successful refresh, next refresh, stale cache status, and latest refresh issue. |
+| **Feeds list** (left) | Lists subscribed shows. Choose **Selected Show**, **All Episodes**, or **Continue Watching**, and filter shows by group. A feed's tooltip shows its last successful refresh, next refresh, stale cache status, and latest refresh issue. |
 | **Entries tree** (right) | Shows the episode title, publication date, show, watch status, download status, and page link. |
 | **Summary panel** | Displays the selected episode's artwork, date, media type, and summary/description when the feed provides them. External links are clickable. |
 
@@ -445,6 +445,9 @@ Right-click in the Feeds list area to access these actions:
 | **Update Feed URL** | Changes the URL of the selected feed. Useful if a podcast changes its feed address. |
 | **Remove Feed** | Removes the selected feed after confirmation. |
 | **Download All Episodes** | Queues every episode of the selected feed for download in the Download Manager (see [Section 2.7](#27-downloads)). |
+| **Set Show Group…** | Assigns the feed to a named group for filtering. Leave the group blank to remove it from groups. |
+| **Preferred Episode Format** | Chooses whether to ask each time or automatically prefer video or audio enclosures when several are available. |
+| **Set Show Download Folder…** | Selects the destination folder used for this show's downloads. |
 | **Refresh All Feeds** | Refreshes every subscribed feed. Cancelable via the progress dialog. |
 | **Refresh Feeds Daily** | Opts in to an automatic refresh one minute after the Podcasts panel opens, then every 24 hours. |
 | **Pause Feed Refreshes** | Pauses manual and scheduled feed updates. Cached episodes and downloaded videos remain available. |
