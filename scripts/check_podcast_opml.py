@@ -3,11 +3,13 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from media_core.podcasts.opml import export_opml, import_opml
 from media_core.podcasts.feed_manager import FeedManager
+from feedparser import FeedParserDict
 
 
 class PodcastOPML(unittest.TestCase):
@@ -42,6 +44,20 @@ class PodcastOPML(unittest.TestCase):
             self.assertTrue(manager.add_feed(url, "Imported Show"))
             manager = FeedManager(cache_dir=directory)
             self.assertEqual(manager.feeds_meta[url]["title"], "Imported Show")
+
+    def test_successful_refresh_records_timestamp_and_clears_error(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manager = FeedManager(cache_dir=directory)
+            url = "https://example.org/show.xml"
+            manager.add_feed(url, "Show")
+            manager.feeds_meta[url]["last_error"] = "previous failure"
+            with patch("media_core.podcasts.feed_manager.feedparser.parse", return_value=FeedParserDict({
+                "feed": {"title": "Show"}, "entries": [], "bozo": 0
+            })):
+                manager.refresh_feed(url, force=True)
+            self.assertTrue(manager.feeds_meta[url]["last_refresh"])
+            self.assertEqual(manager.feeds_meta[url]["last_error"], "")
+            self.assertEqual(manager.feeds_meta[url]["title"], "Show")
 
 
 if __name__ == "__main__":
