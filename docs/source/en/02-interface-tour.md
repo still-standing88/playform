@@ -441,6 +441,7 @@ Right-click in the Feeds list area to access these actions:
 | Action | Description |
 |---|---|
 | **Add Feed** | Prompts for a podcast RSS or Atom URL. The URL is validated before the feed is added. |
+| **Discover Podcasts…** | Searches the Apple Podcasts directory, filters shows already subscribed to, then validates the chosen RSS feed before adding it. |
 | **Refresh Feed** | Reloads the selected feed from its source URL. A progress dialog is shown while fetching. |
 | **Update Feed URL** | Changes the URL of the selected feed. Useful if a podcast changes its feed address. |
 | **Remove Feed** | Removes the selected feed after confirmation. |
@@ -448,8 +449,9 @@ Right-click in the Feeds list area to access these actions:
 | **Set Show Group…** | Assigns the feed to a named group for filtering. Leave the group blank to remove it from groups. |
 | **Preferred Episode Format** | Chooses whether to ask each time or automatically prefer video or audio enclosures when several are available. |
 | **Set Show Download Folder…** | Selects the destination folder used for this show's downloads. |
+| **Set Show Refresh Interval…** | Sets this show's scheduled refresh from 1 to 168 hours, or 0 to use the library interval. |
 | **Refresh All Feeds** | Refreshes every subscribed feed. Cancelable via the progress dialog. |
-| **Refresh Feeds Daily** | Opts in to an automatic refresh one minute after the Podcasts panel opens, then every 24 hours. |
+| **Refresh Feeds Daily** | Enables scheduled refreshes. The library interval is configurable from 1 to 168 hours; each show can override it. The first check runs about one minute after the panel opens. |
 | **Pause Feed Refreshes** | Pauses manual and scheduled feed updates. Cached episodes and downloaded videos remain available. |
 | **Set Refresh Interval…** | Sets the automatic refresh period from 1 to 168 hours. |
 | **Import OPML… / Export OPML…** | Imports or exports subscriptions while preserving feed URLs and available show names. |
