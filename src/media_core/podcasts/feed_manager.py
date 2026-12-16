@@ -107,11 +107,14 @@ class FeedManager:
                 return None
         return None
 
-    def add_feed(self, url):
+    def add_feed(self, url, title=None):
         if url not in self.feeds_meta:
-            self.feeds_meta[url] = {'etag': None, 'modified': None}
+            self.feeds_meta[url] = {'etag': None, 'modified': None, 'title': title or ''}
             self._save_meta()
             return True
+        if title and not self.feeds_meta[url].get('title'):
+            self.feeds_meta[url]['title'] = title
+            self._save_meta()
         return False
 
     def remove_feed(self, url):
@@ -205,6 +208,7 @@ class FeedManager:
         self.feeds_meta[url] = {
             'etag': new_etag,
             'modified': new_modified,
+            'title': self.feeds_meta.get(url, {}).get('title', ''),
         }
         self._save_meta()
         self._save_feed_data(url, parsed)
