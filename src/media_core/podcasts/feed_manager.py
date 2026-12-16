@@ -123,7 +123,9 @@ class FeedManager:
         return False
 
     def set_feed_preference(self, url, key, value):
-        if url not in self.feeds_meta or key not in {"group", "preferred_media", "download_dir"}:
+        if url not in self.feeds_meta or key not in {
+            "group", "preferred_media", "download_dir", "refresh_interval_hours"
+        }:
             return False
         self.feeds_meta[url][key] = value or ""
         self._save_meta()
@@ -132,6 +134,22 @@ class FeedManager:
     def get_feed_groups(self):
         return sorted({str(meta.get("group", "")).strip() for meta in self.feeds_meta.values()
                        if str(meta.get("group", "")).strip()}, key=str.casefold)
+
+    def get_due_feeds(self, default_interval_hours=24, now=None):
+        """Return feeds whose per-show refresh interval has elapsed."""
+        now = now or datetime.now(timezone.utc)
+        due = []
+        for url, meta in self.feeds_meta.items():
+            try:
+                interval = int(meta.get("refresh_interval_hours") or default_interval_hours)
+                interval = max(1, min(168, interval))
+                refreshed = meta.get("last_refresh")
+                last = datetime.fromisoformat(refreshed) if refreshed else None
+                if last is None or (now - last.astimezone(timezone.utc)).total_seconds() >= interval * 3600:
+                    due.append(url)
+            except (TypeError, ValueError, OverflowError):
+                due.append(url)
+        return due
 
     def remove_feed(self, url):
         if url in self.feeds_meta:
