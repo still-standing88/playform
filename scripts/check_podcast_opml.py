@@ -10,11 +10,21 @@ from unittest.mock import Mock, patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from media_core.podcasts.opml import export_opml, import_opml
-from media_core.podcasts.feed_manager import FeedManager
+from media_core.podcasts.feed_manager import FeedManager, normalize_feed_url
 from feedparser import FeedParserDict
 
 
 class PodcastOPML(unittest.TestCase):
+    def test_url_normalization_and_duplicate_detection(self):
+        self.assertEqual(normalize_feed_url("HTTPS://Example.Org:443/show.xml#top"),
+                         "https://example.org/show.xml")
+        with tempfile.TemporaryDirectory() as directory:
+            manager = FeedManager(cache_dir=directory)
+            manager.add_feed("https://example.org/show.xml")
+            self.assertEqual(manager.find_duplicate_feed("HTTPS://EXAMPLE.ORG:443/show.xml#latest"),
+                             "https://example.org/show.xml")
+            self.assertFalse(manager.add_feed("HTTPS://EXAMPLE.ORG:443/show.xml#latest"))
+
     def test_round_trip_and_duplicate_removal(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "subscriptions.opml"
@@ -62,6 +72,29 @@ class PodcastOPML(unittest.TestCase):
             self.assertEqual(manager.feeds_meta[new_url]["preferred_media"], "video")
             self.assertEqual(manager.feeds_meta[new_url]["download_dir"], directory)
 
+    def test_feed_url_change_accepts_validated_destination_and_keeps_metadata(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manager = FeedManager(cache_dir=directory)
+            old_url, new_url = "https://example.org/old.xml", "https://example.org/new.xml"
+            manager.add_feed(old_url, "Show")
+            manager.set_feed_preference(old_url, "group", "Documentary")
+            manager.add_feed(new_url, "Validated Show")
+            self.assertTrue(manager.update_feed_url(old_url, new_url))
+            self.assertNotIn(old_url, manager.feeds_meta)
+            self.assertEqual(manager.feeds_meta[new_url]["title"], "Show")
+            self.assertEqual(manager.feeds_meta[new_url]["group"], "Documentary")
+
+    def test_feed_fetch_does_not_retry_permanent_http_error(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manager = FeedManager(cache_dir=directory)
+            error = urllib.error.HTTPError(
+                "https://example.org/show.xml", 404, "Not Found", {}, None
+            )
+            with patch("media_core.podcasts.feed_manager.urllib.request.urlopen", side_effect=error) as opener:
+                with self.assertRaisesRegex(RuntimeError, "HTTP 404"):
+                    manager._fetch_feed("https://example.org/show.xml")
+            opener.assert_called_once()
+
     def test_per_show_refresh_interval_selects_only_due_feeds(self):
         with tempfile.TemporaryDirectory() as directory:
             manager = FeedManager(cache_dir=directory)
@@ -106,6 +139,32 @@ class PodcastOPML(unittest.TestCase):
             self.assertEqual(manager.feeds_meta[url]["title"], "Show")
             self.assertEqual(manager.feeds_meta[url]["group"], "Documentary")
             self.assertEqual(manager.feeds_meta[url]["preferred_media"], "video")
+
+    def test_refresh_redirect_migrates_show_preferences_and_cache(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manager = FeedManager(cache_dir=directory)
+            old_url, new_url = "https://example.org/old.xml", "https://cdn.example.org/show.xml"
+            manager.add_feed(old_url, "Show")
+            manager.set_feed_preference(old_url, "group", "Documentary")
+            parsed = FeedParserDict({"href": new_url, "feed": {"title": "Show"},
+                                     "entries": [{"id": "latest"}], "bozo": 0})
+            with patch.object(manager, "_fetch_feed", return_value=parsed):
+                manager.refresh_feed(old_url)
+            self.assertNotIn(old_url, manager.feeds_meta)
+            self.assertEqual(manager.feeds_meta[new_url]["group"], "Documentary")
+            self.assertEqual(manager.get_feed_data(new_url).entries[0]["id"], "latest")
+
+    def test_refresh_redirect_does_not_overwrite_existing_subscription(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manager = FeedManager(cache_dir=directory)
+            old_url, destination = "https://example.org/alias.xml", "https://example.org/show.xml"
+            manager.add_feed(old_url, "Alias")
+            manager.add_feed(destination, "Canonical")
+            parsed = FeedParserDict({"href": destination, "feed": {}, "entries": [], "bozo": 0})
+            with patch.object(manager, "_fetch_feed", return_value=parsed):
+                manager.refresh_feed(old_url)
+            self.assertEqual(manager.feeds_meta[destination]["title"], "Canonical")
+            self.assertIn("redirects to existing subscription", manager.feeds_meta[old_url]["last_error"])
 
     def test_parse_failure_does_not_advance_successful_refresh_time(self):
         with tempfile.TemporaryDirectory() as directory:
