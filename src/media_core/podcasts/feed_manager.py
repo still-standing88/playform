@@ -3,12 +3,18 @@ import json
 import hashlib
 import shutil
 import time
+import urllib.error
+import urllib.request
+from urllib.parse import urlsplit, urlunsplit
+from datetime import datetime, timezone
 import feedparser
 
-from datetime import datetime
 from time import mktime
 
 _PARSED_TIME_SUFFIX = "_parsed"
+FEED_REQUEST_TIMEOUT_SECONDS = 15
+FEED_MAX_RESPONSE_BYTES = 10 * 1024 * 1024
+FEED_RETRY_COUNT = 2
 
 
 def _feed_to_jsonable(obj):
@@ -51,6 +57,21 @@ def _jsonable_to_feed(obj, key=None):
                 pass
         return [_jsonable_to_feed(v, key=key) for v in obj]
     return obj
+
+
+def normalize_feed_url(url):
+    """Normalize host casing, default ports, and fragments for deduplication."""
+    try:
+        parsed = urlsplit(str(url).strip())
+        scheme = parsed.scheme.lower()
+        hostname = (parsed.hostname or "").lower()
+        port = parsed.port
+        netloc = hostname if port is None or (scheme, port) in (("http", 80), ("https", 443)) else f"{hostname}:{port}"
+        if parsed.username or parsed.password:
+            return str(url).strip()
+        return urlunsplit((scheme, netloc, parsed.path or "/", parsed.query, ""))
+    except (TypeError, ValueError):
+        return str(url).strip()
 
 
 class FeedManager:
@@ -107,12 +128,50 @@ class FeedManager:
                 return None
         return None
 
-    def add_feed(self, url):
-        if url not in self.feeds_meta:
-            self.feeds_meta[url] = {'etag': None, 'modified': None}
+    def add_feed(self, url, title=None):
+        duplicate = self.find_duplicate_feed(url)
+        if duplicate is None:
+            self.feeds_meta[url] = {'etag': None, 'modified': None, 'title': title or ''}
             self._save_meta()
             return True
+        if title and not self.feeds_meta[url].get('title'):
+            self.feeds_meta[url]['title'] = title
+            self._save_meta()
         return False
+
+    def set_feed_preference(self, url, key, value):
+        if url not in self.feeds_meta or key not in {
+            "group", "preferred_media", "download_dir", "refresh_interval_hours"
+        }:
+            return False
+        self.feeds_meta[url][key] = value or ""
+        self._save_meta()
+        return True
+
+    def get_feed_groups(self):
+        return sorted({str(meta.get("group", "")).strip() for meta in self.feeds_meta.values()
+                       if str(meta.get("group", "")).strip()}, key=str.casefold)
+
+    def find_duplicate_feed(self, url):
+        normalized = normalize_feed_url(url)
+        return next((existing for existing in self.feeds_meta
+                     if normalize_feed_url(existing) == normalized), None)
+
+    def get_due_feeds(self, default_interval_hours=24, now=None):
+        """Return feeds whose per-show refresh interval has elapsed."""
+        now = now or datetime.now(timezone.utc)
+        due = []
+        for url, meta in self.feeds_meta.items():
+            try:
+                interval = int(meta.get("refresh_interval_hours") or default_interval_hours)
+                interval = max(1, min(168, interval))
+                refreshed = meta.get("last_refresh")
+                last = datetime.fromisoformat(refreshed) if refreshed else None
+                if last is None or (now - last.astimezone(timezone.utc)).total_seconds() >= interval * 3600:
+                    due.append(url)
+            except (TypeError, ValueError, OverflowError):
+                due.append(url)
+        return due
 
     def remove_feed(self, url):
         if url in self.feeds_meta:
@@ -135,8 +194,12 @@ class FeedManager:
 
     def update_feed_url(self, old_url, new_url):
         if old_url in self.feeds_meta:
+            duplicate = self.find_duplicate_feed(new_url)
+            if duplicate is not None and duplicate not in (old_url, new_url):
+                return False
             meta = self.feeds_meta.pop(old_url)
-            self.feeds_meta[new_url] = {'etag': None, 'modified': None}
+            meta.update({'etag': None, 'modified': None})
+            self.feeds_meta[new_url] = meta
             
             if old_url in self.feed_data_cache:
                 del self.feed_data_cache[old_url]
@@ -166,31 +229,17 @@ class FeedManager:
             except Exception:
                 modified = None
 
-        def do_parse(target_url, use_conditionals=True):
-            kwargs = {
-                'etag': etag if use_conditionals else None,
-                'modified': modified if use_conditionals else None,
-                'agent': self.user_agent,
-            }
-            return feedparser.parse(target_url, **kwargs)
-
-        parsed = do_parse(url, use_conditionals=not force)
-
+        parsed = self._fetch_feed(url, None if force else etag, None if force else modified)
         status = getattr(parsed, 'status', None)
-        if status in (301, 302, 307, 308):
-            new_url = getattr(parsed, 'href', None) or url
-            if new_url and new_url != url:
-                if url in self.feeds_meta:
-                    self.remove_feed(url)
-                    self.add_feed(new_url)
-                url = new_url
-                parsed = do_parse(url, use_conditionals=False)
-
+        new_url = getattr(parsed, 'href', None) or url
         if status == 304:
             cached = self._load_feed_data(url)
             if cached is not None:
+                self.feeds_meta[url]["last_refresh"] = datetime.now(timezone.utc).isoformat(timespec='seconds')
+                self.feeds_meta[url]["last_error"] = ''
+                self._save_meta()
                 return cached
-            parsed = do_parse(url, use_conditionals=False)
+            parsed = self._fetch_feed(url, None, None)
 
         new_etag = getattr(parsed, 'etag', None)
         new_modified = getattr(parsed, 'modified', None)
@@ -202,14 +251,85 @@ class FeedManager:
                 except Exception:
                     new_modified = None
 
+        previous_meta = self.feeds_meta.get(url, {})
         self.feeds_meta[url] = {
+            **previous_meta,
             'etag': new_etag,
             'modified': new_modified,
+            'title': previous_meta.get('title', ''),
+            'last_refresh': previous_meta.get('last_refresh', ''),
+            'last_error': previous_meta.get('last_error', ''),
         }
+        if not parsed.get('bozo', 0):
+            self.feeds_meta[url]['last_refresh'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
+            self.feeds_meta[url]['last_error'] = ''
+            redirect_duplicate = self.find_duplicate_feed(new_url) if new_url != url else None
+            if redirect_duplicate is not None and redirect_duplicate != url:
+                self.feeds_meta[url]['last_error'] = f"Feed redirects to existing subscription: {redirect_duplicate}"
+                new_url = url
+        else:
+            exception = parsed.get('bozo_exception')
+            self.feeds_meta[url]['last_error'] = str(exception or 'Feed could not be parsed')
         self._save_meta()
-        self._save_feed_data(url, parsed)
-        self.feed_data_cache[url] = parsed
+        if not parsed.get('bozo', 0):
+            if new_url != url and url in self.feeds_meta:
+                self.feeds_meta[new_url] = self.feeds_meta.pop(url)
+                self.feed_data_cache.pop(url, None)
+                old_cache = self._get_cache_path(url)
+                if os.path.exists(old_cache):
+                    os.remove(old_cache)
+                url = new_url
+                self._save_meta()
+            self._save_feed_data(url, parsed)
+            self.feed_data_cache[url] = parsed
         return parsed
+
+    def _fetch_feed(self, url, etag=None, modified=None):
+        headers = {"User-Agent": self.user_agent, "Accept": "application/atom+xml, application/rss+xml, application/xml, text/xml, */*"}
+        if etag:
+            headers["If-None-Match"] = etag
+        if modified:
+            headers["If-Modified-Since"] = modified
+        request = urllib.request.Request(url, headers=headers)
+        last_error = None
+        for attempt in range(FEED_RETRY_COUNT + 1):
+            try:
+                try:
+                    response = urllib.request.urlopen(request, timeout=FEED_REQUEST_TIMEOUT_SECONDS)
+                except urllib.error.HTTPError as exc:
+                    if exc.code == 304:
+                        parsed = feedparser.parse(b"")
+                        parsed.status = 304
+                        parsed.href = url
+                        parsed.etag = etag
+                        parsed.modified = modified
+                        return parsed
+                    retryable = exc.code >= 500 or exc.code in (408, 425, 429)
+                    if not retryable or attempt >= FEED_RETRY_COUNT:
+                        raise
+                    last_error = exc
+                    time.sleep(0.25 * (attempt + 1))
+                    continue
+                with response:
+                    body = response.read(FEED_MAX_RESPONSE_BYTES + 1)
+                    if len(body) > FEED_MAX_RESPONSE_BYTES:
+                        raise ValueError(
+                            f"Podcast feed exceeds the {FEED_MAX_RESPONSE_BYTES // (1024 * 1024)} MB size limit"
+                        )
+                    parsed = feedparser.parse(body)
+                    parsed.status = getattr(response, "status", 200)
+                    parsed.href = response.geturl()
+                    parsed.etag = response.headers.get("ETag")
+                    parsed.modified = response.headers.get("Last-Modified")
+                    return parsed
+            except urllib.error.HTTPError as exc:
+                raise RuntimeError(f"Could not fetch podcast feed: HTTP {exc.code} {exc.reason}") from exc
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                last_error = exc
+                if attempt >= FEED_RETRY_COUNT:
+                    break
+                time.sleep(0.25 * (attempt + 1))
+        raise RuntimeError(f"Could not fetch podcast feed after {FEED_RETRY_COUNT + 1} attempts: {last_error}") from last_error
 
     def refresh_all(self):
         results = {}
@@ -220,15 +340,55 @@ class FeedManager:
     def get_feed_data(self, url):
         return self._load_feed_data(url)
 
-    def get_all_entries(self):
+    def get_all_entries(self, *, max_entries_per_feed=None):
         all_entries = []
         for url in self.feeds_meta:
             data = self.get_feed_data(url)
             if data and 'entries' in data:
-                for entry in data.entries:
+                entries = data.entries
+                try:
+                    cap = int(max_entries_per_feed or 0)
+                except (TypeError, ValueError, OverflowError):
+                    cap = 0
+                if cap > 0:
+                    entries = entries[:cap]
+                for entry in entries:
                     entry['_source_feed_url'] = url
                     all_entries.append(entry)
         return all_entries
+
+    def prune_cached_entries(self, older_than_days: int, *, now=None) -> int:
+        """Drop dated feed entries older than the selected retention window."""
+        try:
+            days = int(older_than_days)
+        except (TypeError, ValueError, OverflowError):
+            return 0
+        if days <= 0:
+            return 0
+        now = now or datetime.now(timezone.utc)
+        cutoff = now.timestamp() - days * 86400
+        removed = 0
+        for url in list(self.feeds_meta):
+            data = self.get_feed_data(url)
+            if not data or not hasattr(data, "entries"):
+                continue
+            retained = []
+            for entry in data.entries:
+                get = entry.get if hasattr(entry, "get") else lambda key, default=None: getattr(entry, key, default)
+                published = get("published_parsed") or get("updated_parsed")
+                try:
+                    timestamp = datetime.fromtimestamp(mktime(published), tz=timezone.utc).timestamp() if published else None
+                except (TypeError, ValueError, OverflowError, OSError):
+                    timestamp = None
+                if timestamp is not None and timestamp < cutoff:
+                    removed += 1
+                else:
+                    retained.append(entry)
+            if len(retained) != len(data.entries):
+                data.entries = retained
+                self._save_feed_data(url, data)
+                self.feed_data_cache[url] = data
+        return removed
 
     def filter_entries(self, entries=None, **kwargs):
         if entries is None:

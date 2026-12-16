@@ -1,5 +1,6 @@
 import os
 import re
+from media_core.podcasts.episode_state import episode_key
 
 __all__ = ["PodcastDownloadManager"]
 
@@ -27,6 +28,12 @@ class PodcastDownloadManager:
         """Each podcast gets its own subfolder under destination_dir, named
         after the feed title -- e.g. downloads/podcasts/My Show/ -- instead
         of dumping every feed's episodes into one flat folder."""
+        preferences = self.feed_manager.feeds_meta.get(feed_url, {})
+        custom_dir = preferences.get("download_dir")
+        if custom_dir:
+            dest = os.path.abspath(os.path.expanduser(custom_dir))
+            os.makedirs(dest, exist_ok=True)
+            return dest
         data = self.feed_manager.get_feed_data(feed_url)
         title = None
         if data and hasattr(data, 'feed'):
@@ -41,6 +48,7 @@ class PodcastDownloadManager:
         if not media_url:
             return None
         title = getattr(entry, 'title', None) or 'episode'
+        episode_id = episode_key(feed_url, entry, media_url)
         filename = self._safe_filename(title, media_url)
         return self.downloader.add_download(
             media_url,
@@ -49,6 +57,7 @@ class PodcastDownloadManager:
             metadata={
                 "source_kind": "podcast",
                 "podcast_feed_url": feed_url,
+                "podcast_episode_id": episode_id,
                 "episode_title": title,
             },
         )

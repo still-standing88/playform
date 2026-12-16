@@ -26,11 +26,12 @@ class FeedJob(QThread):
     progress = Signal(int, int)
     finished_all = Signal(bool)
 
-    def __init__(self, feed_manager: FeedManager, mode: str, urls=None):
+    def __init__(self, feed_manager: FeedManager, mode: str, urls=None, *, force=True):
         super().__init__()
         self._feed_manager = feed_manager
         self._mode = mode
         self._urls = urls
+        self._force = force
         self._runner = None
 
     def run(self):
@@ -47,7 +48,7 @@ class FeedJob(QThread):
 
     def _run_refresh_all(self):
         self._runner = FeedRefreshRunner(
-            self._feed_manager, urls=self._urls, force=True,
+            self._feed_manager, urls=self._urls, force=self._force,
             on_feed_started=self.feed_started.emit,
             on_feed_updated=self.feed_updated.emit,
             on_feed_error=self.feed_error.emit,
@@ -60,7 +61,12 @@ class FeedJob(QThread):
         url = self._urls[0]
         self.feed_started.emit(url)
         try:
-            data = self._feed_manager.refresh_feed(url, force=True)
+            data = self._feed_manager.refresh_feed(url, force=self._force)
+            if data and data.get("bozo", 0):
+                exception = data.get("bozo_exception")
+                self.feed_error.emit(url, str(exception or _("Feed could not be parsed")))
+                self.finished_all.emit(False)
+                return
             self.feed_updated.emit(url, data)
             self.finished_all.emit(True)
         except Exception as exc:
@@ -82,6 +88,11 @@ class FeedJob(QThread):
 
     def _run_validate_and_add(self):
         url = self._urls[0]
+        title = self._urls[1] if len(self._urls) > 1 else None
+        if self._feed_manager.find_duplicate_feed(url) is not None:
+            self.feed_error.emit(url, _("Feed already exists"))
+            self.finished_all.emit(False)
+            return
         self.feed_started.emit(url)
         try:
             data, error = self._validate_or_error(url)
@@ -93,12 +104,17 @@ class FeedJob(QThread):
             self.feed_error.emit(url, error)
             self.finished_all.emit(False)
             return
-        self._feed_manager.add_feed(url)
+        self._feed_manager.add_feed(url, title)
         self.feed_updated.emit(url, data)
         self.finished_all.emit(True)
 
     def _run_update_url(self):
         old_url, new_url = self._urls
+        duplicate = self._feed_manager.find_duplicate_feed(new_url)
+        if duplicate is not None and duplicate not in (old_url, new_url):
+            self.feed_error.emit(new_url, _("That feed URL is already subscribed."))
+            self.finished_all.emit(False)
+            return
         self.feed_started.emit(new_url)
         try:
             data, error = self._validate_or_error(new_url)
@@ -110,7 +126,11 @@ class FeedJob(QThread):
             self.feed_error.emit(new_url, error)
             self.finished_all.emit(False)
             return
-        self._feed_manager.update_feed_url(old_url, new_url)
+        if not self._feed_manager.update_feed_url(old_url, new_url):
+            self._feed_manager.remove_feed(new_url)
+            self.feed_error.emit(new_url, _("That feed URL is already subscribed."))
+            self.finished_all.emit(False)
+            return
         self.feed_updated.emit(new_url, data)
         self.finished_all.emit(True)
 

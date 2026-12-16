@@ -44,7 +44,11 @@ class FeedRefreshRunner(M4bToolsRunner):
             self._on_feed_started(url)
             try:
                 data = self._feed_manager.refresh_feed(url, force=self._force)
-                self._on_feed_updated(url, data)
+                if data and data.get("bozo", 0):
+                    exception = data.get("bozo_exception")
+                    self._on_feed_error(url, str(exception or "Feed could not be parsed"))
+                else:
+                    self._on_feed_updated(url, data)
             except Exception as exc:
                 logging.exception("FeedRefreshRunner: failed to refresh %r", url)
                 self._on_feed_error(url, str(exc))

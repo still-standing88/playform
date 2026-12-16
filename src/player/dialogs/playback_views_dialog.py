@@ -111,6 +111,21 @@ class PlaylistViewDialog(QDialog):
         self.tracks_list.itemActivated.connect(self._on_track_activated)
         layout.addWidget(self.tracks_list)
 
+        reorder = QHBoxLayout()
+        self.move_up_btn = QPushButton(_("Move Up"))
+        self.move_up_btn.clicked.connect(lambda: self._move_selected(-1))
+        reorder.addWidget(self.move_up_btn)
+        self.move_down_btn = QPushButton(_("Move Down"))
+        self.move_down_btn.clicked.connect(lambda: self._move_selected(1))
+        reorder.addWidget(self.move_down_btn)
+        self.remove_up_next_btn = QPushButton(_("Remove Upcoming"))
+        self.remove_up_next_btn.clicked.connect(self._remove_selected)
+        reorder.addWidget(self.remove_up_next_btn)
+        self.clear_up_next_btn = QPushButton(_("Clear Up Next"))
+        self.clear_up_next_btn.clicked.connect(self._clear_upcoming)
+        reorder.addWidget(self.clear_up_next_btn)
+        layout.addLayout(reorder)
+
         close_btn = QPushButton(_("Close"))
         close_btn.clicked.connect(self.close)
         buttons = QHBoxLayout()
@@ -118,6 +133,21 @@ class PlaylistViewDialog(QDialog):
         buttons.addWidget(close_btn)
         layout.addLayout(buttons)
 
+        self.refresh_playlist()
+
+    def _move_selected(self, offset):
+        source = self.tracks_list.currentRow()
+        target = source + offset
+        if source >= 0 and self.player_widget.move_playlist_entry(source, target):
+            self.tracks_list.setCurrentRow(target)
+
+    def _remove_selected(self):
+        source = self.tracks_list.currentRow()
+        if source >= 0 and self.player_widget.remove_playlist_entry(source):
+            self.refresh_playlist()
+
+    def _clear_upcoming(self):
+        self.player_widget.clear_upcoming_playlist_entries()
         self.refresh_playlist()
 
     def refresh_playlist(self):

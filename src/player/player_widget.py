@@ -80,11 +80,13 @@ class PlayerWidget(QWidget):
     mediaAvailable = Signal(bool)
     repeatModeChanged = Signal(int)
     currentTrackIndexChanged = Signal(int)
+    podcastProgressChanged = Signal(object)
     queueChanged = Signal()
     _trackEndedFromMonitor = Signal(int)
     _queueChangedFromMonitor = Signal()
     _reverseStoppedFromMonitor = Signal()
     _fileLoadedFromMpv = Signal()
+    _fileEndedFromMpv = Signal(object)
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -282,6 +284,7 @@ class PlayerWidget(QWidget):
         self._queueChangedFromMonitor.connect(self.queueChanged)
         self._reverseStoppedFromMonitor.connect(self._on_reverse_stopped_from_monitor)
         self._fileLoadedFromMpv.connect(self._on_file_loaded)
+        self._fileEndedFromMpv.connect(self._on_mpv_file_ended)
         # mpv provides chapters and embedded subtitles after opening the file.
         self._fileLoadedFromMpv.connect(self._track_loader.load_subtitles_for_current_track)
         self._fileLoadedFromMpv.connect(self._cast_loaded_track)
@@ -596,6 +599,7 @@ class PlayerWidget(QWidget):
         instance = self.player.primary_instance
         if instance:
             try:
+                self.save_podcast_progress()
                 self._capture_session_position()
                 self.player_controls.save_last_position()
                 instance.stop()
@@ -698,6 +702,7 @@ class PlayerWidget(QWidget):
             self._touch_actions.cancel()
         try:
             if self.player.primary_instance is not None:
+                self.save_podcast_progress()
                 self._capture_session_position()
                 self.player_controls.save_last_position()
                 self.casting.disconnect_tv(False)
@@ -744,6 +749,50 @@ class PlayerWidget(QWidget):
             except av_play.AVError:
                 pass
 
+    def _current_podcast_metadata(self):
+        playlist = self.player.current_playlist
+        if not playlist or self.player.is_queue_track_active():
+            return None
+        entry = playlist.get_entry(self.player.get_current_track_index())
+        instance = self.player.primary_instance
+        if not entry or not instance or instance.file_path not in (entry.location, entry.stream_url):
+            return None
+        metadata = getattr(entry, "metadata", None) if entry else None
+        return metadata if isinstance(metadata, dict) and metadata.get("podcast_episode_id") else None
+
+    def _apply_podcast_resume(self, instance, duration):
+        metadata = self._current_podcast_metadata()
+        if not metadata:
+            return
+        try:
+            resume = max(0.0, float(metadata.get("podcast_resume_position") or 0))
+            length = float(duration or 0)
+            if resume > 0 and length > 0:
+                if resume < length and self.player.can_seek():
+                    if not self.player.remote:
+                        instance.set_position(resume)
+                    metadata["podcast_resume_position"] = 0.0
+                    return resume
+                if resume >= length:
+                    metadata["podcast_resume_position"] = 0.0
+        except (TypeError, ValueError, OverflowError, av_play.AVError):
+            pass
+
+    def save_podcast_progress(self):
+        metadata = self._current_podcast_metadata()
+        if not metadata or metadata.get("podcast_resume_position"):
+            return
+        snapshot = self.player.get_state_snapshot()
+        if snapshot.get("ok") and snapshot.get("time_pos") is not None:
+            self.podcastProgressChanged.emit({
+                "episode_id": metadata["podcast_episode_id"],
+                "feed_url": metadata.get("podcast_feed_url", ""),
+                "title": metadata.get("podcast_episode_title", ""),
+                "position": snapshot["time_pos"],
+                "duration": snapshot.get("duration") or 0,
+                "force": True,
+            })
+
     @Slot()
     def _update_player_state(self):
         instance = self.player.primary_instance
@@ -775,6 +824,16 @@ class PlayerWidget(QWidget):
 
             pos = int(snapshot.get('time_pos') or 0)
             length = int(snapshot.get('duration') or 0)
+            resumed = self._apply_podcast_resume(instance, length)
+            podcast = self._current_podcast_metadata()
+            if podcast and resumed is None and not podcast.get("podcast_resume_position") and snapshot.get("time_pos") is not None:
+                self.podcastProgressChanged.emit({
+                    "episode_id": podcast["podcast_episode_id"],
+                    "feed_url": podcast.get("podcast_feed_url", ""),
+                    "title": podcast.get("podcast_episode_title", ""),
+                    "position": pos,
+                    "duration": length,
+                })
 
             if not self._had_media:
                 self._had_media = True
@@ -907,6 +966,8 @@ class PlayerWidget(QWidget):
             return
 
         self._update_current_file()
+        podcast = self._current_podcast_metadata()
+        resume = self._apply_podcast_resume(instance, instance.get_length() or 0)
         pending = self._pending_session_seek
         if pending and pending[0] == location:
             self._pending_session_seek = None
@@ -917,8 +978,27 @@ class PlayerWidget(QWidget):
             except av_play.AVError:
                 pass
         else:
-            position = self.seek_to_last() or 0
+            position = (resume or 0) if podcast else (self.seek_to_last() or 0)
             self._remember_loaded_media(instance.file_path, location, position)
+
+    @Slot(object)
+    def _on_mpv_file_ended(self, event):
+        reason = event.get("reason") if isinstance(event, dict) else None
+        if isinstance(reason, bytes):
+            reason = reason.decode("utf-8", errors="replace")
+        metadata = self._current_podcast_metadata() if reason == "error" else None
+        if not metadata:
+            return
+        raw_error = event.get("file_error") or event.get("error") or ""
+        if isinstance(raw_error, bytes):
+            raw_error = raw_error.decode("utf-8", errors="replace")
+        title = metadata.get("podcast_episode_title") or _("Podcast episode")
+        details = str(raw_error).strip() or _("The media player could not open this enclosure.")
+        QMessageBox.warning(
+            self, _("Podcast Playback Error"),
+            _("Could not play {title}. The enclosure may have expired or use an unsupported format.\n\n{details}")
+            .format(title=title, details=details),
+        )
 
     def _remember_loaded_media(self, playback_path, location, position):
         self._last_loaded_playback_path = playback_path
@@ -928,6 +1008,8 @@ class PlayerWidget(QWidget):
                 {
                     "location": os.path.abspath(entry.location) if os.path.isfile(entry.location) else entry.location,
                     "title": entry.title,
+                    "metadata": dict(entry.metadata) if isinstance(getattr(entry, "metadata", None), dict)
+                    and entry.metadata.get("podcast_episode_id") else {},
                 }
                 for entry in playlist.entries
             ]
@@ -979,7 +1061,11 @@ class PlayerWidget(QWidget):
                 if os.path.isfile(path) or is_external_media_url(path):
                     if i == index:
                         restored_index = len(playlist)
-                    playlist.add_entry(av_play.PlaylistEntry(location=path, title=entry.get("title")))
+                    metadata = entry.get("metadata", {})
+                    playlist.add_entry(av_play.PlaylistEntry(
+                        location=path, title=entry.get("title"),
+                        metadata=metadata if isinstance(metadata, dict) else {},
+                    ))
             queue = [path for path in session.get("queue", []) if os.path.isfile(path) or is_external_media_url(path)]
             position = max(0, int(session.get("position", 0)))
         except (KeyError, IndexError, TypeError, ValueError, OverflowError):
@@ -1061,6 +1147,7 @@ class PlayerWidget(QWidget):
             self._reset_ui_to_default()
 
     def load_url(self, url: str):
+        self.save_podcast_progress()
         _announce(_("Loading URL: {url}").format(url=url))
         self._pending_session_seek = None
         self._resume_pending_path = None
@@ -1072,6 +1159,7 @@ class PlayerWidget(QWidget):
 
     def load_playlist(self, playlist: av_play.Playlist, start_index: int = 0, auto_play: bool = True,
                       *, start_paused: bool = False):
+        self.save_podcast_progress()
         if not start_paused:
             self._pending_session_seek = None
         if self._resume_pending_path and (
@@ -1111,6 +1199,70 @@ class PlayerWidget(QWidget):
             self._reset_ui_to_default()
         finally:
             self._loading = False
+
+    def append_to_current_playlist(self, entry: av_play.PlaylistEntry) -> bool:
+        playlist = self.player.current_playlist if self.player else None
+        if playlist is None:
+            return False
+        with self.player._advance_lock:
+            playlist.add_entry(entry)
+        self.currentTrackIndexChanged.emit(self.player.get_current_track_index())
+        dialog = getattr(self, "_playlist_dialog", None)
+        if dialog is not None and dialog.isVisible():
+            dialog.refresh_playlist()
+        return True
+
+    def move_playlist_entry(self, from_index: int, to_index: int) -> bool:
+        playlist = self.player.current_playlist if self.player else None
+        if playlist is None:
+            return False
+        with self.player._advance_lock:
+            if not playlist.move_entry(from_index, to_index):
+                return False
+            current = self.player.get_current_track_index()
+            if current == from_index:
+                current = to_index
+            elif from_index < current <= to_index:
+                current -= 1
+            elif to_index <= current < from_index:
+                current += 1
+            self.player._current_playlist_index = current
+        self.currentTrackIndexChanged.emit(current)
+        dialog = getattr(self, "_playlist_dialog", None)
+        if dialog is not None and dialog.isVisible():
+            dialog.refresh_playlist()
+        return True
+
+    def remove_playlist_entry(self, index: int) -> bool:
+        playlist = self.player.current_playlist if self.player else None
+        current = self.player.get_current_track_index() if self.player else -1
+        if playlist is None:
+            return False
+        with self.player._advance_lock:
+            current = self.player.get_current_track_index()
+            if index <= current or index >= len(playlist):
+                return False
+            playlist.remove_entry(index)
+        dialog = getattr(self, "_playlist_dialog", None)
+        if dialog is not None and dialog.isVisible():
+            dialog.refresh_playlist()
+        return True
+
+    def clear_upcoming_playlist_entries(self) -> int:
+        playlist = self.player.current_playlist if self.player else None
+        current = self.player.get_current_track_index() if self.player else -1
+        if playlist is None:
+            return 0
+        with self.player._advance_lock:
+            current = self.player.get_current_track_index()
+            if current < 0 or current >= len(playlist):
+                return 0
+            removed = len(playlist) - current - 1
+            del playlist.entries[current + 1:]
+        dialog = getattr(self, "_playlist_dialog", None)
+        if dialog is not None and dialog.isVisible():
+            dialog.refresh_playlist()
+        return removed
 
     def enqueue_files(self, paths, autoplay_if_idle: bool = True):
         paths = [os.path.normpath(p) for p in paths if p]
