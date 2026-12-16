@@ -88,6 +88,7 @@ class FeedJob(QThread):
 
     def _run_validate_and_add(self):
         url = self._urls[0]
+        title = self._urls[1] if len(self._urls) > 1 else None
         self.feed_started.emit(url)
         try:
             data, error = self._validate_or_error(url)
@@ -99,7 +100,7 @@ class FeedJob(QThread):
             self.feed_error.emit(url, error)
             self.finished_all.emit(False)
             return
-        self._feed_manager.add_feed(url)
+        self._feed_manager.add_feed(url, title)
         self.feed_updated.emit(url, data)
         self.finished_all.emit(True)
 
