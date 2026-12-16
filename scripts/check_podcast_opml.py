@@ -46,11 +46,28 @@ class PodcastOPML(unittest.TestCase):
             manager = FeedManager(cache_dir=directory)
             self.assertEqual(manager.feeds_meta[url]["title"], "Imported Show")
 
+    def test_show_preferences_survive_reload_and_feed_url_change(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manager = FeedManager(cache_dir=directory)
+            old_url, new_url = "https://example.org/old.xml", "https://example.org/new.xml"
+            manager.add_feed(old_url, "Show")
+            manager.set_feed_preference(old_url, "group", "Documentary")
+            manager.set_feed_preference(old_url, "preferred_media", "video")
+            manager.set_feed_preference(old_url, "download_dir", directory)
+            self.assertEqual(manager.get_feed_groups(), ["Documentary"])
+            manager.update_feed_url(old_url, new_url)
+            manager = FeedManager(cache_dir=directory)
+            self.assertEqual(manager.feeds_meta[new_url]["group"], "Documentary")
+            self.assertEqual(manager.feeds_meta[new_url]["preferred_media"], "video")
+            self.assertEqual(manager.feeds_meta[new_url]["download_dir"], directory)
+
     def test_successful_refresh_records_timestamp_and_clears_error(self):
         with tempfile.TemporaryDirectory() as directory:
             manager = FeedManager(cache_dir=directory)
             url = "https://example.org/show.xml"
             manager.add_feed(url, "Show")
+            manager.set_feed_preference(url, "group", "Documentary")
+            manager.set_feed_preference(url, "preferred_media", "video")
             manager.feeds_meta[url]["last_error"] = "previous failure"
             with patch.object(manager, "_fetch_feed", return_value=FeedParserDict({
                 "feed": {"title": "Show"}, "entries": [], "bozo": 0
@@ -59,6 +76,8 @@ class PodcastOPML(unittest.TestCase):
             self.assertTrue(manager.feeds_meta[url]["last_refresh"])
             self.assertEqual(manager.feeds_meta[url]["last_error"], "")
             self.assertEqual(manager.feeds_meta[url]["title"], "Show")
+            self.assertEqual(manager.feeds_meta[url]["group"], "Documentary")
+            self.assertEqual(manager.feeds_meta[url]["preferred_media"], "video")
 
     def test_parse_failure_does_not_advance_successful_refresh_time(self):
         with tempfile.TemporaryDirectory() as directory:
