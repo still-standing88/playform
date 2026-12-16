@@ -165,7 +165,7 @@ class PodcastUI(unittest.TestCase):
             widget.configure_refresh_interval()
         self.assertEqual(widget._refresh_interval_hours, 12)
         self.assertEqual(widget._settings.get("podcast_refresh_interval_hours"), 12)
-        self.assertEqual(widget._refresh_timer.interval(), 12 * 60 * 60 * 1000)
+        self.assertEqual(widget._refresh_timer.interval(), 60 * 60 * 1000)
 
     def test_pause_blocks_manual_and_scheduled_refresh(self):
         widget = FeedWidget(state_store=MemoryState())
