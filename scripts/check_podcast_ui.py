@@ -201,6 +201,19 @@ class PodcastUI(unittest.TestCase):
         widget.set_refresh_paused(True)
         self.assertIn("paused", item.toolTip())
 
+    def test_feed_tooltip_flags_stale_cached_data(self):
+        widget = FeedWidget(state_store=MemoryState())
+        self.addCleanup(widget.close)
+        url = "https://example.org/show.xml"
+        from PySide6.QtWidgets import QListWidgetItem
+        item = QListWidgetItem("Show")
+        item.setData(Qt.ItemDataRole.UserRole, url)
+        widget.feed_list.addItem(item)
+        widget.feed_mgr.feeds_meta[url] = {"last_refresh": "2020-01-01T00:00:00+00:00"}
+        widget._refresh_interval_hours = 24
+        widget._update_feed_status_tooltip(url)
+        self.assertIn("may be stale", item.toolTip())
+
     def test_multiple_enclosures_prefer_video_and_offer_choice(self):
         widget = FeedWidget(state_store=MemoryState())
         self.addCleanup(widget.close)
