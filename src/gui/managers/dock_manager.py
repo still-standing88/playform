@@ -306,7 +306,7 @@ class DockManager:
             self.main_window.podcast_widget.downloader = self.main_window._get_shared_downloader()
             self.main_window.podcast_widget.play_requested.connect(self.main_window.play_podcast_episode)
             self.main_window.podcast_widget.queue_requested.connect(self.main_window.queue_podcast_episode)
-            self.main_window.podcast_widget.open_download_requested.connect(self.main_window.urlOpened.emit)
+            self.main_window.podcast_widget.open_download_requested.connect(self.main_window.play_podcast_episode)
             self.main_window.podcast_widget.episode_download_requested.connect(self.main_window.queue_podcast_episode_download)
             self.main_window.podcast_widget.episode_download_all_requested.connect(self.main_window.queue_podcast_all_download)
             self.main_window.podcast_dock = FloatableDockWidget(_("Podcasts"), self.main_window)
