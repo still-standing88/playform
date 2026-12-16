@@ -166,6 +166,41 @@ class PodcastUI(unittest.TestCase):
         self.assertEqual(widget._settings.get("podcast_refresh_interval_hours"), 12)
         self.assertEqual(widget._refresh_timer.interval(), 12 * 60 * 60 * 1000)
 
+    def test_pause_blocks_manual_and_scheduled_refresh(self):
+        widget = FeedWidget(state_store=MemoryState())
+        self.addCleanup(widget.close)
+        widget._settings = MemorySettings()
+        widget._scheduled_refresh_enabled = True
+        widget._refresh_timer.start()
+        widget.feed_mgr.feeds_meta["https://example.org/show.xml"] = {"title": "Show"}
+        widget.feed_mgr.get_feed_list = lambda: ["https://example.org/show.xml"]
+        with patch.object(widget, "_run_feed_job") as refresh, \
+             patch("media_providers.podcasts.feed_widget.QMessageBox.information"):
+            widget.set_refresh_paused(True)
+            self.assertFalse(widget._refresh_timer.isActive())
+            widget._run_scheduled_refresh()
+            refresh.assert_not_called()
+            widget.refresh_all_feeds()
+            refresh.assert_not_called()
+        widget.set_refresh_paused(False)
+        self.assertTrue(widget._refresh_timer.isActive())
+
+    def test_feed_tooltip_explains_paused_and_next_refresh(self):
+        widget = FeedWidget(state_store=MemoryState())
+        self.addCleanup(widget.close)
+        url = "https://example.org/show.xml"
+        from PySide6.QtWidgets import QListWidgetItem
+        item = QListWidgetItem("Show")
+        item.setData(Qt.ItemDataRole.UserRole, url)
+        widget.feed_list.addItem(item)
+        widget.feed_mgr.feeds_meta[url] = {"last_refresh": "2025-01-01T00:00:00+00:00"}
+        widget._scheduled_refresh_enabled = True
+        widget._refresh_interval_hours = 24
+        widget._update_feed_status_tooltip(url)
+        self.assertIn("Next scheduled refresh", item.toolTip())
+        widget.set_refresh_paused(True)
+        self.assertIn("paused", item.toolTip())
+
     def test_multiple_enclosures_prefer_video_and_offer_choice(self):
         widget = FeedWidget(state_store=MemoryState())
         self.addCleanup(widget.close)
