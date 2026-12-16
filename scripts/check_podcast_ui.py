@@ -233,6 +233,19 @@ class PodcastUI(unittest.TestCase):
                    ] if "video.mp4" in label), True)):
             self.assertEqual(widget._select_media_url(entry), "https://example.org/video.mp4")
 
+    def test_hls_and_dash_mime_types_are_video_choices(self):
+        widget = FeedWidget(state_store=MemoryState())
+        self.addCleanup(widget.close)
+        entry = FeedParserDict({
+            "links": [
+                {"rel": "enclosure", "href": "https://example.org/live", "type": "application/vnd.apple.mpegurl"},
+                {"rel": "enclosure", "href": "https://example.org/adaptive", "type": "application/dash+xml"},
+            ],
+        })
+        candidates = widget._media_candidates(entry)
+        self.assertEqual(len(candidates), 2)
+        self.assertTrue(all(candidate[2] for candidate in candidates))
+
     def test_episode_details_show_artwork_date_and_media_type(self):
         widget = FeedWidget(state_store=MemoryState())
         self.addCleanup(widget.close)
@@ -250,6 +263,18 @@ class PodcastUI(unittest.TestCase):
         self.assertIn("1:02:03", rendered)
         self.assertEqual(widget._episode_duration_text({"duration": 3661}), "1:01:01")
         self.assertEqual(widget._episode_duration_text({"duration": "bad"}), "")
+
+    def test_downloaded_copy_payload_retains_episode_identity_and_progress(self):
+        store = MemoryState()
+        widget = FeedWidget(state_store=store)
+        self.addCleanup(widget.close)
+        feed_url = "https://example.org/show.xml"
+        entry = FeedParserDict({"id": "local-episode", "title": "Local Episode", "_source_feed_url": feed_url})
+        key = episode_key(feed_url, entry)
+        store.record_progress(key, feed_url, "Local Episode", 90, 300)
+        payload = widget._episode_payload(entry)
+        self.assertEqual(payload["episode_id"], key)
+        self.assertEqual(payload["resume_position"], 90)
 
     def test_completed_download_is_listed_as_playable_copy(self):
         widget = FeedWidget(state_store=MemoryState())
