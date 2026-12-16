@@ -78,6 +78,7 @@ Episode identity and resume are implemented. The current work adds cross-feed vi
 - [x] Add podcast episodes to the end of the active playlist as Up Next items; they autoplay with episode metadata.
 - [x] Reorder upcoming episodes in the playlist dialog.
 - [x] Display completed downloads and play the local episode copy.
+- [x] Retain episode identity and resume progress when playing downloaded copies.
 - [x] Prefer video formats, show episode artwork/details, and import/export OPML subscriptions.
 - [x] Show normalized episode duration and show identity when feed metadata is available.
 
