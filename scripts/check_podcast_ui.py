@@ -21,6 +21,7 @@ from PySide6.QtWidgets import QApplication
 from feedparser import FeedParserDict
 from media_providers.podcasts.feed_widget import FeedWidget
 from media_core.podcasts.episode_state import episode_key
+from unittest.mock import patch
 
 
 class MemoryState:
@@ -114,6 +115,25 @@ class PodcastUI(unittest.TestCase):
 
         widget.status_filter.setCurrentIndex(widget.status_filter.findData("new"))
         self.assertEqual(widget.entry_tree.topLevelItemCount(), 0)
+
+    def test_multiple_enclosures_prefer_video_and_offer_choice(self):
+        widget = FeedWidget(state_store=MemoryState())
+        self.addCleanup(widget.close)
+        entry = FeedParserDict({
+            "title": "Movie episode",
+            "links": [
+                {"rel": "enclosure", "href": "https://example.org/audio.mp3", "type": "audio/mpeg"},
+                {"rel": "enclosure", "href": "https://example.org/video.mp4", "type": "video/mp4"},
+            ],
+        })
+        candidates = widget._media_candidates(entry)
+        self.assertEqual(candidates[0][0], "https://example.org/video.mp4")
+        with patch("media_providers.podcasts.feed_widget.QInputDialog.getItem",
+                   return_value=(next(label for label in [
+                       f"{str('Video')} · video/mp4 · https://example.org/video.mp4",
+                       f"{str('Audio')} · audio/mpeg · https://example.org/audio.mp3",
+                   ] if "video.mp4" in label), True)):
+            self.assertEqual(widget._select_media_url(entry), "https://example.org/video.mp4")
 
 
 if __name__ == "__main__":
