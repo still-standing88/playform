@@ -430,7 +430,8 @@ class FeedWidget(QWidget):
         try:
             subscriptions = import_opml(path)
             added = [item["url"] for item in subscriptions
-                     if self.validate_url(item["url"]) and self.feed_mgr.add_feed(item["url"])]
+                     if self.validate_url(item["url"])
+                     and self.feed_mgr.add_feed(item["url"], item.get("title"))]
             if added:
                 self.load_feeds()
                 self._last_feed_job_error = None
@@ -564,9 +565,9 @@ class FeedWidget(QWidget):
         for url in feeds:
             data = self.feed_mgr.get_feed_data(url)
             if data and hasattr(data, 'feed'):
-                title = getattr(data.feed, 'title', url)
+                title = getattr(data.feed, 'title', None) or self._feed_title(url) or url
             else:
-                title = url
+                title = self._feed_title(url) or url
             
             item = QListWidgetItem(title)
             item.setData(Qt.ItemDataRole.UserRole, url)
@@ -922,7 +923,8 @@ class FeedWidget(QWidget):
 
     def _feed_title(self, feed_url):
         data = self.feed_mgr.get_feed_data(feed_url) if feed_url else None
-        return getattr(getattr(data, "feed", None), "title", "") if data else ""
+        return (getattr(getattr(data, "feed", None), "title", "") if data else "") or \
+            self.feed_mgr.feeds_meta.get(feed_url, {}).get("title", "")
 
     @staticmethod
     def _episode_status(state):
