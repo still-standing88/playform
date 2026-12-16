@@ -6341,3 +6341,119 @@ msgstr ""
 #, python-brace-format
 msgid "{title} has finished downloading."
 msgstr ""
+
+#, python-brace-format
+msgid ", Watch status: {status}"
+msgstr ""
+
+msgid ", downloaded"
+msgstr ""
+
+msgid "Add to Up Next"
+msgstr ""
+
+msgid "All Episodes"
+msgstr ""
+
+msgid "All Statuses"
+msgstr ""
+
+msgid "Choose Episode Format"
+msgstr ""
+
+#, python-brace-format
+msgid "Choose a media format for {title}:"
+msgstr ""
+
+msgid "Clear Up Next"
+msgstr ""
+
+msgid "Continue Watching"
+msgstr ""
+
+msgid "Downloaded"
+msgstr ""
+
+msgid "Export OPML…"
+msgstr ""
+
+msgid "Export Podcast Subscriptions"
+msgstr ""
+
+msgid "Feed could not be parsed"
+msgstr ""
+
+msgid "Filter episode status"
+msgstr ""
+
+msgid "Import Complete"
+msgstr ""
+
+msgid "Import OPML…"
+msgstr ""
+
+msgid "Import Podcast Subscriptions"
+msgstr ""
+
+msgid "Importing podcast feeds..."
+msgstr ""
+
+msgid "In Progress"
+msgstr ""
+
+#, python-brace-format
+msgid "In Progress ({percent}%)"
+msgstr ""
+
+#, python-brace-format
+msgid "Last refresh issue: {error}"
+msgstr ""
+
+#, python-brace-format
+msgid "Last successful refresh: {time}"
+msgstr ""
+
+msgid "Mark as Played"
+msgstr ""
+
+msgid "Mark as Unplayed"
+msgstr ""
+
+msgid "New"
+msgstr ""
+
+msgid "No new valid subscriptions were found."
+msgstr ""
+
+msgid "OPML Export Failed"
+msgstr ""
+
+msgid "OPML Import Failed"
+msgstr ""
+
+msgid "OPML files (*.opml *.xml)"
+msgstr ""
+
+msgid "OPML files (*.opml)"
+msgstr ""
+
+msgid "Play Downloaded Copy"
+msgstr ""
+
+msgid "Play from Beginning"
+msgstr ""
+
+msgid "Played"
+msgstr ""
+
+msgid "Podcast episode"
+msgstr ""
+
+msgid "Refresh Feeds Daily"
+msgstr ""
+
+msgid "Remove Upcoming"
+msgstr ""
+
+msgid "Selected Show"
+msgstr ""
