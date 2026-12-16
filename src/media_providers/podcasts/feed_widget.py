@@ -27,6 +27,7 @@ from media_providers.podcasts.feed_job import FeedJob
 class FeedWidget(QWidget):
     play_requested = Signal(str, object)
     queue_requested = Signal(str, object)
+    open_download_requested = Signal(str)
     episode_download_requested = Signal(str, object)
     episode_download_all_requested = Signal(str)
 
@@ -64,6 +65,8 @@ class FeedWidget(QWidget):
             self._migrate_legacy_cache_dir(os.path.join(get_app_path(), 'data', legacy), cache_dir)
         self.feed_mgr = FeedManager(cache_dir=cache_dir)
         self.state_store = state_store or PodcastEpisodeStateStore()
+        self.downloader = None
+        self._downloaded_paths = {}
         self.current_feed_url = None
         self.current_view = "show"
         self.all_entries = []
@@ -92,7 +95,8 @@ class FeedWidget(QWidget):
         clear_btn.clicked.connect(self.clear_search)
         self.status_filter = QComboBox()
         for label, value in ((_("All Statuses"), "all"), (_("New"), "new"),
-                             (_("In Progress"), "progress"), (_("Played"), "played")):
+                             (_("In Progress"), "progress"), (_("Played"), "played"),
+                             (_("Downloaded"), "downloaded")):
             self.status_filter.addItem(label, value)
         self.status_filter.setAccessibleName(_("Filter episode status"))
         self.status_filter.currentIndexChanged.connect(self.perform_search)
@@ -137,8 +141,8 @@ class FeedWidget(QWidget):
         entry_layout.addWidget(entry_label)
         
         self.entry_tree = QTreeWidget()
-        self.entry_tree.setColumnCount(5)
-        self.entry_tree.setHeaderLabels([_("Title"), _("Published"), _("Show"), _("Status"), _("Link")])
+        self.entry_tree.setColumnCount(6)
+        self.entry_tree.setHeaderLabels([_("Title"), _("Published"), _("Show"), _("Status"), _("Download"), _("Link")])
         self.entry_tree.setAlternatingRowColors(True)
         self.entry_tree.setRootIsDecorated(False)
         self.entry_tree.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
@@ -152,6 +156,7 @@ class FeedWidget(QWidget):
         self.entry_tree.header().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
         self.entry_tree.header().setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
         self.entry_tree.header().setSectionResizeMode(4, QHeaderView.ResizeMode.ResizeToContents)
+        self.entry_tree.header().setSectionResizeMode(5, QHeaderView.ResizeMode.ResizeToContents)
         entry_layout.addWidget(self.entry_tree, 2)
         
         detail_label = QLabel(_("<b>Summary/Description</b>"))
@@ -355,6 +360,14 @@ class FeedWidget(QWidget):
         entry = item.data(0, Qt.ItemDataRole.UserRole)
         episode_id = self._episode_id(entry)
         state = self.state_store.get(episode_id)
+        downloaded_path = self._downloaded_episode_paths().get(episode_id)
+        if downloaded_path:
+            open_download_action = QAction(_("Play Downloaded Copy"), self)
+            open_download_action.triggered.connect(
+                lambda _checked=False, path=downloaded_path: self.open_download_requested.emit(path)
+            )
+            menu.addAction(open_download_action)
+            menu.addSeparator()
         mark_label = _("Mark as Unplayed") if state.get("played") else _("Mark as Played")
         mark_action = QAction(mark_label, self)
         mark_action.triggered.connect(lambda: self._toggle_played(item))
@@ -625,6 +638,7 @@ class FeedWidget(QWidget):
         self._run_feed_job("refresh_one", (url,), progress_text=_("Fetching feed..."), on_finished=finished)
 
     def perform_search(self):
+        self._downloaded_episode_paths(refresh=True)
         query = self.search_box.text().strip()
         if not query:
             self.filtered_entries = self.all_entries[:]
@@ -653,7 +667,10 @@ class FeedWidget(QWidget):
             status = "played" if state.get("played") else "progress" if in_progress else "new"
             if self.current_view == "continue" and not in_progress:
                 continue
-            if selected_status != "all" and selected_status != status:
+            downloaded = bool(self._downloaded_episode_paths().get(self._episode_id(entry)))
+            if selected_status == "downloaded" and not downloaded:
+                continue
+            if selected_status not in ("all", "downloaded") and selected_status != status:
                 continue
             filtered.append(entry)
         self.filtered_entries = filtered
@@ -720,7 +737,7 @@ class FeedWidget(QWidget):
             title_display = title[:100] + "..." if len(title) > 100 else title
             link_display = link[:50] + "..." if len(link) > 50 else link
             
-            item = QTreeWidgetItem([title_display, published, self._feed_title(self._entry_feed_url(entry)), status, link_display])
+            item = QTreeWidgetItem([title_display, published, self._feed_title(self._entry_feed_url(entry)), status, "", link_display])
             item.setData(0, Qt.ItemDataRole.UserRole, entry)
             self._update_item_status(item, entry, status)
             
@@ -922,10 +939,29 @@ class FeedWidget(QWidget):
             return _("In Progress")
         return _("New")
 
+    def _downloaded_episode_paths(self, refresh=False):
+        if not refresh:
+            return self._downloaded_paths
+        if not self.downloader:
+            self._downloaded_paths = {}
+            return self._downloaded_paths
+        paths = {}
+        for item in self.downloader.get_all_downloads().get("completed", []):
+            metadata = getattr(item, "metadata", {}) or {}
+            key = metadata.get("podcast_episode_id")
+            path = getattr(item, "filepath", None)
+            if key and path and os.path.isfile(path):
+                paths[key] = str(path)
+        self._downloaded_paths = paths
+        return paths
+
     def _update_item_status(self, item, entry, status=None):
         if status is None:
             status = self._episode_status(self.state_store.get(self._episode_id(entry)))
         item.setText(3, status)
+        episode_id = self._episode_id(entry)
+        local_path = self._downloaded_episode_paths().get(episode_id)
+        item.setText(4, _("Downloaded") if local_path else "")
         title = self.get_entry_value(entry, "title") or _("Untitled")
         desc = _("Entry: {title}, Published: {published}, Link: {link}").format(
             title=title,
@@ -934,6 +970,11 @@ class FeedWidget(QWidget):
         )
         if status:
             desc += _(", Watch status: {status}").format(status=status)
+        if local_path:
+            desc += _(", downloaded")
+            item.setData(0, Qt.ItemDataRole.UserRole + 1, local_path)
+        else:
+            item.setData(0, Qt.ItemDataRole.UserRole + 1, None)
         item.setData(0, Qt.ItemDataRole.AccessibleDescriptionRole, desc)
 
     def refresh_episode_status(self, episode_id):
@@ -963,7 +1004,8 @@ class FeedWidget(QWidget):
         if not entry:
             return
         
-        media_url = self._select_media_url(entry)
+        self._downloaded_episode_paths(refresh=True)
+        media_url = self._downloaded_episode_paths().get(self._episode_id(entry)) or self._select_media_url(entry)
         if media_url is None:
             return
         if media_url:
@@ -989,7 +1031,8 @@ class FeedWidget(QWidget):
         entry = item.data(0, Qt.ItemDataRole.UserRole)
         if not entry:
             return
-        media_url = self._select_media_url(entry)
+        self._downloaded_episode_paths(refresh=True)
+        media_url = self._downloaded_episode_paths().get(self._episode_id(entry)) or self._select_media_url(entry)
         if media_url is None:
             return
         if not media_url:
