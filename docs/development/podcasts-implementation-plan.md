@@ -40,7 +40,9 @@ The Podcasts dock subscribes to RSS/Atom URLs, caches parsed feed data, refreshe
 
 - [x] Import and export OPML subscriptions, preserving feed URLs and supplied show titles in feed metadata.
 - Add feed discovery/search, duplicate detection, redirects, and clearer validation errors.
-- Organize subscriptions into user-created groups and support per-show refresh and download preferences.
+- [x] Organize subscriptions into user-created groups.
+- [x] Support per-show video/audio preference and download folder settings.
+- [ ] Add podcast directory discovery/search.
 
 ### 5. Reliable refresh and maintenance
 
