@@ -28,6 +28,12 @@ class PodcastDownloadManager:
         """Each podcast gets its own subfolder under destination_dir, named
         after the feed title -- e.g. downloads/podcasts/My Show/ -- instead
         of dumping every feed's episodes into one flat folder."""
+        preferences = self.feed_manager.feeds_meta.get(feed_url, {})
+        custom_dir = preferences.get("download_dir")
+        if custom_dir:
+            dest = os.path.abspath(os.path.expanduser(custom_dir))
+            os.makedirs(dest, exist_ok=True)
+            return dest
         data = self.feed_manager.get_feed_data(feed_url)
         title = None
         if data and hasattr(data, 'feed'):
