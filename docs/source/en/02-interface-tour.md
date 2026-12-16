@@ -464,7 +464,7 @@ Select a feed or library view to browse episodes, listed newest first by default
 | **Add to Up Next** | Adds the episode after the current playlist. It keeps its podcast progress and plays automatically when earlier items finish. |
 | **Mark as Played / Mark as Unplayed** | Changes the episode's saved watch status. |
 | **Play from Beginning** | Restarts an episode from the start when it has saved progress. |
-| **Play Downloaded Copy** | Opens the completed local download when one is available. |
+| **Play Downloaded Copy** | Opens the completed local download and resumes the saved episode position when available. |
 | **Download Episode** | Sends the episode to the Download Manager for download. |
 | **View Full Entry Dump** | Opens a dialog showing all raw metadata fields for the episode. |
 | **Open Link in Browser** | Opens the episode's webpage link in your system web browser. |
