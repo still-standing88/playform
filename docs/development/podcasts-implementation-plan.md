@@ -67,5 +67,6 @@ Implement Phase 1 first as a complete vertical slice. Keep Phase 2 separate unti
 
 - [x] Add cross-feed All Episodes and Continue Watching views with status filters.
 - [x] Search across episode metadata and subscribed show names.
+- [x] Add podcast episodes to the end of the active playlist as Up Next items; they autoplay with episode metadata.
 
-The Up Next queue remains the next implementation unit. It needs to retain episode metadata and progress as queued items advance through the existing player queue.
+Queue editing controls and standalone queue behavior when the player has no playlist remain to be implemented.
