@@ -1,8 +1,8 @@
 """Offline checks for bounded podcast directory search."""
 import json
 import sys
-import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -12,6 +12,7 @@ from media_core.podcasts.directory import (
     DIRECTORY_MAX_RESPONSE_BYTES,
     search_podcasts,
 )
+from media_providers.podcasts.directory_job import PodcastDirectoryJob
 
 
 class PodcastDirectory(unittest.TestCase):
@@ -45,6 +46,21 @@ class PodcastDirectory(unittest.TestCase):
         opener = Mock()
         self.assertEqual(search_podcasts("  ", opener=opener), [])
         opener.assert_not_called()
+
+    def test_rate_limit_and_outage_errors_reach_the_directory_job(self):
+        failures = []
+        job = PodcastDirectoryJob("show")
+        job.failed.connect(failures.append)
+        errors = (
+            urllib.error.HTTPError("https://itunes.apple.com/search", 429, "Too Many Requests", {}, None),
+            urllib.error.URLError("directory offline"),
+        )
+        for error in errors:
+            with patch("media_providers.podcasts.directory_job.search_podcasts", side_effect=error):
+                job.run()
+        self.assertEqual(len(failures), 2)
+        self.assertIn("429", failures[0])
+        self.assertIn("directory offline", failures[1])
 
 
 if __name__ == "__main__":
