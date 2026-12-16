@@ -49,7 +49,7 @@ The Podcasts dock subscribes to RSS/Atom URLs, caches parsed feed data, refreshe
 - [x] Add a persistent pause control that blocks manual and scheduled feed refreshes.
 - [x] Surface last successful refresh and the latest refresh issue in each feed tooltip.
 - [x] Show the next expected refresh in feed tooltips.
-- [ ] Surface stale-cache state per show.
+- [x] Mark feed cache stale when its last successful refresh is older than 1.5 configured intervals.
 - Bound feed size/time, retry transient failures, and keep cached episodes available offline.
 - Add retention options for old feed entries and playback history without deleting downloaded media.
 
