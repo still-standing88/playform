@@ -6503,3 +6503,18 @@ msgstr ""
 
 msgid "Set Show Group…"
 msgstr ""
+
+#, python-brace-format
+msgid ""
+"Could not play {title}. The enclosure may have expired or use an unsupported format.\n"
+"\n"
+"{details}"
+msgstr ""
+
+
+msgid "Podcast Playback Error"
+msgstr ""
+
+
+msgid "The media player could not open this enclosure."
+msgstr ""
