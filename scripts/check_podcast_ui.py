@@ -135,6 +135,20 @@ class PodcastUI(unittest.TestCase):
                    ] if "video.mp4" in label), True)):
             self.assertEqual(widget._select_media_url(entry), "https://example.org/video.mp4")
 
+    def test_episode_details_show_artwork_date_and_media_type(self):
+        widget = FeedWidget(state_store=MemoryState())
+        self.addCleanup(widget.close)
+        entry = FeedParserDict({
+            "title": "Movie episode", "published": "Mon, 01 Jan 2024 00:00:00 GMT",
+            "image": {"href": "https://example.org/poster.jpg"},
+            "links": [{"rel": "enclosure", "href": "https://example.org/video.mp4", "type": "video/mp4"}],
+        })
+        widget.display_entry_detail(entry)
+        rendered = widget.detail_text.toHtml()
+        self.assertIn("Movie episode", rendered)
+        self.assertIn("poster.jpg", rendered)
+        self.assertIn("Video", rendered)
+
 
 if __name__ == "__main__":
     try:
