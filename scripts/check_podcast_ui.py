@@ -207,6 +207,19 @@ class PodcastUI(unittest.TestCase):
         self.assertEqual(player.get_current_track_index(), 0)
         self.assertEqual(widget.currentTrackIndexChanged.values, [0])
 
+    def test_remove_and_clear_up_next_preserve_current_episode(self):
+        playlist = Playlist(title="Show")
+        for title in ("Current", "Next", "Later"):
+            playlist.add_entry(PlaylistEntry(location=f"https://example.org/{title}.mp4", title=title))
+        player = SimpleNamespace(current_playlist=playlist, _current_playlist_index=0)
+        player.get_current_track_index = lambda: player._current_playlist_index
+        widget = SimpleNamespace(player=player, _playlist_dialog=None)
+        self.assertFalse(PlayerWidget.remove_playlist_entry(widget, 0))
+        self.assertTrue(PlayerWidget.remove_playlist_entry(widget, 1))
+        self.assertEqual([entry.title for entry in playlist.entries], ["Current", "Later"])
+        self.assertEqual(PlayerWidget.clear_upcoming_playlist_entries(widget), 1)
+        self.assertEqual([entry.title for entry in playlist.entries], ["Current"])
+
 
 if __name__ == "__main__":
     try:
