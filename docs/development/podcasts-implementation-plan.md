@@ -23,8 +23,9 @@ The Podcasts dock subscribes to RSS/Atom URLs, caches parsed feed data, refreshe
 
 - Add All Episodes and Continue Watching views across subscriptions.
 - Search and filter across all feeds by show, title, status, and downloaded state.
-- Add an Up Next queue with reorder, remove, and autoplay controls; completed episodes advance to the next queued episode.
-- Keep episode identity and progress attached when an item moves between a feed view and the queue.
+- [x] Add Up Next insertion, playlist reordering, and autoplay through the existing playlist player.
+- [ ] Add clear and remove controls dedicated to podcast Up Next items.
+- [x] Keep episode identity and progress attached when an item moves from a feed view into the playlist.
 
 ### 3. Video episode support
 
