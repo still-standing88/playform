@@ -5,6 +5,7 @@ import shutil
 import time
 import urllib.error
 import urllib.request
+from urllib.parse import urlsplit, urlunsplit
 from datetime import datetime, timezone
 import feedparser
 
@@ -56,6 +57,21 @@ def _jsonable_to_feed(obj, key=None):
                 pass
         return [_jsonable_to_feed(v, key=key) for v in obj]
     return obj
+
+
+def normalize_feed_url(url):
+    """Normalize host casing, default ports, and fragments for deduplication."""
+    try:
+        parsed = urlsplit(str(url).strip())
+        scheme = parsed.scheme.lower()
+        hostname = (parsed.hostname or "").lower()
+        port = parsed.port
+        netloc = hostname if port is None or (scheme, port) in (("http", 80), ("https", 443)) else f"{hostname}:{port}"
+        if parsed.username or parsed.password:
+            return str(url).strip()
+        return urlunsplit((scheme, netloc, parsed.path or "/", parsed.query, ""))
+    except (TypeError, ValueError):
+        return str(url).strip()
 
 
 class FeedManager:
@@ -113,7 +129,8 @@ class FeedManager:
         return None
 
     def add_feed(self, url, title=None):
-        if url not in self.feeds_meta:
+        duplicate = self.find_duplicate_feed(url)
+        if duplicate is None:
             self.feeds_meta[url] = {'etag': None, 'modified': None, 'title': title or ''}
             self._save_meta()
             return True
@@ -134,6 +151,11 @@ class FeedManager:
     def get_feed_groups(self):
         return sorted({str(meta.get("group", "")).strip() for meta in self.feeds_meta.values()
                        if str(meta.get("group", "")).strip()}, key=str.casefold)
+
+    def find_duplicate_feed(self, url):
+        normalized = normalize_feed_url(url)
+        return next((existing for existing in self.feeds_meta
+                     if normalize_feed_url(existing) == normalized), None)
 
     def get_due_feeds(self, default_interval_hours=24, now=None):
         """Return feeds whose per-show refresh interval has elapsed."""
@@ -172,6 +194,9 @@ class FeedManager:
 
     def update_feed_url(self, old_url, new_url):
         if old_url in self.feeds_meta:
+            duplicate = self.find_duplicate_feed(new_url)
+            if duplicate is not None and duplicate not in (old_url, new_url):
+                return False
             meta = self.feeds_meta.pop(old_url)
             meta.update({'etag': None, 'modified': None})
             self.feeds_meta[new_url] = meta
@@ -238,6 +263,10 @@ class FeedManager:
         if not parsed.get('bozo', 0):
             self.feeds_meta[url]['last_refresh'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
             self.feeds_meta[url]['last_error'] = ''
+            redirect_duplicate = self.find_duplicate_feed(new_url) if new_url != url else None
+            if redirect_duplicate is not None and redirect_duplicate != url:
+                self.feeds_meta[url]['last_error'] = f"Feed redirects to existing subscription: {redirect_duplicate}"
+                new_url = url
         else:
             exception = parsed.get('bozo_exception')
             self.feeds_meta[url]['last_error'] = str(exception or 'Feed could not be parsed')
@@ -293,6 +322,8 @@ class FeedManager:
                     parsed.etag = response.headers.get("ETag")
                     parsed.modified = response.headers.get("Last-Modified")
                     return parsed
+            except urllib.error.HTTPError as exc:
+                raise RuntimeError(f"Could not fetch podcast feed: HTTP {exc.code} {exc.reason}") from exc
             except (urllib.error.URLError, TimeoutError, OSError) as exc:
                 last_error = exc
                 if attempt >= FEED_RETRY_COUNT:
