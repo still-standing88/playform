@@ -4,8 +4,10 @@ import os
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from pathlib import Path
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -24,7 +26,8 @@ from media_providers.podcasts.feed_widget import FeedWidget
 from media_core.podcasts.episode_state import episode_key
 from unittest.mock import patch
 from types import SimpleNamespace
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QBuffer, QIODevice, QUrl
+from PySide6.QtGui import QImage, QTextDocument
 from media_core.av_play import Playlist, PlaylistEntry
 from player.player_widget import PlayerWidget
 from media_providers.podcasts.download_manager import PodcastDownloadManager
@@ -119,6 +122,64 @@ class PodcastUI(unittest.TestCase):
         self.assertTrue(kwargs["start_paused"])
         self.assertEqual(playlist.entries[0].metadata, metadata)
         self.assertEqual(fake._pending_session_seek, ("https://example.org/episode.mp4", 75))
+
+    def test_podcast_playback_error_explains_expired_or_unsupported_enclosure(self):
+        fake = SimpleNamespace(_current_podcast_metadata=lambda: {
+            "podcast_episode_title": "Episode 9"
+        })
+        with patch("player.player_widget.QMessageBox.warning") as warning:
+            PlayerWidget._on_mpv_file_ended(fake, {
+                "reason": b"error", "file_error": b"loading failed"
+            })
+        self.assertIn("Episode 9", warning.call_args.args[2])
+        self.assertIn("loading failed", warning.call_args.args[2])
+        self.assertIn("expired", warning.call_args.args[2])
+
+    def test_episode_artwork_loads_asynchronously_from_remote_url(self):
+        image = QImage(2, 2, QImage.Format.Format_RGB32)
+        image.fill(Qt.GlobalColor.red)
+        buffer = QBuffer()
+        buffer.open(QIODevice.OpenModeFlag.WriteOnly)
+        self.assertTrue(image.save(buffer, "PNG"))
+        png = bytes(buffer.data())
+        requests = []
+
+        class ImageHandler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                requests.append(self.path)
+                self.send_response(200)
+                self.send_header("Content-Type", "image/png")
+                self.send_header("Content-Length", str(len(png)))
+                self.end_headers()
+                self.wfile.write(png)
+
+            def log_message(self, *_args):
+                pass
+
+        server = HTTPServer(("127.0.0.1", 0), ImageHandler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            from media_providers.podcasts.detail_browser import PodcastDetailsBrowser
+            browser = PodcastDetailsBrowser()
+            self.addCleanup(browser.close)
+            url = QUrl(f"http://127.0.0.1:{server.server_port}/cover.png")
+            browser.setHtml(f'<img src="{url.toString()}">')
+            deadline = time.time() + 5
+            resource = None
+            while time.time() < deadline:
+                self.app.processEvents()
+                resource = browser.document().resource(QTextDocument.ResourceType.ImageResource, url)
+                if isinstance(resource, QImage) and not resource.isNull():
+                    break
+                time.sleep(0.02)
+            self.assertTrue(requests)
+            self.assertIsInstance(resource, QImage)
+            self.assertFalse(resource.isNull())
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=2)
 
     def test_cross_feed_views_filter_status_and_search_show_name(self):
         store = MemoryState()
