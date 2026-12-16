@@ -231,10 +231,42 @@ class FeedWidget(QWidget):
         job.start()
 
     def _on_feed_job_updated(self, url, data):
+        meta = self.feed_mgr.feeds_meta.get(url)
+        if meta is not None:
+            if data and not data.get("bozo", 0):
+                meta["last_error"] = ""
+            else:
+                exception = data.get("bozo_exception") if data else None
+                meta["last_error"] = str(exception or _("Feed could not be parsed"))
+            self.feed_mgr._save_meta()
         self._update_feed_list_item_title(url)
+        self._update_feed_status_tooltip(url)
 
     def _on_feed_job_error(self, url, message):
         self._last_feed_job_error = message
+        if url in self.feed_mgr.feeds_meta:
+            self.feed_mgr.feeds_meta[url]["last_error"] = message
+            self.feed_mgr._save_meta()
+            self._update_feed_status_tooltip(url)
+
+    def _update_feed_status_tooltip(self, url):
+        meta = self.feed_mgr.feeds_meta.get(url, {})
+        parts = [url]
+        refreshed = meta.get("last_refresh")
+        if refreshed:
+            try:
+                refreshed = datetime.fromisoformat(refreshed).astimezone().strftime("%Y-%m-%d %H:%M %Z")
+            except (TypeError, ValueError):
+                pass
+            parts.append(_("Last successful refresh: {time}").format(time=refreshed))
+        if meta.get("last_error"):
+            parts.append(_("Last refresh issue: {error}").format(error=meta["last_error"]))
+        tooltip = "\n".join(parts)
+        for index in range(self.feed_list.count()):
+            item = self.feed_list.item(index)
+            if item.data(Qt.ItemDataRole.UserRole) == url:
+                item.setToolTip(tooltip)
+                break
 
     def _update_feed_list_item_title(self, url):
         # Fixes titles that were stuck showing the raw feed URL: load_feeds()
@@ -572,6 +604,7 @@ class FeedWidget(QWidget):
             item = QListWidgetItem(title)
             item.setData(Qt.ItemDataRole.UserRole, url)
             self.feed_list.addItem(item)
+            self._update_feed_status_tooltip(url)
         
         self.entry_tree.clear()
         self.all_entries = []
