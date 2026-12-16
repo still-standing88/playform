@@ -626,7 +626,7 @@ class FeedWidget(QWidget):
             QMessageBox.warning(self, _("Invalid URL"), _("Please enter a valid HTTP/HTTPS URL"))
             return
 
-        if url in self.feed_mgr.get_feed_list():
+        if self.feed_mgr.find_duplicate_feed(url) is not None:
             QMessageBox.warning(self, _("Duplicate"), _("Feed already exists"))
             return
 
@@ -666,7 +666,7 @@ class FeedWidget(QWidget):
         job.start()
 
     def _show_directory_results(self, results):
-        results = [item for item in results if item["url"] not in self.feed_mgr.get_feed_list()]
+        results = [item for item in results if self.feed_mgr.find_duplicate_feed(item["url"]) is None]
         if not results:
             QMessageBox.information(self, _("No New Shows"), _("No new podcast subscriptions were found."))
             return
@@ -807,6 +807,11 @@ class FeedWidget(QWidget):
 
         if not self.validate_url(new_url):
             QMessageBox.warning(self, _("Invalid URL"), _("Please enter a valid HTTP/HTTPS URL"))
+            return
+
+        duplicate = self.feed_mgr.find_duplicate_feed(new_url)
+        if duplicate is not None and duplicate != old_url:
+            QMessageBox.warning(self, _("Duplicate"), _("That feed URL is already subscribed."))
             return
 
         self._last_feed_job_error = None
