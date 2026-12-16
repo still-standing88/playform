@@ -26,11 +26,12 @@ class FeedJob(QThread):
     progress = Signal(int, int)
     finished_all = Signal(bool)
 
-    def __init__(self, feed_manager: FeedManager, mode: str, urls=None):
+    def __init__(self, feed_manager: FeedManager, mode: str, urls=None, *, force=True):
         super().__init__()
         self._feed_manager = feed_manager
         self._mode = mode
         self._urls = urls
+        self._force = force
         self._runner = None
 
     def run(self):
@@ -47,7 +48,7 @@ class FeedJob(QThread):
 
     def _run_refresh_all(self):
         self._runner = FeedRefreshRunner(
-            self._feed_manager, urls=self._urls, force=True,
+            self._feed_manager, urls=self._urls, force=self._force,
             on_feed_started=self.feed_started.emit,
             on_feed_updated=self.feed_updated.emit,
             on_feed_error=self.feed_error.emit,
@@ -60,7 +61,7 @@ class FeedJob(QThread):
         url = self._urls[0]
         self.feed_started.emit(url)
         try:
-            data = self._feed_manager.refresh_feed(url, force=True)
+            data = self._feed_manager.refresh_feed(url, force=self._force)
             if data and data.get("bozo", 0):
                 exception = data.get("bozo_exception")
                 self.feed_error.emit(url, str(exception or _("Feed could not be parsed")))
