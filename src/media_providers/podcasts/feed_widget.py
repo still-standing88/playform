@@ -79,10 +79,14 @@ class FeedWidget(QWidget):
         from app_db import app_settings
         self._settings = app_settings
         self._scheduled_refresh_enabled = bool(self._settings.get("podcast_daily_refresh_enabled", False))
+        try:
+            self._refresh_interval_hours = max(1, min(168, int(self._settings.get("podcast_refresh_interval_hours", 24))))
+        except (TypeError, ValueError, OverflowError):
+            self._refresh_interval_hours = 24
         self.setup_ui()
         self.load_feeds()
         self._refresh_timer = QTimer(self)
-        self._refresh_timer.setInterval(24 * 60 * 60 * 1000)
+        self._refresh_timer.setInterval(self._refresh_interval_hours * 60 * 60 * 1000)
         self._refresh_timer.timeout.connect(self._run_scheduled_refresh)
         if self._scheduled_refresh_enabled:
             self._refresh_timer.start()
@@ -344,6 +348,9 @@ class FeedWidget(QWidget):
             self.daily_refresh_action.setChecked(self._scheduled_refresh_enabled)
             self.daily_refresh_action.toggled.connect(self.set_scheduled_refresh_enabled)
             menu.addAction(self.daily_refresh_action)
+            interval_action = QAction(_("Set Refresh Interval…"), self)
+            interval_action.triggered.connect(self.configure_refresh_interval)
+            menu.addAction(interval_action)
             
             clear_action = QAction(_("Clear All Feeds"), self)
             clear_action.triggered.connect(self.clear_all_feeds)
@@ -359,6 +366,19 @@ class FeedWidget(QWidget):
             QTimer.singleShot(60_000, self._run_scheduled_refresh)
         else:
             self._refresh_timer.stop()
+
+    def configure_refresh_interval(self):
+        hours, accepted = QInputDialog.getInt(
+            self, _("Podcast Refresh Interval"), _("Refresh feeds every (hours):"),
+            self._refresh_interval_hours, 1, 168
+        )
+        if not accepted:
+            return
+        self._refresh_interval_hours = hours
+        self._settings.set("podcast_refresh_interval_hours", hours)
+        self._refresh_timer.setInterval(hours * 60 * 60 * 1000)
+        if self._scheduled_refresh_enabled:
+            self._refresh_timer.start()
 
     def _run_scheduled_refresh(self):
         if self._scheduled_refresh_enabled and self.feed_mgr.get_feed_list():
