@@ -6470,3 +6470,22 @@ msgstr ""
 
 msgid "Refresh feeds every (hours):"
 msgstr ""
+
+msgid "Feed Refresh Paused"
+msgstr ""
+
+msgid "Feed refresh is paused"
+msgstr ""
+
+msgid "First scheduled refresh: about one minute after startup"
+msgstr ""
+
+#, python-brace-format
+msgid "Next scheduled refresh: {time}"
+msgstr ""
+
+msgid "Pause Feed Refreshes"
+msgstr ""
+
+msgid "Resume feed refreshes before fetching updates."
+msgstr ""
