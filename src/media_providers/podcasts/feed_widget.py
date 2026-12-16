@@ -27,7 +27,7 @@ from media_providers.podcasts.feed_job import FeedJob
 class FeedWidget(QWidget):
     play_requested = Signal(str, object)
     queue_requested = Signal(str, object)
-    open_download_requested = Signal(str)
+    open_download_requested = Signal(str, object)
     episode_download_requested = Signal(str, object)
     episode_download_all_requested = Signal(str)
 
@@ -476,7 +476,8 @@ class FeedWidget(QWidget):
         if downloaded_path:
             open_download_action = QAction(_("Play Downloaded Copy"), self)
             open_download_action.triggered.connect(
-                lambda _checked=False, path=downloaded_path: self.open_download_requested.emit(path)
+                lambda _checked=False, path=downloaded_path, data=entry:
+                    self.open_download_requested.emit(path, self._episode_payload(data))
             )
             menu.addAction(open_download_action)
             menu.addSeparator()
@@ -1039,7 +1040,16 @@ class FeedWidget(QWidget):
                 mime = str(item.get("type") or "").lower()
                 if any(existing[0] == url for existing in candidates):
                     continue
-                is_video = mime.startswith("video/") or str(url).lower().split("?", 1)[0].endswith((".mp4", ".m4v", ".webm", ".m3u8", ".mpd", ".mov"))
+                is_video = (
+                    mime.startswith("video/")
+                    or mime in {
+                        "application/vnd.apple.mpegurl", "application/x-mpegurl",
+                        "application/dash+xml",
+                    }
+                    or str(url).lower().split("?", 1)[0].endswith(
+                        (".mp4", ".m4v", ".webm", ".m3u8", ".mpd", ".mov", ".mkv")
+                    )
+                )
                 candidates.append((url, mime, is_video))
         candidates.sort(key=lambda candidate: (not candidate[2], not candidate[1], candidate[0]))
         return candidates
@@ -1162,20 +1172,7 @@ class FeedWidget(QWidget):
         if media_url is None:
             return
         if media_url:
-            episode_id = self._episode_id(entry)
-            state = self.state_store.get(episode_id)
-            feed_url = self._entry_feed_url(entry)
-            title = self.get_entry_value(entry, "title") or _("Untitled")
-            reset_state = from_beginning or state.get("played")
-            show = self._feed_title(feed_url)
-            payload = {
-                "episode_id": episode_id,
-                "feed_url": feed_url,
-                "show_title": show,
-                "title": title,
-                "resume_position": 0.0 if from_beginning or state.get("played") else float(state.get("position") or 0),
-                "from_beginning": bool(reset_state),
-            }
+            payload = self._episode_payload(entry, from_beginning)
             self.play_requested.emit(media_url, payload)
         else:
             QMessageBox.warning(self, _("No Media"), _("No direct media link found for this entry."))
@@ -1191,18 +1188,23 @@ class FeedWidget(QWidget):
         if not media_url:
             QMessageBox.warning(self, _("No Media"), _("No direct media link found for this entry."))
             return
+        payload = self._episode_payload(entry)
+        self.queue_requested.emit(media_url, payload)
+
+    def _episode_payload(self, entry, from_beginning=False):
         episode_id = self._episode_id(entry)
         state = self.state_store.get(episode_id)
         feed_url = self._entry_feed_url(entry)
         title = self.get_entry_value(entry, "title") or _("Untitled")
-        self.queue_requested.emit(media_url, {
+        reset = from_beginning or state.get("played")
+        return {
             "episode_id": episode_id,
             "feed_url": feed_url,
             "show_title": self._feed_title(feed_url),
             "title": title,
-            "resume_position": 0.0 if state.get("played") else float(state.get("position") or 0),
-            "from_beginning": bool(state.get("played")),
-        })
+            "resume_position": 0.0 if reset else float(state.get("position") or 0),
+            "from_beginning": bool(reset),
+        }
 
     def download_entry(self, item):
         entry = item.data(0, Qt.ItemDataRole.UserRole)
