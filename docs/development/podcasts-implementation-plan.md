@@ -44,7 +44,8 @@ The Podcasts dock subscribes to RSS/Atom URLs, caches parsed feed data, refreshe
 
 ### 5. Reliable refresh and maintenance
 
-- Schedule conditional refresh on startup and at a configurable interval, with pause/offline controls.
+- [x] Add opt-in daily refresh, scheduled after startup and every 24 hours.
+- [ ] Add finer interval selection and pause/offline controls.
 - [x] Surface last successful refresh and the latest refresh issue in each feed tooltip.
 - [ ] Surface next scheduled refresh and stale-cache state per show.
 - Bound feed size/time, retry transient failures, and keep cached episodes available offline.
