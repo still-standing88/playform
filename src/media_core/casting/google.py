@@ -20,6 +20,17 @@ def discover():
 class Google:
     cast = None
     url = None
+    terminal_reason = None
+
+    def new_media_status(self, status):
+        # PyChromecast clears idleReason on the next status and replaces the
+        # entire object when the media channel closes, often between polls.
+        if status.content_id == self.url and status.player_state == "IDLE":
+            if status.idle_reason in ("FINISHED", "ERROR"):
+                self.terminal_reason = status.idle_reason
+
+    def load_media_failed(self, queue_item_id, error_code):
+        self.terminal_reason = "ERROR"
 
     async def load(self, device, source, url, mime, captions):
         from pychromecast import get_chromecast_from_host
@@ -28,21 +39,28 @@ class Google:
         await asyncio.to_thread(self.cast.wait, 8)
         self.url = url
         media = self.cast.media_controller
+        media.register_status_listener(self)
         media.play_media(url, mime, title=source.title, autoplay=not source.paused,
                          current_time=source.start if source.duration else None,
                          stream_type="BUFFERED" if source.duration else "LIVE", subtitles=captions)
         for _attempt in range(60):
             await asyncio.sleep(0.3)
+            if self.terminal_reason:
+                return
             if media.status.content_id == url and media.status.player_state in ("PLAYING", "PAUSED"):
                 return
         raise CastError(_("The TV did not start playback. Check the firewall or try conversion."))
 
     async def status(self):
         media = self.cast.media_controller.status
-        if not self.cast.socket_client.is_connected:
-            raise CastError(_("Lost the Google Cast connection."))
         if media.content_id and media.content_id != self.url:
             return Status("stopped")
+        if self.terminal_reason == "FINISHED":
+            return Status("finished")
+        if self.terminal_reason == "ERROR":
+            raise CastError(_("The TV could not play this format. Try conversion."))
+        if not self.cast.socket_client.is_connected:
+            raise CastError(_("Lost the Google Cast connection."))
         state = media.player_state.lower()
         if state == "unknown":
             return Status("stopped")
@@ -75,7 +93,8 @@ class Google:
     async def close(self):
         if self.cast:
             try:
-                if self.url and self.cast.media_controller.status.content_id == self.url:
+                media = self.cast.media_controller.status
+                if self.url and media.content_id == self.url and media.player_state != "IDLE":
                     await self.command("stop", None)
             finally:
                 await asyncio.to_thread(self.cast.disconnect, timeout=2)

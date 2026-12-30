@@ -36,7 +36,7 @@ The menubar contains six menus: **File**, **Media**, **View**, **Tools**, **Down
 | Menu Item | Description |
 |---|---|
 | **Play/Pause** | Toggles between playing and pausing the current track. |
-| **Stop** | Stops playback. During network casting, disconnects and leaves local playback paused. |
+| **Stop** | Stops playback and keeps the selected TV ready for the next track. |
 | **Cast to TV…** | Sends the open media to a connected display, Google Cast receiver or DLNA MediaRenderer. |
 | **Return to this computer** | Ends TV playback or cancels preparation and returns control to the local player. |
 | *separator* | |
@@ -68,9 +68,9 @@ Open a file or stream and choose **Media → Cast to TV…**. Select a device wi
 
 When FFmpeg is needed, PlayForm finishes a temporary, seekable copy before playback starts. Allow time and disk space for the entire item. Conversion uses the first video and audio streams, with stereo sound. Set the equalizer, supported audio effects and picture adjustments before connecting. Reconnect to apply changes. For live streams that require sign-in, separate audio or special headers, use a connected display.
 
-**Controls and subtitles.** Use PlayForm to pause, play, change tracks and manage the queue. Seeking, bookmarks, volume and mute depend on receiver support. Google Cast can also request playback speed changes. For Google Cast subtitles, load and show timed text before connecting and leave **Send loaded text subtitles to Google Cast** checked. The TV controls their appearance. Use an extended display for precise loops, screenshots, reverse playback, embedded subtitle styling or subtitles on a DLNA TV.
+**Controls and subtitles.** Use PlayForm to pause, play, change tracks and manage the queue. Repeat One and Repeat All use the selected TV. After Stop or the end of a playlist, press Play to restart the current item on the TV or open another item. Seeking, bookmarks, volume and mute depend on receiver support. Google Cast can also request playback speed changes. For Google Cast subtitles, load and show timed text before connecting and leave **Send loaded text subtitles to Google Cast** checked. The TV controls their appearance. Use an extended display for precise loops, screenshots, reverse playback, embedded subtitle styling or subtitles on a DLNA TV.
 
-**Returning and troubleshooting.** Choose **Media → Return to this computer** to resume at the last reported position for seekable media. Paused media stays paused. **Stop** or a lost network connection leaves local playback paused. PlayForm closes the temporary HTTP server and removes temporary copies when the session ends. Local files and captions travel over unencrypted HTTP using temporary links restricted to the selected receiver's address.
+**Returning and troubleshooting.** Choose **Media → Return to this computer** to resume at the last reported position for seekable media. Paused media stays paused. If the network connection fails, local playback stays paused. PlayForm closes the temporary HTTP server and removes temporary copies when the session ends. Local files and captions travel over unencrypted HTTP using temporary links restricted to the selected receiver's address.
 
 If the TV is missing, check that both devices can communicate over IPv4 and that the network allows multicast discovery. Guest Wi-Fi often isolates devices. If the TV appears but playback fails, check that the firewall allows PlayForm on the private network and try **Convert for compatibility** with a short local video.
 

@@ -7,7 +7,7 @@ import sys
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
-from unittest.mock import AsyncMock, Mock, patch
+from unittest.mock import AsyncMock, Mock, patch, call
 
 import aiohttp
 
@@ -74,6 +74,35 @@ class Protocols(unittest.IsolatedAsyncioTestCase):
         await google.close()
         player.stop.assert_not_called()
 
+    async def test_google_finished_between_polls(self):
+        from pychromecast.controllers.media import MediaStatus
+        google = Google()
+        google.url = "item"
+        google.cast = Mock()
+        google.new_media_status(SimpleNamespace(content_id="item", player_state="IDLE",
+                                                idle_reason="FINISHED"))
+        google.cast.media_controller.status = MediaStatus()
+        self.assertEqual((await google.status()).state, "finished")
+        google.cast.media_controller.status.content_id = "replacement"
+        self.assertEqual((await google.status()).state, "stopped")
+
+    async def test_dlna_slow_poll_and_paused_stop(self):
+        dlna = Dlna()
+        dlna.url = "item"
+        tv = dlna.tv = SimpleNamespace(async_update=AsyncMock(), current_track_uri="item",
+                                      media_duration=60, transport_state=SimpleNamespace(value="PLAYING"),
+                                      media_position=57, volume_level=0.4, is_volume_muted=False,
+                                      can_seek_rel_time=True)
+        with patch("media_core.casting.dlna.monotonic", side_effect=[10, 12.5]):
+            await dlna.status()
+            tv.transport_state.value = "STOPPED"
+            self.assertEqual((await dlna.status()).state, "finished")
+        tv.transport_state.value = "PAUSED_PLAYBACK"
+        tv.media_position = 59
+        await dlna.status()
+        tv.transport_state.value = "STOPPED"
+        self.assertEqual((await dlna.status()).state, "stopped")
+
     async def test_dlna_handoff(self):
         from async_upnp_client.profiles.dlna import DmrDevice, TransportState
         tv = unittest.mock.create_autospec(DmrDevice, instance=True)
@@ -85,7 +114,8 @@ class Protocols(unittest.IsolatedAsyncioTestCase):
         dlna = Dlna()
         with patch("media_core.casting.dlna.renderer", return_value=tv):
             await dlna.load(Device("DLNA", "Example", "192.168.1.2"),
-                            Source("file", "Film", 30, True, 5, True), "item", "video/mp4", None)
+                            Source("file", "Film", 30, True, 5, True, muted=True), "item", "video/mp4", None)
+        tv.async_mute_volume.assert_awaited_once_with(True)
         tv.async_play.assert_not_awaited()
         tv.async_pause.assert_awaited_once()
         self.assertEqual(tv.async_seek_rel_time.await_args.args[0].total_seconds(), 5)
@@ -152,6 +182,51 @@ class Worker(unittest.TestCase):
         self.session.submit(2, "load", self.source)
         self.assertEqual(self.wait_event("status")[0], 2)
         self.tv.close.assert_awaited_once()
+
+    def test_repeat_reuses_conversion_and_reopens_receiver(self):
+        self.tv.status.side_effect = [Status("finished"), Status("playing", 0, 10)]
+        with patch("media_core.casting.transcode.prepare", return_value=(self.source.path, "audio/mpeg")) as prepare:
+            self.session.submit(1, "load", self.source)
+            self.wait_event("finished")
+            self.session.submit(2, "repeat", self.source)
+            self.assertEqual(self.wait_event("status")[0], 2)
+            prepare.assert_awaited_once()
+            self.assertEqual(self.tv.load.await_count, 2)
+
+    def test_controls_during_conversion(self):
+        from threading import Event
+        preparing, resume = Event(), Event()
+
+        async def convert(*args):
+            preparing.set()
+            while not resume.is_set():
+                await asyncio.sleep(0.01)
+            return self.source.path, "audio/mpeg"
+
+        with patch("media_core.casting.transcode.prepare", side_effect=convert):
+            self.session.submit(1, "load", self.source)
+            self.assertTrue(preparing.wait(3))
+            for action in ("pause", "play", "pause"):
+                self.session.submit(1, action)
+            self.session.submit(1, "mute", True)
+            self.session.submit(1, "volume", 18)
+            # Wait until the session has moved the commands to this track.
+            for _ in range(50):
+                if self.session.inbox.empty():
+                    break
+                resume.wait(0.01)
+            resume.set()
+            self.wait_event("status")
+            self.assertTrue(self.tv.load.await_args.args[1].paused)
+            self.assertTrue(self.tv.load.await_args.args[1].muted)
+            self.assertEqual(self.tv.command.await_args_list, [call("volume", 18)])
+
+    def test_transient_poll_failure(self):
+        self.tv.status.side_effect = [TimeoutError(), Status("paused", 4, 10)]
+        self.session.submit(1, "load", self.source)
+        self.assertEqual(self.wait_event("status")[1].state, "paused")
+        self.tv.load.assert_awaited_once()
+        self.tv.close.assert_not_awaited()
 
     def test_disconnect_cleans_up(self):
         self.tv.status.side_effect = ConnectionError()
