@@ -110,6 +110,8 @@ class FeedWidget(QWidget):
         search_layout = QHBoxLayout()
         search_label = QLabel(_("Search:"))
         self.search_box = QLineEdit()
+        search_label.setBuddy(self.search_box)
+        self.search_box.setAccessibleName(_("Search podcast episodes"))
         self.search_box.setPlaceholderText(_("Type and press Enter to search entries..."))
         self.search_box.returnPressed.connect(self.perform_search)
         search_btn = QPushButton(_("Search"))
@@ -122,6 +124,7 @@ class FeedWidget(QWidget):
                              (_("Downloaded"), "downloaded")):
             self.status_filter.addItem(label, value)
         self.status_filter.setAccessibleName(_("Filter episode status"))
+        self.status_filter.setAccessibleDescription(_("Filter episodes by playback or download status."))
         self.status_filter.currentIndexChanged.connect(self.perform_search)
         
         search_layout.addWidget(search_label)
@@ -140,6 +143,8 @@ class FeedWidget(QWidget):
         feed_layout.addWidget(feed_label)
 
         self.view_selector = QComboBox()
+        self.view_selector.setAccessibleName(_("Podcast episode view"))
+        self.view_selector.setAccessibleDescription(_("Choose selected show, all episodes, or continue watching."))
         self.view_selector.addItem(_("Selected Show"), "show")
         self.view_selector.addItem(_("All Episodes"), "all")
         self.view_selector.addItem(_("Continue Watching"), "continue")
@@ -147,6 +152,8 @@ class FeedWidget(QWidget):
         feed_layout.addWidget(self.view_selector)
 
         self.group_filter = QComboBox()
+        self.group_filter.setAccessibleName(_("Filter podcast group"))
+        self.group_filter.setAccessibleDescription(_("Filter shows and episodes by subscription group."))
         self.group_filter.currentIndexChanged.connect(self.on_group_filter_changed)
         feed_layout.addWidget(self.group_filter)
         
@@ -330,39 +337,13 @@ class FeedWidget(QWidget):
 
     def show_feed_context_menu(self, pos):
         menu = QMenu(self)
-        
-        add_action = QAction(_("Add Feed"), self)
-        add_action.triggered.connect(self.add_feed)
-        menu.addAction(add_action)
-
-        discover_action = QAction(_("Discover Podcasts…"), self)
-        discover_action.triggered.connect(self.discover_podcasts)
-        menu.addAction(discover_action)
-
-        import_action = QAction(_("Import OPML…"), self)
-        import_action.triggered.connect(self.import_subscriptions)
-        menu.addAction(import_action)
-        export_action = QAction(_("Export OPML…"), self)
-        export_action.triggered.connect(self.export_subscriptions)
-        menu.addAction(export_action)
-        
         item = self.feed_list.itemAt(pos)
         if item:
-            menu.addSeparator()
-            
-            refresh_action = QAction(_("Refresh Feed"), self)
+            refresh_action = QAction(_("Refresh Feed"), menu)
             refresh_action.triggered.connect(self.refresh_current_feed)
             menu.addAction(refresh_action)
-            
-            update_url_action = QAction(_("Update Feed URL"), self)
-            update_url_action.triggered.connect(self.update_feed_url)
-            menu.addAction(update_url_action)
-            
-            remove_action = QAction(_("Remove Feed"), self)
-            remove_action.triggered.connect(self.remove_feed)
-            menu.addAction(remove_action)
 
-            download_all_action = QAction(_("Download All Episodes"), self)
+            download_all_action = QAction(_("Download All Episodes"), menu)
             download_all_action.triggered.connect(
                 lambda: self.episode_download_all_requested.emit(
                     item.data(Qt.ItemDataRole.UserRole)
@@ -370,12 +351,18 @@ class FeedWidget(QWidget):
             )
             menu.addAction(download_all_action)
 
-            group_action = QAction(_("Set Show Group…"), self)
+            show_menu = menu.addMenu(_("Show Settings"))
+
+            update_url_action = QAction(_("Update Feed URL"), menu)
+            update_url_action.triggered.connect(self.update_feed_url)
+            show_menu.addAction(update_url_action)
+
+            group_action = QAction(_("Set Show Group…"), menu)
             group_action.triggered.connect(lambda _checked=False, feed=item.data(Qt.ItemDataRole.UserRole):
                                            self.set_feed_group(feed))
-            menu.addAction(group_action)
+            show_menu.addAction(group_action)
 
-            media_menu = menu.addMenu(_("Preferred Episode Format"))
+            media_menu = show_menu.addMenu(_("Preferred Episode Format"))
             media_actions = QActionGroup(media_menu)
             media_actions.setExclusive(True)
             current_media = self.feed_mgr.feeds_meta.get(item.data(Qt.ItemDataRole.UserRole), {}).get("preferred_media", "ask")
@@ -388,45 +375,73 @@ class FeedWidget(QWidget):
                 action.triggered.connect(lambda _checked=False, feed=item.data(Qt.ItemDataRole.UserRole), pref=value:
                                          self.feed_mgr.set_feed_preference(feed, "preferred_media", pref))
 
-            download_folder_action = QAction(_("Set Show Download Folder…"), self)
+            download_folder_action = QAction(_("Set Show Download Folder…"), menu)
             download_folder_action.triggered.connect(lambda _checked=False, feed=item.data(Qt.ItemDataRole.UserRole):
                                                      self.set_feed_download_folder(feed))
-            menu.addAction(download_folder_action)
+            show_menu.addAction(download_folder_action)
 
-            refresh_interval_action = QAction(_("Set Show Refresh Interval…"), self)
+            refresh_interval_action = QAction(_("Set Show Refresh Interval…"), menu)
             refresh_interval_action.triggered.connect(lambda _checked=False, feed=item.data(Qt.ItemDataRole.UserRole):
                                                      self.set_feed_refresh_interval(feed))
-            menu.addAction(refresh_interval_action)
+            show_menu.addAction(refresh_interval_action)
 
-        if self.feed_list.count() > 0:
+            show_menu.addSeparator()
+            remove_action = QAction(_("Remove Feed"), menu)
+            remove_action.triggered.connect(self.remove_feed)
+            show_menu.addAction(remove_action)
             menu.addSeparator()
 
-            refresh_all_action = QAction(_("Refresh All Feeds"), self)
-            refresh_all_action.triggered.connect(self.refresh_all_feeds)
-            menu.addAction(refresh_all_action)
+        subscriptions_menu = menu.addMenu(_("Subscriptions"))
+        add_action = QAction(_("Add Feed"), menu)
+        add_action.triggered.connect(self.add_feed)
+        subscriptions_menu.addAction(add_action)
 
-            self.daily_refresh_action = QAction(_("Refresh Feeds Daily"), self)
+        discover_action = QAction(_("Discover Podcasts…"), menu)
+        discover_action.triggered.connect(self.discover_podcasts)
+        subscriptions_menu.addAction(discover_action)
+
+        import_action = QAction(_("Import OPML…"), menu)
+        import_action.triggered.connect(self.import_subscriptions)
+        subscriptions_menu.addAction(import_action)
+        export_action = QAction(_("Export OPML…"), menu)
+        export_action.triggered.connect(self.export_subscriptions)
+        subscriptions_menu.addAction(export_action)
+
+        if self.feed_list.count() > 0:
+            refresh_menu = menu.addMenu(_("Refresh"))
+
+            refresh_all_action = QAction(_("Refresh All Feeds"), menu)
+            refresh_all_action.triggered.connect(self.refresh_all_feeds)
+            refresh_menu.addAction(refresh_all_action)
+
+            self.daily_refresh_action = QAction(_("Refresh Feeds Daily"), menu)
             self.daily_refresh_action.setCheckable(True)
             self.daily_refresh_action.setChecked(self._scheduled_refresh_enabled)
             self.daily_refresh_action.toggled.connect(self.set_scheduled_refresh_enabled)
-            menu.addAction(self.daily_refresh_action)
-            self.pause_refresh_action = QAction(_("Pause Feed Refreshes"), self)
+            refresh_menu.addAction(self.daily_refresh_action)
+            self.pause_refresh_action = QAction(_("Pause Feed Refreshes"), menu)
             self.pause_refresh_action.setCheckable(True)
             self.pause_refresh_action.setChecked(self._refresh_paused)
             self.pause_refresh_action.toggled.connect(self.set_refresh_paused)
-            menu.addAction(self.pause_refresh_action)
-            interval_action = QAction(_("Set Refresh Interval…"), self)
+            refresh_menu.addAction(self.pause_refresh_action)
+            interval_action = QAction(_("Set Refresh Interval…"), menu)
             interval_action.triggered.connect(self.configure_refresh_interval)
-            menu.addAction(interval_action)
-            retention_action = QAction(_("Set Episode and History Retention…"), self)
+            refresh_menu.addAction(interval_action)
+
+            library_menu = menu.addMenu(_("Library Settings"))
+            retention_action = QAction(_("Set Episode and History Retention…"), menu)
             retention_action.triggered.connect(self.configure_retention)
-            menu.addAction(retention_action)
-            
-            clear_action = QAction(_("Clear All Feeds"), self)
+            library_menu.addAction(retention_action)
+
+            library_menu.addSeparator()
+            clear_action = QAction(_("Clear All Feeds"), menu)
             clear_action.triggered.connect(self.clear_all_feeds)
-            menu.addAction(clear_action)
-        
-        menu.exec(self.feed_list.viewport().mapToGlobal(pos))
+            library_menu.addAction(clear_action)
+
+        try:
+            menu.exec(self.feed_list.viewport().mapToGlobal(pos))
+        finally:
+            menu.deleteLater()
 
     def set_scheduled_refresh_enabled(self, enabled):
         self._scheduled_refresh_enabled = bool(enabled)
