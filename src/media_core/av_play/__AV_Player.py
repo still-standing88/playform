@@ -197,9 +197,12 @@ class AVPlayer(ABC):
 
     def _consume_queue_head(self) -> Optional[str]:
         with self._advance_lock:
-            if self._playback_queue:
-                return self._playback_queue.pop(0)
-        return None
+            if not self._playback_queue:
+                return None
+            location = self._playback_queue.pop(0)
+        if self._queue_changed_callback:
+            self._queue_changed_callback()
+        return location
 
     def _play_queue_track(self, location:str):
         if self._primary_instance is None:
@@ -258,19 +261,19 @@ class AVPlayer(ABC):
                 self._advance_track()
 
     def stop_playlist(self):
-        if self._primary_instance:
-            self._primary_instance.stop()
+        if self.primary_instance:
+            self.primary_instance.stop()
         self._playlist_state = AVPlaylistState.STOPPED
         self._stop_monitor()
 
     def pause_playlist(self):
-        if self._primary_instance:
-            self._primary_instance.pause()
+        if self.primary_instance:
+            self.primary_instance.pause()
         self._playlist_state = AVPlaylistState.PAUSED
 
     def resume_playlist(self):
-        if self._primary_instance:
-            self._primary_instance.play()
+        if self.primary_instance:
+            self.primary_instance.play()
         self._playlist_state = AVPlaylistState.PLAYING
         if self._auto_play_enabled:
             self._start_monitor()
@@ -385,7 +388,10 @@ class AVPlayer(ABC):
                         # skipped tracks whenever mpv got momentarily slow.
                         pass
 
-                    elif state in [AVPlaybackState.AV_STATE_STOPPED, AVPlaybackState.AV_STATE_NOTHING]:
+                    elif state == AVPlaybackState.AV_STATE_STOPPED:
+                        # Explicit Stop is not EOF, including on an extended display.
+                        self._playlist_state = AVPlaylistState.STOPPED
+                    elif state == AVPlaybackState.AV_STATE_NOTHING:
                         still_loading = self._is_track_loading()
                         if self._playlist_state == AVPlaylistState.PLAYING and not still_loading:
                             if self._reverse_playback_active:

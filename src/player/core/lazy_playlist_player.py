@@ -572,8 +572,9 @@ class LazyPlaylistPlayer(av_play.VideoPlayer):
     def _play_playlist_track(self):
         if self._current_playlist is None:
             return
+        self._queue_track_active = False
         if self.remote:
-            self.remote.submit("clear", None)
+            self.remote.submit("clear", self._start_next_track_paused)
 
         idx = self._current_playlist_index
         if 0 <= idx < len(self._current_playlist) and not self.is_loaded(idx):
@@ -633,6 +634,7 @@ class LazyPlaylistPlayer(av_play.VideoPlayer):
 
             with self._resolve_lock:
                 index = self._play_request_index
+                playlist = self._current_playlist
                 self._play_request_index = None
             if index is None:
                 self._play_request_pending = False
@@ -651,7 +653,8 @@ class LazyPlaylistPlayer(av_play.VideoPlayer):
             # and the monitor never auto-advances again.
             if self._play_request_index is not None:
                 continue
-            if index != self._current_playlist_index:
+            if (playlist is not self._current_playlist or index != self._current_playlist_index
+                    or self.is_queue_track_active()):
                 self._play_request_pending = False
                 continue
 
@@ -674,7 +677,8 @@ class LazyPlaylistPlayer(av_play.VideoPlayer):
             if index in self._resolved:
                 return True
 
-        webpage = self._webpage_urls[index] if 0 <= index < len(self._webpage_urls) else None
+            urls = self._webpage_urls
+            webpage = urls[index] if 0 <= index < len(urls) else None
         if not webpage:
             return False
 
@@ -690,13 +694,18 @@ class LazyPlaylistPlayer(av_play.VideoPlayer):
             else:
                 resolved = ResolvedStream(webpage)
             with self._resolve_lock:
+                # An extraction started before a playlist replacement must
+                # never populate the new playlist's cache at the same index.
+                if urls is not self._webpage_urls:
+                    return False
                 self._resolved[index] = resolved
                 self._resolving.discard(index)
             return True
         except Exception as e:
             logger.error(f"Resolution failed for index {index}: {e}")
             with self._resolve_lock:
-                self._resolving.discard(index)
+                if urls is self._webpage_urls:
+                    self._resolving.discard(index)
             return False
 
     def _schedule_preload_ahead(self, current_index: int):

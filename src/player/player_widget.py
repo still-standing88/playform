@@ -954,9 +954,9 @@ class PlayerWidget(QWidget):
 
     @Slot()
     def _cast_loaded_track(self):
-        if self.player.remote:
+        if self.player.remote and self.casting.waiting_for_file:
             saved = self._last_playback_session or {}
-            self.casting.load(saved.get("position", 0))
+            self.casting.file_loaded(saved.get("position", 0))
 
     @Slot()
     def _on_file_loaded(self):
@@ -1179,12 +1179,10 @@ class PlayerWidget(QWidget):
             # stop_playlist() must run first -- it stops the AVPlayer monitor
             # thread. Releasing primary_instance before that let the monitor
             # keep polling/loading against an instance mid-teardown.
-            if self.player.remote:
-                self.casting.submit("clear", None)
             self.player.stop_playlist()
-            if self.player.primary_instance is not None:
+            if self.player.local_instance is not None:
                 try:
-                    self.player.primary_instance.release()
+                    self.player.local_instance.release()
                     self.player._primary_instance = None
                 except Exception as e:
                     pass

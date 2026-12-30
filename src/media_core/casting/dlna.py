@@ -1,4 +1,5 @@
 import asyncio
+from time import monotonic
 from datetime import timedelta
 from urllib.parse import urlsplit
 
@@ -40,6 +41,8 @@ class Dlna:
     url = None
     last_position = 0
     duration = 0
+    last_playing_at = None
+    paused = False
 
     async def load(self, device, source, url, mime, captions):
         tv = self.tv = await renderer(device.endpoint)
@@ -47,6 +50,9 @@ class Dlna:
             url, source.title, override_mime_type=mime,
             override_upnp_class="object.item.videoItem" if source.video else "object.item.audioItem.musicTrack",
             override_dlna_features="*")
+        # Some renderers start immediately on SetAVTransportURI.
+        if source.muted is not None and tv.has_volume_mute:
+            await tv.async_mute_volume(source.muted)
         await tv.async_set_transport_uri(url, source.title, metadata)
         self.url = url
         self.duration = source.duration
@@ -67,14 +73,28 @@ class Dlna:
     async def status(self):
         tv = self.tv
         await tv.async_update()
-        if tv.current_track_uri and tv.current_track_uri != self.url:
-            return Status("stopped")
         state = getattr(tv.transport_state, "value", "")
+        # GetPositionInfo is not polled once stopped. GetMediaInfo can
+        # already identify a replacement track while current_track_uri
+        # still points to the old one.
+        active = tv.current_track_uri or getattr(tv, "av_transport_uri", None)
+        if state in ("STOPPED", "NO_MEDIA_PRESENT"):
+            active = getattr(tv, "av_transport_uri", None) or active
+        if active and active != self.url:
+            return Status("stopped")
         self.duration = tv.media_duration or self.duration
         if state in ("STOPPED", "NO_MEDIA_PRESENT"):
-            near_end = self.duration and self.last_position >= max(self.duration - 2, self.duration * 0.8)
-            return Status("finished" if near_end else "stopped")
-        self.last_position = tv.media_position if tv.media_position is not None else self.last_position
+            # DLNA signals STOPPED for both EOF and Stop, often resetting
+            # position to zero. Allow one poll interval plus the receiver's
+            # whole-second rounding, never elapsed time spent paused.
+            elapsed = 0 if self.last_playing_at is None else min(12, monotonic() - self.last_playing_at)
+            near_end = self.duration and self.duration - self.last_position <= elapsed + 1
+            return Status("finished" if near_end and not self.paused else "stopped")
+        if state in ("PLAYING", "PAUSED_PLAYBACK"):
+            self.paused = state == "PAUSED_PLAYBACK"
+            self.last_playing_at = None if self.paused else monotonic()
+            if tv.media_position is not None:
+                self.last_position = tv.media_position
         return Status({"PLAYING": "playing", "PAUSED_PLAYBACK": "paused"}.get(state, "buffering"),
                       self.last_position, self.duration, 100 * (tv.volume_level or 0),
                       bool(tv.is_volume_muted), tv.can_seek_rel_time or tv.can_seek_abs_time)

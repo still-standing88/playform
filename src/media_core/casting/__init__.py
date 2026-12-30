@@ -47,6 +47,8 @@ class Source:
     ffmpeg: str = "ffmpeg"
     ffprobe: str = "ffprobe"
     rate: float = 1.0
+    muted: bool | None = None
+    volume: float | None = None
 
 
 @dataclass(frozen=True)
