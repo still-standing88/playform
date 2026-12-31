@@ -3,6 +3,7 @@ from PySide6.QtWidgets import (
     QFormLayout, QHBoxLayout, QLineEdit, QMessageBox, QPushButton, QTabWidget, QVBoxLayout, QWidget,
 )
 
+from gui_controls.tool_layout import scrollable_page
 from media_core.av_capture.models import AUDIO_CONTAINERS, VIDEO_CONTAINERS
 
 from ..models import default_capture_directory
@@ -23,7 +24,9 @@ class SettingsDialog(QDialog):
 
         general = QWidget()
         form = QFormLayout(general)
+        form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
         self.output_dir_edit = QLineEdit(settings.get("default_output_dir", ""))
+        self.output_dir_edit.setAccessibleName(_("Default output folder"))
         self.output_dir_edit.setPlaceholderText(default_capture_directory())
         browse_row = QHBoxLayout()
         browse_row.addWidget(self.output_dir_edit)
@@ -46,15 +49,15 @@ class SettingsDialog(QDialog):
         self.notify_checkbox = QCheckBox(_("Notify when capture finishes"))
         self.notify_checkbox.setChecked(settings.get("notify_on_finish", True))
         form.addRow(self.notify_checkbox)
-        tabs.addTab(general, _("General"))
+        tabs.addTab(scrollable_page(general), _("General"))
 
         self.audio_defaults = AudioSettingsForm()
         self.audio_defaults.from_settings(settings.get_audio())
-        tabs.addTab(self.audio_defaults, _("Audio defaults"))
+        tabs.addTab(scrollable_page(self.audio_defaults), _("Audio defaults"))
 
         self.video_defaults = VideoSettingsForm()
         self.video_defaults.from_settings(settings.get_video())
-        tabs.addTab(self.video_defaults, _("Video defaults"))
+        tabs.addTab(scrollable_page(self.video_defaults), _("Video defaults"))
 
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Save | QDialogButtonBox.StandardButton.Cancel)
         buttons.accepted.connect(self.accept)

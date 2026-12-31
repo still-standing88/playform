@@ -16,13 +16,13 @@ def confirm_run(parent, entries, convert, dest, plan, binaries):
     if not items:
         return
     dialog = QDialog(parent)
-    dialog.setWindowTitle(_("Review recipe batch"))
+    dialog.setWindowTitle(_("Review batch"))
     dialog.resize(670, 440)
     layout = QVBoxLayout(dialog)
     skipped = sum(bool(i.skip) for i in items)
     failed = sum(bool(i.error) for i in items)
     ready = len(items) - skipped - failed
-    layout.addWidget(QLabel(_("{ready} ready, {skipped} skipped, {failed} failed checks").format(
+    layout.addWidget(QLabel(_("Ready: {ready}    Skipped: {skipped}    Errors: {failed}").format(
         ready=ready, skipped=skipped, failed=failed)))
     lines = [convert.get("format_label") or get_format(convert["format_id"]).label,
              ", ".join(f"{key}={value}" for key, value in plan.options), *plan.describe(), ""]
@@ -43,14 +43,20 @@ def confirm_run(parent, entries, convert, dest, plan, binaries):
     layout.addWidget(details)
     buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Cancel)
     start = buttons.addButton(_("Start batch"), QDialogButtonBox.ButtonRole.AcceptRole)
+    start.setProperty("primary", True)
     start.setEnabled(bool(ready))
     if dest.get("delete_originals") or dest.get("overwrite_existing"):
-        warnings = []
-        if dest.get("overwrite_existing"):
-            warnings.append(_("replace existing outputs"))
-        if dest.get("delete_originals"):
-            warnings.append(_("delete originals after success"))
-        consent = QCheckBox(_("Confirm destination options — ") + ", ".join(warnings))
+        if dest.get("delete_originals") and dest.get("overwrite_existing"):
+            warning = _("Existing output files will be replaced. Original files will be deleted after successful conversion.")
+        elif dest.get("overwrite_existing"):
+            warning = _("Existing output files will be replaced.")
+        else:
+            warning = _("Original files will be deleted after successful conversion.")
+        warning_label = QLabel(warning)
+        warning_label.setWordWrap(True)
+        layout.addWidget(warning_label)
+        consent = QCheckBox(_("Confirm file changes"))
+        consent.setAccessibleDescription(warning)
         layout.addWidget(consent)
         start.setEnabled(False)
         consent.toggled.connect(lambda checked: start.setEnabled(bool(ready and checked)))

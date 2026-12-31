@@ -1,8 +1,10 @@
 import os
 
+from gui_controls.tool_layout import ToolStack
+
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QFormLayout, QGroupBox, QRadioButton,
-    QButtonGroup, QStackedWidget, QLineEdit, QPushButton, QCheckBox, QComboBox,
+    QButtonGroup, QLineEdit, QPushButton, QCheckBox, QComboBox,
     QFileDialog, QMessageBox
 )
 
@@ -36,8 +38,8 @@ class CombineTab(QWidget):
 
         mode_row = QHBoxLayout()
         self.csv_radio = QRadioButton(_("CSV File"), self)
-        self.glob_radio = QRadioButton(_("Glob Pattern"), self)
-        self.filelist_radio = QRadioButton(_("File List (manual order)"), self)
+        self.glob_radio = QRadioButton(_("Filename pattern"), self)
+        self.filelist_radio = QRadioButton(_("Files (manual order)"), self)
         self.csv_radio.setChecked(True)
         self.source_mode_group = QButtonGroup(self)
         for index, radio in enumerate((self.csv_radio, self.glob_radio, self.filelist_radio)):
@@ -46,7 +48,7 @@ class CombineTab(QWidget):
         mode_row.addStretch()
         source_layout.addLayout(mode_row)
 
-        self.source_stack = QStackedWidget(self)
+        self.source_stack = ToolStack(self)
 
         csv_widget = QWidget(self)
         csv_row = QHBoxLayout(csv_widget)
@@ -73,7 +75,7 @@ class CombineTab(QWidget):
         source_layout.addWidget(self.source_stack)
         layout.addWidget(source_group)
 
-        metadata_group = QGroupBox(_("Combined Audiobook Metadata (overrides CSV, optional)"), self)
+        metadata_group = QGroupBox(_("Metadata overrides (optional)"), self)
         metadata_form = QFormLayout(metadata_group)
         self.title_edit = QLineEdit(self)
         self.author_edit = QLineEdit(self)
@@ -84,7 +86,7 @@ class CombineTab(QWidget):
 
         cover_row = QHBoxLayout()
         self.cover_edit = QLineEdit(self)
-        self.cover_edit.setPlaceholderText(_("File path or http(s):// URL"))
+        self.cover_edit.setPlaceholderText(_("Image path or URL"))
         self.cover_edit.setAccessibleName(_("Cover image path or URL"))
         self.cover_browse_button = QPushButton(_("Browse..."), self)
         cover_row.addWidget(self.cover_edit)
@@ -109,15 +111,9 @@ class CombineTab(QWidget):
         options_form.addRow(_("Bitrate"), self.bitrate_combo)
         options_form.addRow(self.keep_temp_check)
 
-        # Side by side rather than stacked: the tab needed 690px of height,
-        # more than a maximised dialog gets on a 768p screen, while leaving
-        # most of its width unused.
-        columns = QHBoxLayout()
-        options_column = QVBoxLayout()
-        options_column.addWidget(options_group)
-        options_column.addStretch()
-        columns.addLayout(options_column)
-        columns.addWidget(metadata_group)
+        columns = QFormLayout()
+        columns.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
+        columns.addRow(options_group, metadata_group)
         layout.addLayout(columns)
 
         output_group = QGroupBox(_("Output"), self)

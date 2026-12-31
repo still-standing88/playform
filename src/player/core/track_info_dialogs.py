@@ -69,7 +69,8 @@ class TrackInfoDialogs:
 
     def download_subtitle_file(self):
         widget = self._widget
-        subtitle_tracks = widget._track_loader._ytdlp_subtitle_tracks
+        loader = widget._track_loader
+        subtitle_tracks = loader._ytdlp_subtitle_tracks if loader._current_ytdlp_source == widget.media_source_uri else {}
         if not subtitle_tracks:
             QMessageBox.information(
                 widget, _("No Subtitles"), _("No subtitle track is available for this source.")
@@ -188,12 +189,15 @@ class TrackInfoDialogs:
 
     def _on_metadata_dialog_info_ready(self, source: str, info: dict):
         self.cache_youtube_info(source, info)
+        if source != self._widget.media_source_uri:
+            return
         from gui.dialogs.media_metadata_dialog import MediaMetadataDialog
         dialog = MediaMetadataDialog.from_url_info(source, info, parent=self._widget.window())
         dialog.exec()
 
     def _on_metadata_dialog_info_error(self, source: str, error_msg: str):
-        QMessageBox.warning(self._widget, _("Metadata Error"), error_msg)
+        if source == self._widget.media_source_uri:
+            QMessageBox.warning(self._widget, _("Metadata Error"), error_msg)
 
     def cleanup(self):
         self._youtube_info_cache.clear()

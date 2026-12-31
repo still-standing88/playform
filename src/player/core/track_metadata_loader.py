@@ -96,6 +96,7 @@ class TrackMetadataLoader:
         widget.subtitles_widget.clear_subtitles()
         widget._last_subtitle_text = None
         widget.filters_widget.reset_filters()
+        self._ytdlp_subtitle_tracks = {}
 
         source = widget.media_source_uri
         if source and is_url_supported(source):
@@ -104,7 +105,6 @@ class TrackMetadataLoader:
             return
 
         self._current_ytdlp_source = None
-        self._ytdlp_subtitle_tracks = {}
         instance = widget.player.primary_instance
         if instance and av_play.is_path(instance.file_path):
             if widget.subtitle_manager.load_for_video(instance.file_path):
@@ -171,7 +171,7 @@ class TrackMetadataLoader:
         thread.start()
 
     def _on_ytdlp_metadata_ready(self, source: str, info: dict):
-        if source != self._current_ytdlp_source:
+        if source != self._current_ytdlp_source or source != self._widget.media_source_uri:
             return  # stale result for a track we've since navigated away from
 
         widget = self._widget
@@ -206,8 +206,8 @@ class TrackMetadataLoader:
         widget = self._widget
         try:
             playlist = widget.player.current_playlist
-            if playlist is not None:
-                index = widget.player._current_playlist_index
+            if playlist is not None and not widget.player.is_queue_track_active():
+                index = widget.player.get_current_track_index()
                 if 0 <= index < len(playlist):
                     playlist.entries[index].title = title
         except Exception:
@@ -232,13 +232,13 @@ class TrackMetadataLoader:
         thread.start()
 
     def _on_ytdlp_subtitles_ready(self, source: str, ok: bool):
-        if source != self._current_ytdlp_source:
+        if source != self._current_ytdlp_source or source != self._widget.media_source_uri:
             return  # stale result for a track we've since navigated away from
         if ok:
             self._widget.subtitles_widget.load_all_subtitles(self._widget.subtitle_manager)
 
     def _on_ytdlp_metadata_error(self, source: str, error_msg: str):
-        if source != self._current_ytdlp_source:
+        if source != self._current_ytdlp_source or source != self._widget.media_source_uri:
             return
         logger.warning(f"yt-dlp metadata fetch failed for {source}: {error_msg}")
 

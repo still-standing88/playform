@@ -1,31 +1,18 @@
-"""Sessions + sources, consolidated into one view (no more separate
-Sessions/Capture/Settings tabs - see ui.py).
-
-Sources are session-scoped: the source list shows only the sources
-belonging to whichever session is selected, and "Add source" attaches the
-new source directly to it - there's no separate "assign sources to a
-session" step anymore (SessionDialog dropped that checklist).
-
-If no session exists yet, one is created in memory and selected
-automatically (not persisted to disk) so Add Source never requires a
-"create a session first" detour; it's silently written for real - given an
-auto name ("Session N") - the moment its first source is added. An explicit
-"New session..." (sessions-list context menu) creates and persists a named
-session immediately instead.
-"""
+"""Select a session, configure its sources and record in the same view."""
 from __future__ import annotations
 
 import copy
 from typing import Optional
 
-from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QBrush
+from PySide6.QtCore import Qt, Signal, QSignalBlocker
+from PySide6.QtGui import QBrush, QColor
 from PySide6.QtWidgets import (
+    QComboBox,
     QDialog,
     QGroupBox,
     QHBoxLayout,
     QLabel,
-    QListWidget,
+    QLineEdit,
     QListWidgetItem,
     QMenu,
     QMessageBox,
@@ -34,16 +21,20 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from gui_controls.tool_layout import ToolList
 from media_core.av_capture.capabilities import CaptureCapabilities
 from app_constance.styles import error_color
 
 from ..device_status import DeviceStatusChecker
 from ..dialogs import SessionDialog, SourceWizard
-from ..models import CaptureSource, Session, new_id
+from ..models import CaptureSource, Session, default_capture_directory, is_video, new_id
 from ..registries import SessionRegistry, SourceRegistry
 from ..settings import MultiDeviceCaptureSettings
 
 _ROLE_ID = Qt.ItemDataRole.UserRole
+_ACTIVE_STATES = ("starting", "recording", "paused", "stopping")
+
+
 class ConfigureView(QWidget):
     start_capture_requested = Signal(object, list)  # Session, list[CaptureSource]
     settings_requested = Signal()
@@ -65,19 +56,35 @@ class ConfigureView(QWidget):
 
         layout = QVBoxLayout(self)
 
-        body = QHBoxLayout()
-        body.addWidget(self._build_sessions_panel(), 1)
-        body.addWidget(self._build_sources_panel(), 1)
-        layout.addLayout(body)
+        self.sessions_box = self._build_sessions_panel()
+        layout.addWidget(self.sessions_box)
+        layout.addWidget(self._build_sources_panel(), 1)
+
+        self.status_label = QLabel()
+        self.status_label.setTextFormat(Qt.TextFormat.PlainText)
+        self.status_label.setWordWrap(True)
+        self.status_label.setTextInteractionFlags(
+            Qt.TextInteractionFlag.TextSelectableByMouse | Qt.TextInteractionFlag.TextSelectableByKeyboard
+        )
+        layout.addWidget(self.status_label)
+        self._capture_state = "idle"
+        self._saved_path = None
 
         bottom = QHBoxLayout()
-        self.settings_btn = QPushButton(_("Settings"))
+        self.settings_btn = QPushButton(_("Settings…"))
         self.settings_btn.clicked.connect(self.settings_requested.emit)
         bottom.addWidget(self.settings_btn)
         bottom.addStretch()
         self.start_btn = QPushButton(_("Start capture"))
+        self.start_btn.setProperty("primary", True)
         self.start_btn.clicked.connect(self._on_start_clicked)
         bottom.addWidget(self.start_btn)
+        self.pause_btn = QPushButton(_("Pause"))
+        self.stop_btn = QPushButton(_("Stop and save"))
+        self.stop_btn.setProperty("primary", True)
+        for button in (self.pause_btn, self.stop_btn):
+            button.setEnabled(False)
+            bottom.addWidget(button)
         layout.addLayout(bottom)
 
         self._ensure_active_session_exists()
@@ -86,58 +93,83 @@ class ConfigureView(QWidget):
     # -- panel construction -----------------------------------------------
 
     def _build_sessions_panel(self) -> QWidget:
-        box = QGroupBox(_("Sessions"))
-        v = QVBoxLayout(box)
-        self.session_list = QListWidget()
-        self.session_list.setAccessibleName(_("Capture sessions"))
-        self.session_list.itemDoubleClicked.connect(lambda _i: self._edit_selected_session())
-        self.session_list.currentItemChanged.connect(lambda *_: self._on_session_selection_changed())
-        self.session_list.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
-        self.session_list.customContextMenuRequested.connect(self._session_context_menu)
-        v.addWidget(self.session_list)
-        self.output_label = QLabel()
-        self.output_label.setTextFormat(Qt.TextFormat.PlainText)
-        self.output_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        self.output_label.setWordWrap(True)
-        v.addWidget(self.output_label)
+        box = QGroupBox(_("Session"))
+        panel = QVBoxLayout(box)
         row = QHBoxLayout()
-        new_btn = QPushButton(_("New session…"))
+        self.session_combo = QComboBox()
+        self.session_combo.setAccessibleName(_("Capture session"))
+        self.session_combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.session_combo.currentIndexChanged.connect(self._on_session_selection_changed)
+        row.addWidget(self.session_combo, 1)
+        new_btn = QPushButton(_("New…"))
+        new_btn.setAccessibleName(_("New session"))
         new_btn.clicked.connect(self._create_new_session)
         row.addWidget(new_btn)
-        self.session_options_btn = QPushButton(_("Session options…"))
+        self.session_options_btn = QPushButton()
         self.session_options_btn.clicked.connect(self._edit_selected_session)
         row.addWidget(self.session_options_btn)
-        v.addLayout(row)
+        self.more_sessions = QPushButton(_("More"))
+        self.more_sessions.setAccessibleName(_("More session actions"))
+        menu = QMenu(self.more_sessions)
+        menu.addAction(_("Duplicate session"), lambda: self._duplicate_session(self.selected_session()))
+        menu.addAction(_("Delete session…"), lambda: self._delete_session(self.selected_session()))
+        self.more_sessions.setMenu(menu)
+        row.addWidget(self.more_sessions)
+        panel.addLayout(row)
+
+        output = QHBoxLayout()
+        label = QLabel(_("Save to"))
+        self.output_path = QLineEdit()
+        self.output_path.setReadOnly(True)
+        label.setBuddy(self.output_path)
+        output.addWidget(label)
+        output.addWidget(self.output_path, 1)
+        panel.addLayout(output)
         return box
 
     def _build_sources_panel(self) -> QWidget:
         self.sources_box = QGroupBox(_("Sources"))
         v = QVBoxLayout(self.sources_box)
-        self.source_list = QListWidget()
+        self.source_list = ToolList()
         self.source_list.setAccessibleName(_("Capture sources"))
         self.source_list.itemDoubleClicked.connect(lambda _i: self._edit_source(self._item_source_id(_i)))
         self.source_list.itemChanged.connect(self._on_source_item_changed)
         self.source_list.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.source_list.customContextMenuRequested.connect(self._source_context_menu)
-        v.addWidget(self.source_list)
+        self.source_list.setAlternatingRowColors(True)
+        self.source_list.setWordWrap(True)
+        self.source_list.setAccessibleDescription(_("Check the sources to include in the recording."))
+        v.addWidget(self.source_list, 1)
+        self.empty_sources = QLabel(_("Add a microphone, camera, screen or other source to start recording."))
+        self.empty_sources.setWordWrap(True)
+        self.empty_sources.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        v.addWidget(self.empty_sources, 1)
 
-        row = QHBoxLayout()
-        add_btn = QPushButton(_("Add source"))
+        self.source_actions = QWidget()
+        row = QHBoxLayout(self.source_actions)
+        row.setContentsMargins(0, 0, 0, 0)
+        add_btn = QPushButton(_("Add source…"))
         add_btn.clicked.connect(self._add_source)
         row.addWidget(add_btn)
         self.edit_source_btn = QPushButton(_("Edit source…"))
         self.edit_source_btn.setEnabled(False)
         self.edit_source_btn.clicked.connect(lambda: self._edit_source(self._item_source_id(self.source_list.currentItem())))
-        self.source_list.currentItemChanged.connect(lambda current, _: self.edit_source_btn.setEnabled(current is not None))
+        self.source_list.currentItemChanged.connect(self._source_selection_changed)
         row.addWidget(self.edit_source_btn)
-        refresh_btn = QPushButton(_("Refresh status"))
-        refresh_btn.setToolTip(_("Check whether each source's device is still connected/available."))
-        refresh_btn.clicked.connect(self._check_device_status)
-        row.addWidget(refresh_btn)
-        v.addLayout(row)
+        self.remove_btn = QPushButton(_("Remove"))
+        self.remove_btn.setAccessibleName(_("Remove source from this session"))
+        self.remove_btn.clicked.connect(lambda: self._remove_source_from_session(self._item_source_id(self.source_list.currentItem())))
+        row.addWidget(self.remove_btn)
+        row.addStretch()
+        self.refresh_btn = QPushButton(_("Check devices"))
+        self.refresh_btn.setToolTip(_("Check which devices are connected."))
+        self.refresh_btn.clicked.connect(self._refresh_devices)
+        row.addWidget(self.refresh_btn)
+        v.addWidget(self.source_actions)
         self.device_status = QLabel()
         self.device_status.setTextFormat(Qt.TextFormat.PlainText)
         self.device_status.setWordWrap(True)
+        self.device_status.hide()
         v.addWidget(self.device_status)
         return self.sources_box
 
@@ -159,6 +191,8 @@ class ConfigureView(QWidget):
             formats = self.settings.get_output_formats()
             self._pending_session.audio_format = formats["audio_format"]
             self._pending_session.video_format = formats["video_format"]
+            self._pending_session.output_dir = self.settings.get("default_output_dir") or default_capture_directory()
+            self._on_session_selection_changed()
 
     def _promote_pending_session(self, session: Session) -> None:
         """Called the moment a source is first added to the pending
@@ -178,79 +212,34 @@ class ConfigureView(QWidget):
         return sessions
 
     def refresh_sessions(self) -> None:
-        current_id = self._selected_session_id()
-        self.session_list.blockSignals(True)
-        self.session_list.clear()
-        for session in self._all_sessions_for_display():
-            is_pending = self._is_pending(session)
-            label = _("{name}  ({count} sources)").format(name=session.name, count=len(session.source_ids))
-            if is_pending:
-                label += _("  [unsaved]")
-            item = QListWidgetItem(label)
-            if is_pending:
-                font = item.font()
-                font.setItalic(True)
-                item.setFont(font)
-            item.setData(_ROLE_ID, session.id)
-            self.session_list.addItem(item)
-        self.session_list.blockSignals(False)
-
-        self._select_session_id(current_id)
-        if self.session_list.currentRow() < 0 and self.session_list.count():
-            self.session_list.setCurrentRow(0)
+        current_id = self.session_combo.currentData()
+        with QSignalBlocker(self.session_combo):
+            self.session_combo.clear()
+            for session in self._all_sessions_for_display():
+                self.session_combo.addItem(session.name, session.id)
+            self.session_combo.setCurrentIndex(max(0, self.session_combo.findData(current_id)))
         self._on_session_selection_changed()
 
-    def _selected_session_id(self) -> Optional[str]:
-        item = self.session_list.currentItem()
-        return item.data(_ROLE_ID) if item else None
-
-    def _select_session_id(self, session_id: Optional[str]) -> None:
-        if session_id is None:
-            return
-        for i in range(self.session_list.count()):
-            if self.session_list.item(i).data(_ROLE_ID) == session_id:
-                self.session_list.setCurrentRow(i)
-                return
+    def _select_session_id(self, session_id: str) -> None:
+        self.session_combo.setCurrentIndex(self.session_combo.findData(session_id))
 
     def selected_session(self) -> Optional[Session]:
-        session_id = self._selected_session_id()
-        if session_id is None:
-            return None
-        if self._pending_session is not None and session_id == self._pending_session.id:
+        session_id = self.session_combo.currentData()
+        if self._pending_session and session_id == self._pending_session.id:
             return self._pending_session
-        return self.sessions.get(session_id)
+        return self.sessions.get(session_id) if session_id else None
 
     def _on_session_selection_changed(self) -> None:
         session = self.selected_session()
+        pending = session is not None and self._is_pending(session)
         self.session_options_btn.setEnabled(session is not None)
-        self.output_label.setText(_("Output folder: {path}").format(path=session.output_dir) if session else "")
-        self.sources_box.setTitle(_("Sources - {name}").format(name=session.name) if session else _("Sources"))
+        self.session_options_btn.setText(_("Save session…") if pending else _("Edit session…"))
+        self.more_sessions.setEnabled(session is not None and not pending)
+        self.output_path.setText(session.output_dir if session else "")
+        self.output_path.setCursorPosition(0)
+        self.output_path.setToolTip(self.output_path.text())
         self.refresh_sources()
         self._check_device_status()
-
-    def _session_context_menu(self, pos) -> None:
-        item = self.session_list.itemAt(pos)
-        menu = QMenu(self)
-        if item is None:
-            menu.addAction(_("New session..."), self._create_new_session)
-            menu.exec(self.session_list.mapToGlobal(pos))
-            return
-
-        session_id = item.data(_ROLE_ID)
-        session = self._pending_session if (self._pending_session and session_id == self._pending_session.id) else self.sessions.get(session_id)
-        if session is None:
-            return
-        is_pending = self._is_pending(session)
-
-        if is_pending:
-            menu.addAction(_("Save session..."), lambda: self._save_pending_session(session))
-        else:
-            menu.addAction(_("Edit"), lambda: self._edit_session(session))
-            menu.addAction(_("Duplicate"), lambda: self._duplicate_session(session))
-        menu.addAction(_("Delete"), lambda: self._delete_session(session))
-        menu.addSeparator()
-        menu.addAction(_("New session..."), self._create_new_session)
-        menu.exec(self.session_list.mapToGlobal(pos))
 
     def _edit_selected_session(self) -> None:
         session = self.selected_session()
@@ -269,6 +258,7 @@ class ConfigureView(QWidget):
         if dlg.exec() == QDialog.DialogCode.Accepted:
             session = dlg.result_session()
             self.sessions.add(session)
+            self._pending_session = None
             self.refresh_sessions()
             self._select_session_id(session.id)
 
@@ -301,7 +291,7 @@ class ConfigureView(QWidget):
         if self._is_pending(session):
             self._pending_session = None
         else:
-            if QMessageBox.question(self, _("Delete session"), _("Remove this session?")) != QMessageBox.StandardButton.Yes:
+            if QMessageBox.question(self, _("Delete session"), _("Delete “{name}”? Recorded files will be kept.").format(name=session.name)) != QMessageBox.StandardButton.Yes:
                 return
             self.sessions.remove(session.id)
         self._ensure_active_session_exists()
@@ -321,10 +311,7 @@ class ConfigureView(QWidget):
         self.source_list.blockSignals(True)
         self.source_list.clear()
         session = self.selected_session()
-        if session is None:
-            self.source_list.blockSignals(False)
-            return
-        for source_id in session.source_ids:
+        for source_id in session.source_ids if session else []:
             source = self.sources.get(source_id)
             if source is None:
                 continue
@@ -335,8 +322,40 @@ class ConfigureView(QWidget):
             self.source_list.addItem(item)
             if source_id == selected_id:
                 self.source_list.setCurrentItem(item)
+        populated = bool(self.source_list.count())
+        if populated and self.source_list.currentRow() < 0:
+            self.source_list.setCurrentRow(0)
         self.source_list.blockSignals(False)
-        self.edit_source_btn.setEnabled(self.source_list.currentItem() is not None)
+        self.source_list.setVisible(populated)
+        self.empty_sources.setVisible(not populated)
+        self.refresh_btn.setEnabled(populated)
+        self._source_selection_changed()
+        self._update_summary()
+
+    def _source_selection_changed(self):
+        selected = self.source_list.currentItem() is not None
+        self.edit_source_btn.setEnabled(selected)
+        self.remove_btn.setEnabled(selected)
+
+    def _update_summary(self):
+        session = self.selected_session()
+        selected = self._enabled_sources(session)
+        self.start_btn.setEnabled(bool(selected) and self._capture_state not in _ACTIVE_STATES)
+        if not self.source_list.count():
+            text = _("Adding a source saves this session automatically.") if session and self._is_pending(session) else ""
+        elif not selected:
+            text = _("Check at least one source to record.")
+        else:
+            fmt = session.video_format if any(is_video(s.media_type) for s in selected) else session.audio_format
+            text = _("Selected sources: {count}    Output: one {format} file").format(
+                count=len(selected), format=fmt.upper())
+        self.status_label.setText(text)
+
+    def _enabled_sources(self, session):
+        if session is None:
+            return []
+        sources = (self.sources.get(sid) for sid in session.source_ids)
+        return [source for source in sources if source and source.enabled]
 
     def _on_source_item_changed(self, item: QListWidgetItem) -> None:
         source = self.sources.get(self._item_source_id(item))
@@ -344,6 +363,7 @@ class ConfigureView(QWidget):
             return
         source.enabled = item.checkState() == Qt.CheckState.Checked
         self.sources.add(source)
+        self._update_summary()
 
     def _add_source(self) -> None:
         session = self.selected_session()
@@ -366,7 +386,7 @@ class ConfigureView(QWidget):
         self._select_session_id(session.id)
 
     def _edit_source(self, source_id: Optional[str]) -> None:
-        if source_id is None:
+        if source_id is None or not self.source_actions.isEnabled():
             return
         source = self.sources.get(source_id)
         if source is None:
@@ -398,6 +418,10 @@ class ConfigureView(QWidget):
         session = self.selected_session()
         if session is None or source_id not in session.source_ids:
             return
+        if QMessageBox.question(
+                self, _("Remove source"), _("Remove this source from “{name}”?").format(name=session.name)
+        ) != QMessageBox.StandardButton.Yes:
+            return
         session.source_ids.remove(source_id)
         if not self._is_pending(session):
             self.sessions.add(session)
@@ -417,6 +441,8 @@ class ConfigureView(QWidget):
         self.refresh_sessions()
 
     def _source_context_menu(self, pos) -> None:
+        if not self.source_actions.isEnabled():
+            return
         item = self.source_list.itemAt(pos)
         if item is None:
             return
@@ -431,8 +457,13 @@ class ConfigureView(QWidget):
 
     # -- device presence (non-intrusive: on session-select + manual refresh) --
 
+    def _refresh_devices(self):
+        self._check_device_status()
+        self.device_status.setText(_("Checking devices…"))
+        self.device_status.show()
+
     def _check_device_status(self) -> None:
-        self.device_status.clear()
+        self.device_status.hide()
         session = self.selected_session()
         if session is None:
             return
@@ -442,7 +473,12 @@ class ConfigureView(QWidget):
             self.device_checker.check(source_list)
 
     def _on_device_status_checked(self, presence: dict) -> None:
-        self.device_status.clear()
+        if self._capture_state in _ACTIVE_STATES:
+            return
+        if self.device_status.isVisible() and self.source_list.count():
+            missing = sum(not present for present in presence.values())
+            self.device_status.setText(_("Devices not found: {count}").format(count=missing)
+                                       if missing else _("All devices are available."))
         self.source_list.blockSignals(True)
         for i in range(self.source_list.count()):
             item = self.source_list.item(i)
@@ -456,7 +492,7 @@ class ConfigureView(QWidget):
                 item.setForeground(self.source_list.palette().text())
             else:
                 item.setText(f"{base_text}  -  {_('device not found')}")
-                item.setForeground(QBrush(error_color()))
+                item.setForeground(QBrush(QColor(error_color())))
         self.source_list.blockSignals(False)
 
     @staticmethod
@@ -464,18 +500,82 @@ class ConfigureView(QWidget):
         return " · ".join(dict.fromkeys(filter(None, (source.friendly_name, source.device_name, source.status_text()))))
 
     def _on_device_status_failed(self, message):
+        if self._capture_state in _ACTIVE_STATES or not self.source_list.count():
+            return
+        self.device_status.show()
         self.device_status.setText(_("Could not check sources: {error}").format(error=message))
 
-    # -- transport handoff --------------------------------------------
+    # -- recording controls --------------------------------------------
 
     def _on_start_clicked(self) -> None:
         session = self.selected_session()
         if session is None:
             QMessageBox.information(self, _("No session"), _("Select or create a session first."))
             return
-        selected = [self.sources.get(sid) for sid in session.source_ids]
-        selected = [s for s in selected if s is not None and s.enabled]
+        selected = self._enabled_sources(session)
         if not selected:
             QMessageBox.information(self, _("No sources"), _("This session has no enabled sources."))
             return
+        self.refresh_sources()
+        self.device_status.hide()
+        self._saved_path = None
+        self.on_state_changed("starting")
         self.start_capture_requested.emit(session, selected)
+
+    def on_state_changed(self, state: str) -> None:
+        if self._capture_state == "stopping" and state in ("paused", "recording"):
+            return
+        was_active = self._capture_state in _ACTIVE_STATES
+        self._capture_state = state
+        active = state in _ACTIVE_STATES
+        if was_active != active:
+            self._set_configuration_enabled(not active)
+        self.pause_btn.setText(_("Resume") if state == "paused" else _("Pause"))
+        self.pause_btn.setEnabled(state in ("recording", "paused"))
+        self.stop_btn.setEnabled(active and state != "stopping")
+        labels = {
+            "starting": _("Starting..."), "recording": _("Recording"),
+            "paused": _("Paused"), "stopping": _("Stopping..."),
+            "idle": _("Capture did not start"), "failed": _("Capture failed"),
+            "stopped": _("Saved to {path}").format(path=self._saved_path) if self._saved_path else _("Stopped"),
+        }
+        self.status_label.setText(labels[state])
+        if not active:
+            self.start_btn.setFocus()
+        elif state in ("recording", "paused"):
+            self.pause_btn.setFocus()
+
+    def _set_configuration_enabled(self, enabled: bool) -> None:
+        for widget in (self.sessions_box, self.source_actions, self.settings_btn, self.start_btn):
+            widget.setEnabled(enabled)
+        # Keep the progress list keyboard-accessible while locking its checkboxes.
+        with QSignalBlocker(self.source_list):
+            for row in range(self.source_list.count()):
+                item = self.source_list.item(row)
+                checkable = Qt.ItemFlag.ItemIsUserCheckable
+                item.setFlags(item.flags() | checkable if enabled else item.flags() & ~checkable)
+
+    def on_source_started(self, source_id: str, output_path: str) -> None:
+        self._set_source_status(source_id, _("recording"))
+
+    def on_source_error(self, source_id: str, message: str) -> None:
+        self._set_source_status(source_id, _("error: {message}").format(message=message))
+
+    def on_source_stopped(self, source_id: str, final_path: str) -> None:
+        self._saved_path = final_path
+        self._set_source_status(source_id, _("stopped"))
+
+    def on_duration_changed(self, source_id: str, elapsed_seconds: float) -> None:
+        minutes, seconds = divmod(int(elapsed_seconds), 60)
+        self._set_source_status(source_id, f"{minutes:02d}:{seconds:02d}")
+
+    def _set_source_status(self, source_id: str, text: str) -> None:
+        for row in range(self.source_list.count()):
+            item = self.source_list.item(row)
+            if self._item_source_id(item) == source_id:
+                source = self.sources.get(source_id)
+                if source:
+                    # Updating progress must not trigger a registry write.
+                    with QSignalBlocker(self.source_list):
+                        item.setText(f"{source.friendly_name}  -  {text}")
+                break

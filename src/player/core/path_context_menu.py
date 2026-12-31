@@ -19,10 +19,10 @@ def build_path_context_menu(controls, parent_widget) -> QMenu:
     menu.addMenu(copy_menu)
     if path:
         action = copy_menu.addAction(_("Copy Path"))
-        action.triggered.connect(lambda: QApplication.clipboard().setText(path))
+        action.triggered.connect(lambda: _copy_current(player.media_path))
     if source:
-        action = copy_menu.addAction(_("Copy Source URI"))
-        action.triggered.connect(lambda: QApplication.clipboard().setText(source))
+        copy_menu.addAction(_("Copy Source URL"), lambda: _copy_current(player.media_source_uri))
+        copy_menu.addAction(_("Copy Streaming URL"), lambda: _copy_current(player.media_stream_url))
 
     if is_local_file(path):
         transcribe = menu.addAction(_("Transcribe..."))
@@ -49,7 +49,7 @@ def build_path_context_menu(controls, parent_widget) -> QMenu:
         # Two different sources rather than one merged view: ffprobe/yt-dlp
         # describe the file or the remote format, mpv describes the running
         # decoder (active hwdec, current vo/ao, A/V drift, dropped frames).
-        probe_action = metadata_menu.addAction(_("From File (ffprobe)..."))
+        probe_action = metadata_menu.addAction(_("From File (ffprobe)...") if path else _("From Source (yt-dlp)..."))
         probe_action.triggered.connect(lambda: _view_media_metadata(controls))
 
         mpv_action = metadata_menu.addAction(_("From Playback (MPV)..."))
@@ -71,6 +71,11 @@ def _view_media_metadata(controls):
 def _download_subtitle_file(controls):
     if controls._player_widget and hasattr(controls._player_widget, 'download_subtitle_file'):
         controls._player_widget.download_subtitle_file()  # type: ignore
+
+
+def _copy_current(value):
+    if value:
+        QApplication.clipboard().setText(value)
 
 
 def _view_youtube_comments(controls):

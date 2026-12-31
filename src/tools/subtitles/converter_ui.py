@@ -53,9 +53,10 @@ class SubtitleConverterUI(QWidget):
     def init_ui(self):
         main_layout = QVBoxLayout(self)
 
-        file_group = QGroupBox(_("Files for Conversion (Batch)"))
+        file_group = QGroupBox(_("Subtitle files"))
         file_layout = QVBoxLayout()
         self.file_list_widget = QListWidget()
+        self.file_list_widget.setAccessibleName(_("Subtitle files"))
         file_buttons_layout = QHBoxLayout()
         add_files_button = QPushButton(_("Add Files"))
         add_files_button.clicked.connect(self.add_files)
@@ -108,8 +109,12 @@ class SubtitleConverterUI(QWidget):
         advanced_layout.addWidget(microdvd_group)
         advanced_group.setLayout(advanced_layout)
 
+        for group in (srt_group, microdvd_group):
+            group.hide()
+            advanced_group.toggled.connect(group.setVisible)
         action_layout = QHBoxLayout()
-        self.convert_button = QPushButton(_("Convert"))
+        self.convert_button = QPushButton(_("Convert subtitles"))
+        self.convert_button.setProperty("primary", True)
         self.convert_button.setEnabled(False)
         self.convert_button.clicked.connect(self.run_conversion)
         self.status_label = QLabel(_("Ready"))
@@ -117,11 +122,10 @@ class SubtitleConverterUI(QWidget):
         action_layout.addWidget(self.convert_button)
         action_layout.addWidget(self.status_label)
         
-        main_layout.addWidget(file_group)
+        main_layout.addWidget(file_group, 1)
         main_layout.addWidget(options_group)
         main_layout.addWidget(advanced_group)
         main_layout.addLayout(action_layout)
-        main_layout.addStretch()
 
     def add_files(self):
         file_filter = _("Subtitle Files (*.ass *.json *.sami *.smi *.srt *.ssa *.sub *.ttml *.txt *.vtt);;All Files (*)")
@@ -157,10 +161,10 @@ class SubtitleConverterUI(QWidget):
             "input_encoding": self.input_encoding_combo.currentText(),
             "output_encoding": self.output_encoding_combo.currentText(),
             "clean_subtitles": self.clean_checkbox.isChecked(),
-            "srt_keep_unknown_html_tags": self.srt_keep_unknown_html_tags_check.isChecked(),
-            "srt_keep_html_tags": self.srt_keep_html_tags_check.isChecked(),
-            "srt_keep_ssa_tags": self.srt_keep_ssa_tags_check.isChecked(),
-            "sub_no_write_fps_declaration": self.sub_no_write_fps_declaration_check.isChecked()
+            "srt_keep_unknown_html_tags": self.srt_keep_unknown_html_tags_check.isEnabled() and self.srt_keep_unknown_html_tags_check.isChecked(),
+            "srt_keep_html_tags": self.srt_keep_html_tags_check.isEnabled() and self.srt_keep_html_tags_check.isChecked(),
+            "srt_keep_ssa_tags": self.srt_keep_ssa_tags_check.isEnabled() and self.srt_keep_ssa_tags_check.isChecked(),
+            "sub_no_write_fps_declaration": self.sub_no_write_fps_declaration_check.isEnabled() and self.sub_no_write_fps_declaration_check.isChecked()
         }
         
         self.status_label.setText(_("Processing..."))

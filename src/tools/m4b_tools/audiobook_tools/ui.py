@@ -1,5 +1,6 @@
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QTabWidget
 
+from gui_controls.tool_layout import scrollable_page
 from tools.m4b_tools.audiobook_tools.bind_tab import BindTab
 from tools.m4b_tools.audiobook_tools.split_tab import SplitTab
 from tools.m4b_tools.audiobook_tools.slide_tab import SlideTab
@@ -27,10 +28,10 @@ class AudiobookToolsUI(QWidget):
         self.labels_tab = LabelsTab(self)
         self.cover_tab = CoverTab(self)
 
-        self.tabs.addTab(self.bind_tab, _("Bind"))
-        self.tabs.addTab(self.split_tab, _("Split"))
-        self.tabs.addTab(self.slide_tab, _("Slide"))
-        self.tabs.addTab(self.labels_tab, _("Labels"))
-        self.tabs.addTab(self.cover_tab, _("Cover"))
+        self.tabs.addTab(scrollable_page(self.bind_tab), _("Bind"))
+        self.tabs.addTab(scrollable_page(self.split_tab), _("Split"))
+        self.tabs.addTab(scrollable_page(self.slide_tab), _("Chapter timing"))
+        self.tabs.addTab(scrollable_page(self.labels_tab), _("Labels"))
+        self.tabs.addTab(scrollable_page(self.cover_tab), _("Cover"))
 
         layout.addWidget(self.tabs)

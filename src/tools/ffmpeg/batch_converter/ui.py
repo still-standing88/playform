@@ -1,5 +1,7 @@
 import os
 
+from gui_controls.tool_layout import scrollable_page
+
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QTabWidget, QPushButton, QComboBox,
     QLabel, QMessageBox, QInputDialog, QApplication, QSystemTrayIcon
@@ -34,9 +36,14 @@ class BatchConverterUI(QWidget):
         layout = QVBoxLayout(self)
 
         preset_row = QHBoxLayout()
-        preset_row.addWidget(QLabel(_("Preset:")))
+        preset_label = QLabel(_("Preset"))
+        preset_row.addWidget(preset_label)
         self.preset_combo = QComboBox(self)
         self.preset_combo.setEditable(True)
+        preset_label.setBuddy(self.preset_combo)
+        self.preset_combo.lineEdit().setPlaceholderText(_("Choose a preset or enter a name to save one"))
+        self.preset_combo.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
+        self.preset_combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
         preset_row.addWidget(self.preset_combo, stretch=1)
         self.save_preset_button = QPushButton(_("Save"), self)
         self.delete_preset_button = QPushButton(_("Delete"), self)
@@ -50,15 +57,17 @@ class BatchConverterUI(QWidget):
         self.processing_tab = ProcessingTab(self)
         self.destination_tab = DestinationTab(self)
         self.tabs.addTab(self.source_tab, _("Source"))
-        self.tabs.addTab(self.convert_tab, _("Convert"))
+        self.tabs.addTab(scrollable_page(self.convert_tab), _("Convert"))
         self.tabs.addTab(self.processing_tab, _("Processing"))
-        self.tabs.addTab(self.destination_tab, _("Destination"))
+        self.destination_page = scrollable_page(self.destination_tab)
+        self.tabs.addTab(self.destination_page, _("Destination"))
+        self.begin_button = QPushButton(self)
+        self.begin_button.setProperty("primary", True)
         self.recipe_bar = RecipeBar(self)
         layout.addWidget(self.recipe_bar)
         layout.addWidget(self.tabs)
 
         button_row = QHBoxLayout()
-        self.begin_button = QPushButton(_("Begin"), self)
         button_row.addStretch()
         button_row.addWidget(self.begin_button)
         layout.addLayout(button_row)
@@ -67,12 +76,18 @@ class BatchConverterUI(QWidget):
         self.save_preset_button.clicked.connect(self._on_save_preset)
         self.delete_preset_button.clicked.connect(self._on_delete_preset)
         self.preset_combo.currentIndexChanged.connect(self._on_preset_selected)
+        self.preset_combo.currentTextChanged.connect(self._update_delete_button)
+
+    def _update_delete_button(self, name):
+        self.delete_preset_button.setEnabled(bool(name) and self.preset_combo.findText(name) >= 0)
 
     def _reload_presets(self):
         self.preset_combo.blockSignals(True)
         self.preset_combo.clear()
         self.preset_combo.addItems(presets.list_presets())
+        self.preset_combo.setCurrentIndex(-1)
         self.preset_combo.blockSignals(False)
+        self._update_delete_button("")
 
     def _on_preset_selected(self, index: int):
         name = self.preset_combo.itemText(index)
@@ -94,26 +109,38 @@ class BatchConverterUI(QWidget):
                 return
             name = name.strip()
 
+        if name in presets.list_presets() and QMessageBox.question(
+                self, _("Replace preset"), _("Replace the saved preset “{name}”?").format(name=name)
+        ) != QMessageBox.StandardButton.Yes:
+            return
         presets.save_preset(name, self.convert_tab.selected_options(), self.processing_tab.applied_effects())
         self._reload_presets()
         index = self.preset_combo.findText(name)
-        if index >= 0:
+        if index >= 0 and not self.recipe_bar.active:
             self.preset_combo.setCurrentIndex(index)
 
     def _on_delete_preset(self):
         name = self.preset_combo.currentText().strip()
         if not name:
             return
+        if QMessageBox.question(
+                self, _("Delete preset"), _("Delete the saved preset “{name}”?").format(name=name)
+        ) != QMessageBox.StandardButton.Yes:
+            return
         presets.delete_preset(name)
         self._reload_presets()
 
     def _on_begin(self):
         if not self.source_tab.has_sources():
+            self.tabs.setCurrentWidget(self.source_tab)
+            self.source_tab.add_files_button.setFocus()
             QMessageBox.warning(self, _("No Sources"), _("Add at least one file or folder in the Source tab."))
             return
 
         destination_options = self.destination_tab.selected_options()
         if not destination_options["store_in_original_folder"] and not destination_options["target_folder"]:
+            self.tabs.setCurrentWidget(self.destination_page)
+            self.destination_tab.target_path_edit.setFocus()
             QMessageBox.warning(self, _("No Destination"), _("Choose a destination folder."))
             return
 

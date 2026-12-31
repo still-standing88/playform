@@ -12,7 +12,7 @@ class ParametersDialog(QDialog):
         super().__init__(parent)
         self.engine = engine
         self._values = dict(values)
-        self.setWindowTitle(_("Speech Parameters"))
+        self.setWindowTitle(_("Voice settings"))
         self.setMinimumWidth(360)
         self._build_ui()
 
@@ -26,7 +26,8 @@ class ParametersDialog(QDialog):
         slider.setAccessibleName(label)
         label_widget.setBuddy(slider)
         value_label = QLabel(str(value), self)
-        value_label.setFixedWidth(40)
+        value_label.setMinimumWidth(value_label.fontMetrics().horizontalAdvance(str(low)) + 10)
+        value_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         slider.valueChanged.connect(lambda v: value_label.setText(str(v)))
         row.addWidget(slider)
         row.addWidget(value_label)
@@ -85,26 +86,26 @@ class ParametersDialog(QDialog):
         self._build_voice_selection(layout)
 
         volume_row, self.volume_slider = self._make_slider_row(
-            _("Volume"), 0, 100, int(self._values.get("volume", 1.0) * 100)
+            _("Volume"), 0, 100, round(self._values.get("volume", 1.0) * 100)
         )
         layout.addLayout(volume_row)
 
         speed_row, self.speed_slider = self._make_slider_row(
-            _("Speed"), -100, 100, int(self._values.get("rate", 0.0) * 100)
+            _("Speed"), -100, 100, round(self._values.get("rate", 0.0) * 100)
         )
         layout.addLayout(speed_row)
 
         self.pitch_row, self.pitch_slider = self._make_slider_row(
-            _("Pitch"), -100, 100, int(self._values.get("pitch", 0.0) * 100)
+            _("Pitch"), -100, 100, round(self._values.get("pitch", 0.0) * 100)
         )
         layout.addLayout(self.pitch_row)
 
         self.pitch_xml_row, self.pitch_xml_slider = self._make_slider_row(
-            _("Pitch (SAPI XML tag)"), -10, 10, int(self._values.get("pitch_xml_middle", 0))
+            _("Pitch (SAPI)"), -10, 10, int(self._values.get("pitch_xml_middle", 0))
         )
         layout.addLayout(self.pitch_xml_row)
 
-        self.use_pitch_xml_check = QCheckBox(_("Use pitch parameter through XML tags"), self)
+        self.use_pitch_xml_check = QCheckBox(_("Use SAPI pitch control (XML)"), self)
         self.use_pitch_xml_check.setChecked(bool(self._values.get("use_pitch_xml", False)))
         self.use_pitch_xml_check.toggled.connect(self._update_pitch_mode)
         self.use_pitch_xml_check.setVisible(self.engine.supports_pitch_xml())

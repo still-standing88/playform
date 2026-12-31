@@ -119,8 +119,8 @@ class YouTubeInfoDialog(QDialog):
         self.stats_list.setAlternatingRowColors(True)
         self.stats_list.setSelectionMode(QListWidget.SelectionMode.NoSelection)
         self.stats_list.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        self.stats_list.setFixedHeight(200)
-        result_layout.addWidget(self.stats_list)
+        self.stats_list.setAccessibleName(_("Video details"))
+        result_layout.addWidget(self.stats_list, 1)
         
         sep = QFrame()
         sep.setFrameShape(QFrame.Shape.HLine)
@@ -141,7 +141,7 @@ class YouTubeInfoDialog(QDialog):
             Qt.TextInteractionFlag.TextSelectableByMouse |
             Qt.TextInteractionFlag.TextSelectableByKeyboard
         )
-        result_layout.addWidget(self.desc_edit, 1)
+        result_layout.addWidget(self.desc_edit, 2)
         
         self.result_widget.hide()
         layout.addWidget(self.result_widget, 1)

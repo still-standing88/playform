@@ -97,8 +97,8 @@ def apply_theme(theme_name: Optional[str] = None, app: Optional[QApplication] = 
     else:
         stylesheet = ""
 
-    from app_constance.styles import group_box_title_style
-    stylesheet += group_box_title_style()
+    from app_constance.styles import DIALOG_STYLE, group_box_title_style
+    stylesheet += group_box_title_style() + DIALOG_STYLE
     
     # Apply stylesheet to application
     app.setStyleSheet(stylesheet)

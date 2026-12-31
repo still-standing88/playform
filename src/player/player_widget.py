@@ -952,6 +952,11 @@ class PlayerWidget(QWidget):
                 return entry.location if av_play.is_url(entry.location) else None
         return instance.file_path if av_play.is_url(instance.file_path) else None
 
+    @property
+    def media_stream_url(self) -> Optional[str]:
+        instance = self.player.primary_instance
+        return instance.file_path if instance and av_play.is_url(instance.file_path) else None
+
     @Slot()
     def _cast_loaded_track(self):
         if self.player.remote and self.casting.waiting_for_file:

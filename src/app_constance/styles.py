@@ -37,6 +37,27 @@ def border_color(theme_name: str | None = None) -> str:
     return theme_color("COLOR_BACKGROUND_4", theme_name)
 
 
+DIALOG_STYLE = """
+    QDialog QPushButton, QDialog QPushButton:disabled, QDialog QPushButton:enabled {
+        padding: 5px 8px;
+    }
+    QDialog QPushButton::menu-indicator {
+        subcontrol-position: right center;
+    }
+    QDialog QPushButton[primary="true"]:enabled {
+        color: white;
+        background-color: #1764a5;
+        border: 1px solid #438bc7;
+    }
+    QDialog QPushButton[primary="true"]:hover:enabled { background-color: #16568d; }
+    QDialog QPushButton[primary="true"]:pressed:enabled { background-color: #10416d; }
+    QDialog QPushButton[primary="true"]:focus { border: 1px solid white; }
+    QDialog QTabBar::tab:selected, QDialog QTabBar::tab:!selected { padding: 5px 10px; }
+    QDialog QListWidget::item { padding: 3px 4px; }
+    QDialog QScrollArea[frameless="true"] { border: none; }
+"""
+
+
 def group_box_title_style() -> str:
     from PySide6.QtWidgets import QApplication
 

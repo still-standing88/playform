@@ -1,8 +1,10 @@
 import os
 
+from gui_controls.tool_layout import ToolStack
+
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QFormLayout, QGroupBox, QRadioButton,
-    QButtonGroup, QStackedWidget, QLineEdit, QPushButton, QCheckBox, QComboBox,
+    QButtonGroup, QLineEdit, QPushButton, QCheckBox, QComboBox,
     QFileDialog, QMessageBox
 )
 
@@ -35,8 +37,8 @@ class BindTab(QWidget):
         source_layout = QVBoxLayout(source_group)
 
         mode_row = QHBoxLayout()
-        self.folder_radio = QRadioButton(_("From Folder (one chapter per file, sorted)"), self)
-        self.filelist_radio = QRadioButton(_("From File List (manual order)"), self)
+        self.folder_radio = QRadioButton(_("Folder (sorted)"), self)
+        self.filelist_radio = QRadioButton(_("Files (manual order)"), self)
         self.folder_radio.setChecked(True)
         self.source_mode_group = QButtonGroup(self)
         self.source_mode_group.addButton(self.folder_radio, 0)
@@ -46,7 +48,7 @@ class BindTab(QWidget):
         mode_row.addStretch()
         source_layout.addLayout(mode_row)
 
-        self.source_stack = QStackedWidget(self)
+        self.source_stack = ToolStack(self)
 
         folder_widget = QWidget(self)
         folder_row = QHBoxLayout(folder_widget)
@@ -97,12 +99,9 @@ class BindTab(QWidget):
         metadata_form.addRow(_("Bitrate"), self.bitrate_combo)
         metadata_form.addRow(_("Cover Image"), cover_row)
 
-        # Side by side rather than stacked: the tab needed 698px of height,
-        # more than a maximised dialog gets on a 768p screen, while leaving
-        # ~300px of its width unused.
-        columns = QHBoxLayout()
-        columns.addWidget(options_group)
-        columns.addWidget(metadata_group)
+        columns = QFormLayout()
+        columns.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
+        columns.addRow(options_group, metadata_group)
         layout.addLayout(columns)
 
         output_group = QGroupBox(_("Output"), self)

@@ -2,10 +2,9 @@
 
 import os
 from PySide6.QtWidgets import (
-    QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QFrame
+    QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QFrame, QFormLayout
 )
-from PySide6.QtCore import Qt, QUrl
-from PySide6.QtGui import QDesktopServices
+from PySide6.QtCore import Qt
 
 
 class AboutDialog(QDialog):
@@ -13,8 +12,7 @@ class AboutDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle(f"{_("About")} {os.environ.get('APP_NAME', 'PlayForm')}")
         self.setModal(True)
-        self.setMinimumWidth(420)
-        self.setMaximumWidth(520)
+        self.resize(480, 360)
         self.ui()
 
 
@@ -59,38 +57,33 @@ class AboutDialog(QDialog):
         layout.addSpacing(4)
 
 
+        form = QFormLayout()
+        form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
+        layout.addLayout(form)
         for label_text, value in [
             (_("Publisher"), publisher),
             (_("License"), license_),
             (_("Copyright"), copyright_),
         ]:
             if value:
-                row = QHBoxLayout()
                 lbl = QLabel(f"<b>{label_text}:</b>")
-                lbl.setFixedWidth(90)
                 val = QLabel(value)
                 val.setWordWrap(True)
-                row.addWidget(lbl)
-                row.addWidget(val, 1)
-                layout.addLayout(row)
+                form.addRow(lbl, val)
 
         if website:
-            row = QHBoxLayout()
             lbl = QLabel(f"<b>{_("Website")}:</b>")
-            lbl.setFixedWidth(90)
             link = QLabel(f'<a href="{website}">{website}</a>')
             link.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
             link.setOpenExternalLinks(True)
-            row.addWidget(lbl)
-            row.addWidget(link, 1)
-            layout.addLayout(row)
+            link.setWordWrap(True)
+            form.addRow(lbl, link)
 
         layout.addSpacing(8)
 
         btn_layout = QHBoxLayout()
         btn_layout.addStretch()
         close_btn = QPushButton(_("Close"))
-        close_btn.setFixedWidth(80)
         close_btn.clicked.connect(self.accept)
         btn_layout.addWidget(close_btn)
         layout.addLayout(btn_layout)

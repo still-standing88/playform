@@ -436,6 +436,8 @@ class AVPlayer(ABC):
             self._primary_instance = AVMediaInstance(self._controler)
         
         if self._current_playlist and 0 <= self._current_playlist_index < len(self._current_playlist):
+            # Direct jumps and new playlists also leave queued playback.
+            self._queue_track_active = False
             entry = self._current_playlist.entries[self._current_playlist_index]
             # The directly resolved stream when the resolver produced one for
             # this play; the entry's own location is the page it came from.

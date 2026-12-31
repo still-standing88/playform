@@ -1,7 +1,7 @@
 import os
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QLabel, QLineEdit,
-    QFileDialog, QComboBox, QProgressDialog, QMessageBox
+    QFileDialog, QComboBox, QSpinBox, QDoubleSpinBox, QProgressDialog, QMessageBox
 )
 from PySide6.QtCore import Qt, QThread, Signal
 from tools.ffmpeg_handler import FFmpegHandler
@@ -46,7 +46,7 @@ class ThumbnailGeneratorUI(QWidget):
         self.input_path = QLineEdit()
         self.input_path.setAccessibleName(_("Video file input path"))
         self.input_path.textChanged.connect(self.update_action_buttons)
-        self.browse_button = QPushButton(_("Browse Video"))
+        self.browse_button = QPushButton(_("Browse…"))
         self.browse_button.clicked.connect(self.browse_video)
         input_layout = QHBoxLayout()
         input_layout.addWidget(QLabel(_("Video File:")))
@@ -57,12 +57,12 @@ class ThumbnailGeneratorUI(QWidget):
         self.mode_combo = QComboBox()
         self.mode_combo.setAccessibleName(_("Thumbnail generation mode"))
         self.mode_combo.addItems([
-            _("Manual Frame Selection"),
-            _("Automatic Thumbnail Filter"),
-            _("Select from Scene Changes")
+            _("Choose a timestamp"),
+            _("Choose a frame automatically"),
+            _("Use scene changes")
         ])
         self.mode_combo.currentIndexChanged.connect(self.update_options)
-        self.main_layout.addWidget(QLabel(_("Generation Mode:")))
+        self.main_layout.addWidget(QLabel(_("Frame selection")))
         self.main_layout.addWidget(self.mode_combo)
 
         self.manual_options_widget = QWidget()
@@ -77,17 +77,24 @@ class ThumbnailGeneratorUI(QWidget):
         self.scene_options_widget = QWidget()
         scene_layout = QVBoxLayout(self.scene_options_widget)
         scene_layout.setContentsMargins(0,0,0,0)
-        scene_layout.addWidget(QLabel(_("Number of Images to Generate:")))
-        self.num_frames_edit = QLineEdit("5")
+        scene_layout.addWidget(QLabel(_("Maximum images")))
+        self.num_frames_edit = QSpinBox()
+        self.num_frames_edit.setRange(1, 2147483647)
+        self.num_frames_edit.setValue(5)
         self.num_frames_edit.setAccessibleName(_("Number of images to generate from scene changes"))
         scene_layout.addWidget(self.num_frames_edit)
-        scene_layout.addWidget(QLabel(_("Scene Change Threshold (0.0-1.0):")))
-        self.scene_threshold_edit = QLineEdit("0.4")
+        scene_layout.addWidget(QLabel(_("Scene change threshold (0 to 1)")))
+        self.scene_threshold_edit = QDoubleSpinBox()
+        self.scene_threshold_edit.setRange(0, 1)
+        self.scene_threshold_edit.setDecimals(3)
+        self.scene_threshold_edit.setSingleStep(0.05)
+        self.scene_threshold_edit.setValue(0.4)
         self.scene_threshold_edit.setAccessibleName(_("Scene change detection threshold"))
         scene_layout.addWidget(self.scene_threshold_edit)
         self.main_layout.addWidget(self.scene_options_widget)
 
-        self.generate_button = QPushButton(_("Generate Thumbnail(s)"))
+        self.generate_button = QPushButton()
+        self.generate_button.setProperty("primary", True)
         self.generate_button.setEnabled(False)
         self.generate_button.clicked.connect(self.generate_thumbnail)
         self.main_layout.addWidget(self.generate_button)
@@ -104,6 +111,7 @@ class ThumbnailGeneratorUI(QWidget):
             self.update_action_buttons()
 
     def update_options(self, index):
+        self.generate_button.setText(_("Create thumbnails…") if index == 2 else _("Create thumbnail…"))
         self.manual_options_widget.setVisible(index == 0)
         self.scene_options_widget.setVisible(index == 2)
 
@@ -135,8 +143,8 @@ class ThumbnailGeneratorUI(QWidget):
                 output_options['frames:v'] = 1
                 ffmpeg.input(input_video).output(output_path, **output_options)
             elif mode == 2:
-                num_frames = self.num_frames_edit.text()
-                threshold = self.scene_threshold_edit.text()
+                num_frames = self.num_frames_edit.value()
+                threshold = self.scene_threshold_edit.value()
                 output_pattern = os.path.join(output_dir, "scene-%02d.png")
                 output_options['vf'] = f"select=gt(scene\\,{threshold})"
                 output_options['vsync'] = "vfr"
@@ -170,7 +178,7 @@ class ThumbnailGeneratorUI(QWidget):
     def on_finished(self, output):
         if self.progress_dialog and not self.progress_dialog.wasCanceled():
             self.progress_dialog.close()
-            QMessageBox.information(self, _("Success"), _("Thumbnail generation completed successfully."))
+            QMessageBox.information(self, _("Success"), _("Thumbnails saved."))
             _announce(_("Thumbnail generation completed"))
 
     def on_error(self, message):

@@ -31,7 +31,7 @@ class SlideTab(QWidget):
         layout = QVBoxLayout(self)
 
         note = QLabel(
-            _("Shifts an existing audiobook's chapters in time and rewrites the file in place."),
+            _("Use a positive offset to move chapters later or a negative one to move them earlier. This changes the original file."),
             self
         )
         note.setWordWrap(True)
@@ -46,7 +46,7 @@ class SlideTab(QWidget):
         source_row.addWidget(self.input_browse_button)
         layout.addWidget(source_group)
 
-        options_group = QGroupBox(_("Slide Options"), self)
+        options_group = QGroupBox(_("Chapter timing"), self)
         form = QFormLayout(options_group)
         self.duration_spin = QDoubleSpinBox(self)
         self.duration_spin.setRange(-36000.0, 36000.0)
@@ -65,12 +65,12 @@ class SlideTab(QWidget):
         trim_row.addWidget(self.trim_start_check)
         trim_row.addWidget(self.trim_start_spin)
 
-        form.addRow(_("Slide Duration"), self.duration_spin)
+        form.addRow(_("Time offset"), self.duration_spin)
         form.addRow(_("Trim Start"), trim_row)
         form.addRow(_("Re-encode Bitrate"), self.bitrate_combo)
         layout.addWidget(options_group)
 
-        self.begin_button = QPushButton(_("Apply Slide"), self)
+        self.begin_button = QPushButton(_("Update chapters"), self)
         layout.addWidget(self.begin_button)
         layout.addStretch()
 
@@ -109,13 +109,13 @@ class SlideTab(QWidget):
         self.job.log_line.connect(self._on_log_line)
         self.job.finished_job.connect(self._on_finished)
 
-        self.progress_dialog = JobProgressDialog(0, self, title=_("Sliding Chapters"), supports_pause=False)
+        self.progress_dialog = JobProgressDialog(0, self, title=_("Updating chapters"), supports_pause=False)
         self.progress_dialog.cancel_requested.connect(self.progress_dialog.accept)
 
         self.begin_button.setEnabled(False)
         self.job.start()
         self.progress_dialog.show()
-        _announce(_("Sliding audiobook chapters..."))
+        _announce(_("Updating chapters…"))
 
     def _on_log_line(self, line: str):
         if self.progress_dialog:
@@ -129,5 +129,5 @@ class SlideTab(QWidget):
             )
             self.progress_dialog.mark_finished(success)
         _announce(
-            _("Chapters shifted successfully") if success else _("Slide failed")
+            _("Chapters shifted successfully") if success else _("Could not update chapters")
         )

@@ -40,6 +40,7 @@ class AudioSettingsForm(QWidget):
     def __init__(self, kind=None, microphones=(), outputs=(), parent=None):
         super().__init__(parent)
         form = QFormLayout(self)
+        form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
         self.sample_rate = _number(8000, 384000, 48000, _(" Hz"))
         self.sample_rate.setSingleStep(1000)
         self.channels = QComboBox()
@@ -99,6 +100,7 @@ class VideoSettingsForm(QWidget):
         super().__init__(parent)
         self.kind = kind
         form = QFormLayout(self)
+        form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
         if kind == MediaKind.CAMERA:
             self.resolution = _choices(_("Device default"), "", ())
             self.capture_fps = _number(1, 240, 30)

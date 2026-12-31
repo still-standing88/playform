@@ -1,10 +1,10 @@
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QMessageBox,
-    QScrollArea, QFrame
+    QFormLayout
 )
 from PySide6.QtCore import Qt, Signal, QThread, Slot
 from PySide6.QtGui import QKeyEvent, QGuiApplication
-from app_constance.styles import TITLE_LABEL_STYLE
+from gui_controls.tool_layout import scrollable_page
 
 
 class ToolDialog(QDialog):
@@ -25,42 +25,37 @@ class ToolDialog(QDialog):
         self.setWindowTitle(title)
         self.setWindowModality(Qt.WindowModality.WindowModal)
         self.setModal(True)
-        # Tool UIs range from ~200px tall to over 1000px (Audiobook Tools).
-        # A hard 600x400 minimum used to override the tool's real
-        # minimumSizeHint, which silently squeezed and clipped the tall ones
-        # instead of scrolling them; the scroll area below is what makes a
-        # small minimum safe.
-        self.setMinimumSize(480, 320)
-
         self.setWindowFlag(Qt.WindowType.WindowCloseButtonHint, False)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(5, 5, 5, 5)
+        layout.setSpacing(8)
 
         title_bar = QHBoxLayout()
         title_label = QLabel(title)
-        title_label.setStyleSheet(TITLE_LABEL_STYLE)
+        title_label.setWordWrap(True)
+        title_font = title_label.font()
+        title_font.setBold(True)
+        title_label.setFont(title_font)
         title_bar.addWidget(title_label)
         title_bar.addStretch()
 
         hide_btn = QPushButton(_("Hide"))
-        hide_btn.setMinimumWidth(60)
+        hide_btn.setAutoDefault(False)
 
         hide_btn.clicked.connect(self.hide_and_unlock)
         title_bar.addWidget(hide_btn)
 
         close_btn = QPushButton(_("Close"))
-        close_btn.setMinimumWidth(60)
+        close_btn.setAutoDefault(False)
         close_btn.clicked.connect(self.close_dialog)
         title_bar.addWidget(close_btn)
 
         layout.addLayout(title_bar)
 
-        self.tool_scroll = QScrollArea(self)
-        self.tool_scroll.setWidget(self.tool_widget)
-        self.tool_scroll.setWidgetResizable(True)
-        self.tool_scroll.setFrameShape(QFrame.Shape.NoFrame)
-        layout.addWidget(self.tool_scroll)
+        for form in self.tool_widget.findChildren(QFormLayout):
+            form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
+        self.tool_scroll = scrollable_page(self.tool_widget)
+        layout.addWidget(self.tool_scroll, 1)
 
         self._resize_to_fit_screen(title_bar.sizeHint().height())
 
@@ -109,30 +104,28 @@ class ToolDialog(QDialog):
         self.activateWindow()
     
     def is_tool_active(self):
-        if hasattr(self.tool_widget, 'thread'):
-            thread = self.tool_widget.thread
-            if isinstance(thread, QThread) and thread is not None:
-                return thread.isRunning()
+        for name in ("thread", "job", "save_job"):
+            worker = getattr(self.tool_widget, name, None)
+            if isinstance(worker, QThread) and worker.isRunning():
+                return True
         return False
-    
+
+    def _can_close(self):
+        if not self.is_tool_active():
+            return True
+        QMessageBox.warning(
+            self, _("Tool in use"),
+            _("Stop {tool} or wait for it to finish before closing.").format(tool=self.title),
+        )
+        return False
+
     @Slot()
     def close_dialog(self):
-        if self.is_tool_active():
-            QMessageBox.warning(
-                self, 
-                _("Tool Active"), 
-                f"{self.title} {_("is currently processing. Please wait for it to complete or cancel the operation before closing.")}"
-            )
-        else:
+        if self._can_close():
             self.accept()
-    
+
     def closeEvent(self, event):
-        if self.is_tool_active():
-            QMessageBox.warning(
-                self, 
-                _("Tool Active"), 
-                f" {self.title} {_("is currently processing. Please wait for it to complete or cancel the operation before closing.")}"
-            )
-            event.ignore()
+        if self._can_close():
+            super().closeEvent(event)
         else:
-            event.accept()
+            event.ignore()

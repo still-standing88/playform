@@ -90,10 +90,28 @@ def source_args(device: CaptureDevice, settings: dict, *, preview=False) -> list
     return args
 
 
-def recording_args(device, settings, container, output):
-    args = source_args(device, settings)
+def recording_args(inputs, container, output):
+    """Record at most one video with any number of mixed audio routes."""
+    video = [(device, settings) for device, settings in inputs if device.kind not in AUDIO_KINDS]
+    audio = [(device, settings) for device, settings in inputs if device.kind in AUDIO_KINDS]
+    if len(video) > 1 or not (video or audio):
+        raise ValueError("MediaCap requires one video or at least one audio source.")
+    args = source_args(*video[0]) if video else ["audio"]
+    for device, settings in audio:
+        args.extend(source_args(device, settings)[1:])  # repeat --audio, not the subcommand
     args += ["--output", output, "--container", container]
-    if device.kind in AUDIO_KINDS:
+    if video:
+        args += _encoding_args(video[0][1], container, audio=False)
+    if audio:
+        # Each input retains its own gain, rate and channels. The first
+        # audio source sets the encoder parameters for the shared mix.
+        args += _encoding_args(audio[0][1], container, audio=True)
+    return ["--json", "record", *args, "--stdin-control", "--no-interactive", "--status-interval", "0.5"]
+
+
+def _encoding_args(settings, container, *, audio):
+    args = []
+    if audio:
         options = {
             "sample_rate": "--sample-rate", "channels": "--channels",
             "audio_codec": "--audio-codec", "audio_bitrate": "--audio-bitrate",
@@ -115,4 +133,4 @@ def recording_args(device, settings, container, output):
             continue
         if value is not None and value not in ("", "Passthrough"):
             args += [option, str(value)]
-    return ["--json", "record", *args, "--stdin-control", "--no-interactive", "--status-interval", "0.5"]
+    return args

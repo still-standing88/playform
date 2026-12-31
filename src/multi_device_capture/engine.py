@@ -66,7 +66,11 @@ class CaptureEngine(QObject):
         except Exception as exc:
             logger.exception("Capture start failed")
             self.source_error.emit("", str(exc))
+        try:
             runner.stop()
+        except Exception as exc:
+            logger.exception("Capture cleanup failed")
+            self.source_error.emit("", str(exc))
         self._runner = None
         self._active = False
         self.state_changed.emit("idle")
@@ -103,8 +107,9 @@ class CaptureEngine(QObject):
         runner = self._runner
         if runner is None:
             return
+        saved = False
         try:
-            runner.stop()
+            saved = runner.stop()
         except Exception as exc:
             logger.exception("Capture stop failed")
             self.source_error.emit("", str(exc))
@@ -112,7 +117,7 @@ class CaptureEngine(QObject):
             self._runner = None
             self._active = False
             self._paused = False
-            self.state_changed.emit("stopped")
+            self.state_changed.emit("stopped" if saved else "failed")
 
     def _on_runner_state_changed(self, state: str) -> None:
         self._paused = state == "paused"

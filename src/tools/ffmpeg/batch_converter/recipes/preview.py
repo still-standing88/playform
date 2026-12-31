@@ -16,7 +16,7 @@ def preview(parent, entries, plan, binaries):
     paths = [p for p, root in resolve_files_from_entries(entries)]
     if not paths:
         raise ValueError(_("Add a source file or folder before previewing."))
-    path, ok = QInputDialog.getItem(parent, _("Preview"), _("Source for the first 15 seconds"),
+    path, ok = QInputDialog.getItem(parent, _("Preview"), _("Preview the first 15 seconds of"),
                                     paths, 0, False)
     if not ok:
         return
@@ -30,15 +30,18 @@ def preview(parent, entries, plan, binaries):
                        seconds=15, original=output == before, watch=task.watch)
             return media
 
-        media = run_task(parent, _("Rendering preview. Some effects read the full file."), prepare)
+        media = run_task(parent, _("Preparing audio preview…"), prepare)
         if not media:
             return
         dialog = QDialog(parent)
         dialog.setWindowTitle(_("Compare original and processed audio"))
         layout = QVBoxLayout(dialog)
-        layout.addWidget(QLabel(f"{Path(path).name} — {media.channels} ch, {media.rate} Hz"))
-        layout.addWidget(QLabel(_("Preview output — stereo WAV")))
+        source = QLabel(f"{Path(path).name} — {media.channels} ch, {media.rate} Hz")
+        source.setWordWrap(True)
+        layout.addWidget(source)
+        layout.addWidget(QLabel(_("Preview format: stereo WAV")))
         status = QLabel(_("First 15 seconds of each version, before final encoding."))
+        status.setWordWrap(True)
         layout.addWidget(status)
         row = QHBoxLayout()
         layout.addLayout(row)

@@ -24,12 +24,12 @@ class ImageExtractPanel(QWidget):
 
     def _build_ui(self):
         layout = QVBoxLayout(self)
-        form = QFormLayout()
+        form = self.form = QFormLayout()
         layout.addLayout(form)
 
         self.mode_combo = QComboBox(self)
         self.mode_combo.addItems([
-            _("Extract All Frames"), _("Extract Range"), _("Extract N Images Per Second"), _("Extract Single Frame")
+            _("All frames"), _("Time range"), _("Frames per second"), _("Single frame")
         ])
         form.addRow(_("Extraction Mode"), self.mode_combo)
 
@@ -40,7 +40,7 @@ class ImageExtractPanel(QWidget):
         self.quality_spin = QSpinBox(self)
         self.quality_spin.setRange(1, 100)
         self.quality_spin.setValue(90)
-        form.addRow(_("Quality (JPEG/WebP)"), self.quality_spin)
+        form.addRow(_("JPEG quality"), self.quality_spin)
 
         self.rate_spin = QSpinBox(self)
         self.rate_spin.setRange(1, 60)
@@ -51,9 +51,19 @@ class ImageExtractPanel(QWidget):
         form.addRow(_("Start Time (HH:MM:SS)"), self.start_time_edit)
 
         self.duration_edit = QLineEdit("5", self)
-        form.addRow(_("Duration (s) / Timestamp"), self.duration_edit)
+        form.addRow(_("Duration (seconds)"), self.duration_edit)
 
+        self.mode_combo.currentIndexChanged.connect(self._update_fields)
+        self.format_combo.currentIndexChanged.connect(self._update_fields)
+        self._update_fields()
         layout.addStretch()
+
+    def _update_fields(self):
+        mode = self.mode_combo.currentIndex()
+        self.form.setRowVisible(self.quality_spin, self.format_combo.currentText() == "JPEG")
+        self.form.setRowVisible(self.rate_spin, mode == 2)
+        self.form.setRowVisible(self.start_time_edit, mode in (1, 3))
+        self.form.setRowVisible(self.duration_edit, mode == 1)
 
     def selected_options(self) -> dict:
         format_label = self.format_combo.currentText()

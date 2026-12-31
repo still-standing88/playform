@@ -26,23 +26,26 @@ class SessionDialog(QDialog):
                  *, audio_format: str = DEFAULT_AUDIO_FORMAT, video_format: str = DEFAULT_VIDEO_FORMAT, parent=None):
         super().__init__(parent)
         self.setWindowTitle(_("Edit session") if session else _("New session"))
+        self.resize(520, 240)
         self._session = session
 
         layout = QVBoxLayout(self)
         form = QFormLayout()
+        form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
 
         self.name_edit = QLineEdit(session.name if session else "")
         form.addRow(_("Name"), self.name_edit)
 
         self._default_output_dir = default_output_dir or default_capture_directory()
         self.output_edit = QLineEdit(session.output_dir if session else self._default_output_dir)
+        self.output_edit.setAccessibleName(_("Output folder"))
         self.output_edit.setPlaceholderText(self._default_output_dir)
         browse_row = QHBoxLayout()
         browse_row.addWidget(self.output_edit)
-        browse_btn = QPushButton(_("Browse"))
+        browse_btn = QPushButton(_("Browse…"))
         browse_btn.clicked.connect(self._browse_output)
         browse_row.addWidget(browse_btn)
-        form.addRow(_("Output directory"), browse_row)
+        form.addRow(_("Output folder"), browse_row)
 
         self.audio_format_combo = QComboBox()
         self.audio_format_combo.addItems(AUDIO_CONTAINERS)
@@ -58,9 +61,9 @@ class SessionDialog(QDialog):
         layout.addLayout(form)
 
         buttons = QDialogButtonBox(
-            QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
+            QDialogButtonBox.StandardButton.Save | QDialogButtonBox.StandardButton.Cancel
         )
-        self._ok_button = buttons.button(QDialogButtonBox.StandardButton.Ok)
+        self._ok_button = buttons.button(QDialogButtonBox.StandardButton.Save)
         self._ok_button.setEnabled(bool(self.name_edit.text().strip()))
         self.name_edit.textChanged.connect(lambda text: self._ok_button.setEnabled(bool(text.strip())))
         buttons.accepted.connect(self.accept)
@@ -69,7 +72,7 @@ class SessionDialog(QDialog):
 
     def _browse_output(self) -> None:
         path = QFileDialog.getExistingDirectory(
-            self, _("Select output directory"), self.output_edit.text().strip() or self._default_output_dir
+            self, _("Select output folder"), self.output_edit.text().strip() or self._default_output_dir
         )
         if path:
             self.output_edit.setText(path)

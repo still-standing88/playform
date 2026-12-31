@@ -79,8 +79,8 @@ class LabelsTab(QWidget):
         layout.addWidget(labels_group)
 
         button_row = QHBoxLayout()
-        self.export_button = QPushButton(_("Export Chapters → Labels"), self)
-        self.import_button = QPushButton(_("Import Labels → Chapters"), self)
+        self.export_button = QPushButton(_("Export chapters as labels"), self)
+        self.import_button = QPushButton(_("Import labels as chapters"), self)
         button_row.addWidget(self.export_button)
         button_row.addWidget(self.import_button)
         layout.addLayout(button_row)

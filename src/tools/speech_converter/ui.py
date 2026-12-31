@@ -8,6 +8,7 @@ from PySide6.QtGui import QShortcut, QKeySequence
 from PySide6.QtCore import Qt
 
 from app_config import key_config
+from app_db import app_settings
 from tools.speech_converter.engine import SpeechEngine, IS_WINDOWS
 from tools.speech_converter.parameters_dialog import ParametersDialog
 from tools.speech_converter.job import SaveSpeechJob
@@ -24,6 +25,7 @@ def _save_filter():
     return _("MP3 Audio (*.mp3);;WAV Audio (*.wav);;OGG Audio (*.ogg);;FLAC Audio (*.flac);;All Files (*.*)")
 
 HOTKEY_SECTION = "Speech Converter"
+SETTINGS_KEY = "speech_converter_parameters"
 
 _DEFAULT_SHORTCUTS = {
     "Speak/Pause": "F7",
@@ -62,16 +64,36 @@ class SpeechConverterUI(QWidget):
         self.progress_dialog = None
         self._shortcuts = []
 
-        self.parameters = {
+        self.parameters = self._load_parameters()
+
+        self._build_ui()
+        self._apply_parameters()
+        self._update_buttons("ready")
+
+    def _load_parameters(self):
+        parameters = {
             "locale": self.engine.current_locale().name(),
             "voice": self.engine.current_voice().name(),
             "volume": 1.0, "rate": 0.0, "pitch": 0.0,
             "use_pitch_xml": self.engine.supports_pitch_xml(), "pitch_xml_middle": 0,
         }
-
-        self._build_ui()
-        self._apply_parameters()
-        self._update_buttons("ready")
+        saved = app_settings.get(SETTINGS_KEY)
+        if not isinstance(saved, dict):
+            return parameters
+        for key in ("locale", "voice"):
+            if isinstance(saved.get(key), str):
+                parameters[key] = saved[key]
+        for key in ("volume", "rate", "pitch"):
+            value = saved.get(key)
+            minimum = 0 if key == "volume" else -1
+            if type(value) in (int, float) and minimum <= value <= 1:
+                parameters[key] = value
+        middle = saved.get("pitch_xml_middle")
+        if type(middle) is int and -10 <= middle <= 10:
+            parameters["pitch_xml_middle"] = middle
+        if self.engine.supports_pitch_xml() and isinstance(saved.get("use_pitch_xml"), bool):
+            parameters["use_pitch_xml"] = saved["use_pitch_xml"]
+        return parameters
 
     def hideEvent(self, event):
         # A hidden tool leaves no reachable Stop button and no F8, so speech
@@ -89,14 +111,15 @@ class SpeechConverterUI(QWidget):
         self.text_edit = SpeechTextEdit(self._open_text_file, self._save_as, self)
         self.text_edit.setPlaceholderText(_("Type or paste text to speak..."))
         self.text_edit.setAccessibleName(_("Text to speak"))
-        self.text_edit.setAccessibleDescription(_("Right-click for Open Text File and Save As."))
+        self.text_edit.setAccessibleDescription(_("Open a text file or save speech as audio from the context menu."))
         layout.addWidget(self.text_edit, stretch=1)
 
         button_row = QHBoxLayout()
         self.speak_pause_button = QPushButton(_("Speak"), self)
+        self.speak_pause_button.setProperty("primary", True)
         self.stop_button = QPushButton(_("Stop"), self)
-        self.save_button = QPushButton(_("Save..."), self)
-        self.parameters_button = QPushButton(_("Parameters..."), self)
+        self.save_button = QPushButton(_("Save audio…"), self)
+        self.parameters_button = QPushButton(_("Voice settings…"), self)
 
         self.speak_pause_button.clicked.connect(self._on_speak_pause)
         self.stop_button.clicked.connect(self._on_stop)
@@ -145,6 +168,8 @@ class SpeechConverterUI(QWidget):
         if dialog.exec() == dialog.DialogCode.Accepted:
             self.parameters = dialog.values()
             self._apply_parameters()
+            if not app_settings.set(SETTINGS_KEY, self.parameters):
+                QMessageBox.warning(self, _("Voice settings"), _("Could not save speech settings."))
 
     def _on_speak_pause(self):
         state = self.engine.state()

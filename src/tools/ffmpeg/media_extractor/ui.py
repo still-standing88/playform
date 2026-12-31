@@ -2,11 +2,12 @@ import os
 
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QLabel, QLineEdit,
-    QFileDialog, QRadioButton, QButtonGroup, QStackedWidget, QCheckBox,
+    QFileDialog, QRadioButton, QButtonGroup, QCheckBox,
     QProgressDialog, QMessageBox
 )
 from PySide6.QtCore import Qt, QThread, Signal
 
+from gui_controls.tool_layout import ToolStack
 from tools.ffmpeg_handler import FFmpegHandler
 from media_core.ffmpeg import FFmpegError, Progress
 from tools.ffmpeg.batch_converter.convert_tab import AudioConvertPanel, VideoConvertPanel
@@ -84,7 +85,7 @@ class ExtractorUI(QWidget):
         mode_row.addStretch()
         layout.addLayout(mode_row)
 
-        self.stack = QStackedWidget(self)
+        self.stack = ToolStack(self)
         self.audio_panel = AudioConvertPanel(self)
         self.video_panel = VideoConvertPanel(self)
         self.image_panel = ImageExtractPanel(self)
@@ -93,9 +94,9 @@ class ExtractorUI(QWidget):
         self.stack.addWidget(self.image_panel)
         layout.addWidget(self.stack)
 
-        self.copy_video_stream_check = QCheckBox(_("Copy video stream without re-encoding (fast, no quality loss)"), self)
-        self.copy_video_stream_check.setChecked(True)
+        self.copy_video_stream_check = QCheckBox(_("Keep the original video encoding"), self)
         self.copy_video_stream_check.toggled.connect(lambda checked: self.video_panel.setEnabled(not checked))
+        self.copy_video_stream_check.setChecked(True)
         layout.addWidget(self.copy_video_stream_check)
 
         trim_row = QHBoxLayout()
@@ -104,9 +105,9 @@ class ExtractorUI(QWidget):
         self.end_time_edit = QLineEdit(self)
         self.end_time_edit.setPlaceholderText(_("e.g. 00:01:30 or 90 (optional)"))
         self.end_time_edit.setAccessibleName(_("End time or duration"))
-        start_label = QLabel(_("Start Time:"))
+        self.start_label = start_label = QLabel(_("Start time"))
         start_label.setBuddy(self.start_time_edit)
-        end_label = QLabel(_("End Time / Duration:"))
+        self.end_label = end_label = QLabel(_("End or duration"))
         end_label.setBuddy(self.end_time_edit)
         trim_row.addWidget(start_label)
         trim_row.addWidget(self.start_time_edit)
@@ -115,6 +116,7 @@ class ExtractorUI(QWidget):
         layout.addLayout(trim_row)
 
         self.extract_button = QPushButton(_("Extract"), self)
+        self.extract_button.setProperty("primary", True)
         self.extract_button.setEnabled(False)
         self.extract_button.clicked.connect(self._on_extract)
         layout.addWidget(self.extract_button)
@@ -122,9 +124,17 @@ class ExtractorUI(QWidget):
         self.audio_radio.toggled.connect(self._on_mode_changed)
         self.video_radio.toggled.connect(self._on_mode_changed)
         self.image_radio.toggled.connect(self._on_mode_changed)
+        self.image_panel.mode_combo.currentIndexChanged.connect(self._on_mode_changed)
         self._on_mode_changed()
 
     def _on_mode_changed(self):
+        images = self.image_radio.isChecked()
+        # Range and single-frame modes have their own timestamp field.
+        show_start = not images or self.image_panel.mode_combo.currentIndex() in (0, 2)
+        self.start_label.setVisible(show_start)
+        self.start_time_edit.setVisible(show_start)
+        self.end_label.setVisible(not images)
+        self.end_time_edit.setVisible(not images)
         if self.audio_radio.isChecked():
             self.stack.setCurrentIndex(0)
             self.copy_video_stream_check.setVisible(False)

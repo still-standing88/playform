@@ -189,7 +189,6 @@ class HotkeysDialog(QDialog):
         self.setWindowTitle(_("Hotkeys Configuration"))
         self.setWindowModality(Qt.WindowModality.WindowModal)
         self.resize(700, 500)
-        self.setMinimumSize(600, 400)
         self.setup_ui()
         self.populate_tree()
         key_config.suspend_global_hotkeys()
@@ -197,6 +196,7 @@ class HotkeysDialog(QDialog):
     def setup_ui(self):
         layout = QVBoxLayout(self)
         self.search_edit = QLineEdit()
+        self.search_edit.setAccessibleName(_("Search hotkeys"))
         self.search_edit.setPlaceholderText(_("Search hotkeys"))
         self.search_edit.setClearButtonEnabled(True)
         self.search_edit.textChanged.connect(self.filter_hotkeys)
@@ -230,6 +230,7 @@ class HotkeysDialog(QDialog):
         panel_layout.setContentsMargins(0, 6, 0, 0)
         panel_layout.setSpacing(4)
         self.edit_label = QLabel()
+        self.edit_label.setWordWrap(True)
         panel_layout.addWidget(self.edit_label)
 
         field_row = QHBoxLayout()
@@ -253,13 +254,14 @@ class HotkeysDialog(QDialog):
         layout.addWidget(self.edit_panel)
 
         button_layout = QHBoxLayout()
-        self.reset_button = QPushButton(_("Reset to Default"))
+        self.reset_button = QPushButton(_("Restore defaults"))
         self.reset_button.clicked.connect(self.reset_to_default)
         self.apply_button = QPushButton(_("Apply"))
         self.apply_button.clicked.connect(self.apply_changes)
         self.cancel_button = QPushButton(_("Cancel"))
         self.cancel_button.clicked.connect(self.reject)
         self.ok_button = QPushButton(_("OK"))
+        self.ok_button.setProperty("primary", True)
         self.ok_button.clicked.connect(self.accept)
         for button in (self.reset_button, self.apply_button, self.cancel_button, self.ok_button):
             # Otherwise Return inside the shortcut field clicks whichever
@@ -267,9 +269,9 @@ class HotkeysDialog(QDialog):
             button.setAutoDefault(False)
         button_layout.addWidget(self.reset_button)
         button_layout.addStretch()
-        button_layout.addWidget(self.apply_button)
         button_layout.addWidget(self.ok_button)
         button_layout.addWidget(self.cancel_button)
+        button_layout.addWidget(self.apply_button)
         layout.addLayout(button_layout)
 
     def _set_action_item_text(self, item, action, category, shortcut):
@@ -541,7 +543,7 @@ class HotkeysDialog(QDialog):
     def reset_to_default(self):
         reply = QMessageBox.question(
             self,
-            _("Reset to Default"),
+            _("Restore defaults"),
             _("Are you sure you want to reset all hotkeys to default?"),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
         )

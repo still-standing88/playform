@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (
     QPushButton, QVBoxLayout, QWizard, QWizardPage,
 )
 
+from gui_controls.tool_layout import scrollable_page
 from media_core.av_capture.capabilities import CaptureCapabilities
 
 from ..async_probe import AsyncProbe
@@ -28,6 +29,7 @@ class TypeDevicePage(QWizardPage):
 
         layout = QVBoxLayout(self)
         form = QFormLayout()
+        form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
         layout.addLayout(form)
 
         self.type_combo = QComboBox()
@@ -36,6 +38,8 @@ class TypeDevicePage(QWizardPage):
 
         row = QHBoxLayout()
         self.device_combo = QComboBox()
+        self.device_combo.setMinimumContentsLength(12)
+        self.device_combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
         self.device_combo.setAccessibleName(_("Capture device"))
         self.device_combo.currentIndexChanged.connect(self._device_changed)
         row.addWidget(self.device_combo, 1)
@@ -138,7 +142,7 @@ class TypeDevicePage(QWizardPage):
         elif self.device_combo.count():
             self.status.setText(_("The saved device is unavailable. Select a device to update this source."))
         else:
-            self.status.setText(_("No sources of this type are available. Connect the device or open the target, then refresh."))
+            self.status.setText(_("No devices or windows found. Connect a device or open a window, then select Refresh."))
         self.completeChanged.emit()
 
     def _name_edited(self, _text):
@@ -171,7 +175,6 @@ class SettingsPage(QWizardPage):
         self._status = QLabel()
         self._status.setWordWrap(True)
         self._layout.addWidget(self._status)
-        self._layout.addStretch()
         self._probe = AsyncProbe(self)
         self._probe.result_ready.connect(self._on_camera_formats)
 
@@ -183,8 +186,8 @@ class SettingsPage(QWizardPage):
             return
         self._device_key = key
         if self._form is not None:
-            self._layout.removeWidget(self._form)
-            self._form.deleteLater()
+            self._layout.removeWidget(self._scroll)
+            self._scroll.deleteLater()
 
         if is_audio(kind):
             self._form = AudioSettingsForm(
@@ -197,7 +200,8 @@ class SettingsPage(QWizardPage):
         if self._edit_source:
             settings.update(self._edit_source.settings)
         self._form.from_settings(settings)
-        self._layout.insertWidget(0, self._form)
+        self._scroll = scrollable_page(self._form)
+        self._layout.insertWidget(0, self._scroll, 1)
         self._status.clear()
 
         if kind == MediaType.CAMERA:
@@ -326,6 +330,7 @@ class SourceWizard(QWizard):
                  global_settings=None, existing_names: Optional[set] = None, parent=None):
         super().__init__(parent)
         self.setWindowTitle(_("Edit source") if edit_source else _("Add source"))
+        self.resize(600, 500)
         self.setWizardStyle(QWizard.WizardStyle.ModernStyle)
         self._edit_source = edit_source
         self.type_device_page = TypeDevicePage(capabilities, edit_source, existing_names)

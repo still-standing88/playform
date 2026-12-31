@@ -4,7 +4,7 @@ from PySide6.QtWidgets import (
     QLabel, QLineEdit, QComboBox, QCheckBox, QPushButton, QFileDialog,
     QTabWidget, QRadioButton, QDoubleSpinBox, QStackedWidget,
     QTableWidget, QTableWidgetItem, QAbstractItemView, QHeaderView,
-    QSplitter, QMessageBox
+    QSplitter, QMessageBox, QGridLayout
 )
 from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtGui import QFont
@@ -60,6 +60,7 @@ class SubtitleEditorUI(QWidget):
 
         left_widget = QWidget()
         left_layout = QVBoxLayout(left_widget)
+        left_layout.setContentsMargins(0, 0, 0, 0)
 
         file_group = QGroupBox(_("Current File"))
         file_layout = QVBoxLayout()
@@ -68,6 +69,7 @@ class SubtitleEditorUI(QWidget):
         font = self.current_file_label.font()
         font.setBold(True)
         self.current_file_label.setFont(font)
+        self.current_file_label.setWordWrap(True)
         self.current_file_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         file_buttons_layout = QHBoxLayout()
@@ -104,7 +106,8 @@ class SubtitleEditorUI(QWidget):
         
         right_widget = QWidget()
         right_layout = QVBoxLayout(right_widget)
-        preview_group = QGroupBox(_("File Content Preview (Live)"))
+        right_layout.setContentsMargins(0, 0, 0, 0)
+        preview_group = QGroupBox(_("Preview"))
         preview_layout = QVBoxLayout()
         self.preview_table = QTableWidget()
         self.preview_table.setColumnCount(4)
@@ -118,7 +121,8 @@ class SubtitleEditorUI(QWidget):
         right_layout.addWidget(preview_group)
 
         action_layout = QHBoxLayout()
-        self.apply_button = QPushButton(_("Apply Changes"))
+        self.apply_button = QPushButton(_("Apply changes"))
+        self.apply_button.setProperty("primary", True)
         self.apply_button.setEnabled(False)
         self.apply_button.clicked.connect(self.run_processing)
         self.status_label = QLabel(_("Ready"))
@@ -141,11 +145,15 @@ class SubtitleEditorUI(QWidget):
         self.shift_edit = QLineEdit()
         self.shift_edit.setPlaceholderText(_("e.g., 1.5s or -1m10s"))
         layout.addRow(_("Shift Time:"), self.shift_edit)
-        self.transform_fps_check = QCheckBox(_("Enable Framerate Transformation"))
+        self.transform_fps_check = QCheckBox(_("Change frame rate"))
         self.from_fps_spin = QDoubleSpinBox()
         self.to_fps_spin = QDoubleSpinBox()
         self.from_fps_spin.setRange(0.01, 1000.0)
         self.to_fps_spin.setRange(0.01, 1000.0)
+        for field in (self.from_fps_spin, self.to_fps_spin):
+            field.setEnabled(False)
+            field.setDecimals(3)
+            self.transform_fps_check.toggled.connect(field.setEnabled)
         self.from_fps_spin.setValue(23.976)
         self.to_fps_spin.setValue(25.000)
         layout.addRow(self.transform_fps_check)
@@ -157,15 +165,15 @@ class SubtitleEditorUI(QWidget):
         tab = QWidget()
         main_layout = QVBoxLayout(tab)
         op_group = QGroupBox(_("Text Operation"))
-        op_layout = QHBoxLayout()
+        op_layout = QGridLayout()
         self.op_none_radio = QRadioButton(_("None"))
-        self.op_find_replace_radio = QRadioButton(_("Find and Replace"))
-        self.op_prefix_suffix_radio = QRadioButton(_("Add Prefix/Suffix"))
+        self.op_find_replace_radio = QRadioButton(_("Replace text"))
+        self.op_prefix_suffix_radio = QRadioButton(_("Prefix or suffix"))
         self.op_change_case_radio = QRadioButton(_("Change Case"))
-        op_layout.addWidget(self.op_none_radio)
-        op_layout.addWidget(self.op_find_replace_radio)
-        op_layout.addWidget(self.op_prefix_suffix_radio)
-        op_layout.addWidget(self.op_change_case_radio)
+        op_layout.addWidget(self.op_none_radio, 0, 0)
+        op_layout.addWidget(self.op_find_replace_radio, 0, 1)
+        op_layout.addWidget(self.op_prefix_suffix_radio, 1, 0)
+        op_layout.addWidget(self.op_change_case_radio, 1, 1)
         op_group.setLayout(op_layout)
         self.op_none_radio.setChecked(True)
         self.op_stack = QStackedWidget()

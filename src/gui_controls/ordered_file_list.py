@@ -54,6 +54,16 @@ class OrderedFileListWidget(QWidget):
         self.move_up_button.clicked.connect(self.move_selected_up)
         self.move_down_button.clicked.connect(self.move_selected_down)
         self.clear_button.clicked.connect(self.clear)
+        self.list_widget.itemSelectionChanged.connect(self._update_actions)
+        self.files_changed.connect(self._update_actions)
+        self._update_actions()
+
+    def _update_actions(self):
+        rows = [self.list_widget.row(item) for item in self.list_widget.selectedItems()]
+        self.remove_button.setEnabled(bool(rows))
+        self.move_up_button.setEnabled(bool(rows) and min(rows) > 0)
+        self.move_down_button.setEnabled(bool(rows) and max(rows) < self.list_widget.count() - 1)
+        self.clear_button.setEnabled(not self.is_empty())
 
     @staticmethod
     def _normalize(path: str) -> str:

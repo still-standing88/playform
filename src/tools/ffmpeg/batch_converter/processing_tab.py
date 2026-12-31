@@ -13,9 +13,8 @@ class ProcessingTab(QWidget):
     """Shows only the effects actually applied to this conversion, in application order.
 
     Browsing the catalog and configuring parameters both happen in `EffectPickerDialog`,
-    opened via the Add Edit/Add Filter buttons; editing and removing entries happens in
-    the list's context menu (or double-click / Delete) -- this list is the resulting
-    chain, not a catalog browser.
+    opened via the Add Edit/Add Filter buttons. The list also supports
+    editing and removal via the keyboard or context menu.
     """
 
     def __init__(self, parent=None):
@@ -28,9 +27,7 @@ class ProcessingTab(QWidget):
         self.applied_list = QListWidget(self)
         self.applied_list.setAccessibleName(_("Applied edits and filters"))
         self.applied_list.setAccessibleDescription(
-            _("Effects that will be applied to this conversion, in order. Use Add Edit or "
-              "Add Filter to add more; open the context menu on an entry to edit, remove, "
-              "reorder it, or press Delete to remove it.")
+            _("Effects run from top to bottom. Press Delete to remove an effect or open the context menu for more options.")
         )
         self.applied_list.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.applied_list.customContextMenuRequested.connect(self._show_context_menu)
@@ -45,7 +42,20 @@ class ProcessingTab(QWidget):
         button_row.addWidget(self.add_edit_button)
         button_row.addWidget(self.add_filter_button)
         button_row.addStretch()
+        self.edit_button = QPushButton(_("Edit…"))
+        self.edit_button.clicked.connect(self._on_edit_selected)
+        self.remove_button = QPushButton(_("Remove"))
+        self.remove_button.clicked.connect(self._on_remove_selected)
+        button_row.addWidget(self.edit_button)
+        button_row.addWidget(self.remove_button)
+        self.applied_list.itemSelectionChanged.connect(self._update_actions)
+        self._update_actions()
         layout.addLayout(button_row)
+
+    def _update_actions(self):
+        selected = bool(self.applied_list.selectedItems())
+        self.edit_button.setEnabled(selected)
+        self.remove_button.setEnabled(selected)
 
     def _show_context_menu(self, position):
         menu = QMenu(self)

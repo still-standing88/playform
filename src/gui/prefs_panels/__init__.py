@@ -1,11 +1,12 @@
 from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QTabWidget,
-                               QPushButton, QMessageBox, QScrollArea, QFrame,
+                               QPushButton, QMessageBox,
                                QLayout, QFormLayout)
 from PySide6.QtCore import Qt, Signal, QTimer
 import sys
 import os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from gui_controls.tool_layout import scrollable_page
 from app_config import prefs
 from app_constance import prefs_dict
 from utilities import signal_manager
@@ -30,7 +31,6 @@ class PreferencesDialog(QDialog):
         self.audio_device_callback = audio_device_callback
         self.setWindowTitle(_("Preferences"))
         self.setWindowModality(Qt.WindowModality.WindowModal)
-        self.setMinimumSize(500, 400)
         self.setup_ui()
         self.load_preferences()
         self.resize(700, 560)
@@ -40,11 +40,7 @@ class PreferencesDialog(QDialog):
         panel.layout().setSizeConstraint(QLayout.SizeConstraint.SetMinimumSize)
         for form in panel.findChildren(QFormLayout):
             form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
-        scroll = QScrollArea(self.tab_widget)
-        scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QFrame.Shape.NoFrame)
-        scroll.setWidget(panel)
-        self.tab_widget.addTab(scroll, title)
+        self.tab_widget.addTab(scrollable_page(panel), title)
 
     def showEvent(self, event):
         super().showEvent(event)
@@ -83,11 +79,12 @@ class PreferencesDialog(QDialog):
         self._add_page(self.downloads_panel, _("Downloads"))
 
         button_layout = QHBoxLayout()
-        self.reset_button = QPushButton(_("Reset to Default"))
+        self.reset_button = QPushButton(_("Restore defaults"))
         self.reset_button.clicked.connect(self.reset_to_default)
         self.apply_button = QPushButton(_("Apply"))
         self.apply_button.clicked.connect(self.apply_changes)
         self.ok_button = QPushButton(_("OK"))
+        self.ok_button.setProperty("primary", True)
         self.ok_button.clicked.connect(self.accept)
         self.cancel_button = QPushButton(_("Cancel"))
         self.cancel_button.clicked.connect(self.reject)
@@ -97,9 +94,9 @@ class PreferencesDialog(QDialog):
             button.setAutoDefault(False)
         button_layout.addWidget(self.reset_button)
         button_layout.addStretch()
-        button_layout.addWidget(self.apply_button)
         button_layout.addWidget(self.ok_button)
         button_layout.addWidget(self.cancel_button)
+        button_layout.addWidget(self.apply_button)
         layout.addLayout(button_layout)
 
     def load_preferences(self, values: dict = None):
@@ -198,7 +195,7 @@ class PreferencesDialog(QDialog):
     def reset_to_default(self):
         reply = QMessageBox.question(
             self,
-            _("Reset to Default"),
+            _("Restore defaults"),
             _("Reset every preference on these tabs to its default value?"),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
         )

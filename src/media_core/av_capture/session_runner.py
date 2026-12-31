@@ -1,7 +1,9 @@
 import json
+import logging
 import os
 import re
 import subprocess
+import tempfile
 import threading
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -14,12 +16,18 @@ from .models import VIDEO_KINDS
 
 @dataclass
 class _Recording:
-    source_id: str
+    source_ids: list[str]
+    title: str
     path: str
     process: subprocess.Popen
     ready: threading.Event = field(default_factory=threading.Event)
     finished: threading.Event = field(default_factory=threading.Event)
-    started: bool = False
+    started_at: float = 0.0
+    saved: bool = False
+
+    def notify(self, callback, value):
+        for source_id in self.source_ids:
+            callback(source_id, value)
 
     def send(self, command):
         if self.finished.is_set():
@@ -47,6 +55,8 @@ class CaptureSessionRunner:
         self._on_state_changed = on_state_changed
         self._on_source_exit = on_source_exit
         self._recordings = []
+        self._parts_dir = None
+        self._output_path = None
 
     def start(self):
         if not self.capabilities.executable:
@@ -84,32 +94,51 @@ class CaptureSessionRunner:
             self._on_source_error("", f"Could not create output directory: {exc}")
             return False
 
-        has_video = any(device.kind in VIDEO_KINDS for _, device in available_sources)
-        container = self.session.video_format if has_video else self.session.audio_format
+        videos = [pair for pair in available_sources if pair[1].kind in VIDEO_KINDS]
+        audio = [pair for pair in available_sources if pair[1].kind not in VIDEO_KINDS]
+        container = self.session.video_format if videos else self.session.audio_format
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        for source, device in available_sources:
+        name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", self.session.name).strip(" .")[:90] or "capture"
+        filename = f"{name}_{timestamp}_{uuid4().hex[:8]}.{container}"
+        self._output_path = os.path.join(output_dir, filename)
+
+        # MediaCap synchronizes one video and all audio in a single process.
+        # Additional video tracks need separate encoders, then a lossless remux.
+        groups = [videos[:1] + audio] + [[video] for video in videos[1:]]
+        if len(groups) > 1:
+            from player.util.utilities import resolve_ffmpeg_binary_path
+            self._ffmpeg = resolve_ffmpeg_binary_path()
+            if not self._ffmpeg or not os.path.isfile(self._ffmpeg):
+                self._on_source_error("", "Install FFmpeg to record more than one video source.")
+                return False
+            self._parts_dir = tempfile.mkdtemp(prefix=".capture-", dir=output_dir)
+
+        for index, group in enumerate(groups):
+            path = self._output_path
+            if self._parts_dir:
+                path = os.path.join(self._parts_dir, f"{index}.{container}")
             try:
-                name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", source.friendly_name).strip(" .")[:90] or "capture"
-                path = os.path.join(output_dir, f"{name}_{timestamp}_{uuid4().hex[:8]}.{container}")
-                args = recording_args(device, source.settings, container, path)
+                inputs = [(device, source.settings) for source, device in group]
+                args = recording_args(inputs, container, path)
                 process = subprocess.Popen(
                     [self.capabilities.executable, *args],
                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                     encoding="utf-8", errors="replace", **PROCESS_OPTIONS,
                 )
             except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
-                self._on_source_error(source.id, str(exc))
+                for source, _device in group:
+                    self._on_source_error(source.id, str(exc))
                 continue
-            recording = _Recording(source.id, path, process)
+            recording = _Recording([source.id for source, _device in group], group[0][0].friendly_name, path, process)
             self._recordings.append(recording)
             threading.Thread(target=self._read_events, args=(recording,), daemon=True).start()
 
         deadline = monotonic() + 25
         for recording in self._recordings:
             if not recording.ready.wait(max(0, deadline - monotonic())):
-                self._on_source_error(recording.source_id, "MediaCap did not start the recording in time.")
+                recording.notify(self._on_source_error, "MediaCap did not start the recording in time.")
                 recording.process.kill()
-        return any(recording.started for recording in self._recordings)
+        return any(recording.started_at for recording in self._recordings)
 
     def _read_events(self, recording):
         process = recording.process
@@ -129,9 +158,9 @@ class CaptureSessionRunner:
                         continue
                     event_type = event.get("event")
                     if event_type == "started":
-                        recording.started = True
+                        recording.started_at = monotonic()
                         recording.ready.set()
-                        self._on_source_started(recording.source_id, recording.path)
+                        recording.notify(self._on_source_started, self._output_path)
                     elif event_type == "paused" and paused_at is None:
                         paused_at = monotonic()
                     elif event_type == "resumed" and paused_at is not None:
@@ -139,11 +168,11 @@ class CaptureSessionRunner:
                         paused_at = None
                     elif event_type == "status" and paused_at is None:
                         elapsed = max(0, event["elapsed_seconds"] - paused_seconds)
-                        self._on_source_progress(recording.source_id, elapsed)
+                        recording.notify(self._on_source_progress, elapsed)
                     elif event_type == "error":
                         error = event.get("message", "")
                     elif event_type == "control-error":
-                        self._on_source_error(recording.source_id, event.get("message", "MediaCap control failed."))
+                        recording.notify(self._on_source_error, event.get("message", "MediaCap control failed."))
         finally:
             return_code = process.wait()
             try:
@@ -151,13 +180,13 @@ class CaptureSessionRunner:
             except OSError:
                 pass
             try:
-                if return_code or not recording.started:
+                if return_code or not recording.started_at:
                     message = error or last_line or f"MediaCap stopped with exit code {return_code}."
-                    self._on_source_error(recording.source_id, message)
-                elif os.path.isfile(recording.path):
-                    self._on_source_stopped(recording.source_id, recording.path)
+                    recording.notify(self._on_source_error, message)
+                elif os.path.isfile(recording.path) and os.path.getsize(recording.path):
+                    recording.saved = True
                 else:
-                    self._on_source_error(recording.source_id, "MediaCap did not save a recording.")
+                    recording.notify(self._on_source_error, "MediaCap did not save a recording.")
             finally:
                 recording.ready.set()
                 recording.finished.set()
@@ -184,4 +213,48 @@ class CaptureSessionRunner:
             if not recording.finished.wait(max(0, deadline - monotonic())):
                 recording.process.kill()
         for recording in self._recordings:
-            recording.finished.wait(1)
+            if not recording.finished.wait(2):
+                raise RuntimeError(f"MediaCap did not close {recording.path} in time.")
+
+        saved = [recording for recording in self._recordings if recording.saved]
+        if self._parts_dir:
+            self._combine_video_tracks(saved)
+        for recording in saved:
+            recording.notify(self._on_source_stopped, self._output_path)
+        return bool(saved)
+
+    def _combine_video_tracks(self, saved):
+        try:
+            if len(saved) == 1:
+                os.replace(saved[0].path, self._output_path)
+            elif saved:
+                # Publish only a completed file. Keep the inputs for recovery
+                # if the muxer fails or the destination runs out of space.
+                staged = os.path.join(self._parts_dir, os.path.basename(self._output_path))
+                args = [self._ffmpeg, "-nostdin", "-v", "error", "-n"]
+                # Device preparation takes different amounts of time. Align
+                # tracks using each MediaCap process's start event.
+                start = min(recording.started_at for recording in saved)
+                for recording in saved:
+                    offset = recording.started_at - start
+                    args.extend(["-itsoffset", f"{offset:.6f}", "-i", recording.path])
+                for index, recording in enumerate(saved):
+                    args.extend(["-map", f"{index}:v:0", "-map", f"{index}:a?",
+                                 f"-metadata:s:v:{index}", f"title={recording.title}"])
+                result = subprocess.run(
+                    [*args, "-c", "copy", staged], capture_output=True,
+                    encoding="utf-8", errors="replace", **PROCESS_OPTIONS,
+                )
+                if result.returncode:
+                    raise RuntimeError(result.stderr.strip() or f"FFmpeg exited with code {result.returncode}")
+                os.replace(staged, self._output_path)
+        except (OSError, RuntimeError) as exc:
+            raise RuntimeError(f"Could not save the session. Recordings kept in {self._parts_dir}: {exc}") from exc
+
+        try:
+            if len(saved) > 1:
+                for recording in saved:
+                    os.remove(recording.path)
+            os.rmdir(self._parts_dir)
+        except OSError:
+            logging.warning("Capture parts remain in %s", self._parts_dir, exc_info=True)

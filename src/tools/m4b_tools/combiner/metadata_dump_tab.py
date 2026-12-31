@@ -54,7 +54,7 @@ class MetadataDumpTab(QWidget):
         output_row.addWidget(self.output_browse_button)
         layout.addWidget(output_group)
 
-        self.begin_button = QPushButton(_("Dump Metadata to CSV"), self)
+        self.begin_button = QPushButton(_("Export metadata to CSV"), self)
         layout.addWidget(self.begin_button)
 
         self.add_files_button.clicked.connect(self.tree.add_file_dialog)

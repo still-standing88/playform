@@ -24,8 +24,8 @@ class GeneralPanel(QWidget):
             self.theme_combo.addItem(label, value)
         layout.addRow(_("Theme:"), self.theme_combo)
         
-        self.auto_update_check = QCheckBox(_("Auto check for updates"))
-        layout.addRow(_("Auto Updates:"), self.auto_update_check)
+        self.auto_update_check = QCheckBox(_("Check for updates automatically"))
+        layout.addRow(self.auto_update_check)
         
         self.minimize_to_tray_check = QCheckBox(_("Minimize to tray when closing the window"))
         layout.addRow(self.minimize_to_tray_check)
@@ -34,7 +34,7 @@ class GeneralPanel(QWidget):
         layout.addRow(self.start_in_tray_check)
 
         self.save_urls_check = QCheckBox(_("Save URLs"))
-        layout.addRow(_("Save URLs:"), self.save_urls_check)
+        layout.addRow(self.save_urls_check)
         
     def load_settings(self, prefs):
         self._loaded_language = prefs["language"]

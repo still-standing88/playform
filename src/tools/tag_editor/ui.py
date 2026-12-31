@@ -25,19 +25,21 @@ class TagEditorUI(QWidget):
 
         left_panel = QVBoxLayout()
         self.file_list = QListWidget()
+        self.file_list.setAccessibleName(_("Audio files"))
         self.file_list.currentItemChanged.connect(self.display_tags)
         left_panel.addWidget(self.file_list)
 
         button_layout = QHBoxLayout()
-        self.add_button = QPushButton(_("Add Files"))
+        self.add_button = QPushButton(_("Add files…"))
         self.add_button.clicked.connect(self.add_files)
-        self.remove_button = QPushButton(_("Remove File"))
+        self.remove_button = QPushButton(_("Remove"))
         self.remove_button.clicked.connect(self.remove_file)
         button_layout.addWidget(self.add_button)
         button_layout.addWidget(self.remove_button)
         left_panel.addLayout(button_layout)
 
         self.save_button = QPushButton(_("Save Current File"))
+        self.save_button.setProperty("primary", True)
         self.save_button.setEnabled(False)
         self.save_button.clicked.connect(self.save_current)
         self.save_all_button = QPushButton(_("Save All Files"))
@@ -80,9 +82,6 @@ class TagEditorUI(QWidget):
         self.lyrics_edit = QTextEdit()
         self.lyrics_edit.setTabChangesFocus(True)
         self.lyrics_edit.setAccessibleName(_("Lyrics tag editor"))
-        # Long lyrics scroll internally; capping keeps short entries from
-        # stretching the whole right panel.
-        self.lyrics_edit.setMaximumHeight(160)
         lyrics_label = QLabel(_("Lyrics:"))
         # The box is the only row that grows, so a default-aligned label ends up
         # centred against a 275px field instead of beside its first line.
@@ -93,7 +92,7 @@ class TagEditorUI(QWidget):
         self.lyrics_edit.textChanged.connect(self.update_tag_data)
 
         right_panel.addLayout(self.grid_layout)
-        right_panel.addStretch()
+        self.grid_layout.setRowStretch(row, 1)
 
         self.main_layout.addLayout(left_panel, 1)
         self.main_layout.addLayout(right_panel, 2)
@@ -228,5 +227,6 @@ class TagEditorUI(QWidget):
 
     def update_buttons_state(self):
         has_files = self.file_list.count() > 0
+        self.remove_button.setEnabled(self.file_list.currentItem() is not None)
         self.save_all_button.setEnabled(has_files)
         self.save_button.setEnabled(self.current_file is not None)

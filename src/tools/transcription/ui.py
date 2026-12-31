@@ -1,6 +1,6 @@
 import shutil
 
-from PySide6.QtWidgets import QApplication, QMessageBox, QPushButton, QTabWidget, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QApplication, QHBoxLayout, QMessageBox, QPushButton, QTabWidget, QVBoxLayout, QWidget
 
 from .files import FilesTab
 from .job import TranscriptionJob
@@ -18,17 +18,21 @@ class TranscriptionUI(QWidget):
         self.files = FilesTab()
         self.settings = SettingsTab()
         self.tabs.addTab(self.files, _("Files"))
-        self.tabs.addTab(self.settings, _("Transcription Settings"))
+        self.tabs.addTab(self.settings, _("Settings"))
         layout.addWidget(self.tabs)
-        self.begin = QPushButton(_("Begin"))
+        row = QHBoxLayout()
+        row.addStretch()
+        self.begin = QPushButton(_("Transcribe"))
+        self.begin.setProperty("primary", True)
         self.begin.setEnabled(False)
         self.files.changed.connect(self._update_begin)
         self.begin.clicked.connect(self._start)
-        layout.addWidget(self.begin)
         self.view_results = QPushButton(_("View Results"))
         self.view_results.hide()
         self.view_results.clicked.connect(self._view_results)
-        layout.addWidget(self.view_results)
+        row.addWidget(self.view_results)
+        row.addWidget(self.begin)
+        layout.addLayout(row)
         QApplication.instance().aboutToQuit.connect(self.shutdown)
 
     def _update_begin(self):
