@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (
     QWidget, QFormLayout, QHBoxLayout,
     QInputDialog, QMessageBox, QPushButton, QVBoxLayout,
 )
+from utilities.parameter_labels import parameter_summary
 from gui_controls.tool_layout import ToolList, scrollable_page
 from gui_controls.effect_dialogs import EffectEditDialog
 from media_core.ffmpeg.effects_catalog import EFFECTS, EFFECTS_BY_ID
@@ -60,7 +61,8 @@ class RecipeEditor(QDialog):
         self.category = QComboBox()
         self.category.setAccessibleName(_("Effect category"))
         self.category.addItem(_("All categories"))
-        self.category.addItems(sorted({e.category for e in EFFECTS}))
+        for category in sorted({e.category for e in EFFECTS}, key=_):
+            self.category.addItem(_(category), category)
         self.find = QLineEdit()
         self.find.setClearButtonEnabled(True)
         self.find.setPlaceholderText(_("Search effects"))
@@ -72,7 +74,7 @@ class RecipeEditor(QDialog):
         catalog = QHBoxLayout()
         controls.addLayout(catalog)
         self.picker = QComboBox()
-        for combo in (self.output, self.category, self.picker):
+        for combo in (self.output, self.picker):
             combo.setMinimumContentsLength(10)
             combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
         self.picker.currentIndexChanged.connect(self._update_add_button)
@@ -201,10 +203,10 @@ class RecipeEditor(QDialog):
         self.picker.clear()
         text = self.find.text().strip().casefold()
         for effect in EFFECTS:
-            if self.category.currentIndex() and effect.category != self.category.currentText():
+            if self.category.currentIndex() and effect.category != self.category.currentData():
                 continue
-            label = f"{effect.category} — {effect.label}"
-            if text in (label + " " + effect.id).casefold():
+            label = f"{_(effect.category)} — {_(effect.label)}"
+            if text in f"{label} {effect.category} {effect.label} {effect.id}".casefold():
                 self.picker.addItem(label, effect.id)
         available = bool(self.picker.count())
         if not available:
@@ -233,11 +235,11 @@ class RecipeEditor(QDialog):
         self.listing.clear()
         for i, item in enumerate(self.steps, 1):
             effect = EFFECTS_BY_ID.get(item["effect"])
-            name = effect.label if effect else _("Unavailable: ") + item["effect"]
+            name = _(effect.label) if effect else _("Unavailable: ") + item["effect"]
             if not item["enabled"]:
                 name = _("Disabled: ") + name
             values = ", ".join(
-                f"{p.label} {item['params'][p.key]}{p.suffix}" for p in effect.params
+                parameter_summary(p, item["params"][p.key]) for p in effect.params
                 if item["params"].get(p.key) is not None
             ) if effect else ""
             self.listing.addItem(" · ".join(filter(None, (f"{i}. {name}", values, item.get("note")))))
@@ -263,7 +265,7 @@ class RecipeEditor(QDialog):
         effect = EFFECTS_BY_ID[self.picker.currentData()]
         item = step(effect.id, {p.key: p.default for p in effect.params})
         if effect.params:
-            dialog = EffectEditDialog(effect, item["params"], parent=self, title=effect.label)
+            dialog = EffectEditDialog(effect, item["params"], parent=self, title=_(effect.label))
             if not dialog.exec():
                 return
             item["params"] = dialog.current_values()
@@ -282,7 +284,7 @@ class RecipeEditor(QDialog):
             return
         if not effect.params:
             return
-        dialog = EffectEditDialog(effect, item["params"], parent=self, title=effect.label)
+        dialog = EffectEditDialog(effect, item["params"], parent=self, title=_(effect.label))
         if dialog.exec():
             self.snapshot()
             item["params"] = dialog.current_values()

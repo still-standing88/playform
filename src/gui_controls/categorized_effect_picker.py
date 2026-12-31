@@ -5,6 +5,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QStandardItemModel, QStandardItem
 
+from utilities.parameter_labels import parameter_label
 from gui_controls.param_widgets import make_param_widget, read_param_widget
 
 EFFECT_ID_ROLE = Qt.ItemDataRole.UserRole
@@ -115,7 +116,7 @@ class CategorizedEffectPickerDialog(QDialog):
             for entry in self._entries:
                 if entry.category != category:
                     continue
-                leaf = QStandardItem(entry.label)
+                leaf = QStandardItem(_(entry.label))
                 leaf.setEditable(False)
                 leaf.setData(entry.id, EFFECT_ID_ROLE)
                 category_item.appendRow(leaf)
@@ -125,7 +126,7 @@ class CategorizedEffectPickerDialog(QDialog):
             self._current_entry = self._get_entry_fn(entry_id)
             if self._current_entry:
                 self.ok_button.setEnabled(True)
-                self.effect_title_label.setText(self._current_entry.label)
+                self.effect_title_label.setText(_(self._current_entry.label))
                 self._rebuild_param_form()
             return
 
@@ -156,7 +157,7 @@ class CategorizedEffectPickerDialog(QDialog):
 
         self._current_entry = self._get_entry_fn(entry_id)
         self.ok_button.setEnabled(True)
-        self.effect_title_label.setText(self._current_entry.label)
+        self.effect_title_label.setText(_(self._current_entry.label))
         self._rebuild_param_form()
 
     def _clear_param_form(self):
@@ -179,7 +180,7 @@ class CategorizedEffectPickerDialog(QDialog):
                 default_dir=self._default_file_dir,
             )
             self._param_inputs[param.key] = widget
-            self.param_form.addRow(param.label, widget)
+            self.param_form.addRow(parameter_label(param), widget)
 
     def result_effect(self):
         if not self._current_entry:

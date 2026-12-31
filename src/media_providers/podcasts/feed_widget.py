@@ -176,7 +176,7 @@ class FeedWidget(QWidget):
         
         self.entry_tree = QTreeWidget()
         self.entry_tree.setColumnCount(6)
-        self.entry_tree.setHeaderLabels([_("Title"), _("Published"), _("Show"), _("Status"), _("Download"), _("Link")])
+        self.entry_tree.setHeaderLabels([_("Title"), _("Published"), _("Podcast show"), _("Status"), _("Download"), _("Link")])
         self.entry_tree.setAlternatingRowColors(True)
         self.entry_tree.setRootIsDecorated(False)
         self.entry_tree.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)

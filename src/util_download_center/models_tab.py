@@ -17,8 +17,8 @@ class ModelsTab(QWidget):
         form = QFormLayout()
         self.language = QComboBox()
         self.language.addItem(_("All languages"), "")
-        for code, name in sorted(LANGUAGES.items(), key=lambda pair: pair[1]):
-            self.language.addItem(name, code)
+        for code, name in sorted(LANGUAGES.items(), key=lambda pair: _(pair[1]).casefold()):
+            self.language.addItem(_(name), code)
         form.addRow(_("&Language:"), self.language)
         layout.addLayout(form)
         self.models = QListWidget()

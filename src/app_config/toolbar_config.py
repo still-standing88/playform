@@ -1,5 +1,6 @@
 import os
 from utilities.functions import get_data_dir
+from utilities.i18n import N_
 
 
 class ToolbarConfig:
@@ -13,13 +14,13 @@ class ToolbarConfig:
         self.default_tools = []
 
         self.available_tools = {
-            'batch_converter': 'Batch Converter',
-            'transcription': 'Audio Transcription',
-            'extractor': 'Media Extractor',
-            'tag_editor': 'Tag Editor',
-            'thumbnail_generator': 'Thumbnail Generator',
-            'subtitle_converter': 'Subtitle Converter',
-            'subtitle_editor': 'Subtitle Editor'
+            'batch_converter': N_('Batch Converter'),
+            'transcription': N_('Audio Transcription'),
+            'extractor': N_('Media Extractor'),
+            'tag_editor': N_('Tag Editor'),
+            'thumbnail_generator': N_('Thumbnail Generator'),
+            'subtitle_converter': N_('Subtitle Converter'),
+            'subtitle_editor': N_('Subtitle Editor')
         }
 
     def save_config(self, selected_tools: list[str]) -> bool:
@@ -38,7 +39,7 @@ class ToolbarConfig:
         return self.default_tools.copy()
 
     def get_available_tools(self) -> dict[str, str]:
-        return self.available_tools.copy()
+        return {tool_id: _(label) for tool_id, label in self.available_tools.items()}
 
 
 toolbar_config = ToolbarConfig()

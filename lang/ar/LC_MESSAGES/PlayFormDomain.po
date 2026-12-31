@@ -1,14 +1,11 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
+# PlayForm — ar.
+# Distributed under the same license as PlayForm.
 msgid ""
 msgstr ""
-"Project-Id-Version: PlayForm 1.2.0\n"
+"Project-Id-Version: PlayForm 1.3.1\n"
 "Report-Msgid-Bugs-To: support@joybytes.dev\n"
-"POT-Creation-Date: 2026-09-02 23:18+0100\n"
-"PO-Revision-Date: 2026-09-03 00:55+0100\n"
+"POT-Creation-Date: 2026-12-31 06:39+0000\n"
+"PO-Revision-Date: 2026-12-31 06:41+0000\n"
 "Last-Translator: \n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -16,10 +13,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
-"X-Generator: Poedit 3.4.4\n"
-
-msgid "  [unsaved]"
-msgstr "  [غير محفوظة]"
 
 msgid " %"
 msgstr " %"
@@ -27,11 +20,27 @@ msgstr " %"
 msgid " (Max retries reached)"
 msgstr " (تم الوصول إلى الحد الأقصى لعدد المحاولات)"
 
+#, python-brace-format
+msgid " (could not delete original — {error})"
+msgstr " (تعذر حذف الملف الأصلي — {error})"
+
+msgid " (kept changed source)"
+msgstr " (تم الاحتفاظ بالمصدر لأنه تغيّر)"
+
+msgid " Hz"
+msgstr " Hz"
+
 msgid " KB/s"
 msgstr " KB/s"
 
+msgid " Some effects need a connected display."
+msgstr " تتطلب بعض التأثيرات شاشة متصلة."
+
 msgid " dB"
 msgstr " dB"
+
+msgid " kbps"
+msgstr " kbps"
 
 msgid " ms"
 msgstr " ms"
@@ -39,20 +48,35 @@ msgstr " ms"
 msgid " s"
 msgstr " s"
 
+msgid " — downloaded"
+msgstr " — تم التنزيل"
+
+msgid " — replace existing file"
+msgstr " — استبدال الملف الموجود"
+
 msgid "#"
 msgstr "رقم"
 
 msgid "&About PlayForm..."
 msgstr "&حول PlayForm..."
 
-msgid "&Audiobook Tools (Bind/Split/Slide/Labels/Cover)"
-msgstr "&أدوات الكتب الصوتية (ربط/تقسيم/إزاحة/تسميات/غلاف)"
+msgid "&Add step"
+msgstr "إ&ضافة خطوة"
+
+msgid "&Add step…"
+msgstr "إ&ضافة خطوة…"
+
+msgid "&Audio Transcription..."
+msgstr "ت&فريغ الصوت إلى نص..."
+
+msgid "&Audiobook Tools (Bind/Split/Slide/Labels/Cover)..."
+msgstr "أدوات ال&كتب الصوتية (دمج وتقسيم وإزاحة وتسميات وغلاف)..."
 
 msgid "&Backward"
 msgstr "&إرجاع"
 
-msgid "&Batch Converter"
-msgstr "&محوّل الدفعات"
+msgid "&Batch Converter..."
+msgstr "م&حوّل الدفعات..."
 
 msgid "&Bookmarks..."
 msgstr "&العلامات المرجعية..."
@@ -63,14 +87,20 @@ msgstr "&التحقق من التحديثات..."
 msgid "&Close Media"
 msgstr "&إغلاق الوسائط"
 
+msgid "&Connect"
+msgstr "ا&تصال"
+
 msgid "&Debug"
 msgstr "&تصحيح الأخطاء"
+
+msgid "&Description"
+msgstr "ال&وصف"
 
 msgid "&Documentation..."
 msgstr "&دليل المستخدم..."
 
-msgid "&Download Center"
-msgstr "&مركز التنزيل"
+msgid "&Download Center..."
+msgstr "م&ركز التنزيلات..."
 
 msgid "&Downloads"
 msgstr "&التنزيلات"
@@ -88,31 +118,40 @@ msgid "&Forward"
 msgstr "&تقديم"
 
 msgid "&Go to Time..."
-msgstr "&الانتقال إلى وقت..."
+msgstr "الا&نتقال إلى وقت..."
+
+msgid "&Language:"
+msgstr "ال&لغة:"
 
 msgid "&M4B Tools"
 msgstr "&أدوات M4B"
 
-msgid "&Manage Hotkeys"
-msgstr "&إدارة الاختصارات"
+msgid "&Manage Hotkeys..."
+msgstr "إدارة ا&ختصارات لوحة المفاتيح..."
 
-msgid "&Manage Preferences"
-msgstr "&إدارة التفضيلات"
+msgid "&Manage Preferences..."
+msgstr "إدارة الت&فضيلات..."
 
 msgid "&Media"
 msgstr "&وسائط"
 
-msgid "&Media Extractor"
-msgstr "&مستخرج الوسائط"
+msgid "&Media Extractor..."
+msgstr "م&ستخرج الوسائط..."
 
 msgid "&Minimize Player"
 msgstr "&تصغير المشغّل"
 
-msgid "&Minimize to Taskbar"
-msgstr "&تصغير إلى شريط المهام"
+msgid "&Minimize to Tray"
+msgstr "تصغير إلى &علبة النظام"
+
+msgid "&Model:"
+msgstr "ال&نموذج:"
 
 msgid "&Mute/Unmute"
 msgstr "&كتم الصوت/إلغاء كتم الصوت"
+
+msgid "&Network playback"
+msgstr "التشغيل عبر ال&شبكة"
 
 msgid "&Next"
 msgstr "&التالي"
@@ -141,11 +180,17 @@ msgstr "&السابق"
 msgid "&Recent Files"
 msgstr "&الملفات الأخيرة"
 
+msgid "&Refresh"
+msgstr "ت&حديث"
+
 msgid "&Restart Application"
 msgstr "&إعادة تشغيل التطبيق"
 
-msgid "&Speech Converter"
-msgstr "&محوّل الكلام"
+msgid "&Speech Converter..."
+msgstr "تحويل ال&نص إلى كلام..."
+
+msgid "&Spoken language:"
+msgstr "لغة ال&كلام:"
 
 msgid "&Status Bar"
 msgstr "&شريط الحالة"
@@ -154,13 +199,13 @@ msgid "&Stop"
 msgstr "&إيقاف"
 
 msgid "&Subtitle Tools"
-msgstr "&أدوات الترجمة"
+msgstr "أدوات &ملفات الترجمة"
 
-msgid "&Tag Editor"
-msgstr "&محرر معلومات الوسائط"
+msgid "&Tag Editor..."
+msgstr "محرّر الو&سوم..."
 
-msgid "&Thumbnail Generator"
-msgstr "&مولد الصور المصغرة"
+msgid "&Thumbnail Generator..."
+msgstr "مولّد الصور الم&صغّرة..."
 
 msgid "&Toolbar"
 msgstr "&شريط الأدوات"
@@ -171,14 +216,21 @@ msgstr "&أدوات"
 msgid "&View"
 msgstr "&عرض"
 
-msgid "&View Logs…"
-msgstr "&عرض السجلات…"
+msgid "&View Logs..."
+msgstr "عرض الس&جلات..."
 
 msgid "&Window"
 msgstr "&نافذة"
 
 msgid "(no log files)"
 msgstr "(لا توجد ملفات سجلات)"
+
+#, python-brace-format
+msgid ", Watch status: {status}"
+msgstr "، حالة المشاهدة: {status}"
+
+msgid ", downloaded"
+msgstr "، تم التنزيل"
 
 #, python-brace-format
 msgid "... and {count} more"
@@ -198,12 +250,8 @@ msgid ": {detail}"
 msgstr ": {detail}"
 
 #, python-brace-format
-msgid ""
-"<b>A new version of {app} is available!</b><br>Your version: "
-"<b>{current}</b> -> New version: <b>{new}</b>"
-msgstr ""
-"<b>إصدار جديد من {app} متاح!</b><br>الإصدار الخاص بك: <b>{current}</b> -> "
-"الإصدار الجديد: <b>{new}</b>"
+msgid "<b>A new version of {app} is available!</b><br>Your version: <b>{current}</b> -> New version: <b>{new}</b>"
+msgstr "<b>إصدار جديد من {app} متاح!</b><br>الإصدار الخاص بك: <b>{current}</b> -> الإصدار الجديد: <b>{new}</b>"
 
 #, python-brace-format
 msgid "<b>Bitrate:</b> {bitrate} kbps"
@@ -284,18 +332,23 @@ msgstr "ما زال أحد المجلدات قيد الفهرسة."
 msgid "A modern, accessible media player for audio and video files."
 msgstr "مشغّل وسائط حديث لملفات الصوت والفيديو، يدعم إمكانية الوصول."
 
+msgid "A podcast directory search is already running."
+msgstr "البحث في دليل البودكاست جارٍ بالفعل."
+
 msgid "A running log of each completed, skipped, or failed file."
 msgstr "سجل مستمر لكل ملف اكتمل أو تم تخطيه أو فشل."
 
 msgid "A/V sync"
 msgstr "تزامن الصوت والفيديو"
 
-msgid ""
-"ASS and SSA subtitles carry their own styling; this decides whether the "
-"settings above override it"
-msgstr ""
-"تحمل ترجمات ASS و SSA تنسيقها الخاص، وهذا يحدد ما إذا كانت الإعدادات أعلاه "
-"تتجاوزه"
+msgid "AAC (raw)"
+msgstr "AAC خام"
+
+msgid "ALAC (Apple Lossless, in M4A container)"
+msgstr "ALAC ‏(Apple Lossless في حاوية M4A)"
+
+msgid "ASS and SSA subtitles carry their own styling; this decides whether the settings above override it"
+msgstr "تحمل ترجمات ASS و SSA تنسيقها الخاص، وهذا يحدد ما إذا كانت الإعدادات أعلاه تتجاوزه"
 
 msgid "ASS/SSA Styling:"
 msgstr "تنسيق ASS/SSA:"
@@ -314,6 +367,13 @@ msgstr "إمكانية الوصول"
 
 msgid "Action"
 msgstr "الإجراء"
+
+msgid "Action for selected gesture"
+msgstr "إجراء الإيماءة المحددة"
+
+#, python-brace-format
+msgid "Action for {gesture}"
+msgstr "إجراء الإيماءة «{gesture}»"
 
 msgid "Active Tools"
 msgstr "الأدوات النشطة"
@@ -349,7 +409,7 @@ msgid "Add Feed"
 msgstr "إضافة خلاصة"
 
 msgid "Add File(s)..."
-msgstr "إضافة ملف/ملفات..."
+msgstr "إضافة ملفات..."
 
 msgid "Add Files"
 msgstr "إضافة ملفات"
@@ -369,17 +429,29 @@ msgstr "إضافة مجلد"
 msgid "Add Folder..."
 msgstr "إضافة مجلد..."
 
-msgid "Add From Link File..."
-msgstr "إضافة من ملف روابط..."
-
-msgid "Add Prefix/Suffix"
-msgstr "إضافة بادئة/لاحقة"
+msgid "Add From Text File..."
+msgstr "إضافة من ملف نصي..."
 
 msgid "Add Tracks"
 msgstr "إضافة مسارات"
 
+msgid "Add a file or folder on the Source tab to preview effects."
+msgstr "أضف ملفًا أو مجلدًا في علامة التبويب «المصدر» لمعاينة التأثيرات."
+
+msgid "Add a file or folder to preview the effects."
+msgstr "أضف ملفًا أو مجلدًا لمعاينة التأثيرات."
+
+msgid "Add a microphone, camera, screen or other source to start recording."
+msgstr "أضف ميكروفونًا أو كاميرا أو شاشة أو مصدرًا آخر لبدء التسجيل."
+
+msgid "Add a source file or folder before previewing."
+msgstr "أضف ملفًا أو مجلدًا كمصدر قبل المعاينة."
+
 msgid "Add an audio effect"
 msgstr "إضافة تأثير صوتي"
+
+msgid "Add an effect"
+msgstr "إضافة تأثير"
 
 msgid "Add at least one file or folder in the Source tab."
 msgstr "أضف ملفًا أو مجلدًا واحدًا على الأقل في تبويب المصدر."
@@ -393,8 +465,14 @@ msgstr "أضف ملفًا واحدًا على الأقل للربط."
 msgid "Add at least one file to combine."
 msgstr "أضف ملفًا واحدًا على الأقل للتجميع."
 
-msgid "Add existing path"
-msgstr "إضافة مسار موجود"
+msgid "Add audio or video"
+msgstr "إضافة صوت أو فيديو"
+
+msgid "Add bookmark"
+msgstr "إضافة علامة مرجعية"
+
+msgid "Add files…"
+msgstr "إضافة ملفات…"
 
 msgid "Add new"
 msgstr "إضافة جديد"
@@ -404,6 +482,9 @@ msgstr "إضافة مسار جديد إلى المكتبة"
 
 msgid "Add source"
 msgstr "إضافة مصدر"
+
+msgid "Add source…"
+msgstr "إضافة مصدر…"
 
 msgid "Add to Database"
 msgstr "إضافة إلى قاعدة البيانات"
@@ -416,6 +497,9 @@ msgstr "إضافة إلى قائمة انتظار المشغّل"
 
 msgid "Add to Queue"
 msgstr "إضافة إلى قائمة الانتظار"
+
+msgid "Add to Up Next"
+msgstr "إضافة إلى قائمة التشغيل التالية"
 
 msgid "Add to favorites"
 msgstr "إضافة إلى المفضلة"
@@ -441,11 +525,24 @@ msgid "Added audio effects"
 msgstr "التأثيرات الصوتية المضافة"
 
 #, python-brace-format
+msgid "Added podcast episode to Up Next: {title}"
+msgstr "أُضيفت حلقة البودكاست إلى قائمة التشغيل التالية: {title}"
+
+#, python-brace-format
 msgid "Added {count} track(s) to playlist"
 msgstr "تمت إضافة {count} من المسارات إلى قائمة التشغيل"
 
+msgid "Adding a source saves this session automatically."
+msgstr "تُحفظ هذه الجلسة تلقائيًا عند إضافة مصدر."
+
 msgid "Additional download details"
 msgstr "تفاصيل إضافية عن التنزيل"
+
+msgid "Adjust video brightness"
+msgstr "ضبط سطوع الفيديو"
+
+msgid "Adjust volume"
+msgstr "ضبط مستوى الصوت"
 
 msgid "Advanced"
 msgstr "متقدم"
@@ -453,14 +550,29 @@ msgstr "متقدم"
 msgid "Advanced Format Options"
 msgstr "خيارات التنسيق المتقدمة"
 
+msgid "Afrikaans"
+msgstr "الأفريكانية"
+
 msgid "Age limit"
 msgstr "الحد العمري"
+
+msgid "Albanian"
+msgstr "الألبانية"
 
 msgid "Album"
 msgstr "الألبوم"
 
+msgid "Album artist"
+msgstr "فنان الألبوم"
+
+msgid "Algorithm Quality"
+msgstr "جودة الخوارزمية"
+
 msgid "All"
 msgstr "الكل"
+
+msgid "All Episodes"
+msgstr "كل الحلقات"
 
 msgid "All Files"
 msgstr "كل الملفات"
@@ -468,17 +580,47 @@ msgstr "كل الملفات"
 msgid "All Files (*.*)"
 msgstr "كل الملفات (*.*)"
 
+msgid "All Shows"
+msgstr "كل البرامج"
+
+msgid "All Statuses"
+msgstr "كل الحالات"
+
 msgid "All available effects have already been added."
 msgstr "تمت إضافة جميع التأثيرات المتاحة بالفعل."
+
+msgid "All categories"
+msgstr "كل الفئات"
+
+msgid "All devices are available."
+msgstr "كل الأجهزة متاحة."
 
 msgid "All formats"
 msgstr "كل التنسيقات"
 
+msgid "All frames"
+msgstr "كل الإطارات"
+
+msgid "All languages"
+msgstr "كل اللغات"
+
+msgid "All steps are disabled. No effects will be applied."
+msgstr "كل الخطوات معطّلة. لن تُطبّق أي تأثيرات."
+
 msgid "Allow ReplayGain clipping"
-msgstr "السماح ببتر الإشارة في ReplayGain"
+msgstr "السماح بتشويه الصوت بسبب تجاوز الحد الأقصى مع ReplayGain"
 
 msgid "Already in Database"
 msgstr "موجود بالفعل في قاعدة البيانات"
+
+msgid "Amharic"
+msgstr "الأمهرية"
+
+msgid "Amount"
+msgstr "المقدار"
+
+msgid "Amount (dB or factor)"
+msgstr "المقدار (dB أو معامل ضرب)"
 
 #, python-brace-format
 msgid "An error occurred while saving all files: {error}"
@@ -506,6 +648,15 @@ msgstr "الإعلانات"
 msgid "Announcements..."
 msgstr "الإعلانات..."
 
+msgid "Another input has the same output name"
+msgstr "ملف آخر له اسم الإخراج نفسه"
+
+msgid "Application"
+msgstr "الاستخدام"
+
+msgid "Application audio"
+msgstr "صوت التطبيق"
+
 msgid "Application was minimized to tray"
 msgstr "تم تصغير التطبيق إلى منطقة الإشعارات."
 
@@ -518,9 +669,6 @@ msgstr "يُطبَّق على الملف المحمَّل التالي"
 msgid "Apply"
 msgstr "تطبيق"
 
-msgid "Apply Changes"
-msgstr "تطبيق التغييرات"
-
 msgid "Apply Cover"
 msgstr "تطبيق الغلاف"
 
@@ -530,11 +678,20 @@ msgstr "تطبيق صورة الغلاف"
 msgid "Apply Filters"
 msgstr "تطبيق المرشحات"
 
-msgid "Apply Slide"
-msgstr "تطبيق الإزاحة"
+msgid "Apply changes"
+msgstr "تطبيق التغييرات"
 
 msgid "Apply filters button"
 msgstr "زر تطبيق المرشحات"
+
+msgid "Apply once"
+msgstr "تطبيق مرة واحدة"
+
+msgid "Arabic"
+msgstr "العربية"
+
+msgid "Arabic (Saudi Arabia)"
+msgstr "العربية (السعودية)"
 
 msgid "Are you sure you want to clear all favorites?"
 msgstr "هل أنت متأكد أنك تريد مسح كافة المفضلة؟"
@@ -543,14 +700,28 @@ msgid "Are you sure you want to clear all recent files?"
 msgstr "هل أنت متأكد أنك تريد مسح كافة الملفات الأخيرة؟"
 
 msgid "Are you sure you want to reset all hotkeys to default?"
-msgstr ""
-"هل أنت متأكد أنك تريد إعادة تعيين جميع الاختصارات إلى الوضع الافتراضي؟"
+msgstr "هل أنت متأكد أنك تريد إعادة تعيين جميع الاختصارات إلى الوضع الافتراضي؟"
+
+msgid "Armenian"
+msgstr "الأرمنية"
 
 msgid "Artist"
 msgstr "الفنان"
 
+msgid "Ask Each Time"
+msgstr "السؤال في كل مرة"
+
 msgid "Aspect Ratio"
 msgstr "نسبة العرض إلى الارتفاع"
+
+msgid "Assamese"
+msgstr "الآسامية"
+
+msgid "Attack (ms)"
+msgstr "زمن الهجوم (ms)"
+
+msgid "Attack (s)"
+msgstr "زمن الهجوم (s)"
 
 msgid "Audio"
 msgstr "الصوت"
@@ -564,11 +735,8 @@ msgstr "جهاز الصوت:"
 msgid "Audio Files"
 msgstr "الملفات الصوتية"
 
-msgid ""
-"Audio Files (*.mp3 *.flac *.m4a *.aac *.aiff *.dsf *.ogg *.opus *.wav *.wv)"
-msgstr ""
-"الملفات الصوتية (*.mp3 *.flac *.m4a *.aac *.aiff *.dsf *.ogg *.opus *.wav "
-"*.wv)"
+msgid "Audio Files (*.mp3 *.flac *.m4a *.aac *.aiff *.dsf *.ogg *.opus *.wav *.wv)"
+msgstr "الملفات الصوتية (*.mp3 *.flac *.m4a *.aac *.aiff *.dsf *.ogg *.opus *.wav *.wv)"
 
 msgid "Audio Files (*.mp3 *.wav *.flac *.ogg *.m4a);;All Files (*)"
 msgstr "الملفات الصوتية (*.mp3 *.wav *.flac *.ogg *.m4a);;كل الملفات (*)"
@@ -577,10 +745,20 @@ msgid "Audio Filters"
 msgstr "المرشحات الصوتية"
 
 msgid "Audio Sync"
-msgstr "تزامن الصوت"
+msgstr "مزامنة الصوت"
+
+msgid "Audio Transcription"
+msgstr "تفريغ الصوت إلى نص"
+
+#, python-brace-format
+msgid "Audio and video ({patterns})"
+msgstr "الصوت والفيديو ({patterns})"
 
 msgid "Audio bitrate"
 msgstr "معدل بت الصوت"
+
+msgid "Audio clock"
+msgstr "ساعة الصوت"
 
 msgid "Audio codec"
 msgstr "برنامج ترميز الصوت"
@@ -591,11 +769,17 @@ msgstr "الإعدادات الافتراضية للصوت"
 msgid "Audio device"
 msgstr "جهاز الصوت"
 
+msgid "Audio files"
+msgstr "ملفات صوتية"
+
 msgid "Audio formats"
-msgstr "تنسيقات الصوت"
+msgstr "صيغ الصوت"
 
 msgid "Audio input"
 msgstr "مدخل الصوت"
+
+msgid "Audio length may change. Video timing stays unchanged."
+msgstr "قد تتغير مدة الصوت بينما يظل توقيت الفيديو كما هو."
 
 msgid "Audio only"
 msgstr "الصوت فقط"
@@ -606,11 +790,14 @@ msgstr "الصوت فقط -- معطّل عندما تحتوي الوسائط ا�
 msgid "Audio output"
 msgstr "مخرج الصوت"
 
-msgid "Audiobook Co&mbiner (Combine/Metadata Dump)"
-msgstr "&مجمّع الكتب الصوتية (تجميع/تفريغ البيانات الوصفية)"
+msgid "Audio-only format"
+msgstr "صيغة الصوت فقط"
+
+msgid "Audiobook Co&mbiner (Combine/Metadata Dump)..."
+msgstr "&دمج الكتب الصوتية وتصدير بياناتها الوصفية..."
 
 msgid "Audiobook Combiner"
-msgstr "مجمّع الكتب الصوتية"
+msgstr "دمج الكتب الصوتية"
 
 msgid "Audiobook File"
 msgstr "ملف الكتاب الصوتي"
@@ -625,7 +812,7 @@ msgid "Audiobook bind failed or was cancelled"
 msgstr "فشل ربط الكتاب الصوتي أو تم إلغاؤه"
 
 msgid "Audiobook bound successfully"
-msgstr "تم ربط الكتاب الصوتي بنجاح"
+msgstr "تم دمج الكتاب الصوتي بنجاح"
 
 msgid "Audiobook file path"
 msgstr "مسار ملف الكتاب الصوتي"
@@ -636,23 +823,38 @@ msgstr "فشل تقسيم الكتاب الصوتي أو لم يكتمل أو ت
 msgid "Audiobook split finished"
 msgstr "انتهى تقسيم الكتاب الصوتي"
 
+msgid "Audiobooks and podcasts"
+msgstr "الكتب الصوتية والبودكاست"
+
 msgid "Audiobooks combined successfully"
 msgstr "تم تجميع الكتب الصوتية بنجاح"
 
 msgid "Author"
 msgstr "المؤلف"
 
+msgid "Auto"
+msgstr "تلقائي"
+
+msgid "Auto Leveling"
+msgstr "تسوية المستوى تلقائيًا"
+
 msgid "Auto Play"
 msgstr "تشغيل تلقائي"
 
-msgid "Auto Updates:"
-msgstr "التحديثات التلقائية:"
+msgid "Auto Release"
+msgstr "تحرير تلقائي"
 
-msgid "Auto check for updates"
-msgstr "التحقق من التحديثات تلقائيًا"
+msgid "Auto Release Level"
+msgstr "مستوى التحرير التلقائي"
 
-msgid "Automatic Thumbnail Filter"
-msgstr "التصفية التلقائية للصور المصغرة"
+msgid "Automatic"
+msgstr "تلقائي"
+
+msgid "Automatic (any)"
+msgstr "تلقائي (أي طريقة)"
+
+msgid "Automatic (safe)"
+msgstr "تلقائي (طرق آمنة)"
 
 msgid ""
 "Automatic download is not available in developer mode.\n"
@@ -676,12 +878,27 @@ msgstr "التأثيرات المتاحة"
 msgid "Available Filters"
 msgstr "المرشّحات المتاحة"
 
+msgid "Available TVs and connected displays"
+msgstr "أجهزة التلفاز المتاحة والشاشات المتصلة"
+
 msgid "Available Tools:"
 msgstr "الأدوات المتاحة:"
+
+msgid "Available transcription models"
+msgstr "نماذج التفريغ المتاحة"
 
 #, python-brace-format
 msgid "Available: {vars}"
 msgstr "المتاح: {vars}"
+
+msgid "Average"
+msgstr "المتوسط"
+
+msgid "Azerbaijani"
+msgstr "الأذربيجانية"
+
+msgid "Back"
+msgstr "رجوع"
 
 msgid "Background Colour:"
 msgstr "لون الخلفية:"
@@ -691,6 +908,43 @@ msgstr "لون الخلفية"
 
 msgid "Backward"
 msgstr "إرجاع"
+
+msgid "Band Pass"
+msgstr "مرشّح تمرير نطاق"
+
+msgid "Band Reject"
+msgstr "مرشّح رفض نطاق"
+
+#, python-brace-format
+msgid "Band {band}"
+msgstr "النطاق {band}"
+
+#, python-brace-format
+msgid "Band {band} Frequency (Hz)"
+msgstr "تردد النطاق {band} (Hz)"
+
+#, python-brace-format
+msgid "Band {band} Gain (dB)"
+msgstr "كسب النطاق {band} (dB)"
+
+#, python-brace-format
+msgid "Band {band} Q"
+msgstr "معامل Q للنطاق {band}"
+
+msgid "Band-Pass"
+msgstr "مرشّح تمرير نطاق"
+
+msgid "Bashkir"
+msgstr "الباشكيرية"
+
+msgid "Basque"
+msgstr "الباسكية"
+
+msgid "Bass (Low Shelf)"
+msgstr "الجهير (مرشّح Low Shelf)"
+
+msgid "Bass (Shelf)"
+msgstr "الجهير (مرشّح رفّي)"
 
 msgid "Batch Conversion Finished"
 msgstr "انتهى التحويل المجمّع"
@@ -710,20 +964,35 @@ msgstr "انتهى التحويل المجمّع"
 msgid "Batch conversion started"
 msgstr "بدأ التحويل المجمّع"
 
-msgid "Begin"
-msgstr "بدء"
+msgid "Behavior"
+msgstr "السلوك"
+
+msgid "Belarusian"
+msgstr "البيلاروسية"
+
+msgid "Bengali"
+msgstr "البنغالية"
+
+msgid "Bilinear"
+msgstr "استيفاء ثنائي الخطية"
+
+msgid "Bilinear (fastest)"
+msgstr "ثنائي الخطية (الأسرع)"
+
+msgid "Binaural (bs2b)"
+msgstr "صوت ثنائي الأذن (bs2b)"
 
 msgid "Bind"
-msgstr "ربط"
+msgstr "دمج"
 
 msgid "Bind Audiobook"
-msgstr "ربط الكتاب الصوتي"
+msgstr "دمج الكتاب الصوتي"
 
 msgid "Binding Audiobook"
-msgstr "جارٍ ربط الكتاب الصوتي"
+msgstr "جارٍ دمج الكتاب الصوتي"
 
 msgid "Binding audiobook..."
-msgstr "جارٍ ربط الكتاب الصوتي..."
+msgstr "جارٍ دمج الكتاب الصوتي..."
 
 msgid "Bit Depth"
 msgstr "عمق البت"
@@ -734,6 +1003,9 @@ msgstr "معدل البت"
 msgid "Bitrate"
 msgstr "معدل البت"
 
+msgid "Blend (Octave)"
+msgstr "المزج (أوكتاف)"
+
 msgid "Bold"
 msgstr "عريض"
 
@@ -743,17 +1015,24 @@ msgstr "العلامات المرجعية"
 msgid "Bookmarks list"
 msgstr "قائمة العلامات المرجعية"
 
+msgid "Bosnian"
+msgstr "البوسنية"
+
 msgid "Both"
 msgstr "كلاهما"
+
+msgid "Breton"
+msgstr "البريتونية"
 
 msgid "Brightness"
 msgstr "السطوع"
 
+#, python-brace-format
+msgid "Brightness: {value}%"
+msgstr "السطوع: {value}%"
+
 msgid "Browse"
 msgstr "استعراض"
-
-msgid "Browse Video"
-msgstr "استعراض ملف فيديو"
 
 msgid "Browse for default download folder"
 msgstr "استعراض مجلد التنزيل الافتراضي"
@@ -764,8 +1043,14 @@ msgstr "استعراض مجلد البودكاست"
 msgid "Browse..."
 msgstr "استعراض..."
 
+msgid "Browse…"
+msgstr "استعراض…"
+
 msgid "Buffering"
 msgstr "التخزين المؤقت"
+
+msgid "Bulgarian"
+msgstr "البلغارية"
 
 msgid "Busy"
 msgstr "مشغول"
@@ -788,8 +1073,20 @@ msgstr "تم مسح ذاكرة التخزين المؤقت بنجاح"
 msgid "Cached ahead"
 msgstr "المخزَّن مؤقتًا مقدَّمًا"
 
+msgid "Cached feed may be stale"
+msgstr "قد تكون نسخة الخلاصة المحفوظة قديمة"
+
 msgid "Camera"
 msgstr "كاميرا"
+
+msgid "Camera frame rate"
+msgstr "معدل إطارات الكاميرا"
+
+msgid "Camera pixel format"
+msgstr "تنسيق بكسلات الكاميرا"
+
+msgid "Camera resolution"
+msgstr "دقة الكاميرا"
 
 msgid "Cancel"
 msgstr "إلغاء"
@@ -803,28 +1100,69 @@ msgstr "تم الإلغاء"
 msgid "Cancelled."
 msgstr "تم الإلغاء."
 
+msgid "Cancelling download..."
+msgstr "جارٍ إلغاء التنزيل..."
+
 msgid "Cancelling..."
 msgstr "جارٍ الإلغاء..."
 
 msgid "Cannot open file for writing"
 msgstr "تعذر فتح الملف للكتابة"
 
-msgid "Capture Finished"
-msgstr "انتهى الالتقاط"
+msgid "Cannot start recipe"
+msgstr "تعذر بدء سلسلة المعالجة"
 
-msgid ""
-"Capture cursor by default (each Monitor/Window source can still override "
-"this)"
-msgstr "التقاط المؤشر افتراضيًا (لا يزال بإمكان كل مصدر شاشة/نافذة تجاوز هذا)"
+msgid "Cantonese"
+msgstr "الكانتونية"
+
+msgid "Capture Finished"
+msgstr "انتهى التسجيل"
+
+msgid "Capture and encoding settings"
+msgstr "إعدادات الالتقاط والترميز"
+
+msgid "Capture device"
+msgstr "جهاز الالتقاط"
+
+msgid "Capture did not start"
+msgstr "لم يبدأ التسجيل"
 
 msgid "Capture error"
-msgstr "خطأ في الالتقاط"
+msgstr "خطأ في التسجيل"
 
-msgid "Capture mouse cursor"
-msgstr "التقاط مؤشر الفأرة"
+msgid "Capture failed"
+msgstr "فشل التسجيل"
+
+msgid "Capture interval"
+msgstr "الفاصل بين اللقطات"
+
+msgid "Capture key"
+msgstr "تسجيل الاختصار"
+
+msgid "Capture session"
+msgstr "جلسة التسجيل"
+
+msgid "Capture settings"
+msgstr "إعدادات الالتقاط"
+
+msgid "Capture sources"
+msgstr "مصادر الالتقاط"
 
 msgid "Case Sensitive"
 msgstr "حساس لحالة الأحرف"
+
+msgid "Cast to &TV…"
+msgstr "البث إلى ال&تلفاز…"
+
+msgid "Cast to TV"
+msgstr "البث إلى التلفاز"
+
+#, python-brace-format
+msgid "Casting to {name}"
+msgstr "جارٍ البث إلى {name}"
+
+msgid "Catalan"
+msgstr "الكتالونية"
 
 msgid "Catalog audio files"
 msgstr "فهرسة الملفات الصوتية"
@@ -854,14 +1192,29 @@ msgstr "الفئة"
 msgid "Category: {category}"
 msgstr "الفئة: {category}"
 
+msgid "Center Frequency (Hz)"
+msgstr "التردد المركزي (Hz)"
+
+msgid "Centre"
+msgstr "الوسط"
+
 msgid "Change Case"
 msgstr "تغيير حالة الأحرف"
+
+msgid "Change frame rate"
+msgstr "تغيير معدل الإطارات"
 
 msgid "Channel"
 msgstr "القناة"
 
 msgid "Channel Downloads"
 msgstr "تنزيلات القناة"
+
+msgid "Channel Mode"
+msgstr "وضع القنوات"
+
+msgid "Channel linking"
+msgstr "ربط قنوات الصوت"
 
 msgid "Channel name"
 msgstr "اسم القناة"
@@ -871,6 +1224,9 @@ msgstr "القنوات"
 
 msgid "Chapter"
 msgstr "الفصل"
+
+msgid "Chapter timing"
+msgstr "توقيت الفصول"
 
 msgid "Chapters"
 msgstr "الفصول"
@@ -884,27 +1240,108 @@ msgstr "فصول الوسائط الحالية"
 msgid "Chapters shifted successfully"
 msgstr "تمت إزاحة الفصول بنجاح"
 
+msgid "Character"
+msgstr "الطابع الصوتي"
+
+msgid "Check"
+msgstr "تحقّق"
+
+msgid "Check at least one source to record."
+msgstr "حدّد مصدرًا واحدًا على الأقل للتسجيل."
+
 msgid "Check at least one video to download."
 msgstr "حدّد مقطع فيديو واحدًا على الأقل للتنزيل."
 
-msgid ""
-"Check the videos to download. Right-click for sorting; use Select All to "
-"toggle every checkbox."
-msgstr ""
-"حدّد مقاطع الفيديو المطلوب تنزيلها. انقر بالزر الأيمن للترتيب، واستخدم أمر "
-"تحديد الكل لتبديل كل مربعات الاختيار."
+msgid "Check devices"
+msgstr "التحقق من الأجهزة"
 
-msgid "Check whether each source's device is still connected/available."
-msgstr "التحقق من أن جهاز كل مصدر لا يزال متصلًا/متاحًا."
+msgid "Check for Updates"
+msgstr "التحقق من التحديثات"
 
-msgid "Checking available devices..."
-msgstr "جارٍ التحقق من الأجهزة المتاحة..."
+msgid "Check for updates automatically"
+msgstr "التحقق من التحديثات تلقائيًا"
+
+msgid "Check recipe"
+msgstr "التحقق من سلسلة المعالجة"
+
+msgid "Check the sources to include in the recording."
+msgstr "حدّد المصادر التي تريد تضمينها في التسجيل."
+
+msgid "Check the videos to download. Right-click for sorting; use Select All to toggle every checkbox."
+msgstr "حدّد مقاطع الفيديو المطلوب تنزيلها. انقر بالزر الأيمن للترتيب، واستخدم أمر تحديد الكل لتبديل كل مربعات الاختيار."
+
+msgid "Check which devices are connected."
+msgstr "تحقّق من الأجهزة المتصلة."
+
+msgid "Checking available sources…"
+msgstr "جارٍ التحقق من المصادر المتاحة…"
+
+msgid "Checking camera resolutions…"
+msgstr "جارٍ التحقق من دقات الكاميرا…"
+
+msgid "Checking devices…"
+msgstr "جارٍ التحقق من الأجهزة…"
+
+msgid "Checking files and output names…"
+msgstr "جارٍ التحقق من الملفات وأسماء ملفات الإخراج…"
+
+msgid "Chinese"
+msgstr "الصينية"
+
+msgid "Chinese (Simplified, China)"
+msgstr "الصينية (المبسطة، الصين)"
+
+msgid "Chinese (Traditional, Taiwan)"
+msgstr "الصينية (التقليدية، تايوان)"
+
+msgid "Choose Episode Format"
+msgstr "اختيار صيغة الحلقة"
+
+msgid "Choose Show Download Folder"
+msgstr "اختيار مجلد تنزيل البرنامج"
+
+msgid "Choose a Podcast"
+msgstr "اختيار بودكاست"
+
+msgid "Choose a capture source"
+msgstr "اختيار مصدر الالتقاط"
+
+msgid "Choose a decay of at least 0.001"
+msgstr "اختر قيمة اضمحلال لا تقل عن 0.001"
 
 msgid "Choose a destination folder."
 msgstr "اختر مجلد الوجهة."
 
+msgid "Choose a frame automatically"
+msgstr "اختيار إطار تلقائيًا"
+
+msgid "Choose a local impulse response file"
+msgstr "اختر ملف استجابة نبضة محليًا"
+
+msgid "Choose a log file in an existing folder"
+msgstr "اختر ملف سجل في مجلد موجود"
+
+#, python-brace-format
+msgid "Choose a media format for {title}:"
+msgstr "اختر صيغة الوسائط لعنوان «{title}»:"
+
+msgid "Choose a positive delay and speed up to 2 Hz"
+msgstr "اختر تأخيرًا أكبر من صفر وسرعة لا تتجاوز 2 Hz"
+
+msgid "Choose a positive echo delay"
+msgstr "اختر تأخيرًا للصدى أكبر من صفر"
+
+msgid "Choose a preset or enter a name to save one"
+msgstr "اختر إعدادًا مسبقًا أو أدخل اسمًا لحفظ إعداد جديد"
+
 msgid "Choose a save location first."
 msgstr "اختر موقع الحفظ أولًا."
+
+msgid "Choose a separate log file"
+msgstr "اختر ملفًا منفصلًا للسجل"
+
+msgid "Choose a timestamp"
+msgstr "اختيار توقيت"
 
 msgid "Choose a valid audiobook file."
 msgstr "اختر ملف كتاب صوتي صالحًا."
@@ -924,6 +1361,9 @@ msgstr "اختر ملف مصدر صالحًا."
 msgid "Choose a valid source folder."
 msgstr "اختر مجلد مصدر صالحًا."
 
+msgid "Choose an effect above to add the first step."
+msgstr "اختر تأثيرًا من الأعلى لإضافة الخطوة الأولى."
+
 msgid "Choose an existing save location."
 msgstr "اختر موقع حفظ موجودًا."
 
@@ -942,18 +1382,23 @@ msgstr "اختر ملف المخرجات."
 msgid "Choose an output folder."
 msgstr "اختر مجلد المخرجات."
 
+msgid "Choose either variable quality or a bit rate"
+msgstr "اختر إما جودة متغيرة أو معدل بت"
+
+msgid "Choose selected show, all episodes, or continue watching."
+msgstr "اختر البرنامج المحدد أو كل الحلقات أو «متابعة المشاهدة»."
+
 msgid "Choose where to save the cover image."
 msgstr "اختر مكان حفظ صورة الغلاف."
 
 msgid "Choose which kinds of events are announced by speech"
 msgstr "اختر أنواع الأحداث التي يتم الإعلان عنها بالكلام"
 
-msgid ""
-"Choose which kinds of events are announced by speech. The status bar always "
-"shows the text either way -- this only controls what gets spoken aloud."
-msgstr ""
-"اختر أنواع الأحداث التي يتم الإعلان عنها بالكلام. يعرض شريط الحالة النص "
-"دائمًا في كل الأحوال -- هذا يتحكم فقط في ما يُنطق بصوت مسموع."
+msgid "Choose which kinds of events are announced by speech. The status bar always shows the text either way -- this only controls what gets spoken aloud."
+msgstr "اختر أنواع الأحداث التي يتم الإعلان عنها بالكلام. يعرض شريط الحالة النص دائمًا في كل الأحوال -- هذا يتحكم فقط في ما يُنطق بصوت مسموع."
+
+msgid "Chorus"
+msgstr "تأثير الكورس (Chorus)"
 
 msgid "Chroma Scaler"
 msgstr "مُحجِّم اللونية"
@@ -965,7 +1410,7 @@ msgid "Clear & Rebuild Catalog"
 msgstr "مسح الفهرس وإعادة بنائه"
 
 msgid "Clear && Rebuild Catalog..."
-msgstr "مسح الفهرس && إعادة بنائه..."
+msgstr "مسح الفهرس وإعادة بنائه..."
 
 msgid "Clear All"
 msgstr "مسح الكل"
@@ -980,7 +1425,7 @@ msgid "Clear All Feeds"
 msgstr "مسح كل الخلاصات"
 
 msgid "Clear All Recent Files"
-msgstr "مسح كل الملفات الأخيرة"
+msgstr "مسح قائمة الملفات الأخيرة"
 
 msgid "Clear Cache"
 msgstr "مسح ذاكرة التخزين المؤقت"
@@ -995,10 +1440,10 @@ msgid "Clear Nonexistent Tracks"
 msgstr "مسح المسارات غير الموجودة"
 
 msgid "Clear Queue"
-msgstr "مسح قائمة الانتظار"
+msgstr "إفراغ قائمة الانتظار"
 
 msgid "Clear Recent Files"
-msgstr "مسح الملفات الأخيرة"
+msgstr "مسح قائمة الملفات الأخيرة"
 
 msgid "Clear Search History"
 msgstr "مسح سجل البحث"
@@ -1006,11 +1451,17 @@ msgstr "مسح سجل البحث"
 msgid "Clear Tracks"
 msgstr "مسح المسارات"
 
+msgid "Clear Up Next"
+msgstr "مسح قائمة التشغيل التالية"
+
 msgid "Clear all"
 msgstr "مسح الكل"
 
 msgid "Clear all cached data?"
 msgstr "هل تريد مسح جميع البيانات المخزنة مؤقتًا؟"
+
+msgid "Clear all steps"
+msgstr "مسح كل الخطوات"
 
 msgid "Clear all tracks from this playlist?"
 msgstr "هل تريد مسح كل المسارات من قائمة التشغيل هذه؟"
@@ -1021,21 +1472,17 @@ msgstr "مسح ذاكرة التخزين المؤقت"
 msgid "Clear library"
 msgstr "مسح المكتبة"
 
+msgid "Clear repeat loop"
+msgstr "إلغاء تكرار المقطع"
+
 msgid "Click Count"
 msgstr "عدد النقرات"
-
-msgid "Click above to preview this device."
-msgstr "انقر أعلاه لمعاينة هذا الجهاز."
 
 msgid "Click already in progress"
 msgstr "النقر قيد التنفيذ بالفعل"
 
-msgid ""
-"Click center: Play/Pause | Click left: Backward | Click right: Forward | "
-"Click bar: Seek"
-msgstr ""
-"النقر في المنتصف: تشغيل/إيقاف مؤقت | النقر على اليسار: إرجاع | النقر على "
-"اليمين: تقديم | النقر على الشريط: الانتقال"
+msgid "Click center: Play/Pause | Click left: Backward | Click right: Forward | Click bar: Seek"
+msgstr "النقر في المنتصف: تشغيل/إيقاف مؤقت | النقر على اليسار: إرجاع | النقر على اليمين: تقديم | النقر على الشريط: الانتقال"
 
 #, python-brace-format
 msgid "Click failed: {error}"
@@ -1056,14 +1503,26 @@ msgstr "انقر للبحث حسب اسم المحطة"
 msgid "Click to view favorite stations"
 msgstr "انقر لعرض المحطات المفضلة"
 
+msgid "Clip"
+msgstr "قصّ القيم الزائدة"
+
+msgid "Clipping"
+msgstr "قصّ الإشارة"
+
 msgid "Close"
 msgstr "إغلاق"
+
+msgid "Close Currently playing Media"
+msgstr "إغلاق الوسائط الحالية"
 
 msgid "Codec"
 msgstr "الترميز"
 
 msgid "Codec Options"
 msgstr "خيارات الترميز"
+
+msgid "Coding Method"
+msgstr "طريقة الترميز"
 
 msgid "Color Adjustments"
 msgstr "ضبط الألوان"
@@ -1086,14 +1545,14 @@ msgstr "مسار ملف CSV للتجميع"
 msgid "Combine failed or was cancelled"
 msgstr "فشل التجميع أو تم إلغاؤه"
 
-msgid "Combined Audiobook Metadata (overrides CSV, optional)"
-msgstr "البيانات الوصفية للكتاب الصوتي المجمَّع (تتجاوز CSV، اختياري)"
-
 msgid "Combining Audiobooks"
 msgstr "جارٍ تجميع الكتب الصوتية"
 
 msgid "Combining audiobooks..."
 msgstr "جارٍ تجميع الكتب الصوتية..."
+
+msgid "Comment"
+msgstr "تعليق"
 
 msgid "Comments"
 msgstr "التعليقات"
@@ -1102,14 +1561,47 @@ msgstr "التعليقات"
 msgid "Comments saved to {path}"
 msgstr "تم حفظ التعليقات في {path}"
 
+msgid "Compand"
+msgstr "ضغط وتوسيع (Compand)"
+
+msgid "Compare original and processed audio"
+msgstr "مقارنة الصوت الأصلي بالصوت بعد المعالجة"
+
+msgid "Compare the first 15 seconds with and without effects."
+msgstr "قارن أول 15 ثانية مع التأثيرات وبدونها."
+
 msgid "Completed"
 msgstr "مكتمل"
 
+msgid "Composer"
+msgstr "الملحّن"
+
+msgid "Compress Factor"
+msgstr "معامل الضغط"
+
+msgid "Compression"
+msgstr "الضغط"
+
+msgid "Compression Level"
+msgstr "مستوى الضغط"
+
+msgid "Compressor"
+msgstr "ضاغط الصوت"
+
+msgid "Confidence estimates: red below 50%, amber below 80%, green otherwise."
+msgstr "درجة الثقة: أحمر لأقل من 50%، وبرتقالي من 50% إلى أقل من 80%، وأخضر من 80% فما فوق."
+
+msgid "Configure FFmpeg before using recipes."
+msgstr "اضبط إعدادات FFmpeg قبل استخدام سلاسل المعالجة."
+
+msgid "Configure Touch &Gestures..."
+msgstr "إعداد إي&ماءات اللمس..."
+
+msgid "Configure Touch Gestures"
+msgstr "إعداد إيماءات اللمس"
+
 msgid "Configure Voice:"
 msgstr "تكوين الصوت:"
-
-msgid "Configure settings"
-msgstr "تكوين الإعدادات"
 
 msgid "Confirm"
 msgstr "تأكيد"
@@ -1120,6 +1612,19 @@ msgstr "تأكيد مسح الكل"
 msgid "Confirm Removal"
 msgstr "تأكيد الإزالة"
 
+msgid "Confirm file changes"
+msgstr "تأكيد تغييرات الملفات"
+
+msgid "Connect HDMI or a wireless display in Extend mode for full mpv effects. Select TV audio in PlayForm’s audio device settings."
+msgstr "للاستفادة من كل تأثيرات mpv، وصّل شاشة عبر HDMI أو لاسلكيًا واختر وضع «توسيع». اختر التلفاز في إعدادات جهاز الصوت في PlayForm."
+
+#, python-brace-format
+msgid "Connected display — {name}"
+msgstr "شاشة متصلة — {name}"
+
+msgid "Connecting to the TV…"
+msgstr "جارٍ الاتصال بالتلفاز…"
+
 msgid "Console"
 msgstr "وحدة التحكم"
 
@@ -1129,23 +1634,26 @@ msgstr "مخرجات وحدة التحكم"
 msgid "Console output. Tab key won't insert tabs inside editor."
 msgstr "مخرجات وحدة التحكم. مفتاح Tab لن يُدرج علامات جدولة داخل المحرر."
 
+msgid "Constant Skirt Gain"
+msgstr "كسب ثابت عند حواف النطاق"
+
+msgid "Constrained"
+msgstr "مقيّد"
+
 msgid "Container"
 msgstr "الحاوية"
 
-msgid "Container format"
-msgstr "تنسيق الحاوية"
+msgid "Continue Watching"
+msgstr "متابعة المشاهدة"
 
 msgid "Contrast"
 msgstr "التباين"
 
 msgid "Controls MPV's own on-video rendering; the list above is unaffected"
-msgstr "يتحكم في عرض MPV المدمج على الفيديو؛ القائمة أعلاه لا تتأثر"
+msgstr "يتحكم في عرض mpv المدمج على الفيديو؛ القائمة أعلاه لا تتأثر"
 
-msgid ""
-"Controls which file types are added to the media database when a folder is "
-"cataloged for search."
-msgstr ""
-"يحدد أنواع الملفات التي تُضاف إلى قاعدة بيانات الوسائط عند فهرسة مجلد للبحث."
+msgid "Controls which file types are added to the media database when a folder is cataloged for search."
+msgstr "يحدد أنواع الملفات التي تُضاف إلى قاعدة بيانات الوسائط عند فهرسة مجلد للبحث."
 
 msgid "Conversion Error"
 msgstr "خطأ في التحويل"
@@ -1156,9 +1664,18 @@ msgstr "خيارات التحويل"
 msgid "Convert"
 msgstr "تحويل"
 
+msgid "Convert for compatibility"
+msgstr "تحويل لضمان التوافق"
+
+msgid "Convert subtitles"
+msgstr "تحويل ملفات الترجمة"
+
 #, python-brace-format
 msgid "Converting {count} subtitle file(s)"
 msgstr "جارٍ تحويل {count} ملف ترجمة"
+
+msgid "Convolution Reverb"
+msgstr "ارتداد الصوت بالالتفاف"
 
 msgid "Copied"
 msgstr "تم النسخ"
@@ -1172,24 +1689,36 @@ msgstr "نسخ الوجهة"
 msgid "Copy Path"
 msgstr "نسخ المسار"
 
+msgid "Copy Source URL"
+msgstr "نسخ رابط المصدر"
+
 msgid "Copy Stream URL"
+msgstr "نسخ رابط البث"
+
+msgid "Copy Streaming URL"
 msgstr "نسخ رابط البث"
 
 msgid "Copy URL"
 msgstr "نسخ الرابط"
 
+msgid "Copy of "
+msgstr "نسخة من "
+
 msgid "Copy to Clipboard"
 msgstr "نسخ إلى الحافظة"
-
-msgid "Copy video stream without re-encoding (fast, no quality loss)"
-msgstr "نسخ مجرى الفيديو دون إعادة ترميز (سريع، بلا فقدان في الجودة)"
 
 msgid "Copyright"
 msgstr "حقوق الطبع والنشر"
 
+msgid "Could not cast. Check the network, receiver and media format."
+msgstr "تعذر البث. تحقّق من الشبكة وجهاز الاستقبال وصيغة الوسائط."
+
 #, python-brace-format
-msgid "Could not check devices: {error}"
-msgstr "تعذر التحقق من الأجهزة: {error}"
+msgid "Could not check sources: {error}"
+msgstr "تعذر التحقق من المصادر: {error}"
+
+msgid "Could not delete recipe"
+msgstr "تعذر حذف سلسلة المعالجة"
 
 msgid "Could not find a downloadable media link for this episode"
 msgstr "تعذر العثور على رابط وسائط قابل للتنزيل لهذه الحلقة"
@@ -1213,8 +1742,18 @@ msgstr "تعذر تحميل الصورة"
 msgid "Could not load {file}: {error}"
 msgstr "تعذر تحميل {file}: {error}"
 
-msgid "Could not open the default audio output device for preview."
-msgstr "تعذر فتح جهاز إخراج الصوت الافتراضي للمعاينة."
+#, python-brace-format
+msgid ""
+"Could not play {title}. The enclosure may have expired or use an unsupported format.\n"
+"\n"
+"{details}"
+msgstr ""
+"تعذر تشغيل «{title}». ربما انتهت صلاحية رابط الحلقة أو كانت صيغتها غير مدعومة.\n"
+"\n"
+"{details}"
+
+msgid "Could not prepare the selected track for the TV."
+msgstr "تعذر تجهيز المسار المحدد للتشغيل على التلفاز."
 
 #, python-brace-format
 msgid ""
@@ -1235,8 +1774,23 @@ msgstr ""
 "تعذر تحديد روابط الأدوات المساعدة التالية:\n"
 "\n"
 
+msgid "Could not save capture settings."
+msgstr "تعذر حفظ إعدادات الالتقاط."
+
+msgid "Could not save gestures"
+msgstr "تعذر حفظ الإيماءات"
+
+msgid "Could not save recipe"
+msgstr "تعذر حفظ سلسلة المعالجة"
+
+msgid "Could not save speech settings."
+msgstr "تعذر حفظ إعدادات النطق."
+
 msgid "Could not split the playlist with the current settings"
 msgstr "تعذر تقسيم قائمة التشغيل بالإعدادات الحالية"
+
+msgid "Could not update chapters"
+msgstr "تعذر تحديث الفصول"
 
 #, python-brace-format
 msgid "Couldn't open {error}"
@@ -1269,21 +1823,42 @@ msgstr "إنشاء"
 msgid "Create Playlist"
 msgstr "إنشاء قائمة تشغيل"
 
+msgid "Create from current effects…"
+msgstr "إنشاء من التأثيرات الحالية…"
+
 msgid "Create log file"
 msgstr "إنشاء ملف سجل"
 
 msgid "Create playlist from folder"
 msgstr "إنشاء قائمة تشغيل من مجلد"
 
+msgid "Create recipe…"
+msgstr "إنشاء سلسلة معالجة…"
+
+msgid "Create thumbnails…"
+msgstr "إنشاء صور مصغّرة…"
+
+msgid "Create thumbnail…"
+msgstr "إنشاء صورة مصغّرة…"
+
 #, python-brace-format
-msgid ""
-"Created and loaded playlist '{playlist_name}' with {track_count} tracks"
-msgstr ""
-"تم إنشاء وتحميل قائمة التشغيل '{playlist_name}' التي تحتوي على {track_count}"
-" من المسارات"
+msgid "Created and loaded playlist '{playlist_name}' with {track_count} tracks"
+msgstr "تم إنشاء وتحميل قائمة التشغيل '{playlist_name}' التي تحتوي على {track_count} من المسارات"
 
 msgid "Created new playlist"
 msgstr "تم إنشاء قائمة تشغيل جديدة"
+
+msgid "Croatian"
+msgstr "الكرواتية"
+
+msgid "Crossfeed"
+msgstr "مزج القناتين (Crossfeed)"
+
+msgid "Crystalizer"
+msgstr "إبراز التفاصيل (Crystalizer)"
+
+msgid "Crystalizer (Transient Sharpening)"
+msgstr "إبراز النبضات العابرة (Crystalizer)"
 
 msgid "Current File"
 msgstr "الملف الحالي"
@@ -1324,6 +1899,24 @@ msgstr "تخصيص شريط الأدوات"
 msgid "Customize Toolbar..."
 msgstr "تخصيص شريط الأدوات..."
 
+msgid "Cut Frequency (Hz)"
+msgstr "تردد القطع (Hz)"
+
+msgid "Cutoff Frequency (Hz)"
+msgstr "تردد القطع (Hz)"
+
+msgid "Czech"
+msgstr "التشيكية"
+
+msgid "Czech (Czech Republic)"
+msgstr "التشيكية (التشيك)"
+
+msgid "Danish"
+msgstr "الدانماركية"
+
+msgid "Danish (Denmark)"
+msgstr "الدانماركية (الدانمارك)"
+
 msgid "Dark"
 msgstr "داكن"
 
@@ -1360,6 +1953,12 @@ msgstr "التاريخ (الأقدم أولاً)"
 msgid "Date modified"
 msgstr "تاريخ التعديل"
 
+msgid "De-Esser"
+msgstr "تخفيف الصفير (De-esser)"
+
+msgid "De-esser"
+msgstr "تخفيف الصفير (De-esser)"
+
 msgid "Deband"
 msgstr "إزالة النطاقات اللونية"
 
@@ -1381,26 +1980,62 @@ msgstr ""
 "\n"
 "هل تريد إعادة التشغيل مع تمكين وضع تصحيح الأخطاء؟"
 
+msgid "Decay"
+msgstr "الاضمحلال"
+
+msgid "Decay (s)"
+msgstr "زمن الاضمحلال (s)"
+
+msgid "Decays (pipe-separated)"
+msgstr "قيم الاضمحلال (افصل بينها بالرمز |)"
+
 msgid "Decode durations (slower, more accurate)"
 msgstr "فك ترميز المدد (أبطأ، أكثر دقة)"
+
+msgid "Decoder and output"
+msgstr "فك الترميز والإخراج"
 
 msgid "Decoder dropped frames"
 msgstr "الإطارات المفقودة في فك الترميز"
 
+msgid "Decoder only"
+msgstr "فك الترميز فقط"
+
+msgid "Decrease"
+msgstr "خفض"
+
+msgid "Default"
+msgstr "افتراضي"
+
 msgid "Default Download Folder:"
 msgstr "مجلد التنزيل الافتراضي:"
 
-msgid "Default container format"
-msgstr "تنسيق الحاوية الافتراضي"
+msgid "Default audio-only format"
+msgstr "الصيغة الافتراضية للصوت فقط"
 
 msgid "Default download folder"
 msgstr "مجلد التنزيل الافتراضي"
 
-msgid "Default output directory"
-msgstr "مجلد المخرجات الافتراضي"
+msgid "Default output folder"
+msgstr "مجلد الإخراج الافتراضي"
+
+msgid "Default size"
+msgstr "الحجم الافتراضي"
+
+msgid "Default video format"
+msgstr "صيغة الفيديو الافتراضية"
 
 msgid "Deinterlace"
 msgstr "إزالة التداخل"
+
+msgid "Delay"
+msgstr "التأخير"
+
+msgid "Delay (ms)"
+msgstr "التأخير (ms)"
+
+msgid "Delays (ms, pipe-separated)"
+msgstr "قيم التأخير (ms، افصل بينها بالرمز |)"
 
 msgid "Delete"
 msgstr "حذف"
@@ -1414,6 +2049,9 @@ msgstr "حذف المحدد"
 msgid "Delete all feeds and cache?"
 msgstr "هل تريد حذف جميع الخلاصات وذاكرة التخزين المؤقت؟"
 
+msgid "Delete current bookmark"
+msgstr "حذف العلامة المرجعية الحالية"
+
 msgid "Delete original files (not recommended)"
 msgstr "حذف الملفات الأصلية (غير مُستحسن)"
 
@@ -1421,9 +2059,18 @@ msgstr "حذف الملفات الأصلية (غير مُستحسن)"
 msgid "Delete playlist '{name}'? This cannot be undone."
 msgstr "هل تريد حذف قائمة التشغيل '{name}'؟ لا يمكن التراجع عن هذا الإجراء."
 
+msgid "Delete preset"
+msgstr "حذف الإعداد المسبق"
+
 #, python-brace-format
 msgid "Delete preset \"{name}\"?"
 msgstr "هل تريد حذف الإعداد المسبق \"{name}\"؟"
+
+msgid "Delete recipe"
+msgstr "حذف سلسلة المعالجة"
+
+msgid "Delete saved recipe…"
+msgstr "حذف سلسلة معالجة محفوظة…"
 
 msgid "Delete selected"
 msgstr "حذف المحدد"
@@ -1431,8 +2078,19 @@ msgstr "حذف المحدد"
 msgid "Delete session"
 msgstr "حذف الجلسة"
 
+msgid "Delete session…"
+msgstr "حذف الجلسة…"
+
 msgid "Delete source"
 msgstr "حذف المصدر"
+
+#, python-brace-format
+msgid "Delete the saved preset “{name}”?"
+msgstr "هل تريد حذف الإعداد المسبق المحفوظ «{name}»؟"
+
+#, python-brace-format
+msgid "Delete the saved recipe “{name}”?"
+msgstr "هل تريد حذف سلسلة المعالجة المحفوظة «{name}»؟"
 
 msgid "Delete the selected track?"
 msgstr "هل تريد حذف المسار المحدد؟"
@@ -1442,19 +2100,30 @@ msgid "Delete the selected {count} tracks?"
 msgstr "هل تريد حذف المسارات المحددة البالغ عددها {count}؟"
 
 #, python-brace-format
+msgid "Delete “{name}”? Recorded files will be kept."
+msgstr "هل تريد حذف «{name}»؟ ستبقى الملفات المسجّلة محفوظة."
+
+#, python-brace-format
 msgid "Deleted playlist '{name}'"
 msgstr "تم حذف قائمة التشغيل '{name}'"
 
-msgid ""
-"Deno is a secure, modern JavaScript and TypeScript runtime built on V8. "
-"PlayForm doesn't use Deno directly - yt-dlp uses it as an optional JS "
-"runtime to resolve certain sites' streaming URLs. The binary is distributed "
-"as a zip archive and extracted automatically."
-msgstr ""
-"Deno هي بيئة تشغيل حديثة وآمنة لـ JavaScript وTypeScript مبنية على V8. لا "
-"يستخدم PlayForm برنامج Deno مباشرةً - بل يستخدمه yt-dlp كبيئة تشغيل JS "
-"اختيارية لتحليل روابط البث الخاصة ببعض المواقع. يُوزَّع الملف التنفيذي "
-"كأرشيف zip ويُستخرج تلقائيًا."
+msgid "Deno"
+msgstr "Deno"
+
+msgid "Deno is a secure, modern JavaScript and TypeScript runtime built on V8. PlayForm doesn't use Deno directly - yt-dlp uses it as an optional JS runtime to resolve certain sites' streaming URLs. The binary is distributed as a zip archive and extracted automatically."
+msgstr "Deno هي بيئة تشغيل حديثة وآمنة لـ JavaScript وTypeScript مبنية على V8. لا يستخدم PlayForm برنامج Deno مباشرةً - بل يستخدمه yt-dlp كبيئة تشغيل JS اختيارية لتحليل روابط البث الخاصة ببعض المواقع. يُوزَّع الملف التنفيذي كأرشيف zip ويُستخرج تلقائيًا."
+
+msgid "Depth"
+msgstr "العمق"
+
+msgid "Depth (0-1)"
+msgstr "العمق (0–1)"
+
+msgid "Depth (ms)"
+msgstr "العمق (ms)"
+
+msgid "Depths (ms, pipe-separated)"
+msgstr "قيم العمق (ms، افصل بينها بالرمز |)"
 
 msgid "Description"
 msgstr "الوصف"
@@ -1471,14 +2140,39 @@ msgstr "مسار مجلد الوجهة"
 msgid "Destination:"
 msgstr "الوجهة:"
 
+msgid "Desynchronized"
+msgstr "بدون مزامنة"
+
 msgid "Detail View"
 msgstr "عرض التفاصيل"
+
+msgid "Details…"
+msgstr "التفاصيل…"
+
+msgid "Detection"
+msgstr "الكشف"
+
+msgid "Detects the spoken language or uses your selection. Can translate to English."
+msgstr "يكتشف لغة الكلام أو يستخدم اللغة التي اخترتها. يمكنه الترجمة إلى الإنجليزية."
 
 msgid "Device"
 msgstr "الجهاز"
 
+msgid "Device default"
+msgstr "الإعداد الافتراضي للجهاز"
+
+#, python-brace-format
+msgid "Devices not found: {count}"
+msgstr "عدد الأجهزة التي لم يُعثر عليها: {count}"
+
 msgid "Dialogs & Windows"
 msgstr "مربعات الحوار والنوافذ"
+
+msgid "Dialogue Normalization (dB)"
+msgstr "تسوية مستوى الحوار (dB)"
+
+msgid "Difference Coefficient"
+msgstr "معامل الفرق"
 
 msgid "Direct Media Link"
 msgstr "رابط الوسائط المباشر"
@@ -1491,11 +2185,47 @@ msgstr ""
 "تم نسخ رابط الوسائط المباشر إلى الحافظة:\n"
 "{media_url}"
 
+msgid "Direct playback"
+msgstr "تشغيل مباشر"
+
+msgid "Directory Search Failed"
+msgstr "فشل البحث في الدليل"
+
+msgid "Disable"
+msgstr "تعطيل"
+
 msgid "Disable All"
 msgstr "تعطيل الكل"
 
-msgid "Displays the contents of the selected log file"
-msgstr "يعرض محتوى ملف السجل المحدد"
+msgid "Disable or remove this step to continue."
+msgstr "عطّل هذه الخطوة أو أزلها للمتابعة."
+
+msgid "Disabled"
+msgstr "معطّل"
+
+msgid "Disabled: "
+msgstr "معطّل: "
+
+msgid "Disc number"
+msgstr "رقم القرص"
+
+msgid "Discontinuous Transmission"
+msgstr "إرسال متقطع"
+
+msgid "Discover Podcasts"
+msgstr "استكشاف البودكاست"
+
+msgid "Discover Podcasts…"
+msgstr "استكشاف البودكاست…"
+
+msgid "Display (drop frames)"
+msgstr "الشاشة (تخطّي الإطارات)"
+
+msgid "Display (resample audio)"
+msgstr "الشاشة (إعادة أخذ عينات الصوت)"
+
+msgid "Documentation"
+msgstr "دليل المستخدم"
 
 msgid "Documentation Not Found"
 msgstr "تعذر العثور على دليل المستخدم"
@@ -1512,6 +2242,15 @@ msgid ""
 msgstr ""
 "تم. تمت معالجة كافة الأدوات المساعدة المحددة.\n"
 "يمكنك إغلاق مربع الحوار هذا."
+
+msgid "Double tap: centre third"
+msgstr "نقر مزدوج في الثلث الأوسط"
+
+msgid "Double tap: left third"
+msgstr "نقر مزدوج في الثلث الأيسر"
+
+msgid "Double tap: right third"
+msgstr "نقر مزدوج في الثلث الأيمن"
 
 msgid "Double-click an effect to edit its parameters"
 msgstr "انقر نقرًا مزدوجًا على تأثير لتحرير معاملاته"
@@ -1546,8 +2285,8 @@ msgstr "فشل التنزيل"
 msgid "Download Finished"
 msgstr "انتهى التنزيل"
 
-msgid "Download From &Link File..."
-msgstr "&تنزيل من ملف روابط..."
+msgid "Download From &Text File..."
+msgstr "تنزيل من ملف &نصي..."
 
 msgid "Download Info:"
 msgstr "معلومات التنزيل:"
@@ -1573,6 +2312,9 @@ msgstr "تم فتح مدير التنزيلات"
 msgid "Download Manager restored"
 msgstr "تمت استعادة مدير التنزيلات"
 
+msgid "Download Models..."
+msgstr "تنزيل النماذج..."
+
 msgid "Download Now"
 msgstr "تنزيل الآن"
 
@@ -1585,28 +2327,40 @@ msgstr "خصائص التنزيل"
 msgid "Download Subtitle..."
 msgstr "تنزيل الترجمة..."
 
-msgid "Download Utilities"
-msgstr "تنزيل الأدوات المساعدة"
-
 msgid "Download Videos"
 msgstr "تنزيل الفيديوهات"
+
+msgid "Download a transcription model and select it first."
+msgstr "نزّل نموذجًا للتفريغ وحدّده أولًا."
+
+msgid "Download cancelled"
+msgstr "أُلغي التنزيل"
 
 msgid "Download categories"
 msgstr "فئات التنزيل"
 
+#, python-brace-format
+msgid "Download size: {size:.1f} MiB"
+msgstr "حجم التنزيل: {size:.1f} MiB"
+
 msgid "Download speed limit"
 msgstr "حد سرعة التنزيل"
 
+msgid "Download the runtime or select whisper-cli."
+msgstr "نزّل مكوّنات التشغيل أو حدّد whisper-cli."
+
 msgid "Download this channel's videos, its shorts, or both?"
-msgstr ""
-"هل تريد تنزيل فيديوهات هذه القناة أم مقاطع Shorts الخاصة بها أم كليهما؟"
+msgstr "هل تريد تنزيل فيديوهات هذه القناة أم مقاطع Shorts الخاصة بها أم كليهما؟"
 
 msgid "Downloaded"
 msgstr "تم التنزيل"
 
+msgid "Downloaded model size does not match catalog"
+msgstr "حجم النموذج المنزّل لا يطابق الحجم المحدد في الفهرس"
+
 #, python-brace-format
-msgid "Downloaded {finished} / {expected} files..."
-msgstr "تم تنزيل {finished} / {expected} ملف..."
+msgid "Downloaded {size:.1f} MB · {finished} of {expected} files"
+msgstr "تم تنزيل {size:.1f} ميغابايت · الملفات: {finished} من {expected}"
 
 msgid "Downloading"
 msgstr "جارٍ التنزيل"
@@ -1617,22 +2371,16 @@ msgstr "جارٍ تنزيل التحديث"
 msgid "Downloading subtitle..."
 msgstr "جارٍ تنزيل الترجمة..."
 
-msgid "Downloading update files, please wait..."
-msgstr "جارٍ تنزيل ملفات التحديث، يرجى الانتظار..."
-
-#, python-brace-format
-msgid ""
-"Downloading update files...\n"
-"  - {manifest}\n"
-"  - {archive}"
-msgstr ""
-"جارٍ تنزيل ملفات التحديث...\n"
-"  - {manifest}\n"
-"  - {archive}"
+msgid "Downloading the whisper.cpp runtime..."
+msgstr "جارٍ تنزيل مكوّنات تشغيل whisper.cpp..."
 
 #, python-brace-format
 msgid "Downloading {count} file(s), please wait…"
 msgstr "جارٍ تنزيل {count} ملف(ات)، يرجى الانتظار…"
+
+#, python-brace-format
+msgid "Downloading {name}"
+msgstr "جارٍ تنزيل {name}"
 
 #, python-brace-format
 msgid "Downloading {title} — {pct}% at {speed}, ETA {eta}"
@@ -1653,20 +2401,41 @@ msgstr "التنزيلات في الفئة"
 msgid "Downloads list"
 msgstr "قائمة التنزيلات"
 
+msgid "Downloads verified and installed."
+msgstr "تم التحقق من التنزيلات وتثبيتها."
+
 msgid "Downloads:"
 msgstr "التنزيلات:"
 
 msgid "Downscaler"
 msgstr "مُحجِّم التصغير"
 
+msgid "Downward"
+msgstr "تنازلي"
+
 msgid "Draw subtitles on the video"
-msgstr "رسم الترجمات على الفيديو"
+msgstr "عرض الترجمة على الفيديو"
+
+msgid "Drive"
+msgstr "شدة الدفع (Drive)"
 
 msgid "Dropped frames"
 msgstr "الإطارات المفقودة"
 
-msgid "Dump Metadata to CSV"
-msgstr "تصدير البيانات الوصفية إلى CSV"
+msgid "Dry Gain"
+msgstr "كسب الصوت الأصلي"
+
+msgid "Dry Level"
+msgstr "مستوى الصوت الأصلي"
+
+msgid "Dry Mix"
+msgstr "نسبة الصوت الأصلي"
+
+msgid "Dual channel"
+msgstr "قناتان مستقلتان"
+
+msgid "Ducking Amount"
+msgstr "مقدار خفض الصوت"
 
 msgid "Dumping Metadata"
 msgstr "جارٍ تصدير البيانات الوصفية"
@@ -1677,11 +2446,57 @@ msgstr "جارٍ تصدير البيانات الوصفية للكتاب الص�
 msgid "Duplicate"
 msgstr "تكرار"
 
+msgid "Duplicate recipe…"
+msgstr "تكرار سلسلة المعالجة…"
+
+msgid "Duplicate session"
+msgstr "تكرار الجلسة"
+
+msgid "Duplicate source"
+msgstr "المصدر مكرّر"
+
 msgid "Duration"
 msgstr "المدة"
 
-msgid "Duration (s) / Timestamp"
-msgstr "المدة (s) / الطابع الزمني"
+msgid "Duration (s)"
+msgstr "المدة (s)"
+
+msgid "Duration (seconds)"
+msgstr "المدة بالثواني"
+
+#, python-brace-format
+msgid "Duration: {duration}"
+msgstr "المدة: {duration}"
+
+msgid "Dutch"
+msgstr "الهولندية"
+
+msgid "Dutch (Netherlands)"
+msgstr "الهولندية (هولندا)"
+
+msgid "Dynamic Normalize (even out loud/quiet parts)"
+msgstr "تسوية ديناميكية لمستوى الصوت بين المقاطع العالية والهادئة"
+
+msgid "Dynamic Normalizer"
+msgstr "تسوية ديناميكية لمستوى الصوت"
+
+msgid "Dynamics"
+msgstr "ديناميكيات الصوت"
+
+msgid "EBU R128 Loudness (loudnorm)"
+msgstr "شدة الصوت وفق EBU R128 ‏(loudnorm)"
+
+msgid "EQ"
+msgstr "المعادل الصوتي (EQ)"
+
+msgid "EWA Lanczos Sharp (best)"
+msgstr "EWA Lanczos Sharp (أفضل جودة)"
+
+msgid "Earwax"
+msgstr "تأثير سماعات الرأس (Earwax)"
+
+msgid "Echo"
+msgstr "الصدى"
 
 msgid "Edit"
 msgstr "تحرير"
@@ -1692,11 +2507,32 @@ msgstr "تحرير المعاملات..."
 msgid "Edit Playlist"
 msgstr "تحرير قائمة التشغيل"
 
+msgid "Edit each convolution step to choose its impulse response."
+msgstr "حرّر كل خطوة التفاف لاختيار ملف استجابة النبضة الخاص بها."
+
+msgid "Edit library path"
+msgstr "تعديل مسار المكتبة"
+
+msgid "Edit note…"
+msgstr "تحرير الملاحظة…"
+
+msgid "Edit recipe"
+msgstr "تحرير سلسلة المعالجة"
+
+msgid "Edit recipe…"
+msgstr "تحرير سلسلة المعالجة…"
+
 msgid "Edit session"
 msgstr "تحرير الجلسة"
 
+msgid "Edit session…"
+msgstr "تحرير الجلسة…"
+
 msgid "Edit source"
 msgstr "تحرير المصدر"
+
+msgid "Edit source…"
+msgstr "تحرير المصدر…"
 
 #, python-brace-format
 msgid "Edit {effect}"
@@ -1705,17 +2541,27 @@ msgstr "تحرير {effect}"
 msgid "Edit..."
 msgstr "تحرير..."
 
-msgid ""
-"Effects that will be applied to this conversion, in order. Use Add Edit or "
-"Add Filter to add more; open the context menu on an entry to edit, remove, "
-"reorder it, or press Delete to remove it."
-msgstr ""
-"التأثيرات التي سيتم تطبيقها على هذا التحويل، بالترتيب. استخدم إضافة تعديل أو"
-" إضافة مرشح لإضافة المزيد؛ افتح قائمة السياق على أي عنصر لتحريره أو إزالته "
-"أو إعادة ترتيبه، أو اضغط Delete لإزالته."
+#, python-brace-format
+msgid "Editing: {action} in {category}"
+msgstr "تحرير «{action}» في «{category}»"
+
+msgid "Edit…"
+msgstr "تحرير…"
+
+msgid "Effect category"
+msgstr "فئة التأثير"
+
+msgid "Effects run from top to bottom. Press Delete to remove an effect or open the context menu for more options."
+msgstr "تُطبّق التأثيرات من الأعلى إلى الأسفل. اضغط على Delete لإزالة تأثير، أو افتح قائمة السياق للمزيد من الخيارات."
 
 msgid "Empty"
 msgstr "فارغ"
+
+msgid "Empty output"
+msgstr "ملف الإخراج فارغ"
+
+msgid "Enable"
+msgstr "تفعيل"
 
 msgid "Enable All"
 msgstr "تمكين الكل"
@@ -1726,11 +2572,8 @@ msgstr "تمكين وضع تصحيح الأخطاء؟"
 msgid "Enable Equalizer"
 msgstr "تمكين المعادل الصوتي"
 
-msgid "Enable Framerate Transformation"
-msgstr "تمكين تحويل معدل الإطارات"
-
 msgid "Enable MPV Logging"
-msgstr "تمكين تسجيل MPV"
+msgstr "تمكين تسجيل mpv"
 
 msgid "Enable Proxy"
 msgstr "تمكين الوكيل"
@@ -1738,14 +2581,21 @@ msgstr "تمكين الوكيل"
 msgid "Enable Verbose Output"
 msgstr "تمكين المخرجات المفصّلة"
 
-msgid "Enable live preview"
-msgstr "تمكين المعاينة المباشرة"
+msgid "Enable gestures on the video"
+msgstr "تفعيل الإيماءات على الفيديو"
 
 msgid "Enable speech accessibility feedback"
 msgstr "تمكين الملاحظات الصوتية لإمكانية الوصول"
 
 msgid "Enable yt-dlp Logging"
 msgstr "تمكين تسجيل yt-dlp"
+
+#, python-brace-format
+msgid "Enabled steps: {count}    Output: {format}"
+msgstr "الخطوات المفعّلة: {count}    الإخراج: {format}"
+
+msgid "Encoding Complexity"
+msgstr "تعقيد الترميز"
 
 msgid "End"
 msgstr "نهاية"
@@ -1756,11 +2606,32 @@ msgstr "حشو النهاية (صمت)"
 msgid "End Time"
 msgstr "وقت النهاية"
 
-msgid "End Time / Duration:"
-msgstr "وقت النهاية / المدة:"
+msgid "End Time (s)"
+msgstr "وقت النهاية (s)"
+
+msgid "End must be after start"
+msgstr "يجب أن تكون النهاية بعد البداية"
+
+msgid "End or duration"
+msgstr "النهاية أو المدة"
 
 msgid "End time or duration"
 msgstr "وقت النهاية أو المدة"
+
+msgid "Engine"
+msgstr "المحرّك"
+
+msgid "English"
+msgstr "الإنجليزية"
+
+msgid "English (United Kingdom)"
+msgstr "الإنجليزية (المملكة المتحدة)"
+
+msgid "English (United States)"
+msgstr "الإنجليزية (الولايات المتحدة)"
+
+msgid "Enhancement"
+msgstr "تحسين الصوت"
 
 msgid "Enter a URL."
 msgstr "أدخل عنوان URL."
@@ -1771,8 +2642,14 @@ msgstr "أدخل نمط glob."
 msgid "Enter a name for the merged playlist"
 msgstr "أدخل اسمًا لقائمة التشغيل المدمجة"
 
+msgid "Enter a positive duration"
+msgstr "أدخل مدة أكبر من صفر"
+
 msgid "Enter a proxy host, or turn the proxy off."
 msgstr "أدخل مضيف الوكيل، أو أوقف الوكيل."
+
+msgid "Enter a recipe name."
+msgstr "أدخل اسمًا لسلسلة المعالجة."
 
 msgid "Enter a valid http(s) URL."
 msgstr "أدخل عنوان URL صالحًا بصيغة http(s)."
@@ -1797,6 +2674,9 @@ msgstr "أدخل اسم قائمة التشغيل"
 
 msgid "Enter station name..."
 msgstr "أدخل اسم المحطة..."
+
+msgid "Enter/exit fullscreen"
+msgstr "الدخول إلى وضع ملء الشاشة أو الخروج منه"
 
 msgid "Entry Detail Text"
 msgstr "نص تفاصيل العنصر"
@@ -1856,20 +2736,51 @@ msgstr "خطأ: لم يتم تحديد أي ملفات."
 msgid "Error: {error}"
 msgstr "خطأ: {error}"
 
-msgid "Estimated output FPS"
-msgstr "معدل FPS المُقدَّر للمخرجات"
+#, python-brace-format
+msgid "Estimated RAM for the unquantized model: {ram} MB"
+msgstr "الذاكرة المقدّرة للنموذج قبل التكميم: {ram} ميغابايت"
 
-msgid ""
-"Exchange chapter markers with an Audacity label-track text file — export an "
-"audiobook's existing chapters to labels for editing, or import an edited "
-"label file back as the book's new chapters."
-msgstr ""
-"تبادل علامات الفصول مع ملف نصي لمسار تسميات Audacity — صدّر فصول الكتاب "
-"الصوتي الحالية إلى تسميات لتحريرها، أو استورد ملف تسميات مُحرّرًا ليصبح فصول"
-" الكتاب الجديدة."
+msgid "Estimated output FPS"
+msgstr "معدل إطارات الإخراج المقدّر"
+
+msgid "Estonian"
+msgstr "الإستونية"
+
+msgid "Exchange chapter markers with an Audacity label-track text file — export an audiobook's existing chapters to labels for editing, or import an edited label file back as the book's new chapters."
+msgstr "تبادل علامات الفصول مع ملف نصي لمسار تسميات Audacity — صدّر فصول الكتاب الصوتي الحالية إلى تسميات لتحريرها، أو استورد ملف تسميات مُحرّرًا ليصبح فصول الكتاب الجديدة."
+
+msgid "Exciter"
+msgstr "تعزيز التوافقيات (Exciter)"
+
+msgid "Existing output files will be replaced."
+msgstr "سيتم استبدال ملفات الإخراج الموجودة."
+
+msgid "Existing output files will be replaced. Original files will be deleted after successful conversion."
+msgstr "سيتم استبدال ملفات الإخراج الموجودة وحذف الملفات الأصلية بعد نجاح التحويل."
 
 msgid "Exit"
 msgstr "خروج"
+
+msgid "Exit fullscreen"
+msgstr "الخروج من وضع ملء الشاشة"
+
+msgid "Expander"
+msgstr "موسّع النطاق الديناميكي"
+
+msgid "Expansion"
+msgstr "التوسيع"
+
+msgid "Expansion Raise Per Half-Cycle"
+msgstr "زيادة التوسيع لكل نصف دورة"
+
+msgid "Expected Packet Loss %"
+msgstr "فقدان الحزم المتوقّع (%)"
+
+msgid "Expected an ordered list of up to 128 steps"
+msgstr "يجب أن تكون الخطوات مرتّبة وألّا يتجاوز عددها 128"
+
+msgid "Expected conversion settings"
+msgstr "إعدادات التحويل مطلوبة"
 
 msgid "Explorer"
 msgstr "مستكشف الملفات"
@@ -1877,20 +2788,38 @@ msgstr "مستكشف الملفات"
 msgid "Explorer Toolbar"
 msgstr "شريط أدوات المستكشف"
 
-msgid "Export Chapters → Labels"
-msgstr "تصدير الفصول → التسميات"
+msgid "Export OPML…"
+msgstr "تصدير بصيغة OPML…"
+
+msgid "Export Podcast Subscriptions"
+msgstr "تصدير اشتراكات البودكاست"
+
+msgid "Export as a new file"
+msgstr "تصدير كملف جديد"
+
+msgid "Export chapters as labels"
+msgstr "تصدير الفصول كتسميات"
+
+msgid "Export metadata"
+msgstr "تصدير البيانات الوصفية"
+
+msgid "Export metadata to CSV"
+msgstr "تصدير البيانات الوصفية إلى CSV"
+
+msgid "Export recipe…"
+msgstr "تصدير سلسلة المعالجة…"
 
 msgid "Extension"
 msgstr "الامتداد"
 
 msgid "Extra MPV Options:"
-msgstr "خيارات MPV إضافية:"
+msgstr "خيارات mpv إضافية:"
+
+msgid "Extra Stereo"
+msgstr "تعزيز الاستيريو"
 
 msgid "Extract"
 msgstr "استخراج"
-
-msgid "Extract All Frames"
-msgstr "استخراج كافة الإطارات"
 
 msgid "Extract Cover"
 msgstr "استخراج الغلاف"
@@ -1898,20 +2827,14 @@ msgstr "استخراج الغلاف"
 msgid "Extract Cover Image"
 msgstr "استخراج صورة الغلاف"
 
-msgid "Extract N Images Per Second"
-msgstr "استخراج N صورة في الثانية"
-
-msgid "Extract Range"
-msgstr "نطاق الاستخراج"
-
-msgid "Extract Single Frame"
-msgstr "استخراج إطار واحد"
-
 msgid "Extracted Playlist"
 msgstr "تم استخراج قائمة التشغيل"
 
 msgid "Extracting URL..."
 msgstr "جارٍ استخراج عنوان URL..."
+
+msgid "Extracting audio"
+msgstr "جارٍ استخراج الصوت"
 
 msgid "Extracting..."
 msgstr "جارٍ الاستخراج..."
@@ -1941,31 +2864,33 @@ msgstr "فشل: لم يكتمل التجميع."
 msgid "FAILED: {error}"
 msgstr "فشل: {error}"
 
+#, python-brace-format
+msgid "FAILED: {path} — {error}"
+msgstr "فشل: {path} — {error}"
+
+msgid "FFmpeg"
+msgstr "FFmpeg"
+
 msgid "FFmpeg Not Available"
 msgstr "FFmpeg غير متوفر"
-
-msgid "FFmpeg Path"
-msgstr "مسار FFmpeg"
 
 msgid "FFmpeg is available and meets the minimum version requirement."
 msgstr "FFmpeg متوفر ويستوفي الحد الأدنى المطلوب للإصدار."
 
-msgid ""
-"FFmpeg path is not configured. Use Get/Update Utilities to download FFmpeg."
-msgstr "مسار FFmpeg غير مُهيّأ. استخدم جلب/تحديث الأدوات لتنزيل FFmpeg."
+msgid "FFmpeg is required to extract audio from this file."
+msgstr "يلزم FFmpeg لاستخراج الصوت من هذا الملف."
 
-msgid ""
-"FFmpeg provides ffmpeg and ffprobe binaries used by PlayForm tools for media"
-" conversion, extraction, and thumbnail generation. The download installs "
-"only the ffmpeg and ffprobe executables into PlayForm's bin folder."
-msgstr ""
-"يوفّر FFmpeg الملفين التنفيذيين ffmpeg و ffprobe اللذين تستخدمهما أدوات "
-"PlayForm لتحويل الوسائط واستخراجها وتوليد الصور المصغّرة. يثبّت التنزيل "
-"الملفين التنفيذيين ffmpeg و ffprobe فقط في مجلد bin الخاص بـ PlayForm."
+msgid "FFmpeg path is not configured. Use Get/Update Utilities to download FFmpeg."
+msgstr "مسار FFmpeg غير مُهيّأ. استخدم «الحصول على الأدوات المساعدة وتحديثها» لتنزيل FFmpeg."
+
+msgid "FFmpeg produced an empty file."
+msgstr "أنشأ FFmpeg ملفًا فارغًا."
+
+msgid "FFmpeg provides ffmpeg and ffprobe binaries used by PlayForm tools for media conversion, extraction, and thumbnail generation. The download installs the full ffmpeg package into PlayForm's bin folder."
+msgstr "يوفّر FFmpeg البرنامجين ffmpeg و‎ffprobe اللذين تستخدمهما أدوات PlayForm لتحويل الوسائط واستخراج محتواها وإنشاء الصور المصغّرة. سيُثبّت التنزيل حزمة ffmpeg كاملة في مجلد bin الخاص بـ PlayForm."
 
 #, python-brace-format
-msgid ""
-"FFmpeg version is not sufficient. Required {required}.x+, found {found}."
+msgid "FFmpeg version is not sufficient. Required {required}.x+, found {found}."
 msgstr "إصدار FFmpeg غير كافٍ. المطلوب {required}.x+، والموجود {found}."
 
 #, python-brace-format
@@ -1975,15 +2900,20 @@ msgstr "تم العثور على FFmpeg لكن تعذّر تشغيله: {details
 msgid "FFmpeg was found but does not appear to be a valid ffmpeg executable."
 msgstr "تم العثور على FFmpeg لكنه لا يبدو ملفًا تنفيذيًا صالحًا لـ ffmpeg."
 
-msgid ""
-"FFmpeg was not found at the configured path. Use Get/Update Utilities to "
-"install FFmpeg."
-msgstr ""
-"لم يُعثر على FFmpeg في المسار المُهيّأ. استخدم جلب/تحديث الأدوات لتثبيت "
-"FFmpeg."
+msgid "FFmpeg was not found at the configured path. Use Get/Update Utilities to install FFmpeg."
+msgstr "لم يُعثر على FFmpeg في المسار المُهيّأ. استخدم «الحصول على الأدوات المساعدة وتحديثها» لتثبيت FFmpeg."
 
 msgid "FULL ENTRY DATA"
 msgstr "بيانات العنصر الكاملة"
+
+msgid "Fade"
+msgstr "التلاشي التدريجي"
+
+msgid "Fade In"
+msgstr "ارتفاع تدريجي للصوت"
+
+msgid "Fade Out"
+msgstr "انخفاض تدريجي للصوت"
 
 msgid "Failed"
 msgstr "فشل"
@@ -2088,11 +3018,29 @@ msgid "Failed to start thumbnail generation"
 msgstr "فشل بدء إنشاء الصور المصغّرة"
 
 msgid "Failed to take screenshot"
-msgstr "فشل في التقاط لقطة الشاشة"
+msgstr "تعذر التقاط صورة للشاشة"
 
 #, python-brace-format
 msgid "Failed: {filename} — {message}"
 msgstr "فشل: {filename} — {message}"
+
+msgid "Fall Rate"
+msgstr "معدل الانخفاض"
+
+msgid "Falling sawtooth"
+msgstr "موجة سنّ منشار هابطة"
+
+msgid "Faroese"
+msgstr "الفاروية"
+
+msgid "Fast"
+msgstr "سريع"
+
+msgid "Faster"
+msgstr "أسرع"
+
+msgid "Faster multilingual transcription. English translation is unavailable."
+msgstr "تفريغ أسرع بلغات متعددة. الترجمة إلى الإنجليزية غير متاحة."
 
 #, python-brace-format
 msgid "Favorite Station: {name}. Country: {country}. Language: {language}."
@@ -2104,8 +3052,14 @@ msgstr "المفضلة"
 msgid "Favorites list"
 msgstr "قائمة المفضلة"
 
+msgid "Feed Level"
+msgstr "مستوى التغذية"
+
 msgid "Feed List"
 msgstr "قائمة الخلاصات"
+
+msgid "Feed Refresh Paused"
+msgstr "تحديث الخلاصات متوقف مؤقتًا"
 
 msgid "Feed URL updated successfully"
 msgstr "تم تحديث عنوان URL للخلاصة بنجاح"
@@ -2115,6 +3069,12 @@ msgstr "تمت إضافة الخلاصة بنجاح"
 
 msgid "Feed already exists"
 msgstr "الخلاصة موجودة بالفعل"
+
+msgid "Feed could not be parsed"
+msgstr "تعذر تحليل الخلاصة"
+
+msgid "Feed refresh is paused"
+msgstr "تحديث الخلاصات متوقف مؤقتًا"
 
 msgid "Feed refreshed successfully"
 msgstr "تم تحديث الخلاصة بنجاح"
@@ -2126,6 +3086,9 @@ msgid ""
 msgstr ""
 "فشل التحقق من صحة الخلاصة:\n"
 "{error}"
+
+msgid "Feedback"
+msgstr "التغذية الراجعة"
 
 msgid "Fetching comments... this may take a while."
 msgstr "جارٍ جلب التعليقات... قد يستغرق هذا بعض الوقت."
@@ -2145,23 +3108,21 @@ msgstr "جارٍ جلب معلومات الفيديو..."
 msgid "File"
 msgstr "ملف"
 
-msgid "File Content Preview (Live)"
-msgstr "معاينة محتوى الملف (مباشرة)"
-
 msgid "File Explorer"
 msgstr "مستكشف الملفات"
-
-msgid "File List (manual order)"
-msgstr "قائمة الملفات (ترتيب يدوي)"
 
 msgid "File Name"
 msgstr "اسم الملف"
 
+msgid "File Not Found"
+msgstr "الملف غير موجود"
+
 msgid "File loaded successfully"
 msgstr "تم تحميل الملف بنجاح"
 
-msgid "File path or http(s):// URL"
-msgstr "مسار ملف أو عنوان http(s)://"
+#, python-brace-format
+msgid "File not found: {path}"
+msgstr "الملف غير موجود: {path}"
 
 msgid "File size"
 msgstr "حجم الملف"
@@ -2169,26 +3130,26 @@ msgstr "حجم الملف"
 msgid "Filename"
 msgstr "اسم الملف"
 
+msgid "Filename pattern"
+msgstr "نمط تسمية الملفات"
+
 msgid "Filename:"
 msgstr "اسم الملف:"
 
 msgid "Files"
 msgstr "ملفات"
 
-msgid ""
-"Files and folders queued for processing. Right-click, or use the Add button,"
-" to add files or folders. Select an item and press Delete to remove it."
-msgstr ""
-"الملفات والمجلدات المُدرجة للمعالجة. انقر بالزر الأيمن، أو استخدم زر "
-"الإضافة، لإضافة ملفات أو مجلدات. حدّد عنصرًا واضغط Delete لإزالته."
+msgid "Files (manual order)"
+msgstr "ملفات بترتيب يدوي"
 
-msgid "Files for Conversion (Batch)"
-msgstr "ملفات للتحويل (دفعة)"
+msgid "Files and folders queued for processing. Right-click, or use the Add button, to add files or folders. Select an item and press Delete to remove it."
+msgstr "الملفات والمجلدات المُدرجة للمعالجة. انقر بالزر الأيمن، أو استخدم زر الإضافة، لإضافة ملفات أو مجلدات. حدّد عنصرًا واضغط Delete لإزالته."
 
-msgid ""
-"Files in processing order. Use the Move Up/Move Down buttons to reorder."
-msgstr ""
-"الملفات بترتيب المعالجة. استخدم زرّي تحريك لأعلى/تحريك لأسفل لإعادة الترتيب."
+msgid "Files in processing order. Use the Move Up/Move Down buttons to reorder."
+msgstr "الملفات بترتيب المعالجة. استخدم زرّي تحريك لأعلى/تحريك لأسفل لإعادة الترتيب."
+
+msgid "Files to transcribe"
+msgstr "الملفات المراد تفريغها"
 
 msgid "Files with errors:"
 msgstr "الملفات التي بها أخطاء:"
@@ -2201,6 +3162,18 @@ msgstr "تصفية حسب:"
 
 msgid "Filter by Format"
 msgstr "تصفية حسب الصيغة"
+
+msgid "Filter episode status"
+msgstr "تصفية الحلقات حسب الحالة"
+
+msgid "Filter episodes by playback or download status."
+msgstr "تصفية الحلقات حسب حالة التشغيل أو التنزيل."
+
+msgid "Filter podcast group"
+msgstr "تصفية البودكاست حسب المجموعة"
+
+msgid "Filter shows and episodes by subscription group."
+msgstr "تصفية البرامج والحلقات حسب مجموعة الاشتراكات."
 
 msgid "Filter the downloads list by status or source"
 msgstr "تصفية قائمة التنزيلات حسب الحالة أو المصدر"
@@ -2215,15 +3188,33 @@ msgstr "قيمة التصفية"
 msgid "Filtering by {filter_type}: {filter_value}..."
 msgstr "التصفية حسب {filter_type}: {filter_value}..."
 
-msgid "Find and Replace"
-msgstr "البحث والاستبدال"
-
 msgid "Find:"
 msgstr "البحث:"
+
+msgid "Finer"
+msgstr "أدقّ"
 
 #, python-brace-format
 msgid "Finished: {path}"
 msgstr "انتهى: {path}"
+
+msgid "Finnish"
+msgstr "الفنلندية"
+
+msgid "Finnish (Finland)"
+msgstr "الفنلندية (فنلندا)"
+
+msgid "First 15 seconds of each version, before final encoding."
+msgstr "أول 15 ثانية من كل نسخة قبل الترميز النهائي."
+
+msgid "First scheduled refresh: about one minute after startup"
+msgstr "أول تحديث مجدول: بعد نحو دقيقة من بدء التشغيل"
+
+msgid "Fixed"
+msgstr "ثابت"
+
+msgid "Flanger"
+msgstr "تأثير فلانجر (Flanger)"
 
 msgid "Flip Horizontal"
 msgstr "قلب أفقي"
@@ -2231,28 +3222,47 @@ msgstr "قلب أفقي"
 msgid "Flip Vertical"
 msgstr "قلب رأسي"
 
+msgid "Flip horizontal"
+msgstr "قلب أفقي"
+
+msgid "Flip vertical"
+msgstr "قلب رأسي"
+
 msgid "Float"
 msgstr "تعويم"
+
+msgid "Focus explorer"
+msgstr "نقل التركيز إلى المستكشف"
+
+msgid "Focus player"
+msgstr "نقل التركيز إلى المشغّل"
+
+msgid "Focus playlists"
+msgstr "نقل التركيز إلى قوائم التشغيل"
+
+msgid "Focus podcasts"
+msgstr "نقل التركيز إلى البودكاست"
+
+msgid "Focus radio"
+msgstr "نقل التركيز إلى الراديو"
+
+msgid "Focus recents/favorites"
+msgstr "نقل التركيز إلى الأخيرة والمفضلة"
 
 msgid "Folder"
 msgstr "مجلد"
 
-msgid ""
-"Folder new downloads are saved to. Leave empty to use the application's own "
-"downloads folder."
-msgstr ""
-"المجلد الذي تُحفظ فيه التنزيلات الجديدة. اتركه فارغًا لاستخدام مجلد "
-"التنزيلات الخاص بالتطبيق."
+msgid "Folder (sorted)"
+msgstr "مجلد بترتيب تلقائي"
+
+msgid "Folder new downloads are saved to. Leave empty to use the application's own downloads folder."
+msgstr "المجلد الذي تُحفظ فيه التنزيلات الجديدة. اتركه فارغًا لاستخدام مجلد التنزيلات الخاص بالتطبيق."
 
 msgid "Folder path"
 msgstr "مسار المجلد"
 
-msgid ""
-"Folder podcast episodes are saved to, each feed in its own subfolder. Leave "
-"empty to use the application's own podcasts folder."
-msgstr ""
-"المجلد الذي تُحفظ فيه حلقات البودكاست، كل خلاصة في مجلد فرعي خاص بها. اتركه "
-"فارغًا لاستخدام مجلد البودكاست الخاص بالتطبيق."
+msgid "Folder podcast episodes are saved to, each feed in its own subfolder. Leave empty to use the application's own podcasts folder."
+msgstr "المجلد الذي تُحفظ فيه حلقات البودكاست، كل خلاصة في مجلد فرعي خاص بها. اتركه فارغًا لاستخدام مجلد البودكاست الخاص بالتطبيق."
 
 #, python-brace-format
 msgid "Folder: {path}. Files: {count}. Last scanned: {scanned}."
@@ -2264,6 +3274,12 @@ msgstr "حجم الخط:"
 msgid "Font:"
 msgstr "الخط:"
 
+msgid "For finer control while seeking, slide your finger up or down. Brightness adjustments affect only the video."
+msgstr "للتنقل بدقة أكبر أثناء التشغيل، حرّك إصبعك لأعلى أو لأسفل. يؤثر ضبط السطوع على الفيديو فقط."
+
+msgid "For live media choose Original media or direct URL, or use an extended display."
+msgstr "للبث المباشر، اختر «الوسائط الأصلية أو رابط مباشر» أو استخدم شاشة في وضع «توسيع»."
+
 msgid "Format"
 msgstr "الصيغة"
 
@@ -2272,6 +3288,10 @@ msgstr "الصيغة (الامتداد):"
 
 msgid "Format ID"
 msgstr "معرّف الصيغة"
+
+#, python-brace-format
+msgid "Format supports at most {limit} channels"
+msgstr "أقصى عدد للقنوات في هذه الصيغة هو {limit}"
 
 msgid "Format:"
 msgstr "الصيغة:"
@@ -2289,40 +3309,54 @@ msgstr "تم العثور على {count} محطة"
 msgid "Frame Dropping"
 msgstr "إسقاط الإطارات"
 
+msgid "Frame Duration (ms)"
+msgstr "مدة الإطار (ms)"
+
+msgid "Frame Length (ms)"
+msgstr "طول الإطار (ms)"
+
 msgid "Frame Rate"
 msgstr "معدل الإطارات"
 
 msgid "Frame rate"
 msgstr "معدل الإطارات"
 
+msgid "Frame selection"
+msgstr "اختيار الإطارات"
+
 #, python-brace-format
-msgid ""
-"Frame: {frame} | Time: {time} | Bitrate: {bitrate:.2f} kbps | Speed: "
-"{speed:.2f}x"
-msgstr ""
-"الإطار: {frame} | الوقت: {time} | معدل البت: {bitrate:.2f} kbps | السرعة: "
-"{speed:.2f}x"
+msgid "Frame: {frame} | Time: {time} | Bitrate: {bitrate:.2f} kbps | Speed: {speed:.2f}x"
+msgstr "الإطار: {frame} | الوقت: {time} | معدل البت: {bitrate:.2f} kbps | السرعة: {speed:.2f}x"
 
-msgid "Friendly name"
-msgstr "اسم وصفي"
+msgid "Frames per second"
+msgstr "إطارات في الثانية"
 
-msgid "Friendly name shown in lists"
-msgstr "اسم وصفي يظهر في القوائم"
+msgid "Free up space for a temporary media copy."
+msgstr "وفّر مساحة لنسخة مؤقتة من الوسائط."
+
+msgid "French"
+msgstr "الفرنسية"
+
+msgid "French (France)"
+msgstr "الفرنسية (فرنسا)"
+
+msgid "Frequency"
+msgstr "التردد"
+
+msgid "Frequency Keep"
+msgstr "الترددات المحفوظة"
 
 msgid "From FPS:"
-msgstr "من FPS:"
+msgstr "معدل الإطارات الأصلي:"
 
 msgid "From File (ffprobe)..."
 msgstr "من ملف (ffprobe)..."
 
-msgid "From File List (manual order)"
-msgstr "من قائمة ملفات (ترتيب يدوي)"
-
-msgid "From Folder (one chapter per file, sorted)"
-msgstr "من مجلد (فصل واحد لكل ملف، مرتّبة)"
-
 msgid "From Playback (MPV)..."
-msgstr "من التشغيل (MPV)..."
+msgstr "من التشغيل (mpv)..."
+
+msgid "From Source (yt-dlp)..."
+msgstr "من المصدر (yt-dlp)..."
 
 msgid "Full Entry Data"
 msgstr "بيانات العنصر الكاملة"
@@ -2339,17 +3373,26 @@ msgstr "قائمة التشغيل كاملة"
 msgid "Fullscreen"
 msgstr "ملء الشاشة"
 
+msgid "Gain"
+msgstr "الكسب"
+
+msgid "Gain (dB)"
+msgstr "الكسب (dB)"
+
+msgid "Galician"
+msgstr "الجليقية"
+
 msgid "Gamma"
 msgstr "غاما"
 
+msgid "Gate"
+msgstr "بوابة الضوضاء"
+
+msgid "Gaussian Window"
+msgstr "نافذة غاوسية"
+
 msgid "General"
 msgstr "عام"
-
-msgid "Generate Thumbnail(s)"
-msgstr "إنشاء صور مصغرة"
-
-msgid "Generation Mode:"
-msgstr "وضع الإنشاء:"
 
 msgid "Generic families such as sans-serif and monospace are accepted"
 msgstr "تُقبل العائلات العامة مثل sans-serif و monospace"
@@ -2357,20 +3400,59 @@ msgstr "تُقبل العائلات العامة مثل sans-serif و monospace"
 msgid "Genre"
 msgstr "النوع"
 
+msgid "Georgian"
+msgstr "الجورجية"
+
+msgid "German"
+msgstr "الألمانية"
+
+msgid "German (Germany)"
+msgstr "الألمانية (ألمانيا)"
+
+msgid "Gesture"
+msgstr "إيماءة"
+
+msgid "Gesture action"
+msgstr "إجراء الإيماءة"
+
+msgid "Gesture cancelled"
+msgstr "أُلغيت الإيماءة"
+
+msgid "Gesture preset"
+msgstr "إعداد الإيماءات المسبق"
+
+msgid "Gesture recognition"
+msgstr "التعرّف على الإيماءات"
+
+msgid "Gestures"
+msgstr "الإيماءات"
+
 msgid "Get/Update &Utilities..."
 msgstr "&الحصول على الأدوات المساعدة وتحديثها..."
 
-msgid "Glob Pattern"
-msgstr "نمط Glob"
-
 msgid "Glob pattern"
 msgstr "نمط glob"
+
+msgid "Global"
+msgstr "اختصارات عامة"
 
 msgid "Go to Timestamp"
 msgstr "الانتقال إلى الطابع الزمني"
 
 msgid "Go to time"
 msgstr "الانتقال إلى وقت"
+
+msgid "Greek"
+msgstr "اليونانية"
+
+msgid "Greek (Greece)"
+msgstr "اليونانية (اليونان)"
+
+msgid "Group name (leave blank for no group):"
+msgstr "اسم المجموعة (اتركه فارغًا لعدم تعيين مجموعة):"
+
+msgid "Gujarati"
+msgstr "الغوجاراتية"
 
 msgid "HDR Tone Mapping"
 msgstr "تخطيط الدرجات اللونية HDR"
@@ -2379,11 +3461,29 @@ msgstr "تخطيط الدرجات اللونية HDR"
 msgid "HTTP {status}"
 msgstr "HTTP {status}"
 
+msgid "Haas"
+msgstr "تأثير هاس (Haas)"
+
+msgid "Haitian Creole"
+msgstr "الكريولية الهايتية"
+
 msgid "Hardware Decoding"
 msgstr "فك الترميز بالعتاد"
 
 msgid "Hardware decoding"
 msgstr "فك الترميز بالعتاد"
+
+msgid "Hausa"
+msgstr "الهوسا"
+
+msgid "Hawaiian"
+msgstr "الهاوائية"
+
+msgid "Hebrew"
+msgstr "العبرية"
+
+msgid "Hebrew (Israel)"
+msgstr "العبرية (إسرائيل)"
 
 msgid "Hide"
 msgstr "إخفاء"
@@ -2394,13 +3494,34 @@ msgstr "إخفاء اللوحة الجانبية"
 msgid "Hide to status bar"
 msgstr "الإخفاء إلى شريط الحالة"
 
+msgid "Hide window"
+msgstr "إخفاء النافذة"
+
 msgid "Hide/Show Side Panel"
 msgstr "إخفاء/إظهار اللوحة الجانبية"
+
+msgid "High Pass"
+msgstr "مرشّح تمرير الترددات العالية"
+
+msgid "High-Pass"
+msgstr "مرشّح تمرير الترددات العالية"
+
+msgid "Hindi"
+msgstr "الهندية"
+
+msgid "Hindi (India)"
+msgstr "الهندية (الهند)"
+
+msgid "Horizontal swipe"
+msgstr "سحب أفقي"
 
 msgid "Host:"
 msgstr "المضيف:"
 
 msgid "Hotkeys Configuration"
+msgstr "إعدادات الاختصارات"
+
+msgid "Hotkeys dialog"
 msgstr "إعدادات الاختصارات"
 
 msgid "Hotkeys updated"
@@ -2409,9 +3530,18 @@ msgstr "تم تحديث الاختصارات"
 msgid "Hue"
 msgstr "درجة اللون"
 
+msgid "Hungarian"
+msgstr "المجرية"
+
+msgid "Hungarian (Hungary)"
+msgstr "المجرية (المجر)"
+
 #, python-brace-format
 msgid "IR file: {name}"
-msgstr "ملف IR: {name}"
+msgstr "ملف استجابة النبضة: {name}"
+
+msgid "Icelandic"
+msgstr "الآيسلندية"
 
 msgid "Icon View"
 msgstr "عرض الأيقونات"
@@ -2425,6 +3555,9 @@ msgstr "صيغة الصورة"
 msgid "Image Preview"
 msgstr "معاينة الصورة"
 
+msgid "Image path or URL"
+msgstr "مسار الصورة أو رابطها"
+
 msgid "Images"
 msgstr "الصور"
 
@@ -2434,18 +3567,53 @@ msgstr "صور (*.png *.jpg *.jpeg)"
 msgid "Images Per Second"
 msgstr "الصور في الثانية"
 
+msgid "Import Complete"
+msgstr "اكتمل الاستيراد"
+
 msgid "Import Failed"
 msgstr "فشل الاستيراد"
 
-msgid "Import Labels → Chapters"
-msgstr "استيراد التسميات → الفصول"
+msgid "Import OPML…"
+msgstr "استيراد ملف OPML…"
 
 msgid "Import Playlist"
 msgstr "استيراد قائمة تشغيل"
 
+msgid "Import Podcast Subscriptions"
+msgstr "استيراد اشتراكات البودكاست"
+
+msgid "Import labels as chapters"
+msgstr "استيراد التسميات كفصول"
+
+msgid "Import recipe"
+msgstr "استيراد سلسلة معالجة"
+
+msgid "Import recipe…"
+msgstr "استيراد سلسلة معالجة…"
+
 #, python-brace-format
 msgid "Imported playlist '{name}'"
 msgstr "تم استيراد قائمة التشغيل \"{name}\""
+
+msgid "Importing podcast feeds..."
+msgstr "جارٍ استيراد خلاصات البودكاست..."
+
+msgid "Impulse Response File"
+msgstr "ملف استجابة النبضة"
+
+msgid "Impulse response — "
+msgstr "استجابة النبضة — "
+
+msgid "In Progress"
+msgstr "لم يكتمل التشغيل"
+
+#, python-brace-format
+msgid "In Progress ({percent}%)"
+msgstr "لم يكتمل التشغيل ({percent}%)"
+
+#, python-brace-format
+msgid "In use: {name}"
+msgstr "قيد الاستخدام: {name}"
 
 msgid "Include all subfolders"
 msgstr "تضمين كل المجلدات الفرعية"
@@ -2453,8 +3621,26 @@ msgstr "تضمين كل المجلدات الفرعية"
 msgid "Include cover art in each segment"
 msgstr "تضمين صورة الغلاف في كل مقطع"
 
+msgid "Include current format: "
+msgstr "تضمين الصيغة الحالية: "
+
+msgid "Include segment timestamps"
+msgstr "تضمين توقيت كل مقطع"
+
+msgid "Include the whisper.cpp CPU runtime"
+msgstr "تضمين مكوّنات تشغيل whisper.cpp على المعالج (CPU)"
+
+msgid "Increase"
+msgstr "رفع"
+
+msgid "Independent"
+msgstr "مستقل"
+
 msgid "Index Statistics"
 msgstr "إحصاءات الفهرس"
+
+msgid "Indonesian"
+msgstr "الإندونيسية"
 
 msgid "Info"
 msgstr "معلومات"
@@ -2465,14 +3651,44 @@ msgstr "جارٍ تهيئة الإعدادات المحلية..."
 msgid "Initializing player…"
 msgstr "جارٍ تهيئة المشغّل…"
 
+msgid "Input Balance"
+msgstr "توازن قنوات الإدخال"
+
 msgid "Input Encoding:"
 msgstr "ترميز الإدخال:"
 
 msgid "Input File Encoding:"
 msgstr "ترميز ملف الإدخال:"
 
+msgid "Input Gain"
+msgstr "كسب الإدخال"
+
+msgid "Input Level"
+msgstr "مستوى الإدخال"
+
 msgid "Install Error"
 msgstr "خطأ في التثبيت"
+
+msgid "Install the casting dependencies from requirements-runtime.txt."
+msgstr "ثبّت حزم البث المطلوبة من requirements-runtime.txt."
+
+msgid "Install whisper-cli and add it to PATH or select it in Transcription Settings."
+msgstr "ثبّت whisper-cli وأضفه إلى PATH أو حدّده في إعدادات التفريغ."
+
+msgid "Insufficient disk space for download"
+msgstr "مساحة القرص غير كافية للتنزيل"
+
+msgid "Integrated Loudness (LUFS)"
+msgstr "شدة الصوت المتكاملة (LUFS)"
+
+msgid "Intensity"
+msgstr "الشدة"
+
+msgid "Intensity (-10 to 10)"
+msgstr "الشدة (من ‎-10 إلى 10)"
+
+msgid "Interpolation"
+msgstr "الاستيفاء"
 
 msgid "Interpolation Scaler"
 msgstr "مُحجّم الاستيفاء"
@@ -2496,7 +3712,7 @@ msgid "Invalid Label File"
 msgstr "ملف تسميات غير صالح"
 
 msgid "Invalid MPV Options"
-msgstr "خيارات MPV غير صالحة"
+msgstr "خيارات mpv غير صالحة"
 
 msgid "Invalid Output"
 msgstr "إخراج غير صالح"
@@ -2507,14 +3723,83 @@ msgstr "مصدر غير صالح"
 msgid "Invalid URL"
 msgstr "رابط غير صالح"
 
+msgid "Invalid conversion settings"
+msgstr "إعدادات التحويل غير صالحة"
+
 msgid "Invalid feed format"
 msgstr "صيغة خلاصة غير صالحة"
+
+#, python-brace-format
+msgid "Invalid or duplicate step {index}"
+msgstr "الخطوة {index} غير صالحة أو مكرّرة"
+
+#, python-brace-format
+msgid "Invalid recipe field: {field}"
+msgstr "حقل غير صالح في سلسلة المعالجة: {field}"
+
+msgid "Invalid shortcut"
+msgstr "اختصار غير صالح"
+
+#, python-brace-format
+msgid "Invalid value for {label}. Expected: {expected}"
+msgstr "قيمة «{label}» غير صالحة. المتوقّع: {expected}"
+
+msgid "Invalid video format or codec"
+msgstr "صيغة الفيديو أو برنامج الترميز غير صالح"
+
+msgid "Italian"
+msgstr "الإيطالية"
+
+msgid "Italian (Italy)"
+msgstr "الإيطالية (إيطاليا)"
+
+msgid "JPEG quality"
+msgstr "جودة JPEG"
+
+msgid "Japanese"
+msgstr "اليابانية"
+
+msgid "Japanese (Japan)"
+msgstr "اليابانية (اليابان)"
+
+msgid "Javanese"
+msgstr "الجاوية"
 
 msgid "Job Progress"
 msgstr "تقدّم المهمة"
 
+msgid "Joint Stereo"
+msgstr "ستيريو مشترك"
+
+msgid "Jump to 10%"
+msgstr "الانتقال إلى 10%"
+
+msgid "Jump to 30%"
+msgstr "الانتقال إلى 30%"
+
+msgid "Jump to 50%"
+msgstr "الانتقال إلى 50%"
+
+msgid "Jump to 70%"
+msgstr "الانتقال إلى 70%"
+
+msgid "Jump to 90%"
+msgstr "الانتقال إلى 90%"
+
+msgid "Jump to beginning"
+msgstr "الانتقال إلى البداية"
+
+msgid "Jump to the end"
+msgstr "الانتقال إلى النهاية"
+
 msgid "Just This Video"
 msgstr "هذا الفيديو فقط"
+
+msgid "Kannada"
+msgstr "الكنّادية"
+
+msgid "Kazakh"
+msgstr "الكازاخية"
 
 msgid "Keep Original"
 msgstr "الإبقاء على الأصل"
@@ -2531,14 +3816,38 @@ msgstr "متابعة الفحص"
 msgid "Keep all HTML tags (input)"
 msgstr "الاحتفاظ بكل وسوم HTML (الإدخال)"
 
-msgid "Keep intermediate segment files after a paused session"
-msgstr "الإبقاء على ملفات المقاطع الوسيطة بعد جلسة مُوقفة مؤقتًا"
+msgid "Keep subtitle styling"
+msgstr "الاحتفاظ بنمط الترجمة"
+
+msgid "Keep subtitle styling, scale only"
+msgstr "الاحتفاظ بنمط الترجمة وتغيير الحجم فقط"
 
 msgid "Keep temporary files (debugging)"
 msgstr "الإبقاء على الملفات المؤقتة (لتصحيح الأخطاء)"
 
+msgid "Keep the format selected in Convert"
+msgstr "الاحتفاظ بالصيغة المحددة في «تحويل»"
+
+msgid "Keep the original video encoding"
+msgstr "الاحتفاظ بترميز الفيديو الأصلي"
+
 msgid "Keep unknown HTML tags (input)"
 msgstr "الاحتفاظ بوسوم HTML غير المعروفة (الإدخال)"
+
+msgid "Khmer"
+msgstr "الخميرية"
+
+msgid "Knee"
+msgstr "منحنى الانتقال عند العتبة (Knee)"
+
+msgid "Korean"
+msgstr "الكورية"
+
+msgid "Korean (South Korea)"
+msgstr "الكورية (كوريا الجنوبية)"
+
+msgid "LPC Algorithm"
+msgstr "خوارزمية LPC"
 
 msgid "Label File (Audacity format)"
 msgstr "ملف التسميات (صيغة Audacity)"
@@ -2561,14 +3870,49 @@ msgstr "اللغات"
 msgid "Language:"
 msgstr "اللغة:"
 
+msgid "Lao"
+msgstr "اللاوية"
+
 msgid "Last Scanned"
 msgstr "آخر فحص"
+
+#, python-brace-format
+msgid "Last refresh issue: {error}"
+msgstr "آخر مشكلة في التحديث: {error}"
+
+#, python-brace-format
+msgid "Last successful refresh: {time}"
+msgstr "آخر تحديث ناجح: {time}"
+
+msgid "Latin"
+msgstr "اللاتينية"
+
+msgid "Latvian"
+msgstr "اللاتفية"
+
+msgid "Left"
+msgstr "اليسار"
+
+msgid "Left Delay (ms)"
+msgstr "تأخير القناة اليسرى (ms)"
+
+msgid "Left Offset"
+msgstr "إزاحة القناة اليسرى"
+
+msgid "Left/side"
+msgstr "اليسار/الجانب"
 
 msgid "Library"
 msgstr "المكتبة"
 
+msgid "Library Settings"
+msgstr "إعدادات المكتبة"
+
 msgid "License"
 msgstr "الترخيص"
+
+msgid "License: MIT"
+msgstr "الترخيص: MIT"
 
 msgid "Light"
 msgstr "فاتح"
@@ -2576,17 +3920,26 @@ msgstr "فاتح"
 msgid "Likes"
 msgstr "الإعجابات"
 
+msgid "Limit"
+msgstr "الحدّ"
+
+msgid "Limit (dB)"
+msgstr "الحدّ (dB)"
+
+msgid "Limiter"
+msgstr "محدّد مستوى الصوت"
+
+msgid "Linear"
+msgstr "خطّي"
+
+msgid "Lingala"
+msgstr "اللينغالا"
+
 msgid "Link"
 msgstr "رابط"
 
 msgid "Link Fetch Errors"
 msgstr "أخطاء جلب الروابط"
-
-msgid "Link File"
-msgstr "ملف الروابط"
-
-msgid "Link file"
-msgstr "ملف الروابط"
 
 msgid "List Control"
 msgstr "عنصر تحكم القائمة"
@@ -2598,30 +3951,28 @@ msgid "List of RSS feeds. Right-click for options."
 msgstr "قائمة خلاصات RSS. انقر بزر الماوس الأيمن للخيارات."
 
 msgid "List of current, queued, paused, and finished downloads"
-msgstr ""
-"قائمة التنزيلات الحالية والمُدرجة في قائمة الانتظار والمُوقفة مؤقتًا "
-"والمنتهية"
+msgstr "قائمة التنزيلات الحالية والمُدرجة في قائمة الانتظار والمُوقفة مؤقتًا والمنتهية"
 
 msgid "List of favorite media files"
 msgstr "قائمة ملفات الوسائط المفضلة"
 
-msgid ""
-"List of folders added to the media database, with file count and last scan "
-"time."
-msgstr ""
-"قائمة المجلدات المضافة إلى قاعدة بيانات الوسائط، مع عدد الملفات وتاريخ آخر "
-"فحص."
+msgid "List of folders added to the media database, with file count and last scan time."
+msgstr "قائمة المجلدات المضافة إلى قاعدة بيانات الوسائط، مع عدد الملفات وتاريخ آخر فحص."
 
 msgid "List of log files in the application's logs folder"
 msgstr "قائمة ملفات السجلات في مجلد سجلات التطبيق"
 
 msgid "List of radio stations. Right-click or double-click for options."
-msgstr ""
-"قائمة محطات الراديو. انقر بزر الماوس الأيمن أو انقر نقرًا مزدوجًا للحصول على"
-" الخيارات."
+msgstr "قائمة محطات الراديو. انقر بزر الماوس الأيمن أو انقر نقرًا مزدوجًا للحصول على الخيارات."
 
 msgid "List of recently opened media files"
 msgstr "قائمة ملفات الوسائط التي تم فتحها مؤخرًا"
+
+msgid "Lithuanian"
+msgstr "الليتوانية"
+
+msgid "Live"
+msgstr "مباشر"
 
 msgid "Live Log"
 msgstr "السجل المباشر"
@@ -2634,6 +3985,9 @@ msgstr "الحالة المباشرة"
 
 msgid "Load File"
 msgstr "تحميل ملف"
+
+msgid "Load last played media on startup"
+msgstr "تحميل آخر وسائط شُغّلت عند بدء التطبيق"
 
 msgid "Load media before viewing playback properties."
 msgstr "حمّل وسائط قبل عرض خصائص التشغيل."
@@ -2682,6 +4036,10 @@ msgid "Loading playlist: {title}"
 msgstr "جارٍ تحميل قائمة التشغيل: {title}"
 
 #, python-brace-format
+msgid "Loading podcast episode: {title}"
+msgstr "جارٍ تحميل حلقة البودكاست: {title}"
+
+#, python-brace-format
 msgid "Loading {filter_type}..."
 msgstr "جارٍ تحميل {filter_type}..."
 
@@ -2701,14 +4059,14 @@ msgstr "المواقع"
 msgid "Log"
 msgstr "السجل"
 
-msgid "Log File Viewer"
-msgstr "عارض ملف السجل"
+msgid "Log contents"
+msgstr "محتوى السجل"
 
 msgid "Log file path"
 msgstr "مسار ملف السجل"
 
-msgid "Logs Files List"
-msgstr "قائمة ملفات السجلات"
+msgid "Log files"
+msgstr "ملفات السجل"
 
 msgid "Logs Viewer"
 msgstr "عارض السجلات"
@@ -2717,8 +4075,44 @@ msgstr "عارض السجلات"
 msgid "Logs folder: {path}"
 msgstr "مجلد السجلات: {path}"
 
+msgid "Long press"
+msgstr "ضغط مطوّل"
+
+msgid "Long press duration"
+msgstr "مدة الضغط المطوّل"
+
+msgid "Looking for Google Cast and DLNA TVs…"
+msgstr "جارٍ البحث عن أجهزة تلفاز تدعم Google Cast أو DLNA…"
+
 msgid "Loop"
 msgstr "تكرار"
+
+msgid "Lost the Google Cast connection."
+msgstr "انقطع الاتصال بـ Google Cast."
+
+msgid "Loudness"
+msgstr "شدة الصوت المُدرَكة"
+
+msgid "Loudness Range (LRA)"
+msgstr "نطاق شدة الصوت (LRA)"
+
+msgid "Low Pass"
+msgstr "مرشّح تمرير الترددات المنخفضة"
+
+msgid "Low delay"
+msgstr "زمن تأخير منخفض"
+
+msgid "Low-Pass"
+msgstr "مرشّح تمرير الترددات المنخفضة"
+
+msgid "Lower Frequency Limit"
+msgstr "الحد الأدنى للتردد"
+
+msgid "Lowpass Cutoff (Hz)"
+msgstr "تردد قطع مرشّح التمرير المنخفض (Hz)"
+
+msgid "Luxembourgish"
+msgstr "اللوكسمبورغية"
 
 msgid "Lyrics tag editor"
 msgstr "محرر وسم كلمات الأغنية"
@@ -2726,30 +4120,56 @@ msgstr "محرر وسم كلمات الأغنية"
 msgid "Lyrics:"
 msgstr "كلمات الأغنية:"
 
+msgid "M4A / MPEG-4 Audio (AAC in MP4 container)"
+msgstr "M4A / صوت MPEG-4 ‏(AAC في حاوية MP4)"
+
+msgid "M4B / Audiobook (AAC in MP4 container)"
+msgstr "M4B / كتاب صوتي (AAC في حاوية MP4)"
+
 msgid "M4B Audiobook (*.m4b)"
 msgstr "كتاب صوتي M4B (*.m4b)"
 
-msgid ""
-"MP3 Audio (*.mp3);;WAV Audio (*.wav);;OGG Audio (*.ogg);;FLAC Audio "
-"(*.flac);;All Files (*.*)"
-msgstr ""
-"صوت MP3 (*.mp3);;صوت WAV (*.wav);;صوت OGG (*.ogg);;صوت FLAC (*.flac);;كل "
-"الملفات (*.*)"
+msgid "MP3 Audio (*.mp3);;WAV Audio (*.wav);;OGG Audio (*.ogg);;FLAC Audio (*.flac);;All Files (*.*)"
+msgstr "صوت MP3 (*.mp3);;صوت WAV (*.wav);;صوت OGG (*.ogg);;صوت FLAC (*.flac);;كل الملفات (*.*)"
 
 msgid "MPV Logging:"
-msgstr "تسجيل MPV:"
+msgstr "تسجيل mpv:"
 
 msgid "MPV Settings"
-msgstr "إعدادات MPV"
+msgstr "إعدادات mpv"
 
 msgid "MPV reported no properties for the current media."
-msgstr "لم يُبلّغ MPV عن أي خصائص للوسائط الحالية."
+msgstr "لم يُبلّغ mpv عن أي خصائص للوسائط الحالية."
+
+msgid "Macedonian"
+msgstr "المقدونية"
 
 msgid "Main Toolbar"
 msgstr "شريط الأدوات الرئيسي"
 
+msgid "Main interface"
+msgstr "الواجهة الرئيسية"
+
 msgid "Main video playback area"
 msgstr "منطقة تشغيل الفيديو الرئيسية"
+
+msgid "Makeup Gain"
+msgstr "الكسب التعويضي"
+
+msgid "Makeup Gain (dB)"
+msgstr "الكسب التعويضي (dB)"
+
+msgid "Malagasy"
+msgstr "الملغاشية"
+
+msgid "Malay"
+msgstr "الملايوية"
+
+msgid "Malayalam"
+msgstr "المالايالامية"
+
+msgid "Maltese"
+msgstr "المالطية"
 
 msgid "Manage &Database..."
 msgstr "&إدارة قاعدة البيانات..."
@@ -2769,15 +4189,75 @@ msgstr "تم فتح إدارة قاعدة البيانات"
 msgid "Manage Database restored"
 msgstr "تمت استعادة إدارة قاعدة البيانات"
 
-msgid "Manual Frame Selection"
-msgstr "تحديد الإطار يدويًا"
+msgid "Maori"
+msgstr "الماورية"
+
+msgid "Marathi"
+msgstr "الماراثية"
+
+msgid "Mark as Played"
+msgstr "وضع علامة «تم التشغيل»"
+
+msgid "Mark as Unplayed"
+msgstr "وضع علامة «لم يُشغّل»"
 
 #, python-brace-format
 msgid "Mark {index}: {minutes:02d}:{seconds:02d}"
 msgstr "العلامة {index}: {minutes:02d}:{seconds:02d}"
 
+msgid "Mark1 position"
+msgstr "الانتقال إلى العلامة 1"
+
+msgid "Mark10 position"
+msgstr "الانتقال إلى العلامة 10"
+
+msgid "Mark2 position"
+msgstr "الانتقال إلى العلامة 2"
+
+msgid "Mark3 position"
+msgstr "الانتقال إلى العلامة 3"
+
+msgid "Mark4 position"
+msgstr "الانتقال إلى العلامة 4"
+
+msgid "Mark5 position"
+msgstr "الانتقال إلى العلامة 5"
+
+msgid "Mark6 position"
+msgstr "الانتقال إلى العلامة 6"
+
+msgid "Mark7 position"
+msgstr "الانتقال إلى العلامة 7"
+
+msgid "Mark8 position"
+msgstr "الانتقال إلى العلامة 8"
+
+msgid "Mark9 position"
+msgstr "الانتقال إلى العلامة 9"
+
+msgid "Matching edits and filters"
+msgstr "التعديلات والمرشحات المطابقة"
+
+msgid "Max Bitrate (kbps)"
+msgstr "أقصى معدل بت (kbps)"
+
+msgid "Max Expansion Factor"
+msgstr "أقصى معامل توسيع"
+
+msgid "Max Gain"
+msgstr "أقصى كسب"
+
+msgid "Max Gain Factor"
+msgstr "أقصى معامل كسب"
+
 msgid "Max Parallel Downloads:"
 msgstr "أقصى عدد للتنزيلات المتوازية:"
+
+msgid "Max Treble Ducking (0-1)"
+msgstr "أقصى خفض للترددات العالية (0–1)"
+
+msgid "Max True Peak (dBTP)"
+msgstr "أقصى ذروة حقيقية (dBTP)"
 
 msgid "Maximize"
 msgstr "تكبير"
@@ -2785,11 +4265,23 @@ msgstr "تكبير"
 msgid "Maximize Controls"
 msgstr "تكبير عناصر التحكم"
 
+msgid "Maximum"
+msgstr "الحد الأقصى"
+
+msgid "Maximum images"
+msgstr "الحد الأقصى لعدد الصور"
+
 msgid "Maximum parallel downloads"
 msgstr "أقصى عدد للتنزيلات المتوازية"
 
+msgid "Maximum volume"
+msgstr "الحد الأقصى لمستوى الصوت"
+
 msgid "Media"
 msgstr "وسائط"
+
+msgid "Media Controls"
+msgstr "عناصر التحكم في الوسائط"
 
 msgid "Media Extractor"
 msgstr "مستخرج الوسائط"
@@ -2798,10 +4290,25 @@ msgid "Media Metadata"
 msgstr "بيانات الوسائط الوصفية"
 
 msgid "Media Metadata (MPV)"
-msgstr "بيانات الوسائط الوصفية (MPV)"
+msgstr "بيانات الوسائط الوصفية (mpv)"
 
 msgid "Media Preview"
 msgstr "معاينة الوسائط"
+
+msgid "Media preparation failed. Check FFmpeg, disk space and stream availability."
+msgstr "تعذر تجهيز الوسائط. تحقّق من FFmpeg ومساحة القرص وتوفّر البث."
+
+msgid "MediaCap"
+msgstr "MediaCap"
+
+msgid "MediaCap Not Available"
+msgstr "MediaCap غير متاح"
+
+msgid "MediaCap could not read camera resolutions. You can use the default."
+msgstr "تعذر على MediaCap قراءة الدقات التي تدعمها الكاميرا. يمكنك استخدام الدقة الافتراضية."
+
+msgid "MediaCap records audio and video from any input or output device, including applications and windows. It is used by the multi device capture tool."
+msgstr "تستخدم أداة الالتقاط من أجهزة متعددة برنامج MediaCap لتسجيل الصوت والفيديو من أجهزة الإدخال والإخراج والتطبيقات والنوافذ."
 
 msgid "Merge"
 msgstr "دمج"
@@ -2812,27 +4319,54 @@ msgstr "دمج قوائم التشغيل"
 msgid "Merge Playlists..."
 msgstr "دمج قوائم التشغيل..."
 
-msgid "Metadata Dump"
-msgstr "تفريغ البيانات الوصفية"
-
 msgid "Metadata Error"
 msgstr "خطأ في البيانات الوصفية"
 
 msgid "Metadata dump failed"
-msgstr "فشل تفريغ البيانات الوصفية"
+msgstr "فشل تصدير البيانات الوصفية"
 
 #, python-brace-format
 msgid "Metadata dump finished ({count} rows)"
 msgstr "انتهى تفريغ البيانات الوصفية ({count} صفًا)"
 
+msgid "Metadata overrides (optional)"
+msgstr "استبدال البيانات الوصفية (اختياري)"
+
 msgid "MicroDVD"
 msgstr "MicroDVD"
+
+msgid "Microphone"
+msgstr "الميكروفون"
+
+msgid "Microphone and system mix"
+msgstr "مزيج صوت الميكروفون والنظام"
+
+msgid "Mid"
+msgstr "الوسط"
+
+msgid "Mid/side"
+msgstr "الوسط/الجانب"
+
+msgid "Middle Source"
+msgstr "مصدر القناة الوسطى"
+
+msgid "Min Bitrate (kbps)"
+msgstr "أدنى معدل بت (kbps)"
+
+msgid "Min Silence Duration (ms)"
+msgstr "أقصر مدة صمت (ms)"
+
+msgid "Min Silence Duration (s)"
+msgstr "أقصر مدة صمت (s)"
 
 msgid "Minimize"
 msgstr "تصغير"
 
 msgid "Minimize Controls"
 msgstr "تصغير عناصر التحكم"
+
+msgid "Minimize to tray when closing the window"
+msgstr "التصغير إلى علبة النظام عند إغلاق النافذة"
 
 msgid "Minimize/Maximize Controls"
 msgstr "تصغير/تكبير عناصر التحكم"
@@ -2843,8 +4377,49 @@ msgstr "أدنى طول للمقطع"
 msgid "Minimum Silence Duration"
 msgstr "أدنى مدة للصمت"
 
+msgid "Minimum swipe distance"
+msgstr "الحد الأدنى لمسافة السحب"
+
+#, python-brace-format
+msgid "Missing FFmpeg encoders: {names}"
+msgstr "برامج ترميز غير متوفرة في FFmpeg: {names}"
+
+#, python-brace-format
+msgid "Missing FFmpeg filters: {names}"
+msgstr "مرشّحات غير متوفرة في FFmpeg: {names}"
+
 msgid "Missing Playlist"
 msgstr "قائمة تشغيل مفقودة"
+
+msgid "Mix"
+msgstr "المزج"
+
+msgid "Mixed audio"
+msgstr "صوت ممزوج"
+
+msgid "Mode"
+msgstr "الوضع"
+
+msgid "Model download progress"
+msgstr "تقدّم تنزيل النموذج"
+
+msgid "Model required"
+msgstr "يلزم اختيار نموذج"
+
+msgid "Model specifications and languages"
+msgstr "مواصفات النموذج واللغات المدعومة"
+
+msgid "Modulation"
+msgstr "التضمين"
+
+msgid "Modulation Frequency (Hz)"
+msgstr "تردد التضمين (Hz)"
+
+msgid "Modulation Type"
+msgstr "نوع التضمين"
+
+msgid "Mongolian"
+msgstr "المنغولية"
 
 msgid "Monitor"
 msgstr "شاشة"
@@ -2852,8 +4427,23 @@ msgstr "شاشة"
 msgid "Mono"
 msgstr "أحادي"
 
+msgid "More"
+msgstr "المزيد"
+
 msgid "More Options"
 msgstr "المزيد من الخيارات"
+
+msgid "More playback options..."
+msgstr "المزيد من خيارات التشغيل..."
+
+msgid "More recipe actions"
+msgstr "المزيد من إجراءات سلسلة المعالجة"
+
+msgid "More session actions"
+msgstr "المزيد من إجراءات الجلسة"
+
+msgid "More step actions"
+msgstr "المزيد من إجراءات الخطوة"
 
 msgid "Motion Interpolation"
 msgstr "استيفاء الحركة"
@@ -2864,14 +4454,20 @@ msgstr "تحريك للأسفل"
 msgid "Move Up"
 msgstr "تحريك للأعلى"
 
-msgid "Multi &Device Capture"
-msgstr "&التقاط متعدد الأجهزة"
+msgid "Move down"
+msgstr "نقل لأسفل"
+
+msgid "Move up"
+msgstr "نقل لأعلى"
+
+msgid "Multi &Device Capture..."
+msgstr "الالتقاط من أ&جهزة متعددة..."
 
 msgid "Multi Device Capture"
-msgstr "التقاط متعدد الأجهزة"
+msgstr "الالتقاط من أجهزة متعددة"
 
 msgid "Multi Device Capture Settings"
-msgstr "إعدادات التقاط متعدد الأجهزة"
+msgstr "إعدادات الالتقاط من أجهزة متعددة"
 
 #, python-brace-format
 msgid "Multi-column list view with {columns} columns and {rows} rows"
@@ -2879,6 +4475,9 @@ msgstr "عرض قائمة متعدد الأعمدة يتضمّن {columns} عم�
 
 msgid "Multiplier applied on top of the font size"
 msgstr "معامل مضاعفة يُطبَّق على حجم الخط"
+
+msgid "Multiply"
+msgstr "ضرب"
 
 msgid "Mute"
 msgstr "كتم الصوت"
@@ -2891,10 +4490,13 @@ msgid "Mute error: {details}"
 msgstr "خطأ في كتم الصوت: {details}"
 
 msgid "Mute toggled"
-msgstr "تم تبديل كتم الصوت"
+msgstr "تم تغيير حالة كتم الصوت"
 
 msgid "Mute/Unmute"
 msgstr "كتم الصوت/إلغاء الكتم"
+
+msgid "Myanmar"
+msgstr "البورمية"
 
 msgid "N/A"
 msgstr "لا يوجد"
@@ -2912,13 +4514,19 @@ msgid "Name:"
 msgstr "الاسم:"
 
 msgid "Naming && Destination"
-msgstr "التسمية && الوجهة"
+msgstr "التسمية والوجهة"
 
 msgid "Naming Template"
 msgstr "قالب التسمية"
 
 msgid "Narrator"
 msgstr "الراوي"
+
+msgid "Nearest neighbour"
+msgstr "أقرب نقطة مجاورة"
+
+msgid "Nepali"
+msgstr "النيبالية"
 
 msgid "Network"
 msgstr "الشبكة"
@@ -2932,17 +4540,23 @@ msgstr "خطأ في الشبكة"
 msgid "Never"
 msgstr "أبدًا"
 
+msgid "New"
+msgstr "جديد"
+
 msgid "New Preset"
 msgstr "إعداد مسبق جديد"
+
+msgid "New mark at current position"
+msgstr "إضافة علامة عند الموضع الحالي"
 
 msgid "New playlist name:"
 msgstr "اسم قائمة التشغيل الجديدة:"
 
+msgid "New recipe"
+msgstr "سلسلة معالجة جديدة"
+
 msgid "New session"
 msgstr "جلسة جديدة"
-
-msgid "New session..."
-msgstr "جلسة جديدة..."
 
 msgid "New..."
 msgstr "جديد..."
@@ -2950,14 +4564,36 @@ msgstr "جديد..."
 msgid "Newest first"
 msgstr "الأحدث أولاً"
 
+msgid "New…"
+msgstr "جلسة جديدة…"
+
+msgid "Next"
+msgstr "التالي"
+
 msgid "Next Line"
 msgstr "السطر التالي"
 
 msgid "Next Track"
 msgstr "المسار التالي"
 
+msgid "Next bookmark"
+msgstr "العلامة المرجعية التالية"
+
+msgid "Next repeat loop"
+msgstr "المقطع المتكرّر التالي"
+
+#, python-brace-format
+msgid "Next scheduled refresh: {time}"
+msgstr "التحديث التالي المجدول: {time}"
+
+msgid "Next subtitle line"
+msgstr "سطر الترجمة التالي"
+
 msgid "Next track"
 msgstr "المسار التالي"
+
+msgid "No"
+msgstr "لا"
 
 msgid "No Destination"
 msgstr "لا توجد وجهة"
@@ -2969,7 +4605,7 @@ msgid "No Files"
 msgstr "لا توجد ملفات"
 
 msgid "No IR file selected"
-msgstr "لم يُحدَّد ملف IR"
+msgstr "لم يُحدّد ملف استجابة النبضة"
 
 msgid "No Location"
 msgstr "لا يوجد موقع"
@@ -2985,6 +4621,9 @@ msgstr "لم يتم العثور على وسائط"
 
 msgid "No Metadata"
 msgstr "لا توجد بيانات وصفية"
+
+msgid "No New Shows"
+msgstr "لا توجد برامج جديدة"
 
 msgid "No Output"
 msgstr "لا يوجد إخراج"
@@ -3017,25 +4656,20 @@ msgstr "لا توجد تحديثات متاحة"
 msgid "No active download — {summary}"
 msgstr "لا يوجد تنزيل نشط — {summary}"
 
-msgid ""
-"No cameras found. Make sure one is connected and allowed under your system's"
-" camera privacy settings, then Refresh."
-msgstr ""
-"لم يُعثر على أي كاميرا. تأكّد من توصيل كاميرا والسماح لها في إعدادات خصوصية "
-"الكاميرا بالنظام، ثم اضغط تحديث."
+msgid "No bundled whisper-cli runtime is available for this platform. Select an installed whisper-cli in Transcription Settings."
+msgstr "لا تتوفر حزمة whisper-cli لهذا النظام. حدّد ملف whisper-cli المثبّت في إعدادات التفريغ."
 
-msgid ""
-"No capturable windows found right now. Open the window you want to capture, "
-"then Refresh."
-msgstr ""
-"لا توجد نوافذ قابلة للالتقاط حاليًا. افتح النافذة التي تريد التقاطها، ثم "
-"اضغط تحديث."
+msgid "No cached episodes are available while feed refresh is paused."
+msgstr "لا توجد حلقات مخزّنة مؤقتًا لعرضها أثناء توقف تحديث الخلاصات."
 
 msgid "No changes to save."
 msgstr "لا توجد تغييرات للحفظ."
 
-msgid "No default audio output device is available to preview through."
-msgstr "لا يوجد جهاز إخراج صوتي افتراضي للمعاينة من خلاله."
+msgid "No devices found. Check that your TV is on the same network."
+msgstr "لم يُعثر على أي جهاز. تأكّد من أن التلفاز متصل بالشبكة نفسها."
+
+msgid "No devices or windows found. Connect a device or open a window, then select Refresh."
+msgstr "لم يُعثر على أجهزة أو نوافذ. وصّل جهازًا أو افتح نافذة، ثم اختر «تحديث»."
 
 msgid "No direct media link found for this entry."
 msgstr "لم يتم العثور على رابط وسائط مباشر لهذا العنصر."
@@ -3047,8 +4681,7 @@ msgid "No downloadable assets found in this release."
 msgstr "لم يتم العثور على ملفات قابلة للتنزيل في هذا الإصدار."
 
 msgid "No downloads yet. Use Add Download to queue one."
-msgstr ""
-"لا توجد تنزيلات بعد. استخدم إضافة تنزيل لإدراج واحد في قائمة الانتظار."
+msgstr "لا توجد تنزيلات بعد. استخدم إضافة تنزيل لإدراج واحد في قائمة الانتظار."
 
 msgid "No entries found for this feed."
 msgstr "لم يتم العثور على عناصر لهذه الخلاصة."
@@ -3059,14 +4692,32 @@ msgstr "لا توجد عناصر تطابق بحثك."
 msgid "No file loaded."
 msgstr "لم يتم تحميل أي ملف."
 
+msgid "No files matched the selected sources"
+msgstr "لم يُعثر على ملفات تطابق المصادر المحددة"
+
 msgid "No folder being scanned"
 msgstr "لا يوجد مجلد قيد الفحص"
 
 msgid "No links could be resolved."
 msgstr "تعذّر استخراج أي روابط."
 
+msgid "No matching effects"
+msgstr "لا توجد تأثيرات مطابقة"
+
+msgid "No matching gestures. Try a different search."
+msgstr "لا توجد إيماءات مطابقة. جرّب البحث بكلمات أخرى."
+
 msgid "No media loaded"
 msgstr "لم يتم تحميل أي وسائط"
+
+msgid "No models downloaded"
+msgstr "لم تُنزّل أي نماذج"
+
+msgid "No new podcast subscriptions were found."
+msgstr "لم يُعثر على اشتراكات بودكاست جديدة."
+
+msgid "No new valid subscriptions were found."
+msgstr "لم يُعثر على اشتراكات جديدة صالحة."
 
 msgid "No output from yt-dlp"
 msgstr "لا توجد مخرجات من yt-dlp"
@@ -3074,9 +4725,6 @@ msgstr "لا توجد مخرجات من yt-dlp"
 #, python-brace-format
 msgid "No platform manifest found for '{platform}' in this release."
 msgstr "لم يتم العثور على بيان منصة لـ \"{platform}\" في هذا الإصدار."
-
-msgid "No playable entries found in playlist"
-msgstr "لم يُعثر على عناصر قابلة للتشغيل في قائمة التشغيل"
 
 msgid "No playable formats found"
 msgstr "لم يُعثر على صيغ قابلة للتشغيل"
@@ -3096,8 +4744,14 @@ msgstr "لا توجد معاينة بعد."
 msgid "No proxy"
 msgstr "بلا وكيل"
 
+msgid "No readable audio stream"
+msgstr "لا يوجد مسار صوتي قابل للقراءة"
+
 msgid "No recent files"
 msgstr "لا توجد ملفات حديثة"
+
+msgid "No recipe"
+msgstr "بدون سلسلة معالجة"
 
 msgid "No release notes provided."
 msgstr "لم يتم توفير ملاحظات الإصدار."
@@ -3108,11 +4762,17 @@ msgstr "لم يتم نشر أي إصدارات لهذا التطبيق حتى ا
 msgid "No results found"
 msgstr "لم يتم العثور على نتائج"
 
+msgid "No saved recipes."
+msgstr "لا توجد سلاسل معالجة محفوظة."
+
 msgid "No session"
 msgstr "لا توجد جلسة"
 
 msgid "No sources"
 msgstr "لا توجد مصادر"
+
+msgid "No speech detected."
+msgstr "لم يُكتشف أي كلام."
 
 #, python-brace-format
 msgid "No stream URL found for {name}"
@@ -3149,14 +4809,57 @@ msgstr ""
 "\n"
 "تم تخطي {count} سطر."
 
+#, python-brace-format
+msgid "No usable {kind} measurement from FFmpeg"
+msgstr "لم يقدّم FFmpeg قياسًا صالحًا لـ {kind}"
+
 msgid "No zip archive found in this release."
 msgstr "لم يتم العثور على أرشيف zip في هذا الإصدار."
 
 msgid "No."
 msgstr "رقم"
 
+msgid "Noise Floor"
+msgstr "مستوى الضوضاء الأساسي"
+
+msgid "Noise Floor (dB)"
+msgstr "مستوى الضوضاء الأساسي (dB)"
+
+msgid "Noise Gate"
+msgstr "بوابة الضوضاء"
+
+msgid "Noise Reduction"
+msgstr "تقليل الضوضاء"
+
+msgid "Noise Reduction (FFT Denoiser)"
+msgstr "تقليل الضوضاء بمرشّح FFT"
+
+msgid "Noise Reduction (FFT)"
+msgstr "تقليل الضوضاء (FFT)"
+
+msgid "Noise Reduction (NLM)"
+msgstr "تقليل الضوضاء (NLM)"
+
+msgid "Noise Reduction (dB)"
+msgstr "تقليل الضوضاء (dB)"
+
+msgid "Noise Type"
+msgstr "نوع الضوضاء"
+
 msgid "None"
 msgstr "لا يوجد"
+
+msgid "Normalize Peak"
+msgstr "تسوية مستوى الذروة"
+
+msgid "Normalize RMS"
+msgstr "تسوية مستوى RMS"
+
+msgid "Norwegian"
+msgstr "النرويجية"
+
+msgid "Norwegian (Norway)"
+msgstr "النرويجية (النرويج)"
 
 msgid "Not Found"
 msgstr "غير موجود"
@@ -3164,14 +4867,20 @@ msgstr "غير موجود"
 msgid "Not Supported"
 msgstr "غير مدعوم"
 
+msgid "Notch (Band-Reject)"
+msgstr "مرشّح رفض نطاق ضيّق (Notch)"
+
+msgid "Note"
+msgstr "ملاحظة"
+
 msgid "Notifications"
 msgstr "الإشعارات"
 
-msgid "Notify (system tray) when a capture finishes"
-msgstr "الإشعار (في شريط النظام) عند انتهاء الالتقاط"
-
 msgid "Notify when a download finishes"
 msgstr "الإشعار عند انتهاء التنزيل"
+
+msgid "Notify when capture finishes"
+msgstr "إشعاري عند انتهاء التسجيل"
 
 #, python-brace-format
 msgid "Now playing: {title}"
@@ -3181,11 +4890,11 @@ msgstr "يُشغَّل الآن: {title}"
 msgid "Now playing: {title} ({position}/{total})"
 msgstr "يُشغَّل الآن: {title} ({position}/{total})"
 
-msgid "Number of Images to Generate:"
-msgstr "عدد الصور المراد إنشاؤها:"
-
 msgid "Number of images to generate from scene changes"
 msgstr "عدد الصور المراد إنشاؤها من تغيّرات المشاهد"
+
+msgid "Nynorsk"
+msgstr "النرويجية نينورسك"
 
 msgid "OK"
 msgstr "موافق"
@@ -3206,6 +4915,25 @@ msgstr "تم: اكتمل التجميع."
 msgid "OK: wrote {count} row(s)."
 msgstr "تم: كتابة {count} صف."
 
+#, python-brace-format
+msgid "OK: {path} -> {output}"
+msgstr "تم: {path} -> {output}"
+
+msgid "OPML Export Failed"
+msgstr "فشل تصدير OPML"
+
+msgid "OPML Import Failed"
+msgstr "فشل استيراد OPML"
+
+msgid "OPML files (*.opml *.xml)"
+msgstr "ملفات OPML (*.opml *.xml)"
+
+msgid "OPML files (*.opml)"
+msgstr "ملفات OPML (*.opml)"
+
+msgid "Occitan"
+msgstr "الأوكيتانية"
+
 msgid "Off"
 msgstr "معطّل"
 
@@ -3215,12 +4943,17 @@ msgstr "الأقدم أولاً"
 msgid "Omit FPS declaration (output)"
 msgstr "حذف إعلان FPS (الإخراج)"
 
+msgid "On"
+msgstr "مفعّل"
+
 msgid "On-Video Rendering"
 msgstr "العرض على الفيديو"
 
 msgid "One or more update files failed to download. Please try again later."
-msgstr ""
-"فشل تنزيل ملف واحد أو أكثر من ملفات التحديث. يرجى المحاولة مرة أخرى لاحقًا."
+msgstr "فشل تنزيل ملف واحد أو أكثر من ملفات التحديث. يرجى المحاولة مرة أخرى لاحقًا."
+
+msgid "One-finger swipes"
+msgstr "سحب بإصبع واحد"
 
 msgid "Open"
 msgstr "فتح"
@@ -3261,14 +4994,41 @@ msgstr "فتح ملف نصي..."
 msgid "Open URL"
 msgstr "فتح عنوان URL"
 
+msgid "Open a text file or save speech as audio from the context menu."
+msgstr "من قائمة السياق، افتح ملفًا نصيًا أو احفظ الكلام كملف صوتي."
+
+msgid "Open file"
+msgstr "فتح ملف"
+
+msgid "Open folder"
+msgstr "فتح مجلد"
+
 msgid "Open in Explorer"
 msgstr "فتح في مستكشف الملفات"
+
+msgid "Open media first."
+msgstr "افتح ملف وسائط أولًا."
+
+msgid "Open text file"
+msgstr "فتح ملف نصي"
+
+msgid "Open the current effects in the recipe editor."
+msgstr "فتح التأثيرات الحالية في محرّر سلاسل المعالجة."
 
 msgid "Opened"
 msgstr "تم الفتح"
 
+msgid "Opening the next track…"
+msgstr "جارٍ فتح المسار التالي…"
+
 msgid "Opens the network proxy settings dialog."
 msgstr "يفتح مربع حوار إعدادات وكيل الشبكة."
+
+msgid "Optimized for English speech. Language selection is automatic."
+msgstr "مخصّص للكلام بالإنجليزية. تُختار اللغة تلقائيًا."
+
+msgid "Optional"
+msgstr "اختياري"
 
 msgid "Optional if the CSV specifies output_path"
 msgstr "اختياري إذا كان ملف CSV يحدّد output_path"
@@ -3279,8 +5039,17 @@ msgstr "خيارات"
 msgid "Ordered file list"
 msgstr "قائمة ملفات مرتّبة"
 
+msgid "Original Content Kept (0-1)"
+msgstr "نسبة الصوت الأصلي المحفوظة (0–1)"
+
+msgid "Original files will be deleted after successful conversion."
+msgstr "ستُحذف الملفات الأصلية بعد نجاح التحويل."
+
 msgid "Original format"
 msgstr "الصيغة الأصلية"
+
+msgid "Original media or direct URL"
+msgstr "الوسائط الأصلية أو رابط مباشر"
 
 msgid "Other Videos"
 msgstr "مقاطع فيديو أخرى"
@@ -3300,8 +5069,14 @@ msgstr "سماكة الحدود"
 msgid "Output"
 msgstr "الإخراج"
 
+msgid "Output &format"
+msgstr "&صيغة الإخراج"
+
 msgid "Output .m4b file path"
 msgstr "مسار ملف .m4b الناتج"
+
+msgid "Output Balance"
+msgstr "توازن قنوات الإخراج"
 
 msgid "Output CSV"
 msgstr "ملف CSV الناتج"
@@ -3321,23 +5096,56 @@ msgstr "صيغة الإخراج"
 msgid "Output Format:"
 msgstr "صيغة الإخراج:"
 
+msgid "Output Gain"
+msgstr "كسب الإخراج"
+
+msgid "Output Level"
+msgstr "مستوى الإخراج"
+
+msgid "Output Mode"
+msgstr "وضع الإخراج"
+
+msgid "Output already exists"
+msgstr "ملف الإخراج موجود بالفعل"
+
 msgid "Output audiobook file path"
 msgstr "مسار ملف الكتاب الصوتي الناتج"
 
-msgid "Output directory"
+msgid "Output folder"
 msgstr "مجلد الإخراج"
 
 msgid "Output folder path"
 msgstr "مسار مجلد الإخراج"
 
+msgid "Output frame rate"
+msgstr "معدل إطارات الإخراج"
+
+msgid "Output is a directory"
+msgstr "مسار الإخراج يشير إلى مجلد"
+
+msgid "Output missing video"
+msgstr "ملف الإخراج لا يتضمن فيديو"
+
 msgid "Output must be a different file from the source."
 msgstr "يجب أن يكون ملف الإخراج مختلفًا عن الملف المصدر."
 
-msgid "Over 100% boosts gain (ffmpeg's volume filter, e.g. 200% ~= +6dB)."
-msgstr "أكثر من 100% يزيد الكسب (مرشّح volume في ffmpeg، مثلاً 200% ~= +6dB)."
+msgid "Output only"
+msgstr "الإخراج فقط"
+
+msgid "Output resolution"
+msgstr "دقة الإخراج"
 
 msgid "Overall progress"
 msgstr "التقدّم الإجمالي"
+
+msgid "Override with app settings"
+msgstr "استخدام إعدادات التطبيق بدلًا من نمط الترجمة"
+
+msgid "Override, keeping positions"
+msgstr "تغيير النمط مع الاحتفاظ بالمواضع"
+
+msgid "Oversample"
+msgstr "زيادة معدل أخذ العينات"
 
 msgid "Overwrite existing files (not recommended)"
 msgstr "استبدال الملفات الموجودة (غير مستحسن)"
@@ -3345,11 +5153,33 @@ msgstr "استبدال الملفات الموجودة (غير مستحسن)"
 msgid "Page Link"
 msgstr "رابط الصفحة"
 
+msgid "Pan down"
+msgstr "تحريك الصورة لأسفل"
+
+msgid "Pan left"
+msgstr "تحريك الصورة لليسار"
+
+msgid "Pan right"
+msgstr "تحريك الصورة لليمين"
+
+msgid "Pan up"
+msgstr "تحريك الصورة لأعلى"
+
+msgid "Pan video"
+msgstr "تحريك صورة الفيديو"
+
+#, python-brace-format
+msgid "Pan: {x:+.2f}, {y:+.2f}"
+msgstr "إزاحة الصورة: {x:+.2f}، {y:+.2f}"
+
 msgid "Panels"
 msgstr "اللوحات"
 
-msgid "Parameters..."
-msgstr "المعاملات..."
+msgid "Parameters"
+msgstr "إعدادات النطق"
+
+msgid "Parametric EQ (3-Band)"
+msgstr "معادل صوتي بارامتري (EQ، ثلاثة نطاقات)"
 
 msgid "Parent Directory"
 msgstr "المجلد الأصل"
@@ -3362,20 +5192,17 @@ msgstr ""
 "الجزء 1: المسارات 1-{a}\n"
 "الجزء 2: المسارات {b}-{c}"
 
-msgid "Passthrough"
-msgstr "تمرير مباشر"
+msgid "Pashto"
+msgstr "البشتوية"
 
 msgid "Password:"
 msgstr "كلمة المرور:"
 
+msgid "Patch Radius (ms)"
+msgstr "نصف قطر مقطع المقارنة (ms)"
+
 msgid "Path"
 msgstr "المسار"
-
-msgid "Path && Search"
-msgstr "المسار && البحث"
-
-msgid "Path Setting:"
-msgstr "إعداد المسار:"
 
 msgid "Path already exists."
 msgstr "المسار موجود بالفعل."
@@ -3385,9 +5212,6 @@ msgstr "المسار في المكتبة"
 
 msgid "Path not found."
 msgstr "لم يتم العثور على المسار."
-
-msgid "Path setting to edit"
-msgstr "إعداد المسار المطلوب تعديله"
 
 msgid "Path:"
 msgstr "المسار:"
@@ -3402,6 +5226,12 @@ msgstr "إيقاف مؤقت"
 msgid "Pause Download"
 msgstr "إيقاف التنزيل مؤقتًا"
 
+msgid "Pause Feed Refreshes"
+msgstr "إيقاف تحديث الخلاصات مؤقتًا"
+
+msgid "Pause/Resume capture"
+msgstr "إيقاف التسجيل مؤقتًا أو استئنافه"
+
 msgid "Paused"
 msgstr "متوقف مؤقتًا"
 
@@ -3409,22 +5239,44 @@ msgstr "متوقف مؤقتًا"
 msgid "Paused — {label}"
 msgstr "متوقف مؤقتًا — {label}"
 
-msgid ""
-"Pausing splits a recording into segments that are joined into one file on "
-"Stop. Enable this to keep the individual segment files as a backup instead "
-"of deleting them."
-msgstr ""
-"الإيقاف المؤقت يقسّم التسجيل إلى مقاطع تُدمج في ملف واحد عند الإيقاف. مكّن "
-"هذا الخيار للاحتفاظ بملفات المقاطع الفردية كنسخة احتياطية بدلاً من حذفها."
+msgid "Peak"
+msgstr "الذروة"
 
 msgid "Per-file results"
 msgstr "النتائج لكل ملف"
 
+msgid "Persian"
+msgstr "الفارسية"
+
+msgid "Phase"
+msgstr "الطور"
+
+msgid "Phase (deg)"
+msgstr "الطور (بالدرجات)"
+
+msgid "Phaser"
+msgstr "تأثير الطور (Phaser)"
+
+msgid "Pinch"
+msgstr "ضمّ إصبعين أو إبعادهما"
+
 msgid "Pitch"
 msgstr "حدّة الصوت"
 
-msgid "Pitch (SAPI XML tag)"
-msgstr "حدّة الصوت (وسم SAPI XML)"
+msgid "Pitch (SAPI)"
+msgstr "حدّة الصوت (SAPI)"
+
+msgid "Pitch Factor"
+msgstr "معامل حدّة الصوت"
+
+msgid "Pitch Scale"
+msgstr "مقياس حدّة الصوت"
+
+msgid "Pitch Shift"
+msgstr "تغيير حدّة الصوت"
+
+msgid "Pitch Without Speed"
+msgstr "تغيير حدّة الصوت دون تغيير السرعة"
 
 msgid "Pixel format"
 msgstr "صيغة البكسل"
@@ -3432,11 +5284,23 @@ msgstr "صيغة البكسل"
 msgid "Play"
 msgstr "تشغيل"
 
+msgid "Play Downloaded Copy"
+msgstr "تشغيل النسخة المنزّلة"
+
 msgid "Play Entry"
 msgstr "تشغيل العنصر"
 
 msgid "Play Station"
 msgstr "تشغيل المحطة"
+
+msgid "Play from Beginning"
+msgstr "التشغيل من البداية"
+
+msgid "Play original"
+msgstr "تشغيل الأصل"
+
+msgid "Play processed"
+msgstr "تشغيل النسخة المعالَجة"
 
 msgid "Play/Pause"
 msgstr "تشغيل/إيقاف مؤقت"
@@ -3461,18 +5325,14 @@ msgstr "قائمة انتظار التشغيل"
 msgid "Playback error: {details}"
 msgstr "خطأ في التشغيل: {details}"
 
+msgid "Played"
+msgstr "تم التشغيل"
+
 msgid "Player"
 msgstr "المشغل"
 
 msgid "Playing"
 msgstr "قيد التشغيل"
-
-msgid ""
-"Playing this back would create an audio feedback loop, so there is no 'hear "
-"it' preview for a loopback source - level meter only."
-msgstr ""
-"تشغيل هذا الصوت سيُنشئ حلقة تغذية راجعة صوتية، لذا لا تتوفر معاينة 'سماعية' "
-"لمصدر الاسترجاع - مقياس المستوى فقط."
 
 #, python-brace-format
 msgid "Playing: {name}"
@@ -3518,8 +5378,7 @@ msgid "Playlist '{playlist_name}' not found"
 msgstr "لم يتم العثور على قائمة التشغيل '{playlist_name}'"
 
 msgid "Playlist Files (*.json *.m3u *.m3u8 *.pls *.xspf);;All Files (*)"
-msgstr ""
-"ملفات قوائم التشغيل (*.json *.m3u *.m3u8 *.pls *.xspf);;كل الملفات (*)"
+msgstr "ملفات قوائم التشغيل (*.json *.m3u *.m3u8 *.pls *.xspf);;كل الملفات (*)"
 
 #, python-brace-format
 msgid "Playlist from {folder_name}"
@@ -3571,8 +5430,29 @@ msgstr "الرجاء تحديد مجلد صالح وموجود."
 msgid "Please select at least two playlists to merge"
 msgstr "الرجاء تحديد قائمتي تشغيل على الأقل للدمج"
 
+msgid "Podcast Playback Error"
+msgstr "خطأ في تشغيل البودكاست"
+
 msgid "Podcast Queue"
 msgstr "قائمة انتظار البودكاست"
+
+msgid "Podcast Refresh Interval"
+msgstr "الفاصل بين تحديثات البودكاست"
+
+msgid "Podcast Retention"
+msgstr "مدة الاحتفاظ بالبودكاست"
+
+msgid "Podcast episode"
+msgstr "حلقة بودكاست"
+
+msgid "Podcast episode view"
+msgstr "عرض حلقات البودكاست"
+
+msgid "Podcast show"
+msgstr "البرنامج"
+
+msgid "Podcast subscription added."
+msgstr "تم الاشتراك في البودكاست."
 
 msgid "Podcasts"
 msgstr "البودكاست"
@@ -3586,8 +5466,26 @@ msgstr "مجلد البودكاست:"
 msgid "Podcasts folder"
 msgstr "مجلد البودكاست"
 
+msgid "Poles"
+msgstr "عدد الأقطاب"
+
+msgid "Polish"
+msgstr "البولندية"
+
+msgid "Polish (Poland)"
+msgstr "البولندية (بولندا)"
+
 msgid "Port:"
 msgstr "المنفذ:"
+
+msgid "Portuguese"
+msgstr "البرتغالية"
+
+msgid "Portuguese (Brazil)"
+msgstr "البرتغالية (البرازيل)"
+
+msgid "Portuguese (Portugal)"
+msgstr "البرتغالية (البرتغال)"
 
 msgid "Position"
 msgstr "الموضع"
@@ -3598,8 +5496,17 @@ msgstr "القيم الموجبة تؤخّر الفصول، والسالبة ت�
 msgid "Positive values delay audio, negative values advance it"
 msgstr "القيم الموجبة تؤخّر الصوت، والقيم السالبة تقدّمه"
 
+msgid "Practice"
+msgstr "تجربة الإيماءات"
+
 msgid "Preamp"
 msgstr "التضخيم المسبق"
+
+msgid "Prefer Audio"
+msgstr "تفضيل الصوت"
+
+msgid "Prefer Video"
+msgstr "تفضيل الفيديو"
 
 msgid "Preferences"
 msgstr "التفضيلات"
@@ -3607,14 +5514,29 @@ msgstr "التفضيلات"
 msgid "Preferences saved"
 msgstr "تم حفظ التفضيلات"
 
+msgid "Preferred Episode Format"
+msgstr "صيغة الحلقات المفضّلة"
+
 msgid "Preferred Language:"
 msgstr "اللغة المفضّلة:"
 
 msgid "Preferred subtitle language"
 msgstr "لغة الترجمات المفضّلة"
 
+msgid "Prefix or suffix"
+msgstr "بادئة أو لاحقة"
+
 msgid "Prefix:"
 msgstr "بادئة:"
+
+msgid "Preparing TV playback…"
+msgstr "جارٍ تجهيز التشغيل على التلفاز…"
+
+msgid "Preparing a seekable copy with FFmpeg. Long videos can take several minutes."
+msgstr "يُجهّز FFmpeg نسخة تتيح التنقل أثناء التشغيل. قد تستغرق مقاطع الفيديو الطويلة عدة دقائق."
+
+msgid "Preparing audio preview…"
+msgstr "جارٍ تجهيز معاينة الصوت…"
 
 msgid "Preparing..."
 msgstr "جارٍ التحضير..."
@@ -3634,8 +5556,23 @@ msgstr "اسم الإعداد المسبق:"
 msgid "Preset:"
 msgstr "الإعداد المسبق:"
 
+msgid "Press Enter to edit a step that has settings."
+msgstr "اضغط على Enter لتحرير خطوة لها إعدادات."
+
 msgid "Preview"
 msgstr "معاينة"
+
+msgid "Preview finished. Select Preview to run it again."
+msgstr "انتهت المعاينة. اختر «معاينة» لتشغيلها مجددًا."
+
+msgid "Preview format: stereo WAV"
+msgstr "صيغة المعاينة: WAV ستيريو"
+
+msgid "Preview the first 15 seconds of"
+msgstr "معاينة أول 15 ثانية من"
+
+msgid "Preview this source"
+msgstr "معاينة هذا المصدر"
 
 #, python-brace-format
 msgid "Preview unavailable: {error}"
@@ -3645,9 +5582,11 @@ msgstr "المعاينة غير متوفرة: {error}"
 msgid "Previewing {device}"
 msgstr "جارٍ معاينة {device}"
 
-#, python-brace-format
-msgid "Previewing {device} - you should hear it."
-msgstr "جارٍ معاينة {device} - يجب أن تسمعه."
+msgid "Preview…"
+msgstr "معاينة…"
+
+msgid "Previous"
+msgstr "السابق"
 
 msgid "Previous Line"
 msgstr "السطر السابق"
@@ -3655,11 +5594,27 @@ msgstr "السطر السابق"
 msgid "Previous Track"
 msgstr "المسار السابق"
 
+msgid "Previous bookmark"
+msgstr "العلامة المرجعية السابقة"
+
+msgid "Previous repeat loop"
+msgstr "المقطع المتكرّر السابق"
+
+msgid "Previous subtitle line"
+msgstr "سطر الترجمة السابق"
+
 msgid "Previous track"
 msgstr "المسار السابق"
 
 msgid "Primaries"
 msgstr "الألوان الأولية"
+
+msgid "Processed files"
+msgstr "الملفات المعالَجة"
+
+#, python-brace-format
+msgid "Processed {count} files. Failed: {failed}."
+msgstr "الملفات المعالَجة: {count}. حالات الفشل: {failed}."
 
 msgid "Processing"
 msgstr "المعالجة"
@@ -3667,9 +5622,15 @@ msgstr "المعالجة"
 msgid "Processing Error"
 msgstr "خطأ في المعالجة"
 
+msgid "Processing and output details"
+msgstr "تفاصيل المعالجة والإخراج"
+
 #, python-brace-format
 msgid "Processing file {current} of {total}: {filename}"
 msgstr "جارٍ معالجة الملف {current} من {total}: {filename}"
+
+msgid "Processing order"
+msgstr "ترتيب المعالجة"
 
 msgid "Processing subtitle file"
 msgstr "جارٍ معالجة ملف الترجمة"
@@ -3679,6 +5640,9 @@ msgstr "جارٍ معالجة ملف الترجمة..."
 
 msgid "Processing..."
 msgstr "جارٍ المعالجة..."
+
+msgid "Profile"
+msgstr "ملف التعريف"
 
 msgid "Progress"
 msgstr "التقدم"
@@ -3716,8 +5680,17 @@ msgstr "تاريخ النشر"
 msgid "Publisher"
 msgstr "الناشر"
 
-msgid "Quality (JPEG/WebP)"
-msgstr "الجودة (JPEG/WebP)"
+msgid "Pulsator"
+msgstr "تأثير نبضي (Pulsator)"
+
+msgid "Pulse Width"
+msgstr "عرض النبضة"
+
+msgid "Punjabi"
+msgstr "البنجابية"
+
+msgid "Quadratic"
+msgstr "تربيعي"
 
 msgid "Queue every YouTube video link listed in a text file"
 msgstr "إضافة كل روابط فيديو YouTube المدرجة في ملف نصي إلى قائمة الانتظار"
@@ -3756,11 +5729,26 @@ msgstr "متصفح محطات الراديو"
 msgid "Radio stations list"
 msgstr "قائمة محطات الراديو"
 
+msgid "Raise Rate"
+msgstr "معدل الارتفاع"
+
+msgid "Range"
+msgstr "النطاق"
+
+msgid "Range (dB)"
+msgstr "النطاق (dB)"
+
+msgid "Rate"
+msgstr "التردد"
+
 msgid "Rate:"
-msgstr "السرعة:"
+msgstr "سرعة النطق:"
+
+msgid "Ratio"
+msgstr "النسبة"
 
 msgid "Raw ffmpeg output streamed live as the job runs."
-msgstr "خرج ffmpeg الخام يُبَث مباشرةً أثناء تنفيذ المهمة."
+msgstr "عرض مخرجات ffmpeg مباشرة أثناء تنفيذ المهمة."
 
 msgid "Re-encode Bitrate"
 msgstr "معدل بت إعادة الترميز"
@@ -3774,6 +5762,10 @@ msgstr "جاهز"
 msgid "Ready - Enter search term or select filters"
 msgstr "جاهز - أدخل كلمة بحث أو اختر عوامل تصفية"
 
+#, python-brace-format
+msgid "Ready: {ready}    Skipped: {skipped}    Errors: {failed}"
+msgstr "جاهزة: {ready}    تم تخطيها: {skipped}    أخطاء: {failed}"
+
 msgid "Recent files list"
 msgstr "قائمة الملفات الأخيرة"
 
@@ -3781,13 +5773,41 @@ msgid "Recents"
 msgstr "الأخيرة"
 
 msgid "Recents && Favorites"
-msgstr "الأخيرة && المفضلة"
+msgstr "الأخيرة والمفضلة"
 
 msgid "Recents/Favorites"
 msgstr "الأخيرة/المفضلة"
 
+msgid "Recipe"
+msgstr "سلسلة المعالجة"
+
+msgid "Recipe &name"
+msgstr "ا&سم سلسلة المعالجة"
+
+msgid "Recipe exceeds 1 MiB"
+msgstr "حجم سلسلة المعالجة يتجاوز 1 MiB"
+
+msgid "Recipe is nested too deeply"
+msgstr "تتضمن سلسلة المعالجة مستويات متداخلة أكثر من المسموح"
+
+msgid "Recipe steps"
+msgstr "خطوات سلسلة المعالجة"
+
+msgid "Recipe steps and per-file results"
+msgstr "خطوات سلسلة المعالجة ونتائج كل ملف"
+
+msgid "Recognized gesture"
+msgstr "الإيماءة التي تم التعرف عليها"
+
+msgid "Record the next key combination you press instead of typing it."
+msgstr "تسجيل مجموعة المفاتيح التي تضغط عليها تاليًا بدلًا من كتابتها."
+
 msgid "Recording"
-msgstr "التسجيل"
+msgstr "جارٍ التسجيل"
+
+#, python-brace-format
+msgid "Recording for {action}. Press the desired key combination; releasing it accepts. Escape cancels."
+msgstr "تسجيل اختصار «{action}». اضغط على المفاتيح المطلوبة ثم أفلتها لاعتماد الاختصار. اضغط على Esc للإلغاء."
 
 msgid "Refresh"
 msgstr "تحديث"
@@ -3798,8 +5818,14 @@ msgstr "تحديث كل الخلاصات"
 msgid "Refresh Feed"
 msgstr "تحديث الخلاصة"
 
-msgid "Refresh status"
-msgstr "تحديث الحالة"
+msgid "Refresh Feeds Daily"
+msgstr "تحديث الخلاصات يوميًا"
+
+msgid "Refresh feeds every (hours):"
+msgstr "الفاصل بين تحديثات الخلاصات بالساعات:"
+
+msgid "Refresh this show every 0 (use library setting) to 168 hours:"
+msgstr "الفاصل بين تحديثات البرنامج بالساعات من 0 إلى 168 (0 لاستخدام إعداد المكتبة):"
 
 msgid "Refreshing feed..."
 msgstr "جارٍ تحديث الخلاصة..."
@@ -3815,8 +5841,17 @@ msgstr ""
 "جارٍ التحديث:\n"
 "{url}..."
 
+msgid "Regeneration"
+msgstr "إعادة التوليد"
+
 msgid "Register Click"
 msgstr "تسجيل نقرة"
+
+msgid "Release (ms)"
+msgstr "زمن التحرير (ms)"
+
+msgid "Relink audio"
+msgstr "إعادة ربط الملف الصوتي"
 
 msgid "Remember Explorer search history"
 msgstr "تذكّر سجل بحث مستكشف الملفات"
@@ -3824,14 +5859,20 @@ msgstr "تذكّر سجل بحث مستكشف الملفات"
 msgid "Remove"
 msgstr "إزالة"
 
+msgid "Remove All Silence Longer Than X ms"
+msgstr "إزالة كل فترات الصمت الأطول من X مللي ثانية"
+
 msgid "Remove Feed"
 msgstr "إزالة الخلاصة"
 
-msgid "Remove File"
-msgstr "إزالة الملف"
+msgid "Remove Leading Silence"
+msgstr "إزالة الصمت في البداية"
 
 msgid "Remove Selected"
 msgstr "إزالة المحدد"
+
+msgid "Remove Selected Files"
+msgstr "إزالة الملفات المحددة"
 
 msgid "Remove Selected..."
 msgstr "إزالة المحدد..."
@@ -3839,8 +5880,17 @@ msgstr "إزالة المحدد..."
 msgid "Remove This Track"
 msgstr "إزالة هذا المسار"
 
+msgid "Remove Trailing Silence"
+msgstr "إزالة الصمت في النهاية"
+
+msgid "Remove Upcoming"
+msgstr "إزالة من قائمة التشغيل التالية"
+
 msgid "Remove all added effects?"
 msgstr "هل تريد إزالة كل التأثيرات المضافة؟"
+
+msgid "Remove feed episodes and watch history older than this many days (0 disables cleanup):"
+msgstr "حذف حلقات الخلاصات وسجل المشاهدة الأقدم من عدد الأيام التالي (0 لتعطيل الحذف):"
 
 #, python-brace-format
 msgid ""
@@ -3856,25 +5906,31 @@ msgstr "إزالة من قاعدة البيانات"
 msgid "Remove from Favorites"
 msgstr "إزالة من المفضلة"
 
+msgid "Remove from Recents"
+msgstr "إزالة من الملفات الأخيرة"
+
 msgid "Remove from session"
 msgstr "إزالة من الجلسة"
 
 msgid "Remove miscellaneous events"
 msgstr "إزالة الأحداث المتنوعة"
 
-msgid "Remove this session?"
-msgstr "هل تريد إزالة هذه الجلسة؟"
+msgid "Remove source"
+msgstr "إزالة المصدر"
+
+msgid "Remove source from this session"
+msgstr "إزالة المصدر من هذه الجلسة"
 
 msgid "Remove this source from every session and delete it?"
 msgstr "هل تريد إزالة هذا المصدر من كل الجلسات وحذفه؟"
 
 #, python-brace-format
-msgid ""
-"Remove {count} folder(s) from the database? Their indexed entries are "
-"deleted from the search index; nothing is touched on disk."
-msgstr ""
-"هل تريد إزالة {count} مجلد من قاعدة البيانات؟ ستُحذف عناصرها المفهرسة من "
-"فهرس البحث؛ ولن يتم المساس بأي شيء على القرص."
+msgid "Remove this source from “{name}”?"
+msgstr "هل تريد إزالة هذا المصدر من «{name}»؟"
+
+#, python-brace-format
+msgid "Remove {count} folder(s) from the database? Their indexed entries are deleted from the search index; nothing is touched on disk."
+msgstr "هل تريد إزالة {count} مجلد من قاعدة البيانات؟ ستُحذف عناصرها المفهرسة من فهرس البحث؛ ولن يتم المساس بأي شيء على القرص."
 
 #, python-brace-format
 msgid "Removed missing playlist '{name}'"
@@ -3897,15 +5953,17 @@ msgstr "فشلت إعادة التسمية"
 msgid "Rendering speech to {path}..."
 msgstr "جارٍ تصدير الكلام إلى {path}..."
 
-msgid ""
-"Reorder tracks by dragging them or pressing Shift+Up / Shift+Down. Right-"
-"click for more options."
-msgstr ""
-"أعد ترتيب المسارات بسحبها أو بالضغط على Shift+Up / Shift+Down. انقر بزر "
-"الماوس الأيمن لمزيد من الخيارات."
+msgid "Reorder tracks by dragging them or pressing Shift+Up / Shift+Down. Right-click for more options."
+msgstr "أعد ترتيب المسارات بسحبها أو بالضغط على Shift+Up / Shift+Down. انقر بزر الماوس الأيمن لمزيد من الخيارات."
 
 msgid "Repeat all"
 msgstr "تكرار الكل"
+
+msgid "Repeat loop end"
+msgstr "تعيين نهاية المقطع المتكرّر"
+
+msgid "Repeat loop start"
+msgstr "تعيين بداية المقطع المتكرّر"
 
 msgid "Repeat mode"
 msgstr "وضع التكرار"
@@ -3920,16 +5978,36 @@ msgid "Repeat: All"
 msgstr "تكرار: الكل"
 
 msgid "Repeat: Off"
-msgstr "تكرار: معطل"
+msgstr "التكرار: متوقف"
 
 msgid "Repeat: One"
-msgstr "تكرار: واحد"
+msgstr "تكرار: المسار الحالي"
 
 msgid "Replace With:"
 msgstr "استبدال بـ:"
 
+msgid "Replace preset"
+msgstr "استبدال الإعداد المسبق"
+
+msgid "Replace recipe"
+msgstr "استبدال سلسلة المعالجة"
+
+msgid "Replace text"
+msgstr "استبدال النص"
+
+#, python-brace-format
+msgid "Replace the saved preset “{name}”?"
+msgstr "هل تريد استبدال الإعداد المسبق المحفوظ «{name}»؟"
+
+#, python-brace-format
+msgid "Replace the saved recipe “{name}”?"
+msgstr "هل تريد استبدال سلسلة المعالجة المحفوظة «{name}»؟"
+
 msgid "ReplayGain"
 msgstr "ReplayGain"
+
+msgid "ReplayGain (analyze + apply)"
+msgstr "ReplayGain (تحليل وتطبيق)"
 
 msgid "ReplayGain Preamp (dB)"
 msgstr "مضخّم ReplayGain الأولي (dB)"
@@ -3937,11 +6015,20 @@ msgstr "مضخّم ReplayGain الأولي (dB)"
 msgid "Rescan Selected"
 msgstr "إعادة فحص المحدد"
 
+msgid "Research Radius (ms)"
+msgstr "نصف قطر البحث (ms)"
+
 msgid "Reset"
 msgstr "إعادة تعيين"
 
 msgid "Reset audio delay to zero"
 msgstr "إعادة تعيين تأخير الصوت إلى صفر"
+
+msgid "Reset every preference on these tabs to its default value?"
+msgstr "هل تريد استعادة القيم الافتراضية لكل التفضيلات في علامات التبويب هذه؟"
+
+msgid "Reset hotkey"
+msgstr "إعادة ضبط الاختصار"
 
 msgid "Reset to Default"
 msgstr "إعادة التعيين إلى الافتراضي"
@@ -3949,14 +6036,17 @@ msgstr "إعادة التعيين إلى الافتراضي"
 msgid "Resolution"
 msgstr "الدقة"
 
-msgid "Resolution cap"
-msgstr "الحد الأقصى للدقة"
-
 msgid "Restart Required"
 msgstr "إعادة التشغيل مطلوبة"
 
+msgid "Restart application"
+msgstr "إعادة تشغيل التطبيق"
+
 msgid "Restart in &Debug Mode..."
 msgstr "&إعادة التشغيل في وضع التصحيح..."
+
+msgid "Restore defaults"
+msgstr "استعادة الإعدادات الافتراضية"
 
 msgid "Results"
 msgstr "النتائج"
@@ -3966,6 +6056,9 @@ msgstr "استئناف"
 
 msgid "Resume Download"
 msgstr "استئناف التنزيل"
+
+msgid "Resume feed refreshes before fetching updates."
+msgstr "استأنف تحديث الخلاصات أولًا لجلب المستجدات."
 
 #, python-brace-format
 msgid "Retrieval complete: {count} video(s) found"
@@ -4006,19 +6099,86 @@ msgstr "عدد المحاولات"
 msgid "Retry delay"
 msgstr "تأخير إعادة المحاولة"
 
+msgid "Return to this &computer"
+msgstr "العودة إلى هذا ال&حاسوب"
+
+msgid "Return to this computer to take a screenshot."
+msgstr "عُد إلى هذا الحاسوب لالتقاط صورة للشاشة."
+
+msgid "Reverb"
+msgstr "ارتداد الصوت"
+
+msgid "Reverb (Algorithmic)"
+msgstr "ارتداد الصوت (خوارزمي)"
+
+msgid "Reverb (Simple)"
+msgstr "ارتداد الصوت (بسيط)"
+
+msgid "Reverse"
+msgstr "عكس"
+
+msgid "Reverse Audio"
+msgstr "عكس الصوت"
+
 msgid "Reverse Playback"
 msgstr "التشغيل العكسي"
 
-#, python-brace-format
-msgid "Right-click for Open Text File and Save As. Shortcuts: {shortcuts}."
-msgstr ""
-"انقر بالزر الأيمن للوصول إلى فتح ملف نصي وحفظ باسم. الاختصارات: {shortcuts}."
+msgid "Reverse playback"
+msgstr "التشغيل العكسي"
+
+msgid "Reversing audio can require memory for the full recording."
+msgstr "قد يتطلب عكس الصوت تحميل التسجيل كاملًا في الذاكرة."
+
+msgid "Review batch"
+msgstr "مراجعة الدفعة"
+
+msgid "Review batch…"
+msgstr "مراجعة الدفعة…"
+
+msgid "Right"
+msgstr "اليمين"
+
+msgid "Right Delay (ms)"
+msgstr "تأخير القناة اليمنى (ms)"
+
+msgid "Right Offset"
+msgstr "إزاحة القناة اليمنى"
+
+msgid "Right/side"
+msgstr "اليمين/الجانب"
+
+msgid "Rising sawtooth"
+msgstr "موجة سنّ منشار صاعدة"
+
+msgid "Romanian"
+msgstr "الرومانية"
+
+msgid "Romanian (Romania)"
+msgstr "الرومانية (رومانيا)"
+
+msgid "Room Size"
+msgstr "حجم الغرفة"
 
 msgid "Rotate"
 msgstr "تدوير"
 
+msgid "Rotate video"
+msgstr "تدوير الفيديو"
+
 msgid "Routes downloads through the proxy configured below."
 msgstr "توجيه التنزيلات عبر الوكيل المُهيّأ أدناه."
+
+msgid "Runtime directory already exists; remove the incomplete runtime before retrying"
+msgstr "مجلد مكوّنات التشغيل موجود بالفعل. أزل التثبيت غير المكتمل قبل إعادة المحاولة."
+
+msgid "Russian"
+msgstr "الروسية"
+
+msgid "Russian (Russia)"
+msgstr "الروسية (روسيا)"
+
+msgid "SHA256 verification failed; download was not installed"
+msgstr "فشل التحقق من SHA-256. لم يُثبّت الملف المنزّل."
 
 msgid "SRT"
 msgstr "SRT"
@@ -4032,8 +6192,8 @@ msgstr "صيغة العينة"
 msgid "Sample rate"
 msgstr "معدل العينات"
 
-msgid "Sample rate (Hz)"
-msgstr "معدل العينات (Hz)"
+msgid "Sanskrit"
+msgstr "السنسكريتية"
 
 msgid "Saturation"
 msgstr "التشبع"
@@ -4080,26 +6240,44 @@ msgstr "حفظ الكلام باسم"
 msgid "Save Subtitle File"
 msgstr "حفظ ملف الترجمة"
 
+msgid "Save Transcript"
+msgstr "حفظ النص المفرّغ"
+
+msgid "Save Transcript..."
+msgstr "حفظ النص المفرّغ..."
+
 msgid "Save URLs"
 msgstr "حفظ عناوين URL"
 
-msgid "Save URLs:"
-msgstr "حفظ عناوين URL:"
+msgid "Save and apply"
+msgstr "حفظ وتطبيق"
+
+msgid "Save as audio"
+msgstr "حفظ كملف صوتي"
+
+msgid "Save audio…"
+msgstr "حفظ الصوت…"
+
+msgid "Save failed"
+msgstr "فشل الحفظ"
 
 msgid "Save location"
 msgstr "موقع الحفظ"
 
-msgid "Save session..."
-msgstr "حفظ الجلسة..."
+msgid "Save session…"
+msgstr "حفظ الجلسة…"
+
+msgid "Save to"
+msgstr "حفظ في"
 
 msgid "Save to File..."
 msgstr "حفظ في ملف..."
 
-msgid "Save..."
-msgstr "حفظ..."
-
 msgid "Saved"
 msgstr "تم الحفظ"
+
+msgid "Saved format: "
+msgstr "الصيغة المحفوظة: "
 
 #, python-brace-format
 msgid "Saved to {path}"
@@ -4124,14 +6302,11 @@ msgstr "المقياس:"
 msgid "Scanning: {path}"
 msgstr "جارٍ الفحص: {path}"
 
-msgid "Scene Change Threshold (0.0-1.0):"
-msgstr "عتبة تغيير المشهد (0.0-1.0):"
-
 msgid "Scene change detection threshold"
 msgstr "عتبة الكشف عن تغيير المشهد"
 
-msgid "Screen"
-msgstr "شاشة"
+msgid "Scene change threshold (0 to 1)"
+msgstr "عتبة تغيّر المشهد (من 0 إلى 1)"
 
 msgid "Screenshot Format:"
 msgstr "صيغة لقطة الشاشة:"
@@ -4139,6 +6314,15 @@ msgstr "صيغة لقطة الشاشة:"
 #, python-brace-format
 msgid "Screenshot saved: {filename}"
 msgstr "تم حفظ لقطة الشاشة: {filename}"
+
+msgid "Scroll down to load more lines from the selected log file."
+msgstr "مرّر لأسفل لتحميل المزيد من الأسطر من ملف السجل المحدد."
+
+msgid "Scroll down to load more lines."
+msgstr "مرّر لأسفل لتحميل المزيد من الأسطر."
+
+msgid "Scrub playback position"
+msgstr "تغيير موضع التشغيل بالسحب"
 
 msgid "Search"
 msgstr "بحث"
@@ -4162,9 +6346,27 @@ msgstr "البحث في المجلد الحالي"
 msgid "Search current folder..."
 msgstr "البحث في المجلد الحالي..."
 
+msgid "Search effects"
+msgstr "البحث عن تأثيرات"
+
 #, python-brace-format
 msgid "Search failed: {error}"
 msgstr "فشل البحث: {error}"
+
+msgid "Search files/folders"
+msgstr "البحث في الملفات والمجلدات"
+
+msgid "Search gestures or actions"
+msgstr "البحث عن إيماءات أو إجراءات"
+
+msgid "Search hotkeys"
+msgstr "البحث عن اختصارات"
+
+msgid "Search podcast episodes"
+msgstr "البحث في حلقات البودكاست"
+
+msgid "Search the podcast directory:"
+msgstr "البحث في دليل البودكاست:"
 
 msgid "Search:"
 msgstr "بحث:"
@@ -4185,9 +6387,18 @@ msgstr "خطأ في الانتقال"
 msgid "Seek Offset:"
 msgstr "مقدار الانتقال:"
 
+msgid "Seek backward"
+msgstr "رجوع"
+
+msgid "Seek distance for a full swipe"
+msgstr "مدة التنقل بسحبة كاملة"
+
 #, python-brace-format
 msgid "Seek error: {details}"
 msgstr "خطأ في الانتقال: {details}"
+
+msgid "Seek forward"
+msgstr "تقديم"
 
 msgid "Seek playback to the next subtitle line"
 msgstr "الانتقال بالتشغيل إلى سطر الترجمة التالي"
@@ -4195,8 +6406,18 @@ msgstr "الانتقال بالتشغيل إلى سطر الترجمة التا�
 msgid "Seek playback to the previous subtitle line"
 msgstr "الانتقال بالتشغيل إلى سطر الترجمة السابق"
 
+#, python-brace-format
+msgid "Seek: {time}"
+msgstr "انتقال إلى: {time}"
+
+msgid "Seeking unavailable"
+msgstr "التنقل غير متاح"
+
 msgid "Segment Timeline Widget"
 msgstr "أداة الخط الزمني للمقاطع"
+
+msgid "Segment timestamps and confidence colors are available. The colors show estimates, not measured accuracy."
+msgstr "يمكن عرض توقيت المقاطع ودرجات الثقة بالألوان. تعبّر الألوان عن تقديرات ولا تقيس الدقة الفعلية."
 
 msgid "Select"
 msgstr "تحديد"
@@ -4237,9 +6458,6 @@ msgstr "اختيار مجلد للفهرسة"
 msgid "Select Label File"
 msgstr "اختيار ملف التسميات"
 
-msgid "Select Link File"
-msgstr "اختيار ملف الروابط"
-
 msgid "Select Log File"
 msgstr "اختيار ملف السجل"
 
@@ -4267,25 +6485,41 @@ msgstr "اختيار ملف الترجمة"
 msgid "Select Subtitle Files"
 msgstr "اختيار ملفات الترجمة"
 
+msgid "Select Text File"
+msgstr "اختيار ملف نصي"
+
 msgid "Select Video File"
 msgstr "اختيار ملف الفيديو"
+
+msgid "Select a destination folder"
+msgstr "اختر مجلد الوجهة"
+
+msgid "Select a device and choose Connect."
+msgstr "حدّد جهازًا ثم اختر «اتصال»."
+
+msgid "Select a gesture to change its action."
+msgstr "اختر إيماءة لتغيير الإجراء المرتبط بها."
+
+msgid "Select a local media file or an HTTP stream."
+msgstr "اختر ملف وسائط محليًا أو بثًا عبر HTTP."
 
 msgid "Select a playlist to add the file to:"
 msgstr "حدد قائمة تشغيل لإضافة الملف إليها:"
 
-msgid ""
-"Select an effect to configure its parameters on the right, then choose OK to"
-" add it."
+msgid "Select a recipe to review its steps before applying it."
+msgstr "حدّد سلسلة معالجة لمراجعة خطواتها قبل تطبيقها."
+
+msgid "Select a show to subscribe to:"
+msgstr "اختر برنامجًا للاشتراك فيه:"
+
+msgid "Select an effect to configure its parameters on the right, then choose OK to add it."
 msgstr "اختر تأثيرًا لضبط معامِلاته على اليمين، ثم اختر موافق لإضافته."
 
 msgid "Select at least two playlists to merge, in order:"
 msgstr "اختر قائمتَي تشغيل على الأقل للدمج، بالترتيب:"
 
-msgid "Select default output directory"
-msgstr "اختيار دليل الإخراج الافتراضي"
-
-msgid "Select from Scene Changes"
-msgstr "اختيار من تغييرات المشهد"
+msgid "Select default output folder"
+msgstr "اختيار مجلد الإخراج الافتراضي"
 
 msgid "Select how to filter stations"
 msgstr "حدد كيفية تصفية المحطات"
@@ -4299,40 +6533,82 @@ msgstr "اختر جلسة أو أنشئ واحدة أولًا."
 msgid "Select or type a filter value"
 msgstr "حدد أو اكتب قيمة عامل التصفية"
 
-msgid "Select output directory"
-msgstr "اختيار دليل الإخراج"
-
-msgid "Select source"
-msgstr "اختيار مصدر"
+msgid "Select output folder"
+msgstr "اختيار مجلد الإخراج"
 
 msgid "Select tools to display on the toolbar:"
 msgstr "حدد الأدوات التي تريد عرضها على شريط الأدوات:"
 
-msgid "Select type and device"
-msgstr "اختيار النوع والجهاز"
+msgid "Select whisper-cli"
+msgstr "اختيار ملف whisper-cli"
+
+msgid "Select whisper-cli or download the runtime"
+msgstr "حدّد whisper-cli أو نزّل مكوّنات التشغيل"
+
+msgid "Selected Show"
+msgstr "البرنامج المحدد"
 
 msgid "Selected download information"
 msgstr "معلومات التنزيل المحدد"
+
+msgid "Selected download progress"
+msgstr "تقدّم التنزيل المحدد"
 
 msgid "Selected path is not a directory"
 msgstr "المسار المحدد ليس مجلدًا"
 
 #, python-brace-format
+msgid "Selected sources: {count}    Output: one {format} file"
+msgstr "المصادر المحددة: {count}    الإخراج: ملف واحد بصيغة {format}"
+
+msgid "Send loaded text subtitles to Google Cast"
+msgstr "إرسال الترجمة النصية المحمّلة إلى Google Cast"
+
+msgid "Separate audio and video require automatic or converted playback."
+msgstr "عندما يكون الصوت والفيديو منفصلين، اختر التشغيل التلقائي أو التحويل."
+
+msgid "Serbian"
+msgstr "الصربية"
+
+msgid "Session"
+msgstr "الجلسة"
+
+#, python-brace-format
 msgid "Session {n}"
 msgstr "جلسة {n}"
 
-#, python-brace-format
-msgid "Session: {name}"
-msgstr "الجلسة: {name}"
-
-msgid "Sessions"
-msgstr "الجلسات"
+msgid "Set Episode and History Retention…"
+msgstr "تحديد مدة الاحتفاظ بالحلقات والسجل…"
 
 msgid "Set Log File..."
 msgstr "تعيين ملف السجل..."
 
+msgid "Set Refresh Interval…"
+msgstr "تحديد الفاصل بين التحديثات…"
+
+msgid "Set Show Download Folder…"
+msgstr "تحديد مجلد تنزيل البرنامج…"
+
+msgid "Set Show Group"
+msgstr "تحديد مجموعة البرنامج"
+
+msgid "Set Show Group…"
+msgstr "تحديد مجموعة البرنامج…"
+
+msgid "Set Show Refresh Interval…"
+msgstr "تحديد الفاصل بين تحديثات البرنامج…"
+
+msgid "Set repeat loop end"
+msgstr "تعيين نهاية المقطع المتكرّر"
+
+msgid "Set repeat loop start"
+msgstr "تعيين بداية المقطع المتكرّر"
+
 msgid "Settings"
 msgstr "الإعدادات"
+
+msgid "Settings…"
+msgstr "الإعدادات…"
 
 msgid "Shadow Offset:"
 msgstr "إزاحة الظل:"
@@ -4340,26 +6616,26 @@ msgstr "إزاحة الظل:"
 msgid "Shadow offset"
 msgstr "إزاحة الظل"
 
+msgid "Shape"
+msgstr "الشكل"
+
 msgid "Sharpen"
 msgstr "زيادة الحدة"
+
+msgid "Shelf Frequency (Hz)"
+msgstr "تردد المرشّح الرفّي (Hz)"
+
+msgid "Shellac"
+msgstr "أسطوانات الشيلاك"
 
 msgid "Shift Time:"
 msgstr "الإزاحة الزمنية:"
 
-msgid ""
-"Shifts an existing audiobook's chapters in time and rewrites the file in "
-"place."
-msgstr "يُزيح فصول كتاب صوتي موجود زمنيًا ويعيد كتابة الملف في موضعه."
+msgid "Shona"
+msgstr "الشونا"
 
 msgid "Shortcut"
 msgstr "الاختصار"
-
-msgid ""
-"Shortcut editor. Press the desired key combination; releasing it accepts the"
-" shortcut. Press Escape to cancel."
-msgstr ""
-"محرّر الاختصارات. اضغط تركيبة المفاتيح المطلوبة؛ ويُقبل الاختصار عند إفلات "
-"المفاتيح. اضغط Escape للإلغاء."
 
 msgid "Shorts"
 msgstr "Shorts"
@@ -4397,6 +6673,12 @@ msgstr "إظهار المفضلة"
 msgid "Show Manage Database"
 msgstr "إظهار إدارة قاعدة البيانات"
 
+msgid "Show Refresh Interval"
+msgstr "الفاصل بين تحديثات البرنامج"
+
+msgid "Show Settings"
+msgstr "إعدادات البرنامج"
+
 msgid "Show Side Panel"
 msgstr "إظهار اللوحة الجانبية"
 
@@ -4409,23 +6691,53 @@ msgstr "إظهار الأداة"
 msgid "Show YouTube Info"
 msgstr "إظهار معلومات YouTube"
 
+msgid "Show confidence colors"
+msgstr "إظهار درجة الثقة بالألوان"
+
 msgid "Show favorites button"
 msgstr "زر إظهار المفضلة"
+
+msgid "Show gesture feedback on the video"
+msgstr "إظهار نتيجة الإيماءات على الفيديو"
 
 msgid "Show more info"
 msgstr "إظهار مزيد من المعلومات"
 
+msgid "Show playback menu"
+msgstr "إظهار قائمة التحكم بالتشغيل"
+
 msgid "Show playlist"
 msgstr "إظهار قائمة التشغيل"
 
+msgid "Show playlist dialog"
+msgstr "عرض نافذة قائمة التشغيل"
+
 msgid "Show queue"
 msgstr "إظهار قائمة الانتظار"
+
+msgid "Show queue dialog"
+msgstr "عرض نافذة قائمة الانتظار"
 
 msgid "Show subtitles on video"
 msgstr "إظهار الترجمة على الفيديو"
 
 msgid "Show yt-dlp Downloader"
 msgstr "إظهار مُنزِّل yt-dlp"
+
+msgid "Show/Hide explorer"
+msgstr "إظهار المستكشف أو إخفاؤه"
+
+msgid "Show/Hide player controls"
+msgstr "إظهار عناصر التحكم بالمشغّل أو إخفاؤها"
+
+msgid "Show/Hide playlists"
+msgstr "إظهار قوائم التشغيل أو إخفاؤها"
+
+msgid "Show/hide controls"
+msgstr "إظهار عناصر التحكم أو إخفاؤها"
+
+msgid "Show/hide subtitles"
+msgstr "إظهار الترجمة أو إخفاؤها"
 
 #, python-brace-format
 msgid "Showing {count} favorite stations"
@@ -4453,11 +6765,44 @@ msgstr "التشغيل العشوائي: معطل"
 msgid "Shuffle: On"
 msgstr "التشغيل العشوائي: مفعّل"
 
+msgid "Side"
+msgstr "الجانب"
+
+msgid "Side Gain"
+msgstr "كسب القناة الجانبية"
+
+msgid "Silence"
+msgstr "الصمت"
+
 msgid "Silence Detection Options"
 msgstr "خيارات كشف الصمت"
 
 msgid "Silence Threshold"
 msgstr "عتبة الصمت"
+
+msgid "Silence Threshold (dB)"
+msgstr "عتبة الصمت (dB)"
+
+msgid "Simple EQ (10-Band)"
+msgstr "معادل صوتي بسيط (EQ، عشرة نطاقات)"
+
+msgid "Sindhi"
+msgstr "السندية"
+
+msgid "Sine"
+msgstr "موجة جيبية"
+
+msgid "Single frame"
+msgstr "إطار واحد"
+
+msgid "Single tap"
+msgstr "نقرة واحدة"
+
+msgid "Sinhala"
+msgstr "السنهالية"
+
+msgid "Sinusoidal"
+msgstr "جيبي"
 
 msgid "Size"
 msgstr "الحجم"
@@ -4465,26 +6810,39 @@ msgstr "الحجم"
 msgid "Size mismatch"
 msgstr "عدم تطابق الحجم"
 
+msgid "Skip back"
+msgstr "رجوع"
+
+msgid "Skip forward"
+msgstr "تقديم"
+
 msgid "Skip the volume reduction that prevents clipping"
 msgstr "تخطّي خفض مستوى الصوت الذي يمنع الاقتطاع"
 
-msgid "Slide"
-msgstr "إزاحة"
+#, python-brace-format
+msgid "Skipped ({reason}) — {path}"
+msgstr "تم التخطي ({reason}) — {path}"
 
-msgid "Slide Duration"
-msgstr "مدة الإزاحة"
+msgid "Slope"
+msgstr "الميل"
 
-msgid "Slide Options"
-msgstr "خيارات الإزاحة"
+msgid "Slovak"
+msgstr "السلوفاكية"
 
-msgid "Slide failed"
-msgstr "فشلت الإزاحة"
+msgid "Slovak (Slovakia)"
+msgstr "السلوفاكية (سلوفاكيا)"
 
-msgid "Sliding Chapters"
-msgstr "إزاحة الفصول"
+msgid "Slovenian"
+msgstr "السلوفينية"
 
-msgid "Sliding audiobook chapters..."
-msgstr "جارٍ إزاحة فصول الكتاب الصوتي..."
+msgid "Smooth Factor"
+msgstr "معامل التنعيم"
+
+msgid "Soft Knee"
+msgstr "انتقال تدريجي عند العتبة"
+
+msgid "Somali"
+msgstr "الصومالية"
 
 msgid ""
 "Some options you modified require an application restart to take effect.\n"
@@ -4519,6 +6877,9 @@ msgstr "الترتيب حسب العنوان"
 msgid "Sort order"
 msgstr "الترتيب"
 
+msgid "Soundstage Width"
+msgstr "اتساع المجال الصوتي"
+
 msgid "Source"
 msgstr "المصدر"
 
@@ -4543,30 +6904,47 @@ msgstr "الملفات والمجلدات المصدر"
 msgid "Source folder"
 msgstr "المجلد المصدر"
 
+msgid "Source name"
+msgstr "اسم المصدر"
+
+msgid "Source size"
+msgstr "حجم المصدر"
+
 msgid "Source type"
 msgstr "نوع المصدر"
 
 msgid "Sources"
 msgstr "المصادر"
 
-#, python-brace-format
-msgid "Sources - {name}"
-msgstr "المصادر - {name}"
+msgid "Spanish"
+msgstr "الإسبانية"
+
+msgid "Spanish (Spain)"
+msgstr "الإسبانية (إسبانيا)"
+
+msgid "Spatial"
+msgstr "تأثيرات مكانية"
 
 msgid "Speak"
 msgstr "نطق"
 
+msgid "Speak/Pause"
+msgstr "بدء النطق أو إيقافه مؤقتًا"
+
 msgid "Speech Converter"
-msgstr "محوّل الكلام"
+msgstr "تحويل النص إلى كلام"
 
 msgid "Speech Interrupt:"
 msgstr "مقاطعة الكلام:"
 
-msgid "Speech Parameters"
-msgstr "معامِلات الكلام"
+msgid "Speech Normalizer"
+msgstr "تسوية مستوى الكلام"
+
+msgid "Speech Normalizer (boost quiet speech)"
+msgstr "تسوية مستوى الكلام (رفع الأصوات الخافتة)"
 
 msgid "Speech Settings"
-msgstr "إعدادات الكلام"
+msgstr "إعدادات النطق"
 
 #, python-brace-format
 msgid "Speech error: {message}"
@@ -4579,8 +6957,36 @@ msgstr "تم حفظ الكلام في {path}"
 msgid "Speed"
 msgstr "السرعة"
 
+msgid "Speed (Hz)"
+msgstr "السرعة (Hz)"
+
+msgid "Speed Factor"
+msgstr "معامل السرعة"
+
 msgid "Speed Limit:"
 msgstr "حدّ السرعة:"
+
+msgid "Speed Mode"
+msgstr "وضع السرعة"
+
+msgid "Speed Without Pitch"
+msgstr "تغيير السرعة دون تغيير حدّة الصوت"
+
+msgid "Speed down"
+msgstr "إبطاء التشغيل"
+
+msgid "Speed up"
+msgstr "تسريع التشغيل"
+
+msgid "Speed while holding"
+msgstr "السرعة أثناء الضغط المطوّل"
+
+#, python-brace-format
+msgid "Speed: {speed:g}x"
+msgstr "السرعة: {speed:g}×"
+
+msgid "Speeds (Hz, pipe-separated)"
+msgstr "السرعات (Hz، افصل بينها بالرمز |)"
 
 msgid "Split"
 msgstr "تقسيم"
@@ -4620,8 +7026,20 @@ msgstr "جارٍ تقسيم الكتاب الصوتي..."
 msgid "Spoken Events:"
 msgstr "الأحداث المنطوقة:"
 
+msgid "Square"
+msgstr "موجة مربّعة"
+
 msgid "Start"
 msgstr "بداية"
+
+msgid "Start Duration (s)"
+msgstr "مدة البداية (s)"
+
+msgid "Start Periods"
+msgstr "فترات البداية"
+
+msgid "Start Threshold (dB)"
+msgstr "عتبة البداية (dB)"
 
 msgid "Start Time"
 msgstr "وقت البدء"
@@ -4629,23 +7047,47 @@ msgstr "وقت البدء"
 msgid "Start Time (HH:MM:SS)"
 msgstr "وقت البدء (HH:MM:SS)"
 
-msgid "Start Time:"
-msgstr "وقت البدء:"
+msgid "Start Time (s)"
+msgstr "وقت البداية (s)"
+
+msgid "Start and duration"
+msgstr "البداية والمدة"
+
+msgid "Start and end"
+msgstr "البداية والنهاية"
+
+msgid "Start batch"
+msgstr "بدء معالجة الدفعة"
 
 msgid "Start capture"
-msgstr "بدء الالتقاط"
+msgstr "بدء التسجيل"
+
+msgid "Start conversion"
+msgstr "بدء التحويل"
 
 msgid "Start download immediately"
 msgstr "بدء التنزيل فورًا"
 
+msgid "Start minimized to tray"
+msgstr "بدء التشغيل مصغّرًا في علبة النظام"
+
+msgid "Start normal forward playback first."
+msgstr "ابدأ التشغيل العادي للأمام أولًا."
+
 msgid "Start time"
 msgstr "وقت البدء"
+
+msgid "Start with a blank recipe…"
+msgstr "البدء بسلسلة معالجة فارغة…"
 
 msgid "Starting application..."
 msgstr "جارٍ تشغيل التطبيق..."
 
 msgid "Starting conversion..."
 msgstr "جارٍ بدء التحويل..."
+
+msgid "Starting download..."
+msgstr "جارٍ بدء التنزيل..."
 
 msgid "Starting extraction"
 msgstr "جارٍ بدء الاستخراج"
@@ -4669,12 +7111,8 @@ msgid "Station name search"
 msgstr "البحث عن اسم المحطة"
 
 #, python-brace-format
-msgid ""
-"Station: {name}. Country: {country}. Language: {language}. Tags: {tags}. "
-"Codec: {codec}. Bitrate: {bitrate}."
-msgstr ""
-"المحطة: {name}. الدولة: {country}. اللغة: {language}. الوسوم: {tags}. "
-"الترميز: {codec}. معدل البت: {bitrate}."
+msgid "Station: {name}. Country: {country}. Language: {language}. Tags: {tags}. Codec: {codec}. Bitrate: {bitrate}."
+msgstr "المحطة: {name}. الدولة: {country}. اللغة: {language}. الوسوم: {tags}. الترميز: {codec}. معدل البت: {bitrate}."
 
 msgid "Status"
 msgstr "الحالة"
@@ -4682,22 +7120,60 @@ msgstr "الحالة"
 msgid "Stay Silent"
 msgstr "بدون إشعار"
 
+msgid "Step note"
+msgstr "ملاحظة الخطوة"
+
+#, python-brace-format
+msgid "Step {index} ({effect}) — {error}"
+msgstr "الخطوة {index} ({effect}) — {error}"
+
+#, python-brace-format
+msgid "Step {index} ({key}) is unavailable. Disable or remove it."
+msgstr "الخطوة {index} ({key}) غير متاحة. عطّلها أو أزلها."
+
 msgid "Stereo"
 msgstr "ستيريو"
+
+msgid "Stereo Base"
+msgstr "قاعدة الاستيريو"
+
+msgid "Stereo Tools"
+msgstr "أدوات الاستيريو"
+
+msgid "Stereo Widen"
+msgstr "توسيع مجال الاستيريو"
 
 msgid "Stop"
 msgstr "إيقاف"
 
+msgid "Stop Duration (s)"
+msgstr "مدة التوقف (s)"
+
 msgid "Stop Error"
 msgstr "خطأ في الإيقاف"
 
-msgid "Stop and finalize the recording (files already captured are kept)."
-msgstr ""
-"إيقاف التسجيل وإنهاؤه (يتم الاحتفاظ بالملفات التي تم التقاطها بالفعل)."
+msgid "Stop Periods (-1 = all)"
+msgstr "فترات التوقف (‎-1 = الكل)"
+
+msgid "Stop Threshold (dB)"
+msgstr "عتبة التوقف (dB)"
+
+msgid "Stop and save"
+msgstr "إيقاف وحفظ"
+
+msgid "Stop capture"
+msgstr "إيقاف التسجيل"
 
 #, python-brace-format
 msgid "Stop error: {details}"
 msgstr "خطأ في الإيقاف: {details}"
+
+msgid "Stop speaking"
+msgstr "إيقاف النطق"
+
+#, python-brace-format
+msgid "Stop {tool} or wait for it to finish before closing."
+msgstr "أوقف {tool} أو انتظر حتى ينتهي قبل الإغلاق."
 
 msgid "Stopped"
 msgstr "متوقف"
@@ -4715,30 +7191,38 @@ msgstr "تخزين كل الملفات في هذا المجلد:"
 msgid "Stream ({type})"
 msgstr "بث ({type})"
 
+msgid "Strength"
+msgstr "القوة"
+
+msgid "Strip all styling"
+msgstr "إزالة كل التنسيقات"
+
 msgid "Style:"
 msgstr "النمط:"
 
-msgid "Subtitle &Converter"
-msgstr "&محوّل الترجمة"
+msgid "Subscription Failed"
+msgstr "فشل الاشتراك"
 
-msgid "Subtitle &Editor"
-msgstr "&محرر الترجمة"
+msgid "Subscriptions"
+msgstr "الاشتراكات"
+
+msgid "Subtitle &Converter..."
+msgstr "م&حوّل ملفات الترجمة..."
+
+msgid "Subtitle &Editor..."
+msgstr "محرّر ملفات الت&رجمة..."
 
 msgid "Subtitle Converter"
-msgstr "محوّل الترجمة"
+msgstr "محوّل ملفات الترجمة"
 
 msgid "Subtitle Delay (seconds)"
 msgstr "تأخير الترجمة (ثوانٍ)"
 
 msgid "Subtitle Editor"
-msgstr "محرر الترجمة"
+msgstr "محرّر ملفات الترجمة"
 
-msgid ""
-"Subtitle Files (*.ass *.json *.sami *.smi *.srt *.ssa *.sub *.ttml *.txt "
-"*.vtt);;All Files (*)"
-msgstr ""
-"ملفات الترجمة (*.ass *.json *.sami *.smi *.srt *.ssa *.sub *.ttml *.txt "
-"*.vtt);;كل الملفات (*)"
+msgid "Subtitle Files (*.ass *.json *.sami *.smi *.srt *.ssa *.sub *.ttml *.txt *.vtt);;All Files (*)"
+msgstr "ملفات الترجمة (*.ass *.json *.sami *.smi *.srt *.ssa *.sub *.ttml *.txt *.vtt);;كل الملفات (*)"
 
 msgid "Subtitle conversion completed"
 msgstr "اكتمل تحويل الترجمة"
@@ -4748,6 +7232,9 @@ msgstr "اكتمل تحويل الترجمة بنجاح."
 
 msgid "Subtitle conversion failed"
 msgstr "فشل تحويل الترجمة"
+
+msgid "Subtitle files"
+msgstr "ملفات الترجمة"
 
 msgid "Subtitle font"
 msgstr "خط الترجمة"
@@ -4793,17 +7280,48 @@ msgstr "لاحقة:"
 msgid "Summary and description of selected entry"
 msgstr "ملخص ووصف العنصر المحدد"
 
+msgid "Sundanese"
+msgstr "السوندية"
+
 msgid "Supported Media Files"
 msgstr "ملفات الوسائط المدعومة"
 
+#, python-brace-format
+msgid "Supported languages: {languages}"
+msgstr "اللغات المدعومة: {languages}"
+
+msgid "Swahili"
+msgstr "السواحيلية"
+
+msgid "Swedish"
+msgstr "السويدية"
+
+msgid "Swedish (Sweden)"
+msgstr "السويدية (السويد)"
+
+msgid "Swipe and zoom sensitivity"
+msgstr "حساسية السحب والتكبير"
+
 msgid "System"
 msgstr "النظام"
+
+msgid "System default"
+msgstr "الإعداد الافتراضي للنظام"
+
+msgid "System output"
+msgstr "خرج صوت النظام"
+
+msgid "TV playback ended."
+msgstr "انتهى التشغيل على التلفاز."
 
 msgid "Tag"
 msgstr "وسم"
 
 msgid "Tag Editor"
-msgstr "محرر معلومات الوسائط"
+msgstr "محرّر الوسوم"
+
+msgid "Tagalog"
+msgstr "التاغالوغية"
 
 msgid "Tags"
 msgstr "الوسوم"
@@ -4819,8 +7337,47 @@ msgstr "تم حفظ الوسوم لـ {filename}"
 msgid "Tags saved successfully."
 msgstr "تم حفظ الوسوم بنجاح."
 
+msgid "Tajik"
+msgstr "الطاجيكية"
+
 msgid "Take screenshot"
-msgstr "التقاط لقطة شاشة"
+msgstr "التقاط صورة للشاشة"
+
+msgid "Take snapshot"
+msgstr "التقاط صورة للشاشة"
+
+msgid "Tamil"
+msgstr "التاميلية"
+
+msgid "Taps and holds"
+msgstr "النقر والضغط المطوّل"
+
+msgid "Target Peak"
+msgstr "الذروة المستهدفة"
+
+msgid "Target Peak (0-1)"
+msgstr "الذروة المستهدفة (0–1)"
+
+msgid "Target Peak (dBFS)"
+msgstr "الذروة المستهدفة (dBFS)"
+
+msgid "Target RMS"
+msgstr "مستوى RMS المستهدف"
+
+msgid "Target RMS (dBFS)"
+msgstr "مستوى RMS المستهدف (dBFS)"
+
+msgid "Tatar"
+msgstr "التتارية"
+
+msgid "Telugu"
+msgstr "التيلوغوية"
+
+msgid "Tempo Scale"
+msgstr "معامل الإيقاع"
+
+msgid "Temporary fast playback while held"
+msgstr "تسريع التشغيل أثناء الضغط المطوّل"
 
 msgid "Terminate"
 msgstr "إنهاء"
@@ -4833,6 +7390,9 @@ msgstr "لون النص:"
 
 msgid "Text Editor"
 msgstr "محرر النص"
+
+msgid "Text File"
+msgstr "ملف نصي"
 
 msgid "Text Files (*.txt)"
 msgstr "ملفات نصية (*.txt)"
@@ -4849,20 +7409,41 @@ msgstr "العملية النصية"
 msgid "Text colour"
 msgstr "لون النص"
 
+msgid "Text file"
+msgstr "ملف نصي"
+
+msgid "Text files (*.txt)"
+msgstr "ملفات نصية (*.txt)"
+
 msgid "Text to speak"
 msgstr "النص المراد نطقه"
 
+msgid "Thai"
+msgstr "التايلاندية"
+
+msgid "That feed URL is already subscribed."
+msgstr "أنت مشترك في هذه الخلاصة بالفعل."
+
+msgid "The DLNA renderer could not start this media."
+msgstr "تعذر على جهاز استقبال DLNA بدء تشغيل هذه الوسائط."
+
 msgid "The MPV options are not valid. Please check the syntax."
-msgstr "خيارات MPV غير صالحة. يرجى التحقق من الصياغة."
+msgstr "خيارات mpv غير صالحة. يرجى التحقق من الصياغة."
 
 msgid "The Subtitles panel's text list is shown either way"
 msgstr "تُعرض قائمة نصوص لوحة الترجمة في كلتا الحالتين"
 
+msgid "The TV could not apply this control."
+msgstr "تعذر على التلفاز تنفيذ هذا الأمر."
+
+msgid "The TV could not play this format. Try conversion."
+msgstr "تعذر على التلفاز تشغيل هذه الصيغة. جرّب التحويل."
+
+msgid "The TV did not start playback. Check the firewall or try conversion."
+msgstr "لم يبدأ التشغيل على التلفاز. تحقّق من جدار الحماية أو جرّب التحويل."
+
 msgid "The batch conversion job has finished."
 msgstr "انتهت مهمة التحويل المجمّع."
-
-msgid "The default audio output device does not support the preview format."
-msgstr "جهاز إخراج الصوت الافتراضي لا يدعم صيغة المعاينة."
 
 msgid ""
 "The documentation could not be found.\n"
@@ -4872,6 +7453,10 @@ msgstr ""
 "تعذر العثور على دليل المستخدم.\n"
 "\n"
 "يرجى زيارة موقع المشروع للحصول على المساعدة."
+
+#, python-brace-format
+msgid "The file does not appear to be a valid {name} executable."
+msgstr "لا يبدو أن الملف صالح لتشغيل {name}."
 
 #, python-brace-format
 msgid ""
@@ -4885,18 +7470,27 @@ msgstr ""
 "\n"
 "إغلاق التطبيق سيوقف هذه العمليات. هل تريد المتابعة؟"
 
+msgid "The media player could not open this enclosure."
+msgstr "تعذر على المشغّل فتح ملف الحلقة."
+
 msgid "The multi-device capture has finished."
 msgstr "انتهى الالتقاط متعدد الأجهزة."
 
+msgid "The next track could not be opened for TV playback."
+msgstr "تعذر فتح المسار التالي للتشغيل على التلفاز."
+
+msgid "The saved device is unavailable. Select a device to update this source."
+msgstr "الجهاز المحفوظ غير متاح. اختر جهازًا لتحديث هذا المصدر."
+
+msgid "The selected directory feed could not be validated."
+msgstr "تعذر التحقق من الخلاصة المحددة في الدليل."
+
+msgid "The selected format uses lossy compression."
+msgstr "تستخدم الصيغة المحددة ضغطًا يفقد بعض التفاصيل."
+
 #, python-brace-format
-msgid ""
-"The update has been downloaded.\n"
-"\n"
-"{app_name} needs to restart to apply it. Restart now?"
-msgstr ""
-"تم تنزيل التحديث.\n"
-"\n"
-"يجب إعادة تشغيل {app_name} لتطبيقه. هل تريد إعادة التشغيل الآن؟"
+msgid "The update has been downloaded. Restart {app_name} to apply it?"
+msgstr "اكتمل تنزيل التحديث. هل تريد إعادة تشغيل {app_name} لتطبيقه؟"
 
 #, python-brace-format
 msgid ""
@@ -4919,12 +7513,11 @@ msgstr "لا توجد ملفات سجلات بعد."
 msgid "There is no text to speak."
 msgstr "لا يوجد نص لنطقه."
 
-msgid ""
-"This clears the entire media database and re-scans every previously "
-"cataloged folder. Continue?"
-msgstr ""
-"سيؤدي هذا إلى مسح قاعدة بيانات الوسائط بالكامل وإعادة فحص كل مجلد تمت فهرسته"
-" سابقًا. هل تريد المتابعة؟"
+msgid "This DLNA device does not support that control."
+msgstr "جهاز DLNA هذا لا يدعم هذا الأمر."
+
+msgid "This clears the entire media database and re-scans every previously cataloged folder. Continue?"
+msgstr "سيؤدي هذا إلى مسح قاعدة بيانات الوسائط بالكامل وإعادة فحص كل مجلد تمت فهرسته سابقًا. هل تريد المتابعة؟"
 
 msgid "This effect has no configurable parameters."
 msgstr "لا يحتوي هذا التأثير على معامِلات قابلة للضبط."
@@ -4957,14 +7550,17 @@ msgstr "سيؤدي هذا إلى إعادة كتابة '{path}' في موضعه.
 msgid "This session has no enabled sources."
 msgstr "لا تحتوي هذه الجلسة على مصادر مُمكَّنة."
 
+msgid "Threshold"
+msgstr "العتبة"
+
+msgid "Threshold (dB)"
+msgstr "العتبة (dB)"
+
 msgid "Thumbnail Generator"
 msgstr "مولد الصور المصغرة"
 
 msgid "Thumbnail generation completed"
 msgstr "اكتمل إنشاء الصورة المصغرة"
-
-msgid "Thumbnail generation completed successfully."
-msgstr "تم إنشاء الصورة المصغرة بنجاح."
 
 msgid "Thumbnail generation failed"
 msgstr "فشل إنشاء الصورة المصغرة"
@@ -4972,11 +7568,32 @@ msgstr "فشل إنشاء الصورة المصغرة"
 msgid "Thumbnail generation mode"
 msgstr "وضع إنشاء الصورة المصغرة"
 
+msgid "Thumbnails saved."
+msgstr "تم حفظ الصور المصغّرة."
+
+msgid "Tibetan"
+msgstr "التبتية"
+
+msgid "Tilt Shelf"
+msgstr "مرشّح الإمالة (Tilt Shelf)"
+
 msgid "Time (hh:mm:ss or mm:ss):"
 msgstr "الوقت (hh:mm:ss أو mm:ss):"
 
 msgid "Time Window && Segment Filtering"
-msgstr "النافذة الزمنية && تصفية المقاطع"
+msgstr "النطاق الزمني وتصفية المقاطع"
+
+msgid "Time between taps"
+msgstr "الفاصل بين النقرات"
+
+msgid "Time offset"
+msgstr "الإزاحة الزمنية"
+
+msgid "Time range"
+msgstr "النطاق الزمني"
+
+msgid "Time-Based"
+msgstr "تأثيرات زمنية"
 
 #, python-brace-format
 msgid "Time: {time} | Speed: {speed:.2f}x"
@@ -5007,19 +7624,19 @@ msgid "Title (Descending Z-A)"
 msgstr "العنوان (تنازلي Z-A)"
 
 msgid "Title Case"
-msgstr "أول حرف من كل كلمة كبير"
+msgstr "تكبير أول حرف من كل كلمة"
 
 msgid "To FPS:"
-msgstr "إلى FPS:"
+msgstr "معدل الإطارات المطلوب:"
 
 msgid "Toggle &Repeat: All"
-msgstr "&تبديل التكرار: الكل"
+msgstr "ال&تكرار: الكل"
 
 msgid "Toggle &Repeat: Off"
-msgstr "&تبديل التكرار: معطل"
+msgstr "ال&تكرار: متوقف"
 
 msgid "Toggle &Repeat: One"
-msgstr "&تبديل التكرار: واحد"
+msgstr "ال&تكرار: المسار الحالي"
 
 msgid "Toggle button activated - Press to deactivate"
 msgstr "زر تبديل مُفعَّل - اضغط لإلغاء التفعيل"
@@ -5027,11 +7644,26 @@ msgstr "زر تبديل مُفعَّل - اضغط لإلغاء التفعيل"
 msgid "Toggle button not activated - Press to activate"
 msgstr "زر تبديل غير مُفعَّل - اضغط للتفعيل"
 
+msgid "Toggle playlists"
+msgstr "إظهار لوحة قوائم التشغيل أو إخفاؤها"
+
+msgid "Toggle podcasts"
+msgstr "إظهار لوحة البودكاست أو إخفاؤها"
+
+msgid "Toggle radio"
+msgstr "إظهار لوحة الراديو أو إخفاؤها"
+
+msgid "Toggle recents/favorites"
+msgstr "إظهار لوحة الأخيرة والمفضلة أو إخفاؤها"
+
+msgid "Toggle repeat"
+msgstr "تغيير وضع التكرار"
+
+msgid "Tone"
+msgstr "النغمة"
+
 msgid "Too many redirects"
 msgstr "عدد كبير جدًا من عمليات إعادة التوجيه"
-
-msgid "Tool Active"
-msgstr "الأداة قيد العمل"
 
 msgid "Tool Already Open"
 msgstr "الأداة مفتوحة بالفعل"
@@ -5039,14 +7671,35 @@ msgstr "الأداة مفتوحة بالفعل"
 msgid "Tool closed"
 msgstr "تم إغلاق الأداة"
 
+msgid "Tool in use"
+msgstr "الأداة قيد الاستخدام"
+
 msgid "Toolbar Tools:"
 msgstr "أدوات شريط الأدوات:"
 
 msgid "Tools"
 msgstr "الأدوات"
 
+msgid "Total discs"
+msgstr "إجمالي عدد الأقراص"
+
 msgid "Total indexed files:"
 msgstr "إجمالي الملفات المفهرسة:"
+
+msgid "Total tracks"
+msgstr "إجمالي عدد المسارات"
+
+msgid "Touch gesture mappings"
+msgstr "الإجراءات المرتبطة بإيماءات اللمس"
+
+msgid "Touch gesture practice area"
+msgstr "منطقة تجربة إيماءات اللمس"
+
+msgid "Touch gestures"
+msgstr "إيماءات اللمس"
+
+msgid "Touch gestures updated"
+msgstr "تم تحديث إيماءات اللمس"
 
 msgid "Track"
 msgstr "المسار"
@@ -5055,6 +7708,18 @@ msgstr "المسار"
 msgid "Track ({type})"
 msgstr "مسار ({type})"
 
+msgid "Track Noise Floor"
+msgstr "تتبّع مستوى الضوضاء الأساسي"
+
+msgid "Track Noise Floor Automatically"
+msgstr "تتبّع مستوى الضوضاء الأساسي تلقائيًا"
+
+msgid "Track number"
+msgstr "رقم المسار"
+
+msgid "Track title"
+msgstr "عنوان المسار"
+
 #, python-brace-format
 msgid "Track {id}"
 msgstr "مسار {id}"
@@ -5062,17 +7727,77 @@ msgstr "مسار {id}"
 msgid "Tracks:"
 msgstr "المسارات:"
 
+msgid "Transcribe"
+msgstr "تفريغ إلى نص"
+
+msgid "Transcribe..."
+msgstr "تفريغ إلى نص..."
+
+msgid "Transcribes offline on the CPU with whisper.cpp. Quantized models use less disk space. Larger models are usually more accurate but need more memory and time."
+msgstr "يُفرّغ الصوت على المعالج دون اتصال بالإنترنت باستخدام whisper.cpp. تشغل النماذج المكمّمة مساحة أقل على القرص. النماذج الأكبر عادةً أدق وتتطلب ذاكرة ووقتًا أكثر."
+
+msgid "Transcribing"
+msgstr "جارٍ تفريغ الصوت إلى نص"
+
+msgid "Transcript"
+msgstr "النص المفرّغ"
+
+msgid "Transcription Models"
+msgstr "نماذج التفريغ"
+
+msgid "Transcription finished"
+msgstr "اكتمل التفريغ"
+
+msgid "Transcription messages and errors"
+msgstr "رسائل التفريغ وأخطاؤه"
+
 msgid "Transfer"
 msgstr "دالة النقل"
+
+msgid "Transfer Points"
+msgstr "نقاط منحنى التحويل"
 
 msgid "Transfers"
 msgstr "عمليات النقل"
 
-msgid ""
-"Tree of feed entries with title, date, and link. Right-click for options."
-msgstr ""
-"شجرة عناصر الخلاصة مع العنوان والتاريخ والرابط. انقر بزر الماوس الأيمن "
-"للحصول على الخيارات."
+msgid "Translate speech to English"
+msgstr "ترجمة الكلام إلى الإنجليزية"
+
+msgid "Treble (High Shelf)"
+msgstr "الترددات العالية (مرشّح High Shelf)"
+
+msgid "Treble (Shelf)"
+msgstr "الترددات العالية (مرشّح رفّي)"
+
+msgid "Tree of feed entries with title, date, and link. Right-click for options."
+msgstr "شجرة عناصر الخلاصة مع العنوان والتاريخ والرابط. انقر بزر الماوس الأيمن للحصول على الخيارات."
+
+msgid "Tremolo"
+msgstr "تريمولو (Tremolo)"
+
+msgid "Tremolo (Amplitude Modulation)"
+msgstr "تريمولو (تضمين السعة)"
+
+msgid "Triangle"
+msgstr "موجة مثلّثة"
+
+msgid "Triangular"
+msgstr "مثلّثي"
+
+msgid "Trigger Intensity (0-1)"
+msgstr "شدة التفعيل (0–1)"
+
+msgid "Trim"
+msgstr "قصّ"
+
+msgid "Trim (Start / End / Duration)"
+msgstr "قصّ (البداية والنهاية والمدة)"
+
+msgid "Trim By"
+msgstr "تحديد المقطع حسب"
+
+msgid "Trim Silence Below Threshold (Advanced)"
+msgstr "قصّ فترات الصمت تحت العتبة (متقدّم)"
 
 msgid "Trim Start"
 msgstr "قص البداية"
@@ -5082,6 +7807,33 @@ msgstr "قص من البداية"
 
 msgid "Trim silence from segment edges"
 msgstr "قص الصمت من أطراف المقاطع"
+
+msgid "Try gestures here without affecting playback."
+msgstr "جرّب الإيماءات هنا دون التأثير على التشغيل."
+
+msgid "Turkish"
+msgstr "التركية"
+
+msgid "Turkish (Turkey)"
+msgstr "التركية (تركيا)"
+
+msgid "Turkmen"
+msgstr "التركمانية"
+
+msgid "Turn off and restore previous settings"
+msgstr "تعطيل واستعادة الإعدادات السابقة"
+
+msgid "Turn off recipe"
+msgstr "تعطيل سلسلة المعالجة"
+
+msgid "Turn off this recipe and restore the previous effects and output format?"
+msgstr "هل تريد تعطيل سلسلة المعالجة هذه واستعادة التأثيرات وصيغة الإخراج السابقة؟"
+
+msgid "Two-finger drag"
+msgstr "سحب بإصبعين"
+
+msgid "Two-finger gestures"
+msgstr "إيماءات بإصبعين"
 
 msgid "Type a station name and press Enter to search"
 msgstr "اكتب اسم المحطة ثم اضغط Enter للبحث"
@@ -5113,11 +7865,48 @@ msgstr "فشل استخراج الرابط"
 msgid "URL:"
 msgstr "الرابط:"
 
+msgid "Ukrainian"
+msgstr "الأوكرانية"
+
+msgid "Ukrainian (Ukraine)"
+msgstr "الأوكرانية (أوكرانيا)"
+
+msgid "Unable to probe file"
+msgstr "تعذر فحص الملف"
+
+#, python-brace-format
+msgid "Unavailable providers — {names}"
+msgstr "خدمات غير متاحة — {names}"
+
+msgid "Unavailable: "
+msgstr "غير متاح: "
+
+msgid "Unbind shortcut"
+msgstr "إزالة الاختصار"
+
+msgid "Undo"
+msgstr "تراجع"
+
+msgid "Undo last step change"
+msgstr "التراجع عن آخر تغيير في الخطوات"
+
+msgid "Unexpected conversion option"
+msgstr "خيار تحويل غير متوقّع"
+
+msgid "Unexpected parameter"
+msgstr "معامل غير متوقّع"
+
 msgid "Unknown"
 msgstr "غير معروف"
 
+msgid "Unknown conversion format"
+msgstr "صيغة تحويل غير معروفة"
+
 msgid "Unknown error"
 msgstr "خطأ غير معروف"
+
+msgid "Unknown step"
+msgstr "خطوة غير معروفة"
 
 msgid "Unlimited"
 msgstr "غير محدود"
@@ -5125,9 +7914,12 @@ msgstr "غير محدود"
 msgid "Unmute"
 msgstr "إلغاء كتم الصوت"
 
+msgid "Unsupported recipe version. Expected version 1."
+msgstr "إصدار سلسلة المعالجة غير مدعوم. الإصدار المطلوب هو 1."
+
 #, python-brace-format
-msgid "Unrecognized path: {path}"
-msgstr "مسار غير معروف: {path}"
+msgid "Unsupported setting: {key}"
+msgstr "إعداد غير مدعوم: {key}"
 
 msgid "Untitled"
 msgstr "بدون عنوان"
@@ -5154,32 +7946,107 @@ msgstr "تحديث رابط الخلاصة"
 msgid "Update Ready"
 msgstr "التحديث جاهز"
 
+msgid "Update chapters"
+msgstr "تحديث الفصول"
+
+msgid "Update download progress"
+msgstr "تقدّم تنزيل التحديث"
+
 msgid "Updater Not Found"
 msgstr "لم يُعثر على برنامج التحديث"
+
+msgid "Updating chapters"
+msgstr "جارٍ تحديث الفصول"
+
+msgid "Updating chapters…"
+msgstr "جارٍ تحديث الفصول…"
 
 msgid "Uploaded"
 msgstr "تاريخ الرفع"
 
+msgid "Upper Frequency Limit"
+msgstr "الحد الأقصى للتردد"
+
 msgid "Upscaler"
 msgstr "مرشّح التكبير"
+
+msgid "Upward"
+msgstr "تصاعدي"
+
+msgid "Urdu"
+msgstr "الأردية"
+
+msgid "Use SAPI pitch control (XML)"
+msgstr "استخدام SAPI للتحكم في حدّة الصوت (XML)"
 
 msgid "Use Variable Bit Rate (Quality)"
 msgstr "استخدام معدل بت متغير (الجودة)"
 
+msgid "Use a connected screen for authenticated media."
+msgstr "استخدم شاشة متصلة للوسائط التي تتطلب تسجيل الدخول."
+
+msgid "Use a limit of at least -24.082 dB"
+msgstr "استخدم حدًا لا يقل عن ‎-24.082 dB"
+
+msgid "Use a positive offset to move chapters later or a negative one to move them earlier. This changes the original file."
+msgstr "أدخل إزاحة موجبة لتأخير الفصول أو سالبة لتقديمها. سيُعدّل الملف الأصلي."
+
 msgid "Use filenames as chapter titles"
 msgstr "استخدام أسماء الملفات كعناوين للفصول"
 
-msgid "Use pitch parameter through XML tags"
-msgstr "استخدام معامل حدّة الصوت عبر وسوم XML"
+msgid "Use gestures only in full screen"
+msgstr "استخدام الإيماءات في وضع ملء الشاشة فقط"
+
+msgid "Use scene changes"
+msgstr "استخدام تغيّر المشاهد"
+
+msgid "Use touchscreen gestures here. Playback is not changed."
+msgstr "جرّب إيماءات شاشة اللمس هنا. لن يتأثر التشغيل."
+
+msgid "Use trusted TVs only. Direct online playback shares the media URL. Conversion takes time and temporary disk space. Reconnect to apply changed effects."
+msgstr "استخدم أجهزة تلفاز موثوقة فقط. عند التشغيل المباشر عبر الإنترنت، يُرسل رابط الوسائط إلى التلفاز. يتطلب التحويل وقتًا ومساحة مؤقتة على القرص. أعد الاتصال لتطبيق أي تغييرات في التأثيرات."
+
+msgid "Used for the session when an enabled video source is available."
+msgstr "تُستخدم هذه الصيغة للجلسة عند توفّر مصدر فيديو مفعّل."
 
 msgid "User:"
 msgstr "المستخدم:"
+
+msgid "Utilities"
+msgstr "الأدوات المساعدة"
+
+msgid "Utility"
+msgstr "أداة مساعدة"
+
+msgid "Utility Center"
+msgstr "مركز الأدوات المساعدة"
+
+msgid "Utility Paths"
+msgstr "مسارات الأدوات المساعدة"
+
+msgid "Utility Paths..."
+msgstr "مسارات الأدوات المساعدة..."
+
+msgid "Utility path"
+msgstr "مسار الأداة المساعدة"
+
+msgid "Utility:"
+msgstr "الأداة المساعدة:"
+
+msgid "Uzbek"
+msgstr "الأوزبكية"
+
+msgid "VBR Mode"
+msgstr "وضع معدل البت المتغيّر (VBR)"
 
 msgid "Validating feed..."
 msgstr "جارٍ التحقق من الخلاصة..."
 
 msgid "Validating new feed URL..."
 msgstr "جارٍ التحقق من رابط الخلاصة الجديد..."
+
+msgid "Validating selected podcast feed..."
+msgstr "جارٍ التحقق من خلاصة البودكاست المحددة..."
 
 msgid "Value:"
 msgstr "القيمة:"
@@ -5200,8 +8067,23 @@ msgstr "الموضع الرأسي:"
 msgid "Vertical position"
 msgstr "الموضع الرأسي"
 
+msgid "Vertical swipe: left half"
+msgstr "سحب رأسي في النصف الأيسر"
+
+msgid "Vertical swipe: right half"
+msgstr "سحب رأسي في النصف الأيمن"
+
+msgid "Vibrato"
+msgstr "فيبراتو (Vibrato)"
+
+msgid "Vibrato (Pitch Modulation)"
+msgstr "فيبراتو (تضمين حدّة الصوت)"
+
 msgid "Video"
 msgstr "فيديو"
+
+msgid "Video (default)"
+msgstr "فيديو (افتراضي)"
 
 msgid "Video Bit Rate"
 msgstr "معدل بت الفيديو"
@@ -5245,11 +8127,17 @@ msgstr "برنامج ترميز الفيديو"
 msgid "Video defaults"
 msgstr "الإعدادات الافتراضية للفيديو"
 
+msgid "Video details"
+msgstr "تفاصيل الفيديو"
+
 msgid "Video display area"
 msgstr "منطقة عرض الفيديو"
 
 msgid "Video file input path"
 msgstr "مسار ملف الفيديو المُدخَل"
+
+msgid "Video format"
+msgstr "صيغة الفيديو"
 
 msgid "Video formats"
 msgstr "صِيَغ الفيديو"
@@ -5266,11 +8154,20 @@ msgstr "رابط فيديو أو قائمة تشغيل"
 msgid "Video output"
 msgstr "مخرج الفيديو"
 
+msgid "Video output needs a video stream"
+msgstr "يتطلب إخراج الفيديو وجود مسار فيديو"
+
 msgid "Videos"
 msgstr "الفيديوهات"
 
 msgid "Videos to download"
 msgstr "الفيديوهات المطلوب تنزيلها"
+
+msgid "Vietnamese"
+msgstr "الفيتنامية"
+
+msgid "Vietnamese (Vietnam)"
+msgstr "الفيتنامية (فيتنام)"
 
 msgid "View"
 msgstr "عرض"
@@ -5279,23 +8176,35 @@ msgid "View Comments..."
 msgstr "عرض التعليقات..."
 
 msgid "View Full Entry Dump"
-msgstr "عرض التفريغ الكامل للعنصر"
+msgstr "عرض كل بيانات العنصر"
 
 msgid "View Media Metadata"
 msgstr "عرض البيانات الوصفية للوسائط"
 
+msgid "View Results"
+msgstr "عرض النتائج"
+
 msgid "Views"
 msgstr "المشاهدات"
+
+msgid "Vinyl"
+msgstr "أسطوانات الفينيل"
 
 msgid "Voice"
 msgstr "الصوت"
 
 msgid "Voice Settings"
-msgstr "إعدادات الصوت"
+msgstr "إعدادات النطق"
 
 #, python-brace-format
 msgid "Voice changed to {voice_name}"
 msgstr "تم تغيير الصوت إلى {voice_name}"
+
+msgid "Voice settings"
+msgstr "إعدادات النطق"
+
+msgid "Voice settings…"
+msgstr "إعدادات النطق…"
 
 msgid "Voice:"
 msgstr "الصوت:"
@@ -5303,27 +8212,64 @@ msgstr "الصوت:"
 msgid "Volume"
 msgstr "مستوى الصوت"
 
+msgid "Volume (Increase / Decrease / Multiply)"
+msgstr "مستوى الصوت (رفع أو خفض أو ضرب)"
+
+msgid "Volume Down"
+msgstr "خفض مستوى الصوت"
+
 msgid "Volume Error"
 msgstr "خطأ في مستوى الصوت"
 
 msgid "Volume Offset:"
 msgstr "مقدار إزاحة مستوى الصوت:"
 
+msgid "Volume Up"
+msgstr "رفع مستوى الصوت"
+
+msgid "Volume down"
+msgstr "خفض مستوى الصوت"
+
 #, python-brace-format
 msgid "Volume error: {details}"
 msgstr "خطأ في مستوى الصوت: {details}"
 
+msgid "Volume up"
+msgstr "رفع مستوى الصوت"
+
 msgid "Volume:"
 msgstr "مستوى الصوت:"
+
+#, python-brace-format
+msgid "Volume: {volume}%"
+msgstr "مستوى الصوت: {volume}%"
 
 msgid "Votes"
 msgstr "التصويتات"
 
+msgid "Waiting for a gesture…"
+msgstr "في انتظار إيماءة…"
+
 msgid "Warning"
 msgstr "تحذير"
 
+msgid "WavPack (lossless)"
+msgstr "WavPack (دون فقدان الجودة)"
+
+msgid "Waveform"
+msgstr "شكل الموجة"
+
 msgid "Website"
 msgstr "الموقع الإلكتروني"
+
+msgid "Welsh"
+msgstr "الويلزية"
+
+msgid "Wet Gain"
+msgstr "كسب الصوت المعالَج"
+
+msgid "Wet Level"
+msgstr "مستوى الصوت المعالَج"
 
 msgid "What would you like to do?"
 msgstr "ماذا تريد أن تفعل؟"
@@ -5331,11 +8277,36 @@ msgstr "ماذا تريد أن تفعل؟"
 msgid "When finished:"
 msgstr "عند الانتهاء:"
 
+msgid "Whisper &executable:"
+msgstr "ملف &تشغيل Whisper:"
+
+#, python-brace-format
+msgid "Whisper CPU runtime installed (MIT): {url}"
+msgstr "تم تثبيت مكوّنات تشغيل Whisper على المعالج (MIT): {url}"
+
+msgid "Whisper required"
+msgstr "يلزم تثبيت Whisper"
+
+msgid "White noise"
+msgstr "ضوضاء بيضاء"
+
+msgid "Width"
+msgstr "العرض"
+
+msgid "Width (Q)"
+msgstr "عرض النطاق (Q)"
+
+msgid "Width Type"
+msgstr "نوع عرض النطاق"
+
 msgid "Window"
 msgstr "نافذة"
 
 msgid "Working..."
 msgstr "جارٍ العمل..."
+
+msgid "Would replace an input, asset or log"
+msgstr "سيحلّ محل ملف إدخال أو ملف مستخدم في المعالجة أو سجل"
 
 msgid "Would you like to load just this video, or the full playlist?"
 msgstr "هل تريد تحميل هذا الفيديو فقط أم قائمة التشغيل كاملة؟"
@@ -5352,6 +8323,12 @@ msgstr "السنة"
 msgid "Yes"
 msgstr "نعم"
 
+msgid "Yiddish"
+msgstr "اليديشية"
+
+msgid "Yoruba"
+msgstr "اليوروبا"
+
 msgid "You need at least two playlists to merge."
 msgstr "تحتاج إلى قائمتي تشغيل على الأقل لدمجهما."
 
@@ -5361,20 +8338,20 @@ msgstr "قنوات YouTube"
 msgid "YouTube Cookies File"
 msgstr "ملف تعريف ارتباط YouTube"
 
+msgid "YouTube Cookies File:"
+msgstr "ملف تعريفات الارتباط الخاص بـ YouTube:"
+
 msgid "YouTube Playlists"
 msgstr "قوائم تشغيل YouTube"
 
 msgid "YouTube Videos"
 msgstr "فيديوهات YouTube"
 
-msgid ""
-"YouTube videos, playlists, channels, and other video downloads. Playlists "
-"and channels expand to their entries; right-click for pause, resume, remove,"
-" and open location."
-msgstr ""
-"فيديوهات YouTube وقوائم التشغيل والقنوات وتنزيلات الفيديو الأخرى. تتوسّع "
-"قوائم التشغيل والقنوات لتُظهر عناصرها، وانقر بالزر الأيمن للإيقاف المؤقت "
-"والاستئناف والإزالة وفتح موقع الملف."
+msgid "YouTube videos, playlists, channels, and other video downloads. Playlists and channels expand to their entries; right-click for pause, resume, remove, and open location."
+msgstr "فيديوهات YouTube وقوائم التشغيل والقنوات وتنزيلات الفيديو الأخرى. تتوسّع قوائم التشغيل والقنوات لتُظهر عناصرها، وانقر بالزر الأيمن للإيقاف المؤقت والاستئناف والإزالة وفتح موقع الملف."
+
+msgid "Your changes are still here. Try saving again."
+msgstr "لا تزال تغييراتك هنا. حاول الحفظ مجددًا."
 
 msgid "Zoom &In"
 msgstr "&تكبير"
@@ -5382,28 +8359,25 @@ msgstr "&تكبير"
 msgid "Zoom &Out"
 msgstr "&تصغير"
 
+msgid "Zoom video"
+msgstr "تكبير الفيديو وتصغيره"
+
+#, python-brace-format
+msgid "Zoom: {value}%"
+msgstr "التكبير: {value}%"
+
 msgid "[forced]"
 msgstr "[مفروضة]"
 
-msgid "cancel"
-msgstr "إلغاء"
-
 msgid "command failed"
 msgstr "فشل الأمر"
-
-msgid "confirm"
-msgstr "تأكيد"
 
 msgid "copy path"
 msgstr "نسخ المسار"
 
 #, python-brace-format
-msgid ""
-"current shortcut: {shortcut}. Press the desired key combination; releasing "
-"it accepts. Escape cancels."
-msgstr ""
-"الاختصار الحالي: {shortcut}. اضغط تركيبة المفاتيح المطلوبة؛ يُقبل الاختصار "
-"بمجرد إفلاتها. مفتاح Escape للإلغاء."
+msgid "current shortcut: {shortcut}. Type a combination such as Ctrl+Shift+P, or use Capture key to record one."
+msgstr "الاختصار الحالي: {shortcut}. اكتب مجموعة مفاتيح مثل Ctrl+Shift+P أو استخدم «تسجيل الاختصار»."
 
 msgid "device not found"
 msgstr "لم يُعثر على الجهاز"
@@ -5427,32 +8401,22 @@ msgstr "ffprobe غير متوفر"
 msgid "ffprobe is available and meets the minimum version requirement."
 msgstr "ffprobe متوفر ويستوفي الحد الأدنى المطلوب للإصدار."
 
-msgid ""
-"ffprobe path is not configured. Use Get/Update Utilities to download FFmpeg "
-"(ffprobe ships alongside it)."
-msgstr ""
-"مسار ffprobe غير مُهيّأ. استخدم جلب/تحديث الأدوات لتنزيل FFmpeg (يُرفق "
-"ffprobe معه)."
+msgid "ffprobe path is not configured. Use Get/Update Utilities to download FFmpeg (ffprobe ships alongside it)."
+msgstr "مسار ffprobe غير مُهيّأ. استخدم «الحصول على الأدوات المساعدة وتحديثها» لتنزيل FFmpeg (يُرفق ffprobe معه)."
 
 #, python-brace-format
-msgid ""
-"ffprobe version is not sufficient. Required {required}.x+, found {found}."
+msgid "ffprobe version is not sufficient. Required {required}.x+, found {found}."
 msgstr "إصدار ffprobe غير كافٍ. المطلوب {required}.x+، والموجود {found}."
 
 #, python-brace-format
 msgid "ffprobe was found but could not be executed: {details}"
 msgstr "تم العثور على ffprobe لكن تعذّر تشغيله: {details}"
 
-msgid ""
-"ffprobe was found but does not appear to be a valid ffprobe executable."
+msgid "ffprobe was found but does not appear to be a valid ffprobe executable."
 msgstr "تم العثور على ffprobe لكنه لا يبدو ملفًا تنفيذيًا صالحًا لـ ffprobe."
 
-msgid ""
-"ffprobe was not found at the configured path. Use Get/Update Utilities to "
-"install FFmpeg."
-msgstr ""
-"لم يُعثر على ffprobe في المسار المُهيّأ. استخدم جلب/تحديث الأدوات لتثبيت "
-"FFmpeg."
+msgid "ffprobe was not found at the configured path. Use Get/Update Utilities to install FFmpeg."
+msgstr "لم يُعثر على ffprobe في المسار المُهيّأ. استخدم «الحصول على الأدوات المساعدة وتحديثها» لتثبيت FFmpeg."
 
 msgid "hidden"
 msgstr "مخفي"
@@ -5465,13 +8429,6 @@ msgstr "https://example.com/file.mp3"
 
 msgid "is already open. Please close it before opening another tool."
 msgstr "مفتوح بالفعل. يرجى إغلاقه قبل فتح أداة أخرى."
-
-msgid ""
-"is currently processing. Please wait for it to complete or cancel the "
-"operation before closing."
-msgstr ""
-"قيد المعالجة حاليًا. يرجى الانتظار حتى الانتهاء أو إلغاء العملية قبل "
-"الإغلاق."
 
 msgid "is not a valid URL. Check the URL format and try again."
 msgstr "ليس رابطًا صالحًا. تحقق من صيغة الرابط وحاول مرة أخرى."
@@ -5489,16 +8446,8 @@ msgstr "الانتقال إلى المجلد"
 msgid "none"
 msgstr "لا يوجد"
 
-msgid "path"
-msgstr "المسار"
-
-#, python-brace-format
-msgid "recording - {m:02d}:{s:02d}"
-msgstr "جارٍ التسجيل - {m:02d}:{s:02d}"
-
-#, python-brace-format
-msgid "recording -> {path}"
-msgstr "جارٍ التسجيل -> {path}"
+msgid "recording"
+msgstr "جارٍ التسجيل"
 
 msgid "seconds, optional"
 msgstr "ثوانٍ، اختياري"
@@ -5509,18 +8458,11 @@ msgstr "مُحدَّد"
 msgid "size"
 msgstr "الحجم"
 
-msgid "source"
-msgstr "مصدر"
-
 msgid "status"
 msgstr "الحالة"
 
 msgid "stopped"
 msgstr "متوقف"
-
-#, python-brace-format
-msgid "stopped -> {path}"
-msgstr "متوقف -> {path}"
 
 msgid "unknown"
 msgstr "غير معروف"
@@ -5528,8 +8470,8 @@ msgstr "غير معروف"
 msgid "volume"
 msgstr "مستوى الصوت"
 
-msgid "waiting..."
-msgstr "في الانتظار..."
+msgid "yt-dlp"
+msgstr "yt-dlp"
 
 msgid "yt-dlp Download &Manager..."
 msgstr "&مدير تنزيلات yt-dlp..."
@@ -5555,11 +8497,12 @@ msgstr "تسجيل yt-dlp:"
 msgid "yt-dlp Not Available"
 msgstr "yt-dlp غير متوفر"
 
-msgid "yt-dlp Path"
-msgstr "مسار yt-dlp"
-
 msgid "yt-dlp Settings"
 msgstr "إعدادات yt-dlp"
+
+#, python-brace-format
+msgid "yt-dlp did not finish within {seconds} seconds"
+msgstr "لم ينتهِ yt-dlp خلال {seconds} ثانية"
 
 #, python-brace-format
 msgid "yt-dlp executable not found at '{path}'."
@@ -5569,14 +8512,8 @@ msgstr "لم يُعثر على الملف التنفيذي yt-dlp في '{path}'.
 msgid "yt-dlp failed: {error}"
 msgstr "فشل yt-dlp: {error}"
 
-msgid ""
-"yt-dlp is a feature-rich command-line audio/video downloader with support "
-"for thousands of sites. PlayForm uses yt-dlp to download media from online "
-"sources such as YouTube and other streaming platforms."
-msgstr ""
-"yt-dlp هو برنامج تنزيل صوت/فيديو غني بالميزات يعمل من سطر الأوامر ويدعم آلاف"
-" المواقع. يستخدم PlayForm برنامج yt-dlp لتنزيل الوسائط من مصادر عبر الإنترنت"
-" مثل YouTube ومنصات البث الأخرى."
+msgid "yt-dlp is a feature-rich command-line audio/video downloader with support for thousands of sites. PlayForm uses yt-dlp to download media from online sources such as YouTube and other streaming platforms."
+msgstr "yt-dlp هو برنامج تنزيل صوت/فيديو غني بالميزات يعمل من سطر الأوامر ويدعم آلاف المواقع. يستخدم PlayForm برنامج yt-dlp لتنزيل الوسائط من مصادر عبر الإنترنت مثل YouTube ومنصات البث الأخرى."
 
 msgid "yt-dlp is available."
 msgstr "yt-dlp متوفر."
@@ -5658,47 +8595,43 @@ msgstr "{count} في قائمة الانتظار"
 
 #, python-brace-format
 msgid "{count} track(s) queued"
-msgstr "تمت إضافة {count} مسار إلى قائمة الانتظار"
+msgstr "عدد المسارات المضافة إلى قائمة الانتظار: {count}"
 
 #, python-brace-format
 msgid "{depth}-bit"
 msgstr "{depth} بت"
 
 #, python-brace-format
+msgid "{effect} frequency must be below {limit:g} Hz"
+msgstr "يجب أن يكون تردد «{effect}» أقل من {limit:g} Hz"
+
+#, python-brace-format
 msgid "{filename}, {size}, {status}"
 msgstr "{filename}، {size}، {status}"
 
 #, python-brace-format
-msgid ""
-"{found} video link(s) found. {skipped} line(s) were skipped because they "
-"were not single-video links."
-msgstr ""
-"تم العثور على {found} رابط فيديو. تم تخطي {skipped} سطر لأنها لم تكن روابط "
-"فيديو مفردة."
+msgid "{file} missing from runtime archive"
+msgstr "الملف {file} غير موجود في حزمة التشغيل"
+
+#, python-brace-format
+msgid "{found} video link(s) found. {skipped} line(s) were skipped because they were not single-video links."
+msgstr "تم العثور على {found} رابط فيديو. تم تخطي {skipped} سطر لأنها لم تكن روابط فيديو مفردة."
 
 #, python-brace-format
 msgid "{freq} band gain"
 msgstr "كسب نطاق {freq}"
 
 #, python-brace-format
-msgid "{key} open"
-msgstr "{key} للفتح"
+msgid "{gesture}, action: {action}"
+msgstr "{gesture}، الإجراء: {action}"
 
 #, python-brace-format
-msgid "{key} parameters"
-msgstr "{key} للمعاملات"
+msgid "{gesture}: {action}"
+msgstr "{gesture}: {action}"
 
 #, python-brace-format
-msgid "{key} save"
-msgstr "{key} للحفظ"
-
-#, python-brace-format
-msgid "{key} speak/pause"
-msgstr "{key} للنطق/الإيقاف المؤقت"
-
-#, python-brace-format
-msgid "{key} stop"
-msgstr "{key} للإيقاف"
+msgid "{kind} — {duration} s, {channels} ch, {rate} Hz"
+msgstr "{kind} — {duration} ثانية، عدد القنوات: {channels}، {rate} Hz"
 
 #, python-brace-format
 msgid "{label} (Descending)"
@@ -5721,10 +8654,6 @@ msgid "{names} (Merged)"
 msgstr "{names} (مدمجة)"
 
 #, python-brace-format
-msgid "{name}  ({count} sources)"
-msgstr "{name}  ({count} مصدر)"
-
-#, python-brace-format
 msgid "{name}  ({size:.2f} MB)"
 msgstr "{name}  ({size:.2f} MB)"
 
@@ -5741,6 +8670,38 @@ msgid "{name} Check"
 msgstr "التحقق من {name}"
 
 #, python-brace-format
+msgid "{name} could not be accessed: {details}"
+msgstr "تعذر الوصول إلى {name}: {details}"
+
+#, python-brace-format
+msgid "{name} could not be executed: {details}"
+msgstr "تعذر تشغيل {name}: {details}"
+
+#, python-brace-format
+msgid "{name} exited with code {code}. See Output for details."
+msgstr "انتهى {name} بالرمز {code}. راجع «الإخراج» للتفاصيل."
+
+#, python-brace-format
+msgid "{name} is available."
+msgstr "{name} متاح."
+
+#, python-brace-format
+msgid "{name} is not executable. Check the file permissions and configured path."
+msgstr "تعذر تشغيل {name}. تحقّق من أذونات الملف والمسار المحدد."
+
+#, python-brace-format
+msgid "{name} was not found. Set its path in Preferences > Advanced or download it from Options > Get/Update Utilities."
+msgstr "لم يُعثر على {name}. حدّد مساره في «التفضيلات > متقدم» أو نزّله من «الخيارات > الحصول على الأدوات المساعدة وتحديثها»."
+
+#, python-brace-format
+msgid "{name} — {size:.1f} MiB downloaded"
+msgstr "{name} — تم تنزيل {size:.1f} MiB"
+
+#, python-brace-format
+msgid "{offset:+d} seconds"
+msgstr "{offset:+d} ثانية"
+
+#, python-brace-format
 msgid "{rate} Hz"
 msgstr "{rate} Hz"
 
@@ -5754,11 +8715,23 @@ msgstr "{rate} kbps"
 
 #, python-brace-format
 msgid "{resolution} @ {fps}fps"
-msgstr "{resolution} @ {fps}fps"
+msgstr "{resolution} بمعدل {fps} إطار/ثانية"
+
+#, python-brace-format
+msgid "{source} gain"
+msgstr "كسب الصوت لمصدر {source}"
+
+#, python-brace-format
+msgid "{speed:g}x while held"
+msgstr "{speed:g}× أثناء الضغط المطوّل"
 
 #, python-brace-format
 msgid "{tag} tag editor"
 msgstr "محرّر وسم {tag}"
+
+#, python-brace-format
+msgid "{text} is not a valid key combination for {action}. Enter something like Ctrl+Shift+P, or use Capture key."
+msgstr "اختصار «{text}» غير صالح للإجراء «{action}». اكتب مجموعة مثل Ctrl+Shift+P أو استخدم «تسجيل الاختصار»."
 
 #, python-brace-format
 msgid "{title} did not finish downloading{error}."
@@ -5767,6 +8740,490 @@ msgstr "لم يكتمل تنزيل {title}{error}."
 #, python-brace-format
 msgid "{title} has finished downloading."
 msgstr "اكتمل تنزيل {title}."
+
+#~ msgid "  [unsaved]"
+#~ msgstr "  [غير محفوظة]"
+
+#~ msgid "&Audiobook Tools (Bind/Split/Slide/Labels/Cover)"
+#~ msgstr "&أدوات الكتب الصوتية (ربط/تقسيم/إزاحة/تسميات/غلاف)"
+
+#~ msgid "&Batch Converter"
+#~ msgstr "&محوّل الدفعات"
+
+#~ msgid "&Download Center"
+#~ msgstr "&مركز التنزيل"
+
+#~ msgid "&Manage Hotkeys"
+#~ msgstr "&إدارة الاختصارات"
+
+#~ msgid "&Manage Preferences"
+#~ msgstr "&إدارة التفضيلات"
+
+#~ msgid "&Media Extractor"
+#~ msgstr "&مستخرج الوسائط"
+
+#~ msgid "&Minimize to Taskbar"
+#~ msgstr "&تصغير إلى شريط المهام"
+
+#~ msgid "&Speech Converter"
+#~ msgstr "&محوّل الكلام"
+
+#~ msgid "&Tag Editor"
+#~ msgstr "&محرر معلومات الوسائط"
+
+#~ msgid "&Thumbnail Generator"
+#~ msgstr "&مولد الصور المصغرة"
+
+#~ msgid "&View Logs…"
+#~ msgstr "&عرض السجلات…"
+
+#~ msgid "Add From Link File..."
+#~ msgstr "إضافة من ملف روابط..."
+
+#~ msgid "Add Prefix/Suffix"
+#~ msgstr "إضافة بادئة/لاحقة"
+
+#~ msgid "Add existing path"
+#~ msgstr "إضافة مسار موجود"
+
+#~ msgid "Apply Changes"
+#~ msgstr "تطبيق التغييرات"
+
+#~ msgid "Apply Slide"
+#~ msgstr "تطبيق الإزاحة"
+
+#~ msgid "Audiobook Co&mbiner (Combine/Metadata Dump)"
+#~ msgstr "&مجمّع الكتب الصوتية (تجميع/تفريغ البيانات الوصفية)"
+
+#~ msgid "Auto Updates:"
+#~ msgstr "التحديثات التلقائية:"
+
+#~ msgid "Auto check for updates"
+#~ msgstr "التحقق من التحديثات تلقائيًا"
+
+#~ msgid "Automatic Thumbnail Filter"
+#~ msgstr "التصفية التلقائية للصور المصغرة"
+
+#~ msgid "Begin"
+#~ msgstr "بدء"
+
+#~ msgid "Browse Video"
+#~ msgstr "استعراض ملف فيديو"
+
+#~ msgid "Capture cursor by default (each Monitor/Window source can still override this)"
+#~ msgstr "التقاط المؤشر افتراضيًا (لا يزال بإمكان كل مصدر شاشة/نافذة تجاوز هذا)"
+
+#~ msgid "Capture mouse cursor"
+#~ msgstr "التقاط مؤشر الفأرة"
+
+#~ msgid "Check whether each source's device is still connected/available."
+#~ msgstr "التحقق من أن جهاز كل مصدر لا يزال متصلًا/متاحًا."
+
+#~ msgid "Checking available devices..."
+#~ msgstr "جارٍ التحقق من الأجهزة المتاحة..."
+
+#~ msgid "Click above to preview this device."
+#~ msgstr "انقر أعلاه لمعاينة هذا الجهاز."
+
+#~ msgid "Combined Audiobook Metadata (overrides CSV, optional)"
+#~ msgstr "البيانات الوصفية للكتاب الصوتي المجمَّع (تتجاوز CSV، اختياري)"
+
+#~ msgid "Configure settings"
+#~ msgstr "تكوين الإعدادات"
+
+#~ msgid "Container format"
+#~ msgstr "تنسيق الحاوية"
+
+#~ msgid "Copy video stream without re-encoding (fast, no quality loss)"
+#~ msgstr "نسخ مجرى الفيديو دون إعادة ترميز (سريع، بلا فقدان في الجودة)"
+
+#, python-brace-format
+#~ msgid "Could not check devices: {error}"
+#~ msgstr "تعذر التحقق من الأجهزة: {error}"
+
+#~ msgid "Could not open the default audio output device for preview."
+#~ msgstr "تعذر فتح جهاز إخراج الصوت الافتراضي للمعاينة."
+
+#~ msgid "Default container format"
+#~ msgstr "تنسيق الحاوية الافتراضي"
+
+#~ msgid "Default output directory"
+#~ msgstr "مجلد المخرجات الافتراضي"
+
+#~ msgid "Displays the contents of the selected log file"
+#~ msgstr "يعرض محتوى ملف السجل المحدد"
+
+#~ msgid "Download From &Link File..."
+#~ msgstr "&تنزيل من ملف روابط..."
+
+#~ msgid "Download Utilities"
+#~ msgstr "تنزيل الأدوات المساعدة"
+
+#, python-brace-format
+#~ msgid "Downloaded {finished} / {expected} files..."
+#~ msgstr "تم تنزيل {finished} / {expected} ملف..."
+
+#~ msgid "Downloading update files, please wait..."
+#~ msgstr "جارٍ تنزيل ملفات التحديث، يرجى الانتظار..."
+
+#, python-brace-format
+#~ msgid ""
+#~ "Downloading update files...\n"
+#~ "  - {manifest}\n"
+#~ "  - {archive}"
+#~ msgstr ""
+#~ "جارٍ تنزيل ملفات التحديث...\n"
+#~ "  - {manifest}\n"
+#~ "  - {archive}"
+
+#~ msgid "Dump Metadata to CSV"
+#~ msgstr "تصدير البيانات الوصفية إلى CSV"
+
+#~ msgid "Duration (s) / Timestamp"
+#~ msgstr "المدة (s) / الطابع الزمني"
+
+#~ msgid "Effects that will be applied to this conversion, in order. Use Add Edit or Add Filter to add more; open the context menu on an entry to edit, remove, reorder it, or press Delete to remove it."
+#~ msgstr "التأثيرات التي سيتم تطبيقها على هذا التحويل، بالترتيب. استخدم إضافة تعديل أو إضافة مرشح لإضافة المزيد؛ افتح قائمة السياق على أي عنصر لتحريره أو إزالته أو إعادة ترتيبه، أو اضغط Delete لإزالته."
+
+#~ msgid "Enable Framerate Transformation"
+#~ msgstr "تمكين تحويل معدل الإطارات"
+
+#~ msgid "Enable live preview"
+#~ msgstr "تمكين المعاينة المباشرة"
+
+#~ msgid "End Time / Duration:"
+#~ msgstr "وقت النهاية / المدة:"
+
+#~ msgid "Export Chapters → Labels"
+#~ msgstr "تصدير الفصول → التسميات"
+
+#~ msgid "Extract All Frames"
+#~ msgstr "استخراج كافة الإطارات"
+
+#~ msgid "Extract N Images Per Second"
+#~ msgstr "استخراج N صورة في الثانية"
+
+#~ msgid "Extract Range"
+#~ msgstr "نطاق الاستخراج"
+
+#~ msgid "Extract Single Frame"
+#~ msgstr "استخراج إطار واحد"
+
+#~ msgid "FFmpeg Path"
+#~ msgstr "مسار FFmpeg"
+
+#~ msgid "FFmpeg provides ffmpeg and ffprobe binaries used by PlayForm tools for media conversion, extraction, and thumbnail generation. The download installs only the ffmpeg and ffprobe executables into PlayForm's bin folder."
+#~ msgstr "يوفّر FFmpeg الملفين التنفيذيين ffmpeg و ffprobe اللذين تستخدمهما أدوات PlayForm لتحويل الوسائط واستخراجها وتوليد الصور المصغّرة. يثبّت التنزيل الملفين التنفيذيين ffmpeg و ffprobe فقط في مجلد bin الخاص بـ PlayForm."
+
+#~ msgid "File Content Preview (Live)"
+#~ msgstr "معاينة محتوى الملف (مباشرة)"
+
+#~ msgid "File List (manual order)"
+#~ msgstr "قائمة الملفات (ترتيب يدوي)"
+
+#~ msgid "File path or http(s):// URL"
+#~ msgstr "مسار ملف أو عنوان http(s)://"
+
+#~ msgid "Files for Conversion (Batch)"
+#~ msgstr "ملفات للتحويل (دفعة)"
+
+#~ msgid "Find and Replace"
+#~ msgstr "البحث والاستبدال"
+
+#~ msgid "Friendly name"
+#~ msgstr "اسم وصفي"
+
+#~ msgid "Friendly name shown in lists"
+#~ msgstr "اسم وصفي يظهر في القوائم"
+
+#~ msgid "From File List (manual order)"
+#~ msgstr "من قائمة ملفات (ترتيب يدوي)"
+
+#~ msgid "From Folder (one chapter per file, sorted)"
+#~ msgstr "من مجلد (فصل واحد لكل ملف، مرتّبة)"
+
+#~ msgid "Generate Thumbnail(s)"
+#~ msgstr "إنشاء صور مصغرة"
+
+#~ msgid "Generation Mode:"
+#~ msgstr "وضع الإنشاء:"
+
+#~ msgid "Glob Pattern"
+#~ msgstr "نمط Glob"
+
+#~ msgid "Import Labels → Chapters"
+#~ msgstr "استيراد التسميات → الفصول"
+
+#~ msgid "Keep intermediate segment files after a paused session"
+#~ msgstr "الإبقاء على ملفات المقاطع الوسيطة بعد جلسة مُوقفة مؤقتًا"
+
+#~ msgid "Link File"
+#~ msgstr "ملف الروابط"
+
+#~ msgid "Link file"
+#~ msgstr "ملف الروابط"
+
+#~ msgid "Log File Viewer"
+#~ msgstr "عارض ملف السجل"
+
+#~ msgid "Logs Files List"
+#~ msgstr "قائمة ملفات السجلات"
+
+#~ msgid "Manual Frame Selection"
+#~ msgstr "تحديد الإطار يدويًا"
+
+#~ msgid "Metadata Dump"
+#~ msgstr "تفريغ البيانات الوصفية"
+
+#~ msgid "Multi &Device Capture"
+#~ msgstr "&التقاط متعدد الأجهزة"
+
+#~ msgid "New session..."
+#~ msgstr "جلسة جديدة..."
+
+#~ msgid "No cameras found. Make sure one is connected and allowed under your system's camera privacy settings, then Refresh."
+#~ msgstr "لم يُعثر على أي كاميرا. تأكّد من توصيل كاميرا والسماح لها في إعدادات خصوصية الكاميرا بالنظام، ثم اضغط تحديث."
+
+#~ msgid "No capturable windows found right now. Open the window you want to capture, then Refresh."
+#~ msgstr "لا توجد نوافذ قابلة للالتقاط حاليًا. افتح النافذة التي تريد التقاطها، ثم اضغط تحديث."
+
+#~ msgid "No default audio output device is available to preview through."
+#~ msgstr "لا يوجد جهاز إخراج صوتي افتراضي للمعاينة من خلاله."
+
+#~ msgid "No playable entries found in playlist"
+#~ msgstr "لم يُعثر على عناصر قابلة للتشغيل في قائمة التشغيل"
+
+#~ msgid "Notify (system tray) when a capture finishes"
+#~ msgstr "الإشعار (في شريط النظام) عند انتهاء الالتقاط"
+
+#~ msgid "Number of Images to Generate:"
+#~ msgstr "عدد الصور المراد إنشاؤها:"
+
+#~ msgid "Output directory"
+#~ msgstr "مجلد الإخراج"
+
+#~ msgid "Over 100% boosts gain (ffmpeg's volume filter, e.g. 200% ~= +6dB)."
+#~ msgstr "أكثر من 100% يزيد الكسب (مرشّح volume في ffmpeg، مثلاً 200% ~= +6dB)."
+
+#~ msgid "Parameters..."
+#~ msgstr "المعاملات..."
+
+#~ msgid "Passthrough"
+#~ msgstr "تمرير مباشر"
+
+#~ msgid "Path && Search"
+#~ msgstr "المسار && البحث"
+
+#~ msgid "Path Setting:"
+#~ msgstr "إعداد المسار:"
+
+#~ msgid "Path setting to edit"
+#~ msgstr "إعداد المسار المطلوب تعديله"
+
+#~ msgid "Pausing splits a recording into segments that are joined into one file on Stop. Enable this to keep the individual segment files as a backup instead of deleting them."
+#~ msgstr "الإيقاف المؤقت يقسّم التسجيل إلى مقاطع تُدمج في ملف واحد عند الإيقاف. مكّن هذا الخيار للاحتفاظ بملفات المقاطع الفردية كنسخة احتياطية بدلاً من حذفها."
+
+#~ msgid "Pitch (SAPI XML tag)"
+#~ msgstr "حدّة الصوت (وسم SAPI XML)"
+
+#~ msgid "Playing this back would create an audio feedback loop, so there is no 'hear it' preview for a loopback source - level meter only."
+#~ msgstr "تشغيل هذا الصوت سيُنشئ حلقة تغذية راجعة صوتية، لذا لا تتوفر معاينة 'سماعية' لمصدر الاسترجاع - مقياس المستوى فقط."
+
+#, python-brace-format
+#~ msgid "Previewing {device} - you should hear it."
+#~ msgstr "جارٍ معاينة {device} - يجب أن تسمعه."
+
+#~ msgid "Quality (JPEG/WebP)"
+#~ msgstr "الجودة (JPEG/WebP)"
+
+#~ msgid "Refresh status"
+#~ msgstr "تحديث الحالة"
+
+#~ msgid "Remove File"
+#~ msgstr "إزالة الملف"
+
+#~ msgid "Remove this session?"
+#~ msgstr "هل تريد إزالة هذه الجلسة؟"
+
+#~ msgid "Resolution cap"
+#~ msgstr "الحد الأقصى للدقة"
+
+#, python-brace-format
+#~ msgid "Right-click for Open Text File and Save As. Shortcuts: {shortcuts}."
+#~ msgstr "انقر بالزر الأيمن للوصول إلى فتح ملف نصي وحفظ باسم. الاختصارات: {shortcuts}."
+
+#~ msgid "Sample rate (Hz)"
+#~ msgstr "معدل العينات (Hz)"
+
+#~ msgid "Save URLs:"
+#~ msgstr "حفظ عناوين URL:"
+
+#~ msgid "Save session..."
+#~ msgstr "حفظ الجلسة..."
+
+#~ msgid "Save..."
+#~ msgstr "حفظ..."
+
+#~ msgid "Scene Change Threshold (0.0-1.0):"
+#~ msgstr "عتبة تغيير المشهد (0.0-1.0):"
+
+#~ msgid "Screen"
+#~ msgstr "شاشة"
+
+#~ msgid "Select Link File"
+#~ msgstr "اختيار ملف الروابط"
+
+#~ msgid "Select default output directory"
+#~ msgstr "اختيار دليل الإخراج الافتراضي"
+
+#~ msgid "Select from Scene Changes"
+#~ msgstr "اختيار من تغييرات المشهد"
+
+#~ msgid "Select output directory"
+#~ msgstr "اختيار دليل الإخراج"
+
+#~ msgid "Select source"
+#~ msgstr "اختيار مصدر"
+
+#~ msgid "Select type and device"
+#~ msgstr "اختيار النوع والجهاز"
+
+#, python-brace-format
+#~ msgid "Session: {name}"
+#~ msgstr "الجلسة: {name}"
+
+#~ msgid "Sessions"
+#~ msgstr "الجلسات"
+
+#~ msgid "Shifts an existing audiobook's chapters in time and rewrites the file in place."
+#~ msgstr "يُزيح فصول كتاب صوتي موجود زمنيًا ويعيد كتابة الملف في موضعه."
+
+#~ msgid "Shortcut editor. Press the desired key combination; releasing it accepts the shortcut. Press Escape to cancel."
+#~ msgstr "محرّر الاختصارات. اضغط تركيبة المفاتيح المطلوبة؛ ويُقبل الاختصار عند إفلات المفاتيح. اضغط Escape للإلغاء."
+
+#~ msgid "Slide"
+#~ msgstr "إزاحة"
+
+#~ msgid "Slide Duration"
+#~ msgstr "مدة الإزاحة"
+
+#~ msgid "Slide Options"
+#~ msgstr "خيارات الإزاحة"
+
+#~ msgid "Slide failed"
+#~ msgstr "فشلت الإزاحة"
+
+#~ msgid "Sliding Chapters"
+#~ msgstr "إزاحة الفصول"
+
+#~ msgid "Sliding audiobook chapters..."
+#~ msgstr "جارٍ إزاحة فصول الكتاب الصوتي..."
+
+#, python-brace-format
+#~ msgid "Sources - {name}"
+#~ msgstr "المصادر - {name}"
+
+#~ msgid "Speech Parameters"
+#~ msgstr "معامِلات الكلام"
+
+#~ msgid "Start Time:"
+#~ msgstr "وقت البدء:"
+
+#~ msgid "Stop and finalize the recording (files already captured are kept)."
+#~ msgstr "إيقاف التسجيل وإنهاؤه (يتم الاحتفاظ بالملفات التي تم التقاطها بالفعل)."
+
+#~ msgid "Subtitle &Converter"
+#~ msgstr "&محوّل الترجمة"
+
+#~ msgid "Subtitle &Editor"
+#~ msgstr "&محرر الترجمة"
+
+#~ msgid "The default audio output device does not support the preview format."
+#~ msgstr "جهاز إخراج الصوت الافتراضي لا يدعم صيغة المعاينة."
+
+#, python-brace-format
+#~ msgid ""
+#~ "The update has been downloaded.\n"
+#~ "\n"
+#~ "{app_name} needs to restart to apply it. Restart now?"
+#~ msgstr ""
+#~ "تم تنزيل التحديث.\n"
+#~ "\n"
+#~ "يجب إعادة تشغيل {app_name} لتطبيقه. هل تريد إعادة التشغيل الآن؟"
+
+#~ msgid "Thumbnail generation completed successfully."
+#~ msgstr "تم إنشاء الصورة المصغرة بنجاح."
+
+#~ msgid "Tool Active"
+#~ msgstr "الأداة قيد العمل"
+
+#, python-brace-format
+#~ msgid "Unrecognized path: {path}"
+#~ msgstr "مسار غير معروف: {path}"
+
+#~ msgid "Use pitch parameter through XML tags"
+#~ msgstr "استخدام معامل حدّة الصوت عبر وسوم XML"
+
+#~ msgid "cancel"
+#~ msgstr "إلغاء"
+
+#~ msgid "confirm"
+#~ msgstr "تأكيد"
+
+#, python-brace-format
+#~ msgid "current shortcut: {shortcut}. Press the desired key combination; releasing it accepts. Escape cancels."
+#~ msgstr "الاختصار الحالي: {shortcut}. اضغط تركيبة المفاتيح المطلوبة؛ يُقبل الاختصار بمجرد إفلاتها. مفتاح Escape للإلغاء."
+
+#~ msgid "is currently processing. Please wait for it to complete or cancel the operation before closing."
+#~ msgstr "قيد المعالجة حاليًا. يرجى الانتظار حتى الانتهاء أو إلغاء العملية قبل الإغلاق."
+
+#~ msgid "path"
+#~ msgstr "المسار"
+
+#, python-brace-format
+#~ msgid "recording - {m:02d}:{s:02d}"
+#~ msgstr "جارٍ التسجيل - {m:02d}:{s:02d}"
+
+#, python-brace-format
+#~ msgid "recording -> {path}"
+#~ msgstr "جارٍ التسجيل -> {path}"
+
+#~ msgid "source"
+#~ msgstr "مصدر"
+
+#, python-brace-format
+#~ msgid "stopped -> {path}"
+#~ msgstr "متوقف -> {path}"
+
+#~ msgid "waiting..."
+#~ msgstr "في الانتظار..."
+
+#~ msgid "yt-dlp Path"
+#~ msgstr "مسار yt-dlp"
+
+#, python-brace-format
+#~ msgid "{key} open"
+#~ msgstr "{key} للفتح"
+
+#, python-brace-format
+#~ msgid "{key} parameters"
+#~ msgstr "{key} للمعاملات"
+
+#, python-brace-format
+#~ msgid "{key} save"
+#~ msgstr "{key} للحفظ"
+
+#, python-brace-format
+#~ msgid "{key} speak/pause"
+#~ msgstr "{key} للنطق/الإيقاف المؤقت"
+
+#, python-brace-format
+#~ msgid "{key} stop"
+#~ msgstr "{key} للإيقاف"
+
+#, python-brace-format
+#~ msgid "{name}  ({count} sources)"
+#~ msgstr "{name}  ({count} مصدر)"
 
 #~ msgid "&Download Manager"
 #~ msgstr "م&دير التنزيلات"
@@ -5927,12 +9384,8 @@ msgstr "اكتمل تنزيل {title}."
 #~ msgid "Select yt-dlp Directory"
 #~ msgstr "حدد مسار yt-dlp"
 
-#~ msgid ""
-#~ "Shortcut editor. Press the desired key combination; press Enter or change "
-#~ "focus to accept."
-#~ msgstr ""
-#~ "محرر الاختصارات. اضغط على مجموعة المفاتيح المطلوبة؛ اضغط على Enter أو قم "
-#~ "بتغيير التركيز للقبول."
+#~ msgid "Shortcut editor. Press the desired key combination; press Enter or change focus to accept."
+#~ msgstr "محرر الاختصارات. اضغط على مجموعة المفاتيح المطلوبة؛ اضغط على Enter أو قم بتغيير التركيز للقبول."
 
 #~ msgid "Start Batch Conversion"
 #~ msgstr "ابدأ تحويل الدفعة"
@@ -6000,18 +9453,9 @@ msgstr "اكتمل تنزيل {title}."
 #~ msgid "Hide subtitles"
 #~ msgstr "إخفاء الترجمة"
 
-#~ msgid "Next"
-#~ msgstr "التالي"
-
-#~ msgid "On"
-#~ msgstr "على"
-
 #, python-brace-format
 #~ msgid "Opened {title}"
 #~ msgstr "تم فتح {title}"
-
-#~ msgid "Previous"
-#~ msgstr "السابق"
 
 #, python-brace-format
 #~ msgid "Repeat: {state}"

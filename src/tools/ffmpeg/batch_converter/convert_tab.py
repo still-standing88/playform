@@ -25,7 +25,7 @@ class AudioConvertPanel(QWidget):
 
         self.format_combo = QComboBox(self)
         for format_id, fmt in AUDIO_FORMATS.items():
-            self.format_combo.addItem(fmt.label, format_id)
+            self.format_combo.addItem(_(fmt.label), format_id)
         form.addRow(_("Format"), self.format_combo)
 
         self.sample_rate_combo = QComboBox(self)
@@ -88,7 +88,7 @@ class AudioConvertPanel(QWidget):
             widget = make_param_widget(self, option.kind, option.choices, option.value_range,
                                         option.default, "")
             self._option_inputs[option.key] = widget
-            self.codec_options_form.addRow(option.label, widget)
+            self.codec_options_form.addRow(_(option.label), widget)
 
         self._rebuild_tab_order()
 

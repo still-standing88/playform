@@ -1,4 +1,5 @@
 import sys
+from pathlib import Path
 import shutil
 import platform as _platform
 
@@ -102,7 +103,16 @@ def _base_args(output_dir, debug_build=False) -> list[str]:
 def _translation_data_args() -> list[str]:
     lang_dir = ROOT_DIR / "lang"
     if lang_dir.exists():
-        return [f"--include-data-dir={lang_dir}=lang"]
+        from PySide6.QtCore import QLibraryInfo
+
+        args = [f"--include-data-dir={lang_dir}=lang"]
+        translations = Path(QLibraryInfo.path(QLibraryInfo.TranslationsPath))
+        for catalog in lang_dir.glob("*/LC_MESSAGES/PlayFormDomain.mo"):
+            code = catalog.parent.parent.name
+            qtbase = translations / f"qtbase_{code}.qm"
+            if qtbase.is_file():
+                args.append(f"--include-data-files={qtbase}=lang/{code}/{qtbase.name}")
+        return args
     return []
 
 

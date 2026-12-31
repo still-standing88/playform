@@ -3,6 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Optional
 
+from utilities.i18n import N_
+
 
 @dataclass(frozen=True)
 class CodecOption:
@@ -84,11 +86,11 @@ AUDIO_FORMATS: dict[str, AudioFormatCapability] = {
         default_vbr_quality=4,
         max_channels=2,
         codec_options=[
-            CodecOption("compression_level", "Algorithm Quality", "int", "compression_level",
+            CodecOption("compression_level", N_("Algorithm Quality"), "int", "compression_level",
                         value_range=(0, 9), default=2,
                         description="0 = highest quality/slowest, 9 = fastest/worst quality."),
-            CodecOption("joint_stereo", "Joint Stereo", "bool", "joint_stereo", default=True),
-            CodecOption("cutoff", "Lowpass Cutoff (Hz)", "int", "cutoff", value_range=(0, 20000), default=0),
+            CodecOption("joint_stereo", N_("Joint Stereo"), "bool", "joint_stereo", default=True),
+            CodecOption("cutoff", N_("Lowpass Cutoff (Hz)"), "int", "cutoff", value_range=(0, 20000), default=0),
         ],
     ),
     "ogg": AudioFormatCapability(
@@ -106,9 +108,9 @@ AUDIO_FORMATS: dict[str, AudioFormatCapability] = {
         vbr_quality_range=(-1.0, 10.0),
         default_vbr_quality=3.0,
         codec_options=[
-            CodecOption("cutoff", "Lowpass Cutoff (Hz)", "int", "cutoff", value_range=(0, 20000), default=0),
-            CodecOption("minrate", "Min Bitrate (kbps)", "int", "minrate", value_range=(0, 5000), default=0),
-            CodecOption("maxrate", "Max Bitrate (kbps)", "int", "maxrate", value_range=(0, 5000), default=0),
+            CodecOption("cutoff", N_("Lowpass Cutoff (Hz)"), "int", "cutoff", value_range=(0, 20000), default=0),
+            CodecOption("minrate", N_("Min Bitrate (kbps)"), "int", "minrate", value_range=(0, 5000), default=0),
+            CodecOption("maxrate", N_("Max Bitrate (kbps)"), "int", "maxrate", value_range=(0, 5000), default=0),
         ],
     ),
     "opus": AudioFormatCapability(
@@ -124,21 +126,21 @@ AUDIO_FORMATS: dict[str, AudioFormatCapability] = {
         bitrates_kbps=[16, 24, 32, 48, 64, 96, 128, 160, 192, 256, 320, 510],
         default_bitrate_kbps=128,
         codec_options=[
-            CodecOption("vbr", "VBR Mode", "choice", "vbr",
+            CodecOption("vbr", N_("VBR Mode"), "choice", "vbr",
                         choices=["off", "on", "constrained"], default="on"),
-            CodecOption("compression_level", "Encoding Complexity", "int", "compression_level",
+            CodecOption("compression_level", N_("Encoding Complexity"), "int", "compression_level",
                         value_range=(0, 10), default=10),
-            CodecOption("application", "Application", "choice", "application",
+            CodecOption("application", N_("Application"), "choice", "application",
                         choices=["voip", "audio", "lowdelay"], default="audio"),
-            CodecOption("frame_duration", "Frame Duration (ms)", "choice", "frame_duration",
+            CodecOption("frame_duration", N_("Frame Duration (ms)"), "choice", "frame_duration",
                         choices=[2.5, 5, 10, 20, 40, 60], default=20),
-            CodecOption("packet_loss", "Expected Packet Loss %", "int", "packet_loss",
+            CodecOption("packet_loss", N_("Expected Packet Loss %"), "int", "packet_loss",
                         value_range=(0, 100), default=0),
         ],
     ),
     "aac": AudioFormatCapability(
         id="aac",
-        label="AAC (raw)",
+        label=N_("AAC (raw)"),
         extension="aac",
         encoder="aac",
         encoder_label="Native AAC",
@@ -149,16 +151,16 @@ AUDIO_FORMATS: dict[str, AudioFormatCapability] = {
         bitrates_kbps=_LOSSY_BITRATE_LADDER,
         default_bitrate_kbps=128,
         codec_options=[
-            CodecOption("profile", "Profile", "choice", "profile",
+            CodecOption("profile", N_("Profile"), "choice", "profile",
                         choices=["aac_low", "mpeg2_aac_low", "aac_ltp"], default="aac_low"),
-            CodecOption("aac_coder", "Coding Method", "choice", "aac_coder",
+            CodecOption("aac_coder", N_("Coding Method"), "choice", "aac_coder",
                         choices=["twoloop", "anmr", "fast"], default="twoloop"),
-            CodecOption("cutoff", "Cutoff Frequency (Hz)", "int", "cutoff", value_range=(0, 20000), default=0),
+            CodecOption("cutoff", N_("Cutoff Frequency (Hz)"), "int", "cutoff", value_range=(0, 20000), default=0),
         ],
     ),
     "m4a": AudioFormatCapability(
         id="m4a",
-        label="M4A / MPEG-4 Audio (AAC in MP4 container)",
+        label=N_("M4A / MPEG-4 Audio (AAC in MP4 container)"),
         extension="m4a",
         encoder="aac",
         encoder_label="Native AAC",
@@ -169,15 +171,15 @@ AUDIO_FORMATS: dict[str, AudioFormatCapability] = {
         bitrates_kbps=_LOSSY_BITRATE_LADDER,
         default_bitrate_kbps=128,
         codec_options=[
-            CodecOption("profile", "Profile", "choice", "profile",
+            CodecOption("profile", N_("Profile"), "choice", "profile",
                         choices=["aac_low", "mpeg2_aac_low", "aac_ltp"], default="aac_low"),
-            CodecOption("aac_coder", "Coding Method", "choice", "aac_coder",
+            CodecOption("aac_coder", N_("Coding Method"), "choice", "aac_coder",
                         choices=["twoloop", "anmr", "fast"], default="twoloop"),
         ],
     ),
     "m4b": AudioFormatCapability(
         id="m4b",
-        label="M4B / Audiobook (AAC in MP4 container)",
+        label=N_("M4B / Audiobook (AAC in MP4 container)"),
         extension="m4b",
         encoder="aac",
         encoder_label="Native AAC",
@@ -189,9 +191,9 @@ AUDIO_FORMATS: dict[str, AudioFormatCapability] = {
         default_bitrate_kbps=64,
         notes="Audiobook container; chapters/cover art are added separately by media_core.m4b_tools.",
         codec_options=[
-            CodecOption("profile", "Profile", "choice", "profile",
+            CodecOption("profile", N_("Profile"), "choice", "profile",
                         choices=["aac_low", "mpeg2_aac_low", "aac_ltp"], default="aac_low"),
-            CodecOption("aac_coder", "Coding Method", "choice", "aac_coder",
+            CodecOption("aac_coder", N_("Coding Method"), "choice", "aac_coder",
                         choices=["twoloop", "anmr", "fast"], default="twoloop"),
         ],
     ),
@@ -208,11 +210,11 @@ AUDIO_FORMATS: dict[str, AudioFormatCapability] = {
         bit_depths=[16, 24, 32],
         default_bit_depth=16,
         codec_options=[
-            CodecOption("compression_level", "Compression Level", "int", "compression_level",
+            CodecOption("compression_level", N_("Compression Level"), "int", "compression_level",
                         value_range=(0, 12), default=5),
-            CodecOption("lpc_type", "LPC Algorithm", "choice", "lpc_type",
+            CodecOption("lpc_type", N_("LPC Algorithm"), "choice", "lpc_type",
                         choices=["none", "fixed", "levinson", "cholesky"], default="levinson"),
-            CodecOption("ch_mode", "Channel Mode", "choice", "ch_mode",
+            CodecOption("ch_mode", N_("Channel Mode"), "choice", "ch_mode",
                         choices=["auto", "indep", "left_side", "right_side", "mid_side"], default="auto"),
         ],
     ),
@@ -270,14 +272,14 @@ AUDIO_FORMATS: dict[str, AudioFormatCapability] = {
         default_bitrate_kbps=192,
         max_channels=6,
         codec_options=[
-            CodecOption("cutoff", "Lowpass Cutoff (Hz)", "int", "cutoff", value_range=(0, 20000), default=0),
-            CodecOption("dialnorm", "Dialogue Normalization (dB)", "int", "dialnorm",
+            CodecOption("cutoff", N_("Lowpass Cutoff (Hz)"), "int", "cutoff", value_range=(0, 20000), default=0),
+            CodecOption("dialnorm", N_("Dialogue Normalization (dB)"), "int", "dialnorm",
                         value_range=(-31, -1), default=-31),
         ],
     ),
     "wavpack": AudioFormatCapability(
         id="wavpack",
-        label="WavPack (lossless)",
+        label=N_("WavPack (lossless)"),
         extension="wv",
         encoder="wavpack",
         encoder_label="Native WavPack",
@@ -288,10 +290,10 @@ AUDIO_FORMATS: dict[str, AudioFormatCapability] = {
         bit_depths=[16, 24, 32],
         default_bit_depth=16,
         codec_options=[
-            CodecOption("compression_level", "Compression Level", "choice", "compression_level",
+            CodecOption("compression_level", N_("Compression Level"), "choice", "compression_level",
                         choices=[0, 1, 2, 3], default=1,
                         description="0=fast, 1=normal, 2=high, 3=very high."),
-            CodecOption("joint_stereo", "Joint Stereo", "choice", "joint_stereo",
+            CodecOption("joint_stereo", N_("Joint Stereo"), "choice", "joint_stereo",
                         choices=["on", "off", "auto"], default="auto"),
         ],
     ),
@@ -309,7 +311,7 @@ AUDIO_FORMATS: dict[str, AudioFormatCapability] = {
         default_bitrate_kbps=192,
         vbr_quality_range=(-50, 50),
         codec_options=[
-            CodecOption("mode", "Channel Mode", "choice", "mode",
+            CodecOption("mode", N_("Channel Mode"), "choice", "mode",
                         choices=["auto", "stereo", "joint_stereo", "dual_channel", "mono"], default="auto"),
         ],
     ),
@@ -328,12 +330,12 @@ AUDIO_FORMATS: dict[str, AudioFormatCapability] = {
         max_channels=1,
         notes="Mono-only, 8000Hz-only encoder unless `strict` is relaxed.",
         codec_options=[
-            CodecOption("dtx", "Discontinuous Transmission", "bool", "dtx", default=False),
+            CodecOption("dtx", N_("Discontinuous Transmission"), "bool", "dtx", default=False),
         ],
     ),
     "alac": AudioFormatCapability(
         id="alac",
-        label="ALAC (Apple Lossless, in M4A container)",
+        label=N_("ALAC (Apple Lossless, in M4A container)"),
         extension="m4a",
         encoder="alac",
         encoder_label="Native ALAC",
@@ -344,7 +346,7 @@ AUDIO_FORMATS: dict[str, AudioFormatCapability] = {
         bit_depths=[16, 24, 32],
         default_bit_depth=16,
         codec_options=[
-            CodecOption("compression_level", "Compression Level", "int", "compression_level",
+            CodecOption("compression_level", N_("Compression Level"), "int", "compression_level",
                         value_range=(0, 2), default=2),
         ],
     ),

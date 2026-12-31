@@ -4,6 +4,7 @@ from PySide6.QtWidgets import (QDialog, QHBoxLayout, QVBoxLayout, QFormLayout, Q
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QStandardItemModel, QStandardItem
 
+from utilities.parameter_labels import parameter_label
 from gui_controls.param_widgets import (make_param_widget, read_param_widget,
                                          write_param_widget, connect_param_widget_changed)
 
@@ -54,13 +55,13 @@ class EffectSelectionDialog(QDialog):
     def _populate_catalog(self, categories_fn):
         seen_ids = set()
         for category in categories_fn():
-            category_item = QStandardItem(category)
+            category_item = QStandardItem(_(category))
             category_item.setFlags(Qt.ItemFlag.ItemIsEnabled)
             for entry in self._entries:
                 if entry.category != category or entry.id in seen_ids:
                     continue
                 seen_ids.add(entry.id)
-                leaf = QStandardItem(entry.label)
+                leaf = QStandardItem(_(entry.label))
                 leaf.setData(entry.id, EFFECT_ID_ROLE)
                 category_item.appendRow(leaf)
             if category_item.rowCount():
@@ -113,7 +114,7 @@ class EffectEditDialog(QDialog):
         self._default_file_dir = default_file_dir
         self._on_param_changed = on_param_changed
 
-        self.setWindowTitle(title or _("Edit {effect}").format(effect=effect.label))
+        self.setWindowTitle(title or _("Edit {effect}").format(effect=_(effect.label)))
         self.setMinimumWidth(420)
 
         layout = QVBoxLayout(self)
@@ -174,7 +175,7 @@ class EffectEditDialog(QDialog):
                 connect_param_widget_changed(
                     widget, lambda key=param.key: self._on_param_edited(key)
                 )
-                self.param_form.addRow(param.label, widget)
+                self.param_form.addRow(parameter_label(param), widget)
         finally:
             self._building = False
 

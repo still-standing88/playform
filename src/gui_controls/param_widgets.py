@@ -3,13 +3,15 @@ from PySide6.QtWidgets import (
     QCheckBox, QPushButton, QFileDialog
 )
 
+from utilities.parameter_labels import choice_label
+
 
 def make_param_widget(parent, kind: str, choices=None, value_range=None, default=None, suffix: str = "",
                        default_dir: str = ""):
     if kind == "choice":
         combo = QComboBox(parent)
         for choice in choices or []:
-            combo.addItem(str(choice), choice)
+            combo.addItem(choice_label(choice), choice)
         index = combo.findData(default)
         combo.setCurrentIndex(index if index >= 0 else 0)
         return combo

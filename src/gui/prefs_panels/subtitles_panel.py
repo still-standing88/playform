@@ -24,7 +24,7 @@ class SubtitlesPanel(QWidget):
         self.language_combo = QComboBox()
         self.language_combo.setAccessibleName(_("Preferred subtitle language"))
         for code, name in title_lngs.items():
-            self.language_combo.addItem(name, code)
+            self.language_combo.addItem(_(name), code)
         source_layout.addRow(_("Preferred Language:"), self.language_combo)
         layout.addWidget(source_group)
 

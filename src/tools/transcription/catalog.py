@@ -4,27 +4,46 @@ from pathlib import Path
 import json
 
 from utilities.functions import get_app_path
+from utilities.i18n import N_
 
 
 # Whisper's language names/codes, including large-v3's Cantonese support.
-LANGUAGES = dict(entry.split(":", 1) for entry in (
-    "en:English zh:Chinese de:German es:Spanish ru:Russian ko:Korean fr:French "
-    "ja:Japanese pt:Portuguese tr:Turkish pl:Polish ca:Catalan nl:Dutch ar:Arabic "
-    "sv:Swedish it:Italian id:Indonesian hi:Hindi fi:Finnish vi:Vietnamese he:Hebrew "
-    "uk:Ukrainian el:Greek ms:Malay cs:Czech ro:Romanian da:Danish hu:Hungarian "
-    "ta:Tamil no:Norwegian th:Thai ur:Urdu hr:Croatian bg:Bulgarian lt:Lithuanian "
-    "la:Latin mi:Maori ml:Malayalam cy:Welsh sk:Slovak te:Telugu fa:Persian "
-    "lv:Latvian bn:Bengali sr:Serbian az:Azerbaijani sl:Slovenian kn:Kannada "
-    "et:Estonian mk:Macedonian br:Breton eu:Basque is:Icelandic hy:Armenian "
-    "ne:Nepali mn:Mongolian bs:Bosnian kk:Kazakh sq:Albanian sw:Swahili gl:Galician "
-    "mr:Marathi pa:Punjabi si:Sinhala km:Khmer sn:Shona yo:Yoruba so:Somali "
-    "af:Afrikaans oc:Occitan ka:Georgian be:Belarusian tg:Tajik sd:Sindhi "
-    "gu:Gujarati am:Amharic yi:Yiddish lo:Lao uz:Uzbek fo:Faroese ht:Haitian_Creole "
-    "ps:Pashto tk:Turkmen nn:Nynorsk mt:Maltese sa:Sanskrit lb:Luxembourgish "
-    "my:Myanmar bo:Tibetan tl:Tagalog mg:Malagasy as:Assamese tt:Tatar "
-    "haw:Hawaiian ln:Lingala ha:Hausa ba:Bashkir jw:Javanese su:Sundanese yue:Cantonese"
-).split())
-LANGUAGES = {code: name.replace("_", " ") for code, name in LANGUAGES.items()}
+LANGUAGES = {
+    "en": N_("English"), "zh": N_("Chinese"), "de": N_("German"),
+    "es": N_("Spanish"), "ru": N_("Russian"), "ko": N_("Korean"),
+    "fr": N_("French"), "ja": N_("Japanese"), "pt": N_("Portuguese"),
+    "tr": N_("Turkish"), "pl": N_("Polish"), "ca": N_("Catalan"),
+    "nl": N_("Dutch"), "ar": N_("Arabic"), "sv": N_("Swedish"),
+    "it": N_("Italian"), "id": N_("Indonesian"), "hi": N_("Hindi"),
+    "fi": N_("Finnish"), "vi": N_("Vietnamese"), "he": N_("Hebrew"),
+    "uk": N_("Ukrainian"), "el": N_("Greek"), "ms": N_("Malay"),
+    "cs": N_("Czech"), "ro": N_("Romanian"), "da": N_("Danish"),
+    "hu": N_("Hungarian"), "ta": N_("Tamil"), "no": N_("Norwegian"),
+    "th": N_("Thai"), "ur": N_("Urdu"), "hr": N_("Croatian"),
+    "bg": N_("Bulgarian"), "lt": N_("Lithuanian"), "la": N_("Latin"),
+    "mi": N_("Maori"), "ml": N_("Malayalam"), "cy": N_("Welsh"),
+    "sk": N_("Slovak"), "te": N_("Telugu"), "fa": N_("Persian"),
+    "lv": N_("Latvian"), "bn": N_("Bengali"), "sr": N_("Serbian"),
+    "az": N_("Azerbaijani"), "sl": N_("Slovenian"), "kn": N_("Kannada"),
+    "et": N_("Estonian"), "mk": N_("Macedonian"), "br": N_("Breton"),
+    "eu": N_("Basque"), "is": N_("Icelandic"), "hy": N_("Armenian"),
+    "ne": N_("Nepali"), "mn": N_("Mongolian"), "bs": N_("Bosnian"),
+    "kk": N_("Kazakh"), "sq": N_("Albanian"), "sw": N_("Swahili"),
+    "gl": N_("Galician"), "mr": N_("Marathi"), "pa": N_("Punjabi"),
+    "si": N_("Sinhala"), "km": N_("Khmer"), "sn": N_("Shona"),
+    "yo": N_("Yoruba"), "so": N_("Somali"), "af": N_("Afrikaans"),
+    "oc": N_("Occitan"), "ka": N_("Georgian"), "be": N_("Belarusian"),
+    "tg": N_("Tajik"), "sd": N_("Sindhi"), "gu": N_("Gujarati"),
+    "am": N_("Amharic"), "yi": N_("Yiddish"), "lo": N_("Lao"),
+    "uz": N_("Uzbek"), "fo": N_("Faroese"), "ht": N_("Haitian Creole"),
+    "ps": N_("Pashto"), "tk": N_("Turkmen"), "nn": N_("Nynorsk"),
+    "mt": N_("Maltese"), "sa": N_("Sanskrit"), "lb": N_("Luxembourgish"),
+    "my": N_("Myanmar"), "bo": N_("Tibetan"), "tl": N_("Tagalog"),
+    "mg": N_("Malagasy"), "as": N_("Assamese"), "tt": N_("Tatar"),
+    "haw": N_("Hawaiian"), "ln": N_("Lingala"), "ha": N_("Hausa"),
+    "ba": N_("Bashkir"), "jw": N_("Javanese"), "su": N_("Sundanese"),
+    "yue": N_("Cantonese"),
+}
 
 
 @dataclass(frozen=True)
@@ -61,14 +80,18 @@ class Model:
             purpose = _("Faster multilingual transcription. English translation is unavailable.")
         else:
             purpose = _("Detects the spoken language or uses your selection. Can translate to English.")
-        return (f"{self.label}\n{purpose}\nDownload: {self.size / 1024**2:.1f} MiB\n"
-                f"Approximate RAM guidance (unquantized baseline): {self.memory_mb} MB\n"
-                "Offline CPU transcription with whisper.cpp. Quantized weights reduce disk use. "
-                "Larger models generally improve accuracy and require more memory/time.\n"
-                "Supports segment timestamps and confidence colors. Probabilities are estimates, "
-                "not calibrated accuracy scores.\nSupported languages: "
-                + ", ".join(self.languages.values()) + "\nLicense: MIT\n"
-                "https://huggingface.co/ggerganov/whisper.cpp")
+        return "\n".join((
+            self.label,
+            purpose,
+            _("Download size: {size:.1f} MiB").format(size=self.size / 1024**2),
+            _("Estimated RAM for the unquantized model: {ram} MB").format(ram=self.memory_mb),
+            _("Transcribes offline on the CPU with whisper.cpp. Quantized models use less disk space. "
+              "Larger models are usually more accurate but need more memory and time."),
+            _("Segment timestamps and confidence colors are available. The colors show estimates, not measured accuracy."),
+            _("Supported languages: {languages}").format(languages=", ".join(sorted(map(_, self.languages.values())))),
+            _("License: MIT"),
+            "https://huggingface.co/ggerganov/whisper.cpp",
+        ))
 
 
 def models_dir():

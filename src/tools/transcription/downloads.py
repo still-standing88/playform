@@ -76,7 +76,7 @@ class ModelDownloadJob(QThread):
 
     def _check_cancel(self):
         if self.isInterruptionRequested():
-            raise DownloadCancelled("Download cancelled")
+            raise DownloadCancelled(_("Download cancelled"))
 
     def _download(self, url, destination, digest, expected_size=0):
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -89,7 +89,7 @@ class ModelDownloadJob(QThread):
             with urllib.request.urlopen(req, timeout=30) as response, part.open("wb") as out:
                 total = expected_size or int(response.headers.get("Content-Length", 0))
                 if total and shutil.disk_usage(destination.parent).free < total + 16 * 1024**2:
-                    raise OSError("Insufficient disk space for download")
+                    raise OSError(_("Insufficient disk space for download"))
                 while chunk := response.read(256 * 1024):
                     self._check_cancel()
                     out.write(chunk)
@@ -97,9 +97,9 @@ class ModelDownloadJob(QThread):
                     received += len(chunk)
                     self.progress.emit(destination.name, received, total)
             if expected_size and received != expected_size:
-                raise ValueError("Downloaded model size does not match catalog")
+                raise ValueError(_("Downloaded model size does not match catalog"))
             if sha.hexdigest() != digest:
-                raise ValueError("SHA256 verification failed; download was not installed")
+                raise ValueError(_("SHA256 verification failed; download was not installed"))
             self._check_cancel()
             os.replace(part, destination)
         finally:
@@ -110,7 +110,7 @@ class ModelDownloadJob(QThread):
             return
         target = _runtime_target()
         if target not in RUNTIME_BUILDS:
-            raise RuntimeError("No bundled whisper-cli runtime is available for this platform. Select an installed whisper-cli in Transcription Settings.")
+            raise RuntimeError(_("No bundled whisper-cli runtime is available for this platform. Select an installed whisper-cli in Transcription Settings."))
         archive_type, digest = RUNTIME_BUILDS[target]
         system, arch = target
         name = f"whisper-cli-{RUNTIME_VERSION}-{system}-{arch}.{archive_type}"
@@ -136,18 +136,18 @@ class ModelDownloadJob(QThread):
                         self._check_cancel()
                         member = package.extractfile(member_name)
                         if member is None:
-                            raise RuntimeError(f"{member_name} missing from runtime archive")
+                            raise RuntimeError(_("{file} missing from runtime archive").format(file=member_name))
                         with member, (extracted / member_name).open("wb") as out:
                             shutil.copyfileobj(member, out)
                 (extracted / executable).chmod(0o755)
             if not (extracted / executable).is_file():
-                raise RuntimeError(f"{executable} missing from runtime archive")
+                raise RuntimeError(_("{file} missing from runtime archive").format(file=executable))
             destination = runtime_dir()
             destination.parent.mkdir(parents=True, exist_ok=True)
             if destination.exists():
-                raise RuntimeError("Runtime directory already exists; remove the incomplete runtime before retrying")
+                raise RuntimeError(_("Runtime directory already exists; remove the incomplete runtime before retrying"))
             shutil.move(str(extracted), str(destination))
-        self.message.emit(f"Whisper CPU runtime installed (MIT): https://github.com/{RUNTIME_REPOSITORY}")
+        self.message.emit(_("Whisper CPU runtime installed (MIT): {url}").format(url=f"https://github.com/{RUNTIME_REPOSITORY}"))
 
     def run(self):
         errors = []
@@ -157,20 +157,20 @@ class ModelDownloadJob(QThread):
             try:
                 if model.installed():
                     continue
-                self.message.emit(f"Downloading {model.label}")
+                self.message.emit(_("Downloading {name}").format(name=model.label))
                 self._download(model.url, model.path, model.sha256, model.size)
             except Exception as exc:
                 errors.append(f"{model.label}: {exc}")
         if self.include_runtime and not self.isInterruptionRequested():
             try:
-                self.message.emit("Downloading the whisper.cpp runtime...")
+                self.message.emit(_("Downloading the whisper.cpp runtime..."))
                 self._install_runtime()
             except Exception as exc:
                 errors.append(f"whisper.cpp: {exc}")
         if self.isInterruptionRequested():
-            self.message.emit("Download cancelled")
+            self.message.emit(_("Download cancelled"))
         elif errors:
             self.message.emit("\n".join(errors))
         else:
-            self.message.emit("Downloads verified and installed.")
+            self.message.emit(_("Downloads verified and installed."))
         self.completed.emit(not errors and not self.isInterruptionRequested())

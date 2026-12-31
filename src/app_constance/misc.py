@@ -1,36 +1,38 @@
 import os
 
+from utilities.i18n import N_
+
 title_lngs ={
-  "en-US": "English (United States)",
-  "en-GB": "English (United Kingdom)",
-  "fr-FR": "French (France)",
-  "es-ES": "Spanish (Spain)",
-  "de-DE": "German (Germany)",
-  "it-IT": "Italian (Italy)",
-  "pt-PT": "Portuguese (Portugal)",
-  "pt-BR": "Portuguese (Brazil)",
-  "ru-RU": "Russian (Russia)",
-  "zh-CN": "Chinese (Simplified, China)",
-  "zh-TW": "Chinese (Traditional, Taiwan)",
-  "ja-JP": "Japanese (Japan)",
-  "ko-KR": "Korean (South Korea)",
-  "ar-SA": "Arabic (Saudi Arabia)",
-  "hi-IN": "Hindi (India)",
-  "he-IL": "Hebrew (Israel)",
-  "nl-NL": "Dutch (Netherlands)",
-  "sv-SE": "Swedish (Sweden)",
-  "da-DK": "Danish (Denmark)",
-  "fi-FI": "Finnish (Finland)",
-  "no-NO": "Norwegian (Norway)",
-  "pl-PL": "Polish (Poland)",
-  "tr-TR": "Turkish (Turkey)",
-  "cs-CZ": "Czech (Czech Republic)",
-  "el-GR": "Greek (Greece)",
-  "hu-HU": "Hungarian (Hungary)",
-  "ro-RO": "Romanian (Romania)",
-  "sk-SK": "Slovak (Slovakia)",
-  "uk-UA": "Ukrainian (Ukraine)",
-  "vi-VN": "Vietnamese (Vietnam)"
+  "en-US": N_("English (United States)"),
+  "en-GB": N_("English (United Kingdom)"),
+  "fr-FR": N_("French (France)"),
+  "es-ES": N_("Spanish (Spain)"),
+  "de-DE": N_("German (Germany)"),
+  "it-IT": N_("Italian (Italy)"),
+  "pt-PT": N_("Portuguese (Portugal)"),
+  "pt-BR": N_("Portuguese (Brazil)"),
+  "ru-RU": N_("Russian (Russia)"),
+  "zh-CN": N_("Chinese (Simplified, China)"),
+  "zh-TW": N_("Chinese (Traditional, Taiwan)"),
+  "ja-JP": N_("Japanese (Japan)"),
+  "ko-KR": N_("Korean (South Korea)"),
+  "ar-SA": N_("Arabic (Saudi Arabia)"),
+  "hi-IN": N_("Hindi (India)"),
+  "he-IL": N_("Hebrew (Israel)"),
+  "nl-NL": N_("Dutch (Netherlands)"),
+  "sv-SE": N_("Swedish (Sweden)"),
+  "da-DK": N_("Danish (Denmark)"),
+  "fi-FI": N_("Finnish (Finland)"),
+  "no-NO": N_("Norwegian (Norway)"),
+  "pl-PL": N_("Polish (Poland)"),
+  "tr-TR": N_("Turkish (Turkey)"),
+  "cs-CZ": N_("Czech (Czech Republic)"),
+  "el-GR": N_("Greek (Greece)"),
+  "hu-HU": N_("Hungarian (Hungary)"),
+  "ro-RO": N_("Romanian (Romania)"),
+  "sk-SK": N_("Slovak (Slovakia)"),
+  "uk-UA": N_("Ukrainian (Ukraine)"),
+  "vi-VN": N_("Vietnamese (Vietnam)")
 }
 
 video_resolutions = {
@@ -72,15 +74,15 @@ video_scales = [
 ]
 
 screenshot_formats = ["jpg", "png", "tiff"]
-app_languages = ["EN - English", "FR - French", "AR - Arabic", "ES - Spanish"]
+app_languages = ["EN - English", "FR - Français", "AR - العربية", "ES - Español"]
 
 # Video quality/decode options for the player's More Options > Video Quality
 # submenu. Each list is (label, mpv value); values verified accepted by the
 # bundled libmpv build, so an unlisted one means that build rejects it.
 video_hwdec_modes = [
-    ("Automatic (safe)", "auto-safe"),
-    ("Automatic (any)", "auto"),
-    ("Disabled", "no"),
+    (N_("Automatic (safe)"), "auto-safe"),
+    (N_("Automatic (any)"), "auto"),
+    (N_("Disabled"), "no"),
     ("D3D11 VA", "d3d11va"),
     ("DXVA2", "dxva2"),
     ("NVDEC", "nvdec"),
@@ -88,55 +90,55 @@ video_hwdec_modes = [
 ]
 
 video_scalers = [
-    ("Bilinear (fastest)", "bilinear"),
+    (N_("Bilinear (fastest)"), "bilinear"),
     ("Spline36", "spline36"),
     ("Lanczos", "lanczos"),
-    ("EWA Lanczos Sharp (best)", "ewa_lanczossharp"),
-    ("Nearest neighbour", "nearest"),
+    (N_("EWA Lanczos Sharp (best)"), "ewa_lanczossharp"),
+    (N_("Nearest neighbour"), "nearest"),
 ]
 
 video_downscalers = [
     ("Mitchell", "mitchell"),
-    ("Bilinear", "bilinear"),
+    (N_("Bilinear"), "bilinear"),
     ("Catmull-Rom", "catmull_rom"),
 ]
 
 video_interpolation_scalers = [
-    ("Oversample", "oversample"),
+    (N_("Oversample"), "oversample"),
     ("Mitchell", "mitchell"),
-    ("Linear", "linear"),
+    (N_("Linear"), "linear"),
 ]
 
 video_framedrop_modes = [
-    ("Disabled", "no"),
-    ("Output only", "vo"),
-    ("Decoder only", "decoder"),
-    ("Decoder and output", "decoder+vo"),
+    (N_("Disabled"), "no"),
+    (N_("Output only"), "vo"),
+    (N_("Decoder only"), "decoder"),
+    (N_("Decoder and output"), "decoder+vo"),
 ]
 
 video_tone_mapping_modes = [
-    ("Automatic", "auto"),
+    (N_("Automatic"), "auto"),
     ("BT.2390", "bt.2390"),
     ("Reinhard", "reinhard"),
     ("Hable", "hable"),
     ("Mobius", "mobius"),
-    ("Clip", "clip"),
+    (N_("Clip"), "clip"),
     ("Spline", "spline"),
 ]
 
 video_sync_modes = [
-    ("Audio clock", "audio"),
-    ("Display (resample audio)", "display-resample"),
-    ("Display (drop frames)", "display-vdrop"),
-    ("Desynchronized", "desync"),
+    (N_("Audio clock"), "audio"),
+    (N_("Display (resample audio)"), "display-resample"),
+    (N_("Display (drop frames)"), "display-vdrop"),
+    (N_("Desynchronized"), "desync"),
 ]
 
 # How mpv treats an ASS/SSA subtitle's own embedded styling. Without "force",
 # the app's font/colour/size settings are ignored for those formats.
 subtitle_ass_override_modes = [
-    ("Keep subtitle styling, scale only", "scale"),
-    ("Keep subtitle styling", "no"),
-    ("Override with app settings", "force"),
-    ("Override, keeping positions", "yes"),
-    ("Strip all styling", "strip"),
+    (N_("Keep subtitle styling, scale only"), "scale"),
+    (N_("Keep subtitle styling"), "no"),
+    (N_("Override with app settings"), "force"),
+    (N_("Override, keeping positions"), "yes"),
+    (N_("Strip all styling"), "strip"),
 ]

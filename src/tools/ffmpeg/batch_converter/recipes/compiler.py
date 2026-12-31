@@ -42,7 +42,7 @@ class Plan:
                 detail = "asetrate → aresample → atempo"
             else:
                 detail = stage_filter(key, params, 48000)
-            yield f"{effect.label}   {detail}"
+            yield f"{_(effect.label)}   {detail}"
 
 
 def compile_recipe(data, convert):
@@ -69,7 +69,7 @@ def measurement(kind, lines):
         match = pattern.search(line)
         if match:
             return float(match[1])
-    raise ValueError(f"No usable {kind} measurement from FFmpeg")
+    raise ValueError(_("No usable {kind} measurement from FFmpeg").format(kind=kind))
 
 
 def stage_filter(key, params, sample_rate):

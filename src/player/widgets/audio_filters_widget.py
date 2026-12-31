@@ -6,7 +6,7 @@ from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QFormLayout, Q
 from PySide6.QtCore import Qt
 
 from gui_controls.player_key_event_filter import KeyEventFilter
-from gui_controls.param_widgets import make_param_widget, read_param_widget, connect_param_widget_changed
+from utilities.parameter_labels import parameter_summary
 from gui_controls.effect_dialogs import EffectSelectionDialog, EffectEditDialog
 from media_core.av_play.mpv_effects_catalog import MPV_EFFECTS, get_mpv_effect
 from media_core.av_play import mpv_effect_presets
@@ -107,7 +107,7 @@ class AudioFiltersWidget(QWidget):
         values = spec[1] if spec else {}
         enabled = self.player.is_audio_filter_enabled(effect_id)
 
-        item = QListWidgetItem(self._row_text(effect.label, effect_id, values))
+        item = QListWidgetItem(self._row_text(_(effect.label), effect_id, values))
         item.setData(EFFECT_ID_ROLE, effect_id)
         item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
         item.setCheckState(Qt.CheckState.Checked if enabled else Qt.CheckState.Unchecked)
@@ -125,7 +125,10 @@ class AudioFiltersWidget(QWidget):
             return _("IR file: {name}").format(name=os.path.basename(path)) if path else _("No IR file selected")
         if not values:
             return ""
-        parts = [f"{key}={value}" for key, value in list(values.items())[:3]]
+        effect = get_mpv_effect(effect_id)
+        if not effect:
+            return ""
+        parts = [parameter_summary(p, values[p.key]) for p in effect.params if p.key in values][:3]
         return ", ".join(parts)
 
     def _find_item(self, effect_id: str):
@@ -144,7 +147,7 @@ class AudioFiltersWidget(QWidget):
         values = spec[1] if spec else {}
         self._building = True
         try:
-            item.setText(self._row_text(effect.label, effect_id, values))
+            item.setText(self._row_text(_(effect.label), effect_id, values))
         finally:
             self._building = False
 

@@ -24,7 +24,7 @@ def confirm_run(parent, entries, convert, dest, plan, binaries):
     ready = len(items) - skipped - failed
     layout.addWidget(QLabel(_("Ready: {ready}    Skipped: {skipped}    Errors: {failed}").format(
         ready=ready, skipped=skipped, failed=failed)))
-    lines = [convert.get("format_label") or get_format(convert["format_id"]).label,
+    lines = [convert.get("format_label") or _(get_format(convert["format_id"]).label),
              ", ".join(f"{key}={value}" for key, value in plan.options), *plan.describe(), ""]
     for key, params in plan.chain():
         if key == "convolution_reverb":

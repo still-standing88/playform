@@ -103,7 +103,7 @@ class ProcessingTab(QWidget):
         super().keyPressEvent(event)
 
     def _make_item(self, effect_id: str, values: dict) -> QListWidgetItem:
-        item = QListWidgetItem(get_effect(effect_id).label)
+        item = QListWidgetItem(_(get_effect(effect_id).label))
         item.setData(EFFECT_ID_ROLE, effect_id)
         item.setData(EFFECT_VALUES_ROLE, values)
         return item
@@ -123,7 +123,7 @@ class ProcessingTab(QWidget):
         effect_id = item.data(EFFECT_ID_ROLE)
         values = item.data(EFFECT_VALUES_ROLE)
         effect = get_effect(effect_id)
-        dialog = EffectEditDialog(effect, values, parent=self, title=_("Edit {effect}").format(effect=effect.label))
+        dialog = EffectEditDialog(effect, values, parent=self, title=_("Edit {effect}").format(effect=_(effect.label)))
         if dialog.exec() == QDialog.DialogCode.Accepted:
             item.setData(EFFECT_VALUES_ROLE, dialog.current_values())
 

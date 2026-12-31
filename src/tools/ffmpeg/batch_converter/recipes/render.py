@@ -24,7 +24,7 @@ def probe(binary, path, *, watch=lambda process: None):
     streams = data.get("streams", [])
     audio = next((s for s in streams if s.get("codec_type") == "audio"), None)
     if not audio or not int(audio.get("sample_rate", 0)):
-        raise ValueError("No readable audio stream")
+        raise ValueError(_("No readable audio stream"))
     video = any(s.get("codec_type") == "video" and not s.get("disposition", {}).get("attached_pic")
                 for s in streams)
     return Media(int(audio["sample_rate"]), int(audio["channels"]), video,

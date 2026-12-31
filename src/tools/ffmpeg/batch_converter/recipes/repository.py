@@ -37,12 +37,12 @@ class Repository:
         record["updated"] = timestamp()
         encode(record)
         if not self.store.set(KIND, name, record):
-            raise OSError("Could not save recipe")
+            raise OSError(_("Could not save recipe"))
         return record
 
     def delete(self, name):
         if not self.store.delete(KIND, name):
-            raise OSError("Could not delete recipe")
+            raise OSError(_("Could not delete recipe"))
 
 
 def import_file(path):

@@ -3,6 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Callable, Optional
 
+from utilities.i18n import N_
+
 
 @dataclass(frozen=True)
 class EffectParam:
@@ -13,6 +15,7 @@ class EffectParam:
     value_range: Optional[tuple] = None
     choices: Optional[list] = None
     suffix: str = ""
+    band: Optional[int] = None
 
 
 @dataclass(frozen=True)
@@ -160,118 +163,118 @@ def _reverb_simple_filter(values: dict) -> str:
 
 EFFECTS: list = [
     EffectDefinition(
-        id="normalize_peak", label="Normalize Peak", branch="edits", category="Loudness",
+        id="normalize_peak", label=N_("Normalize Peak"), branch="edits", category=N_("Loudness"),
         manual_source="ffmpeg-filters/8-audio-filters/volumedetect.md + volume.md",
         needs_analysis_pass="max_volume",
-        params=[EffectParam("target_db", "Target Peak (dBFS)", "float", -1.0, value_range=(-24.0, 0.0))],
+        params=[EffectParam("target_db", N_("Target Peak (dBFS)"), "float", -1.0, value_range=(-24.0, 0.0))],
         build_filter=lambda values: f"volume={_fmt(values.get('target_db', -1.0) - values.get('_measured_db', 0.0))}dB",
     ),
     EffectDefinition(
-        id="normalize_rms", label="Normalize RMS", branch="edits", category="Loudness",
+        id="normalize_rms", label=N_("Normalize RMS"), branch="edits", category=N_("Loudness"),
         manual_source="ffmpeg-filters/8-audio-filters/volumedetect.md + volume.md",
         needs_analysis_pass="mean_volume",
-        params=[EffectParam("target_db", "Target RMS (dBFS)", "float", -20.0, value_range=(-40.0, 0.0))],
+        params=[EffectParam("target_db", N_("Target RMS (dBFS)"), "float", -20.0, value_range=(-40.0, 0.0))],
         build_filter=lambda values: f"volume={_fmt(values.get('target_db', -20.0) - values.get('_measured_db', 0.0))}dB",
     ),
     EffectDefinition(
-        id="loudnorm", label="EBU R128 Loudness (loudnorm)", branch="edits", category="Loudness",
+        id="loudnorm", label=N_("EBU R128 Loudness (loudnorm)"), branch="edits", category=N_("Loudness"),
         manual_source="ffmpeg-filters/8-audio-filters/loudnorm.md",
         params=[
-            EffectParam("integrated_lufs", "Integrated Loudness (LUFS)", "float", -24.0, value_range=(-70.0, -5.0)),
-            EffectParam("loudness_range", "Loudness Range (LRA)", "float", 7.0, value_range=(1.0, 50.0)),
-            EffectParam("true_peak_db", "Max True Peak (dBTP)", "float", -2.0, value_range=(-9.0, 0.0)),
+            EffectParam("integrated_lufs", N_("Integrated Loudness (LUFS)"), "float", -24.0, value_range=(-70.0, -5.0)),
+            EffectParam("loudness_range", N_("Loudness Range (LRA)"), "float", 7.0, value_range=(1.0, 50.0)),
+            EffectParam("true_peak_db", N_("Max True Peak (dBTP)"), "float", -2.0, value_range=(-9.0, 0.0)),
         ],
         build_filter=_loudnorm_filter,
     ),
     EffectDefinition(
-        id="replaygain", label="ReplayGain (analyze + apply)", branch="edits", category="Loudness",
+        id="replaygain", label=N_("ReplayGain (analyze + apply)"), branch="edits", category=N_("Loudness"),
         manual_source="ffmpeg-filters/8-audio-filters/replaygain.md",
         needs_analysis_pass="track_gain",
         params=[],
         build_filter=lambda values: f"volume={_fmt(values.get('_measured_db', 0.0))}dB",
     ),
     EffectDefinition(
-        id="volume", label="Volume (Increase / Decrease / Multiply)", branch="edits", category="Volume",
+        id="volume", label=N_("Volume (Increase / Decrease / Multiply)"), branch="edits", category=N_("Volume"),
         manual_source="ffmpeg-filters/8-audio-filters/volume.md",
         params=[
-            EffectParam("mode", "Mode", "choice", "increase", choices=["increase", "decrease", "multiply"]),
-            EffectParam("amount", "Amount (dB or factor)", "float", 3.0, value_range=(0.0, 60.0)),
+            EffectParam("mode", N_("Mode"), "choice", "increase", choices=["increase", "decrease", "multiply"]),
+            EffectParam("amount", N_("Amount (dB or factor)"), "float", 3.0, value_range=(0.0, 60.0)),
         ],
         build_filter=_volume_filter,
     ),
     EffectDefinition(
-        id="silence_leading", label="Remove Leading Silence", branch="edits", category="Silence",
+        id="silence_leading", label=N_("Remove Leading Silence"), branch="edits", category=N_("Silence"),
         manual_source="ffmpeg-filters/8-audio-filters/silenceremove.md",
         params=[
-            EffectParam("threshold_db", "Silence Threshold (dB)", "float", -50.0, value_range=(-90.0, 0.0)),
-            EffectParam("min_duration", "Min Silence Duration (s)", "float", 0.1, value_range=(0.0, 10.0)),
+            EffectParam("threshold_db", N_("Silence Threshold (dB)"), "float", -50.0, value_range=(-90.0, 0.0)),
+            EffectParam("min_duration", N_("Min Silence Duration (s)"), "float", 0.1, value_range=(0.0, 10.0)),
         ],
         build_filter=_silence_leading_filter,
     ),
     EffectDefinition(
-        id="silence_trailing", label="Remove Trailing Silence", branch="edits", category="Silence",
+        id="silence_trailing", label=N_("Remove Trailing Silence"), branch="edits", category=N_("Silence"),
         manual_source="ffmpeg-filters/8-audio-filters/silenceremove.md",
         params=[
-            EffectParam("threshold_db", "Silence Threshold (dB)", "float", -50.0, value_range=(-90.0, 0.0)),
-            EffectParam("min_duration", "Min Silence Duration (s)", "float", 0.1, value_range=(0.0, 10.0)),
+            EffectParam("threshold_db", N_("Silence Threshold (dB)"), "float", -50.0, value_range=(-90.0, 0.0)),
+            EffectParam("min_duration", N_("Min Silence Duration (s)"), "float", 0.1, value_range=(0.0, 10.0)),
         ],
         build_filter=_silence_trailing_filter,
     ),
     EffectDefinition(
-        id="silence_all", label="Remove All Silence Longer Than X ms", branch="edits", category="Silence",
+        id="silence_all", label=N_("Remove All Silence Longer Than X ms"), branch="edits", category=N_("Silence"),
         manual_source="ffmpeg-filters/8-audio-filters/silenceremove.md",
         params=[
-            EffectParam("threshold_db", "Silence Threshold (dB)", "float", -50.0, value_range=(-90.0, 0.0)),
-            EffectParam("min_duration_ms", "Min Silence Duration (ms)", "int", 500, value_range=(0, 60000)),
+            EffectParam("threshold_db", N_("Silence Threshold (dB)"), "float", -50.0, value_range=(-90.0, 0.0)),
+            EffectParam("min_duration_ms", N_("Min Silence Duration (ms)"), "int", 500, value_range=(0, 60000)),
         ],
         build_filter=_silence_all_filter,
     ),
     EffectDefinition(
-        id="silence_custom", label="Trim Silence Below Threshold (Advanced)", branch="edits", category="Silence",
+        id="silence_custom", label=N_("Trim Silence Below Threshold (Advanced)"), branch="edits", category=N_("Silence"),
         manual_source="ffmpeg-filters/8-audio-filters/silenceremove.md",
         params=[
-            EffectParam("start_periods", "Start Periods", "int", 1, value_range=(0, 10)),
-            EffectParam("start_duration", "Start Duration (s)", "float", 0.1, value_range=(0.0, 10.0)),
-            EffectParam("start_threshold_db", "Start Threshold (dB)", "float", -50.0, value_range=(-90.0, 0.0)),
-            EffectParam("stop_periods", "Stop Periods (-1 = all)", "int", -1, value_range=(-10, 10)),
-            EffectParam("stop_duration", "Stop Duration (s)", "float", 0.1, value_range=(0.0, 10.0)),
-            EffectParam("stop_threshold_db", "Stop Threshold (dB)", "float", -50.0, value_range=(-90.0, 0.0)),
+            EffectParam("start_periods", N_("Start Periods"), "int", 1, value_range=(0, 10)),
+            EffectParam("start_duration", N_("Start Duration (s)"), "float", 0.1, value_range=(0.0, 10.0)),
+            EffectParam("start_threshold_db", N_("Start Threshold (dB)"), "float", -50.0, value_range=(-90.0, 0.0)),
+            EffectParam("stop_periods", N_("Stop Periods (-1 = all)"), "int", -1, value_range=(-10, 10)),
+            EffectParam("stop_duration", N_("Stop Duration (s)"), "float", 0.1, value_range=(0.0, 10.0)),
+            EffectParam("stop_threshold_db", N_("Stop Threshold (dB)"), "float", -50.0, value_range=(-90.0, 0.0)),
         ],
         build_filter=_silence_custom_filter,
     ),
     EffectDefinition(
-        id="fade_in", label="Fade In", branch="edits", category="Fade",
+        id="fade_in", label=N_("Fade In"), branch="edits", category=N_("Fade"),
         manual_source="ffmpeg-filters/8-audio-filters/afade.md",
-        params=[EffectParam("duration", "Duration (s)", "float", 3.0, value_range=(0.0, 60.0))],
+        params=[EffectParam("duration", N_("Duration (s)"), "float", 3.0, value_range=(0.0, 60.0))],
         build_filter=lambda values: _fade_filter({**values, "direction": "in", "start_time": 0}),
     ),
     EffectDefinition(
-        id="fade_out", label="Fade Out", branch="edits", category="Fade",
+        id="fade_out", label=N_("Fade Out"), branch="edits", category=N_("Fade"),
         manual_source="ffmpeg-filters/8-audio-filters/afade.md",
         params=[
-            EffectParam("start_time", "Start Time (s)", "float", 0.0, value_range=(0.0, 36000.0)),
-            EffectParam("duration", "Duration (s)", "float", 3.0, value_range=(0.0, 60.0)),
+            EffectParam("start_time", N_("Start Time (s)"), "float", 0.0, value_range=(0.0, 36000.0)),
+            EffectParam("duration", N_("Duration (s)"), "float", 3.0, value_range=(0.0, 60.0)),
         ],
         build_filter=lambda values: _fade_filter({**values, "direction": "out"}),
     ),
     EffectDefinition(
-        id="trim", label="Trim (Start / End / Duration)", branch="edits", category="Trim",
+        id="trim", label=N_("Trim (Start / End / Duration)"), branch="edits", category=N_("Trim"),
         manual_source="ffmpeg-filters/8-audio-filters/atrim.md",
         params=[
-            EffectParam("mode", "Trim By", "choice", "start_end", choices=["start_end", "start_duration"]),
-            EffectParam("start_time", "Start Time (s)", "float", None, value_range=(0.0, 36000.0)),
-            EffectParam("end_time", "End Time (s)", "float", None, value_range=(0.0, 36000.0)),
-            EffectParam("duration", "Duration (s)", "float", None, value_range=(0.0, 36000.0)),
+            EffectParam("mode", N_("Trim By"), "choice", "start_end", choices=["start_end", "start_duration"]),
+            EffectParam("start_time", N_("Start Time (s)"), "float", None, value_range=(0.0, 36000.0)),
+            EffectParam("end_time", N_("End Time (s)"), "float", None, value_range=(0.0, 36000.0)),
+            EffectParam("duration", N_("Duration (s)"), "float", None, value_range=(0.0, 36000.0)),
         ],
         build_filter=_trim_filter,
     ),
     EffectDefinition(
-        id="dynaudnorm", label="Dynamic Normalize (even out loud/quiet parts)", branch="edits", category="Loudness",
+        id="dynaudnorm", label=N_("Dynamic Normalize (even out loud/quiet parts)"), branch="edits", category=N_("Loudness"),
         manual_source="ffmpeg-filters/8-audio-filters/dynaudnorm.md",
         params=[
-            EffectParam("peak_target", "Target Peak (0-1)", "float", 0.95, value_range=(0.0, 1.0)),
-            EffectParam("max_gain", "Max Gain Factor", "float", 10.0, value_range=(1.0, 100.0)),
-            EffectParam("frame_length_ms", "Frame Length (ms)", "int", 500, value_range=(10, 8000)),
+            EffectParam("peak_target", N_("Target Peak (0-1)"), "float", 0.95, value_range=(0.0, 1.0)),
+            EffectParam("max_gain", N_("Max Gain Factor"), "float", 10.0, value_range=(1.0, 100.0)),
+            EffectParam("frame_length_ms", N_("Frame Length (ms)"), "int", 500, value_range=(10, 8000)),
         ],
         build_filter=lambda values: (
             f"dynaudnorm=p={_fmt(values.get('peak_target', 0.95))}"
@@ -280,12 +283,12 @@ EFFECTS: list = [
         ),
     ),
     EffectDefinition(
-        id="speechnorm", label="Speech Normalizer (boost quiet speech)", branch="edits", category="Loudness",
+        id="speechnorm", label=N_("Speech Normalizer (boost quiet speech)"), branch="edits", category=N_("Loudness"),
         manual_source="ffmpeg-filters/8-audio-filters/speechnorm.md",
         params=[
-            EffectParam("expansion", "Max Expansion Factor", "float", 2.0, value_range=(1.0, 50.0)),
-            EffectParam("peak_target", "Target Peak (0-1)", "float", 0.95, value_range=(0.0, 1.0)),
-            EffectParam("raise_amount", "Expansion Raise Per Half-Cycle", "float", 0.001, value_range=(0.0, 1.0)),
+            EffectParam("expansion", N_("Max Expansion Factor"), "float", 2.0, value_range=(1.0, 50.0)),
+            EffectParam("peak_target", N_("Target Peak (0-1)"), "float", 0.95, value_range=(0.0, 1.0)),
+            EffectParam("raise_amount", N_("Expansion Raise Per Half-Cycle"), "float", 0.001, value_range=(0.0, 1.0)),
         ],
         build_filter=lambda values: (
             f"speechnorm=e={_fmt(values.get('expansion', 2.0))}"
@@ -294,12 +297,12 @@ EFFECTS: list = [
         ),
     ),
     EffectDefinition(
-        id="afftdn", label="Noise Reduction (FFT Denoiser)", branch="edits", category="Noise Reduction",
+        id="afftdn", label=N_("Noise Reduction (FFT Denoiser)"), branch="edits", category=N_("Noise Reduction"),
         manual_source="ffmpeg-filters/8-audio-filters/afftdn.md",
         params=[
-            EffectParam("noise_reduction_db", "Noise Reduction (dB)", "float", 12.0, value_range=(0.01, 97.0)),
-            EffectParam("noise_floor_db", "Noise Floor (dB)", "float", -50.0, value_range=(-80.0, -20.0)),
-            EffectParam("track_noise", "Track Noise Floor Automatically", "bool", True),
+            EffectParam("noise_reduction_db", N_("Noise Reduction (dB)"), "float", 12.0, value_range=(0.01, 97.0)),
+            EffectParam("noise_floor_db", N_("Noise Floor (dB)"), "float", -50.0, value_range=(-80.0, -20.0)),
+            EffectParam("track_noise", N_("Track Noise Floor Automatically"), "bool", True),
         ],
         build_filter=lambda values: (
             f"afftdn=nr={_fmt(values.get('noise_reduction_db', 12))}"
@@ -308,13 +311,13 @@ EFFECTS: list = [
         ),
     ),
     EffectDefinition(
-        id="reverse", label="Reverse Audio", branch="edits", category="Reverse",
+        id="reverse", label=N_("Reverse Audio"), branch="edits", category=N_("Reverse"),
         manual_source="ffmpeg-filters/8-audio-filters/areverse.md",
         params=[],
         build_filter=lambda values: "areverse",
     ),
     EffectDefinition(
-        id="eq_simple", label="Simple EQ (10-Band)", branch="filters", category="EQ",
+        id="eq_simple", label=N_("Simple EQ (10-Band)"), branch="filters", category=N_("EQ"),
         manual_source="ffmpeg-filters/8-audio-filters/equalizer.md",
         params=[
             EffectParam(f"band_{band}", f"{band} Hz (dB)", "float", 0.0, value_range=(-12.0, 12.0))
@@ -323,64 +326,64 @@ EFFECTS: list = [
         build_filter=_simple_eq_filter,
     ),
     EffectDefinition(
-        id="eq_parametric", label="Parametric EQ (3-Band)", branch="filters", category="EQ",
+        id="eq_parametric", label=N_("Parametric EQ (3-Band)"), branch="filters", category=N_("EQ"),
         manual_source="ffmpeg-filters/8-audio-filters/equalizer.md",
         params=[
             param
             for i in range(1, 4)
             for param in (
-                EffectParam(f"band{i}_freq", f"Band {i} Frequency (Hz)", "float", 1000.0 * i, value_range=(20.0, 20000.0)),
-                EffectParam(f"band{i}_gain", f"Band {i} Gain (dB)", "float", 0.0, value_range=(-24.0, 24.0)),
-                EffectParam(f"band{i}_q", f"Band {i} Q", "float", 1.0, value_range=(0.1, 10.0)),
+                EffectParam(f"band{i}_freq", N_("Band {band} Frequency (Hz)"), "float", 1000.0 * i, value_range=(20.0, 20000.0), band=i),
+                EffectParam(f"band{i}_gain", N_("Band {band} Gain (dB)"), "float", 0.0, value_range=(-24.0, 24.0), band=i),
+                EffectParam(f"band{i}_q", N_("Band {band} Q"), "float", 1.0, value_range=(0.1, 10.0), band=i),
             )
         ],
         build_filter=_parametric_eq_filter,
     ),
     EffectDefinition(
-        id="highpass", label="High-Pass", branch="filters", category="EQ",
+        id="highpass", label=N_("High-Pass"), branch="filters", category=N_("EQ"),
         manual_source="ffmpeg-filters/8-audio-filters/highpass.md",
         params=[
-            EffectParam("frequency", "Cutoff Frequency (Hz)", "float", 200.0, value_range=(1.0, 20000.0)),
-            EffectParam("poles", "Poles", "choice", 2, choices=[1, 2]),
+            EffectParam("frequency", N_("Cutoff Frequency (Hz)"), "float", 200.0, value_range=(1.0, 20000.0)),
+            EffectParam("poles", N_("Poles"), "choice", 2, choices=[1, 2]),
         ],
         build_filter=lambda values: f"highpass=f={_fmt(values.get('frequency', 200))}:poles={_fmt(values.get('poles', 2))}",
     ),
     EffectDefinition(
-        id="lowpass", label="Low-Pass", branch="filters", category="EQ",
+        id="lowpass", label=N_("Low-Pass"), branch="filters", category=N_("EQ"),
         manual_source="ffmpeg-filters/8-audio-filters/lowpass.md",
         params=[
-            EffectParam("frequency", "Cutoff Frequency (Hz)", "float", 8000.0, value_range=(1.0, 20000.0)),
-            EffectParam("poles", "Poles", "choice", 2, choices=[1, 2]),
+            EffectParam("frequency", N_("Cutoff Frequency (Hz)"), "float", 8000.0, value_range=(1.0, 20000.0)),
+            EffectParam("poles", N_("Poles"), "choice", 2, choices=[1, 2]),
         ],
         build_filter=lambda values: f"lowpass=f={_fmt(values.get('frequency', 8000))}:poles={_fmt(values.get('poles', 2))}",
     ),
     EffectDefinition(
-        id="bandpass", label="Band-Pass", branch="filters", category="EQ",
+        id="bandpass", label=N_("Band-Pass"), branch="filters", category=N_("EQ"),
         manual_source="ffmpeg-filters/8-audio-filters/bandpass.md",
         params=[
-            EffectParam("frequency", "Center Frequency (Hz)", "float", 1000.0, value_range=(1.0, 20000.0)),
-            EffectParam("width", "Width (Q)", "float", 1.0, value_range=(0.1, 10.0)),
+            EffectParam("frequency", N_("Center Frequency (Hz)"), "float", 1000.0, value_range=(1.0, 20000.0)),
+            EffectParam("width", N_("Width (Q)"), "float", 1.0, value_range=(0.1, 10.0)),
         ],
         build_filter=lambda values: f"bandpass=f={_fmt(values.get('frequency', 1000))}:width_type=q:w={_fmt(values.get('width', 1.0))}",
     ),
     EffectDefinition(
-        id="notch", label="Notch (Band-Reject)", branch="filters", category="EQ",
+        id="notch", label=N_("Notch (Band-Reject)"), branch="filters", category=N_("EQ"),
         manual_source="ffmpeg-filters/8-audio-filters/bandreject.md",
         params=[
-            EffectParam("frequency", "Center Frequency (Hz)", "float", 1000.0, value_range=(1.0, 20000.0)),
-            EffectParam("width", "Width (Q)", "float", 1.0, value_range=(0.1, 10.0)),
+            EffectParam("frequency", N_("Center Frequency (Hz)"), "float", 1000.0, value_range=(1.0, 20000.0)),
+            EffectParam("width", N_("Width (Q)"), "float", 1.0, value_range=(0.1, 10.0)),
         ],
         build_filter=lambda values: f"bandreject=f={_fmt(values.get('frequency', 1000))}:width_type=q:w={_fmt(values.get('width', 1.0))}",
     ),
     EffectDefinition(
-        id="compressor", label="Compressor", branch="filters", category="Dynamics",
+        id="compressor", label=N_("Compressor"), branch="filters", category=N_("Dynamics"),
         manual_source="ffmpeg-filters/8-audio-filters/acompressor.md",
         params=[
-            EffectParam("threshold_db", "Threshold (dB)", "float", -20.0, value_range=(-60.0, 0.0)),
-            EffectParam("ratio", "Ratio", "float", 3.0, value_range=(1.0, 20.0)),
-            EffectParam("attack_ms", "Attack (ms)", "float", 20.0, value_range=(0.01, 2000.0)),
-            EffectParam("release_ms", "Release (ms)", "float", 250.0, value_range=(0.01, 9000.0)),
-            EffectParam("makeup_db", "Makeup Gain (dB)", "float", 0.0, value_range=(0.0, 24.0)),
+            EffectParam("threshold_db", N_("Threshold (dB)"), "float", -20.0, value_range=(-60.0, 0.0)),
+            EffectParam("ratio", N_("Ratio"), "float", 3.0, value_range=(1.0, 20.0)),
+            EffectParam("attack_ms", N_("Attack (ms)"), "float", 20.0, value_range=(0.01, 2000.0)),
+            EffectParam("release_ms", N_("Release (ms)"), "float", 250.0, value_range=(0.01, 9000.0)),
+            EffectParam("makeup_db", N_("Makeup Gain (dB)"), "float", 0.0, value_range=(0.0, 24.0)),
         ],
         build_filter=lambda values: (
             f"acompressor=threshold={_fmt(values.get('threshold_db', -20))}dB"
@@ -389,12 +392,12 @@ EFFECTS: list = [
         ),
     ),
     EffectDefinition(
-        id="limiter", label="Limiter", branch="filters", category="Dynamics",
+        id="limiter", label=N_("Limiter"), branch="filters", category=N_("Dynamics"),
         manual_source="ffmpeg-filters/8-audio-filters/alimiter.md",
         params=[
-            EffectParam("limit_db", "Limit (dB)", "float", -1.0, value_range=(-30.0, 0.0)),
-            EffectParam("attack_ms", "Attack (ms)", "float", 5.0, value_range=(0.1, 80.0)),
-            EffectParam("release_ms", "Release (ms)", "float", 50.0, value_range=(1.0, 8000.0)),
+            EffectParam("limit_db", N_("Limit (dB)"), "float", -1.0, value_range=(-30.0, 0.0)),
+            EffectParam("attack_ms", N_("Attack (ms)"), "float", 5.0, value_range=(0.1, 80.0)),
+            EffectParam("release_ms", N_("Release (ms)"), "float", 50.0, value_range=(1.0, 8000.0)),
         ],
         build_filter=lambda values: (
             f"alimiter=limit={_fmt(values.get('limit_db', -1))}dB"
@@ -402,23 +405,23 @@ EFFECTS: list = [
         ),
     ),
     EffectDefinition(
-        id="expander", label="Expander", branch="filters", category="Dynamics",
+        id="expander", label=N_("Expander"), branch="filters", category=N_("Dynamics"),
         manual_source="ffmpeg-filters/8-audio-filters/compand.md",
         params=[
-            EffectParam("threshold_db", "Threshold (dB)", "float", -30.0, value_range=(-60.0, 0.0)),
-            EffectParam("ratio", "Ratio", "float", 2.0, value_range=(1.0, 10.0)),
+            EffectParam("threshold_db", N_("Threshold (dB)"), "float", -30.0, value_range=(-60.0, 0.0)),
+            EffectParam("ratio", N_("Ratio"), "float", 2.0, value_range=(1.0, 10.0)),
         ],
         build_filter=_expander_filter,
     ),
     EffectDefinition(
-        id="noise_gate", label="Noise Gate", branch="filters", category="Dynamics",
+        id="noise_gate", label=N_("Noise Gate"), branch="filters", category=N_("Dynamics"),
         manual_source="ffmpeg-filters/8-audio-filters/agate.md",
         params=[
-            EffectParam("threshold_db", "Threshold (dB)", "float", -40.0, value_range=(-80.0, 0.0)),
-            EffectParam("ratio", "Ratio", "float", 2.0, value_range=(1.0, 20.0)),
-            EffectParam("attack_ms", "Attack (ms)", "float", 20.0, value_range=(0.01, 9000.0)),
-            EffectParam("release_ms", "Release (ms)", "float", 250.0, value_range=(0.01, 9000.0)),
-            EffectParam("range_db", "Range (dB)", "float", -30.0, value_range=(-90.0, 0.0)),
+            EffectParam("threshold_db", N_("Threshold (dB)"), "float", -40.0, value_range=(-80.0, 0.0)),
+            EffectParam("ratio", N_("Ratio"), "float", 2.0, value_range=(1.0, 20.0)),
+            EffectParam("attack_ms", N_("Attack (ms)"), "float", 20.0, value_range=(0.01, 9000.0)),
+            EffectParam("release_ms", N_("Release (ms)"), "float", 250.0, value_range=(0.01, 9000.0)),
+            EffectParam("range_db", N_("Range (dB)"), "float", -30.0, value_range=(-90.0, 0.0)),
         ],
         build_filter=lambda values: (
             f"agate=threshold={_fmt(values.get('threshold_db', -40))}dB:ratio={_fmt(values.get('ratio', 2))}"
@@ -427,31 +430,31 @@ EFFECTS: list = [
         ),
     ),
     EffectDefinition(
-        id="speed_no_pitch", label="Speed Without Pitch", branch="filters", category="Pitch",
+        id="speed_no_pitch", label=N_("Speed Without Pitch"), branch="filters", category=N_("Pitch"),
         manual_source="ffmpeg-filters/8-audio-filters/atempo.md",
-        params=[EffectParam("factor", "Speed Factor", "float", 1.0, value_range=(0.25, 4.0))],
+        params=[EffectParam("factor", N_("Speed Factor"), "float", 1.0, value_range=(0.25, 4.0))],
         build_filter=_speed_only_filter,
     ),
     EffectDefinition(
-        id="pitch_no_speed", label="Pitch Without Speed", branch="filters", category="Pitch",
+        id="pitch_no_speed", label=N_("Pitch Without Speed"), branch="filters", category=N_("Pitch"),
         manual_source="ffmpeg-filters/8-audio-filters/rubberband.md (asetrate/atempo fallback used by default)",
-        params=[EffectParam("factor", "Pitch Factor", "float", 1.0, value_range=(0.5, 2.0))],
+        params=[EffectParam("factor", N_("Pitch Factor"), "float", 1.0, value_range=(0.5, 2.0))],
         build_filter=_pitch_only_filter,
     ),
     EffectDefinition(
-        id="delay", label="Delay", branch="filters", category="Time-Based",
+        id="delay", label=N_("Delay"), branch="filters", category=N_("Time-Based"),
         manual_source="ffmpeg-filters/8-audio-filters/adelay.md",
-        params=[EffectParam("delay_ms", "Delay (ms)", "int", 200, value_range=(0, 10000))],
+        params=[EffectParam("delay_ms", N_("Delay (ms)"), "int", 200, value_range=(0, 10000))],
         build_filter=lambda values: f"adelay=delays={_fmt(values.get('delay_ms', 200))}:all=1",
     ),
     EffectDefinition(
-        id="echo", label="Echo", branch="filters", category="Time-Based",
+        id="echo", label=N_("Echo"), branch="filters", category=N_("Time-Based"),
         manual_source="ffmpeg-filters/8-audio-filters/aecho.md",
         params=[
-            EffectParam("in_gain", "Input Gain", "float", 0.8, value_range=(0.0, 1.0)),
-            EffectParam("out_gain", "Output Gain", "float", 0.88, value_range=(0.0, 1.0)),
-            EffectParam("delay_ms", "Delay (ms)", "int", 900, value_range=(0, 90000)),
-            EffectParam("decay", "Decay", "float", 0.4, value_range=(0.0, 1.0)),
+            EffectParam("in_gain", N_("Input Gain"), "float", 0.8, value_range=(0.0, 1.0)),
+            EffectParam("out_gain", N_("Output Gain"), "float", 0.88, value_range=(0.0, 1.0)),
+            EffectParam("delay_ms", N_("Delay (ms)"), "int", 900, value_range=(0, 90000)),
+            EffectParam("decay", N_("Decay"), "float", 0.4, value_range=(0.0, 1.0)),
         ],
         build_filter=lambda values: (
             f"aecho={_fmt(values.get('in_gain', 0.8))}:{_fmt(values.get('out_gain', 0.88))}"
@@ -459,22 +462,22 @@ EFFECTS: list = [
         ),
     ),
     EffectDefinition(
-        id="reverb_simple", label="Reverb (Algorithmic)", branch="filters", category="Time-Based",
+        id="reverb_simple", label=N_("Reverb (Algorithmic)"), branch="filters", category=N_("Time-Based"),
         manual_source="ffmpeg-filters/8-audio-filters/aecho.md (chained approximation)",
         params=[
-            EffectParam("room_size", "Room Size", "float", 0.5, value_range=(0.0, 1.0)),
-            EffectParam("decay", "Decay", "float", 0.5, value_range=(0.0, 1.0)),
+            EffectParam("room_size", N_("Room Size"), "float", 0.5, value_range=(0.0, 1.0)),
+            EffectParam("decay", N_("Decay"), "float", 0.5, value_range=(0.0, 1.0)),
         ],
         build_filter=_reverb_simple_filter,
     ),
     EffectDefinition(
-        id="chorus", label="Chorus", branch="filters", category="Time-Based",
+        id="chorus", label=N_("Chorus"), branch="filters", category=N_("Time-Based"),
         manual_source="ffmpeg-filters/8-audio-filters/chorus.md",
         params=[
-            EffectParam("delay_ms", "Delay (ms)", "float", 40.0, value_range=(20.0, 100.0)),
-            EffectParam("decay", "Decay", "float", 0.4, value_range=(0.0, 1.0)),
-            EffectParam("speed", "Speed (Hz)", "float", 0.8, value_range=(0.1, 5.0)),
-            EffectParam("depth", "Depth (ms)", "float", 2.0, value_range=(0.0, 10.0)),
+            EffectParam("delay_ms", N_("Delay (ms)"), "float", 40.0, value_range=(20.0, 100.0)),
+            EffectParam("decay", N_("Decay"), "float", 0.4, value_range=(0.0, 1.0)),
+            EffectParam("speed", N_("Speed (Hz)"), "float", 0.8, value_range=(0.1, 5.0)),
+            EffectParam("depth", N_("Depth (ms)"), "float", 2.0, value_range=(0.0, 10.0)),
         ],
         build_filter=lambda values: (
             f"chorus=0.7:0.9:{_fmt(values.get('delay_ms', 40))}:{_fmt(values.get('decay', 0.4))}"
@@ -482,12 +485,12 @@ EFFECTS: list = [
         ),
     ),
     EffectDefinition(
-        id="flanger", label="Flanger", branch="filters", category="Time-Based",
+        id="flanger", label=N_("Flanger"), branch="filters", category=N_("Time-Based"),
         manual_source="ffmpeg-filters/8-audio-filters/flanger.md",
         params=[
-            EffectParam("delay_ms", "Delay (ms)", "float", 0.0, value_range=(0.0, 30.0)),
-            EffectParam("depth_ms", "Depth (ms)", "float", 2.0, value_range=(0.0, 10.0)),
-            EffectParam("speed", "Speed (Hz)", "float", 0.5, value_range=(0.1, 10.0)),
+            EffectParam("delay_ms", N_("Delay (ms)"), "float", 0.0, value_range=(0.0, 30.0)),
+            EffectParam("depth_ms", N_("Depth (ms)"), "float", 2.0, value_range=(0.0, 10.0)),
+            EffectParam("speed", N_("Speed (Hz)"), "float", 0.5, value_range=(0.1, 10.0)),
         ],
         build_filter=lambda values: (
             f"flanger=delay={_fmt(values.get('delay_ms', 0))}:depth={_fmt(values.get('depth_ms', 2))}"
@@ -495,12 +498,12 @@ EFFECTS: list = [
         ),
     ),
     EffectDefinition(
-        id="phaser", label="Phaser", branch="filters", category="Time-Based",
+        id="phaser", label=N_("Phaser"), branch="filters", category=N_("Time-Based"),
         manual_source="ffmpeg-filters/8-audio-filters/aphaser.md",
         params=[
-            EffectParam("delay_ms", "Delay (ms)", "float", 3.0, value_range=(0.0, 5.0)),
-            EffectParam("decay", "Decay", "float", 0.4, value_range=(0.0, 0.99)),
-            EffectParam("speed", "Speed (Hz)", "float", 0.5, value_range=(0.1, 10.0)),
+            EffectParam("delay_ms", N_("Delay (ms)"), "float", 3.0, value_range=(0.0, 5.0)),
+            EffectParam("decay", N_("Decay"), "float", 0.4, value_range=(0.0, 0.99)),
+            EffectParam("speed", N_("Speed (Hz)"), "float", 0.5, value_range=(0.1, 10.0)),
         ],
         build_filter=lambda values: (
             f"aphaser=in_gain=0.4:out_gain=0.74:delay={_fmt(values.get('delay_ms', 3))}"
@@ -508,45 +511,45 @@ EFFECTS: list = [
         ),
     ),
     EffectDefinition(
-        id="convolution_reverb", label="Convolution Reverb", branch="filters", category="Time-Based",
+        id="convolution_reverb", label=N_("Convolution Reverb"), branch="filters", category=N_("Time-Based"),
         manual_source="ffmpeg-filters/8-audio-filters/afir.md",
         needs_secondary_input=True,
         params=[
-            EffectParam("impulse_response_path", "Impulse Response File", "file", ""),
-            EffectParam("dry", "Dry Gain", "float", 1.0, value_range=(0.0, 10.0)),
-            EffectParam("wet", "Wet Gain", "float", 1.0, value_range=(0.0, 10.0)),
+            EffectParam("impulse_response_path", N_("Impulse Response File"), "file", ""),
+            EffectParam("dry", N_("Dry Gain"), "float", 1.0, value_range=(0.0, 10.0)),
+            EffectParam("wet", N_("Wet Gain"), "float", 1.0, value_range=(0.0, 10.0)),
         ],
         build_filter=lambda values: f"afir=dry={_fmt(values.get('dry', 1.0))}:wet={_fmt(values.get('wet', 1.0))}",
     ),
     EffectDefinition(
-        id="bass_adjust", label="Bass (Low Shelf)", branch="filters", category="EQ",
+        id="bass_adjust", label=N_("Bass (Low Shelf)"), branch="filters", category=N_("EQ"),
         manual_source="ffmpeg-filters/8-audio-filters/bass.md",
         params=[
-            EffectParam("gain_db", "Gain (dB)", "float", 3.0, value_range=(-20.0, 20.0)),
-            EffectParam("frequency", "Shelf Frequency (Hz)", "float", 100.0, value_range=(20.0, 600.0)),
+            EffectParam("gain_db", N_("Gain (dB)"), "float", 3.0, value_range=(-20.0, 20.0)),
+            EffectParam("frequency", N_("Shelf Frequency (Hz)"), "float", 100.0, value_range=(20.0, 600.0)),
         ],
         build_filter=lambda values: (
             f"bass=g={_fmt(values.get('gain_db', 3.0))}:f={_fmt(values.get('frequency', 100))}"
         ),
     ),
     EffectDefinition(
-        id="treble_adjust", label="Treble (High Shelf)", branch="filters", category="EQ",
+        id="treble_adjust", label=N_("Treble (High Shelf)"), branch="filters", category=N_("EQ"),
         manual_source="ffmpeg-filters/8-audio-filters/treble.md",
         params=[
-            EffectParam("gain_db", "Gain (dB)", "float", 3.0, value_range=(-20.0, 20.0)),
-            EffectParam("frequency", "Shelf Frequency (Hz)", "float", 3000.0, value_range=(1000.0, 15000.0)),
+            EffectParam("gain_db", N_("Gain (dB)"), "float", 3.0, value_range=(-20.0, 20.0)),
+            EffectParam("frequency", N_("Shelf Frequency (Hz)"), "float", 3000.0, value_range=(1000.0, 15000.0)),
         ],
         build_filter=lambda values: (
             f"treble=g={_fmt(values.get('gain_db', 3.0))}:f={_fmt(values.get('frequency', 3000))}"
         ),
     ),
     EffectDefinition(
-        id="deesser", label="De-Esser", branch="filters", category="Dynamics",
+        id="deesser", label=N_("De-Esser"), branch="filters", category=N_("Dynamics"),
         manual_source="ffmpeg-filters/8-audio-filters/deesser.md",
         params=[
-            EffectParam("intensity", "Trigger Intensity (0-1)", "float", 0.0, value_range=(0.0, 1.0)),
-            EffectParam("max_deessing", "Max Treble Ducking (0-1)", "float", 0.5, value_range=(0.0, 1.0)),
-            EffectParam("frequency_keep", "Original Content Kept (0-1)", "float", 0.5, value_range=(0.0, 1.0)),
+            EffectParam("intensity", N_("Trigger Intensity (0-1)"), "float", 0.0, value_range=(0.0, 1.0)),
+            EffectParam("max_deessing", N_("Max Treble Ducking (0-1)"), "float", 0.5, value_range=(0.0, 1.0)),
+            EffectParam("frequency_keep", N_("Original Content Kept (0-1)"), "float", 0.5, value_range=(0.0, 1.0)),
         ],
         build_filter=lambda values: (
             f"deesser=i={_fmt(values.get('intensity', 0.0))}"
@@ -555,30 +558,30 @@ EFFECTS: list = [
         ),
     ),
     EffectDefinition(
-        id="crystalizer", label="Crystalizer (Transient Sharpening)", branch="filters", category="Enhancement",
+        id="crystalizer", label=N_("Crystalizer (Transient Sharpening)"), branch="filters", category=N_("Enhancement"),
         manual_source="ffmpeg-filters/8-audio-filters/crystalizer.md",
         params=[
-            EffectParam("intensity", "Intensity (-10 to 10)", "float", 2.0, value_range=(-10.0, 10.0)),
+            EffectParam("intensity", N_("Intensity (-10 to 10)"), "float", 2.0, value_range=(-10.0, 10.0)),
         ],
         build_filter=lambda values: f"crystalizer=i={_fmt(values.get('intensity', 2.0))}",
     ),
     EffectDefinition(
-        id="tremolo", label="Tremolo (Amplitude Modulation)", branch="filters", category="Time-Based",
+        id="tremolo", label=N_("Tremolo (Amplitude Modulation)"), branch="filters", category=N_("Time-Based"),
         manual_source="ffmpeg-filters/8-audio-filters/tremolo.md",
         params=[
-            EffectParam("frequency", "Modulation Frequency (Hz)", "float", 5.0, value_range=(0.1, 20000.0)),
-            EffectParam("depth", "Depth (0-1)", "float", 0.5, value_range=(0.0, 1.0)),
+            EffectParam("frequency", N_("Modulation Frequency (Hz)"), "float", 5.0, value_range=(0.1, 20000.0)),
+            EffectParam("depth", N_("Depth (0-1)"), "float", 0.5, value_range=(0.0, 1.0)),
         ],
         build_filter=lambda values: (
             f"tremolo=f={_fmt(values.get('frequency', 5.0))}:d={_fmt(values.get('depth', 0.5))}"
         ),
     ),
     EffectDefinition(
-        id="vibrato", label="Vibrato (Pitch Modulation)", branch="filters", category="Time-Based",
+        id="vibrato", label=N_("Vibrato (Pitch Modulation)"), branch="filters", category=N_("Time-Based"),
         manual_source="ffmpeg-filters/8-audio-filters/vibrato.md",
         params=[
-            EffectParam("frequency", "Modulation Frequency (Hz)", "float", 5.0, value_range=(0.1, 20000.0)),
-            EffectParam("depth", "Depth (0-1)", "float", 0.5, value_range=(0.0, 1.0)),
+            EffectParam("frequency", N_("Modulation Frequency (Hz)"), "float", 5.0, value_range=(0.1, 20000.0)),
+            EffectParam("depth", N_("Depth (0-1)"), "float", 0.5, value_range=(0.0, 1.0)),
         ],
         build_filter=lambda values: (
             f"vibrato=f={_fmt(values.get('frequency', 5.0))}:d={_fmt(values.get('depth', 0.5))}"

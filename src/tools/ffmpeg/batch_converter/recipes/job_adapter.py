@@ -24,9 +24,9 @@ class RecipeRunner(ConversionRunner):
                    log=self._on_log_line, progress=self._on_file_progress)
             result = probe(self.ffprobe_executable, pending)
             if result.duration != "?" and float(result.duration) <= 0:
-                raise ValueError("Empty output")
+                raise ValueError(_("Empty output"))
             if self.plan.video and not result.video:
-                raise ValueError("Output missing video")
+                raise ValueError(_("Output missing video"))
             if self.destination_options.get("overwrite_existing"):
                 os.replace(pending, target)
             elif os.name == "nt":
@@ -38,10 +38,10 @@ class RecipeRunner(ConversionRunner):
                 current = os.stat(item.path)
                 if (not os.path.samestat(source_stat, current) or source_stat.st_size != current.st_size
                         or source_stat.st_mtime_ns != current.st_mtime_ns or os.path.samefile(item.path, target)):
-                    return " (kept changed source)"
+                    return _(" (kept changed source)")
                 os.remove(item.path)
             except OSError as error:
-                return f" (could not delete original — {error})"
+                return _(" (could not delete original — {error})").format(error=error)
         return ""
 
     def run(self):
@@ -55,14 +55,14 @@ class RecipeRunner(ConversionRunner):
             success = True
             try:
                 if item.skip:
-                    message = f"Skipped ({item.skip}) — {item.path}"
+                    message = _("Skipped ({reason}) — {path}").format(reason=item.skip, path=item.path)
                 elif item.error:
                     raise ValueError(item.error)
                 else:
-                    message = f"OK: {item.path} -> {item.output}" + self._publish(item)
+                    message = _("OK: {path} -> {output}").format(path=item.path, output=item.output) + self._publish(item)
             except Exception as error:
                 success = False
-                message = f"FAILED: {item.path} — {error}"
+                message = _("FAILED: {path} — {error}").format(path=item.path, error=error)
             lines.append(message)
             self._on_file_completed(item.path, success, message)
         if self.destination_options.get("create_log_file"):

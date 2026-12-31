@@ -22,15 +22,15 @@ def capture(name, effects, convert=None):
 
 def check_shape(data):
     if not isinstance(data, dict) or type(data.get("schema_version")) is not int or data["schema_version"] != 1:
-        raise ValueError("Unsupported recipe version. Expected version 1.")
+        raise ValueError(_("Unsupported recipe version. Expected version 1."))
     for field, limit in (("name", 120), ("description", 2000), ("id", 64), ("created", 64), ("updated", 64)):
         text = data.get(field)
         if not isinstance(text, str) or len(text) > limit or (field != "description" and not text.strip()):
-            raise ValueError(f"Invalid recipe {field}")
+            raise ValueError(_("Invalid recipe field: {field}").format(field=field))
     if data.get("convert") is not None and not isinstance(data["convert"], dict):
-        raise ValueError("Invalid conversion settings")
+        raise ValueError(_("Invalid conversion settings"))
     if not isinstance(data.get("steps"), list) or len(data["steps"]) > 128:
-        raise ValueError("Expected an ordered list of up to 128 steps")
+        raise ValueError(_("Expected an ordered list of up to 128 steps"))
     ids = set()
     for i, item in enumerate(data["steps"], 1):
         if (not isinstance(item, dict) or not isinstance(item.get("params"), dict)
@@ -39,7 +39,7 @@ def check_shape(data):
                        for k in ("id", "effect"))
                 or not isinstance(item.get("note", ""), str) or len(item.get("note", "")) > 500
                 or item["id"] in ids):
-            raise ValueError(f"Invalid or duplicate step {i}")
+            raise ValueError(_("Invalid or duplicate step {index}").format(index=i))
         ids.add(item["id"])
     return data
 
@@ -47,16 +47,16 @@ def check_shape(data):
 def encode(data):
     raw = json.dumps(check_shape(data), sort_keys=True, ensure_ascii=False, allow_nan=False, indent=2)
     if len(raw.encode()) > MAX_BYTES:
-        raise ValueError("Recipe exceeds 1 MiB")
+        raise ValueError(_("Recipe exceeds 1 MiB"))
     return raw
 
 
 def decode(raw):
     if len(raw) > MAX_BYTES:
-        raise ValueError("Recipe exceeds 1 MiB")
+        raise ValueError(_("Recipe exceeds 1 MiB"))
     try:
         data = json.loads(raw)
         encode(data)
         return data
     except RecursionError as error:
-        raise ValueError("Recipe is nested too deeply") from error
+        raise ValueError(_("Recipe is nested too deeply")) from error

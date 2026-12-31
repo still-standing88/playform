@@ -57,8 +57,8 @@ class SettingsTab(QWidget):
         multilingual = bool(model and not model.english_only)
         self.language.setEnabled(multilingual)
         if multilingual:
-            for code, name in sorted(model.languages.items(), key=lambda item: item[1]):
-                self.language.addItem(name, code)
+            for code, name in sorted(model.languages.items(), key=lambda item: _(item[1]).casefold()):
+                self.language.addItem(_(name), code)
         self.translate.setEnabled(multilingual and "turbo" not in model.id)
         if not self.translate.isEnabled():
             self.translate.setChecked(False)

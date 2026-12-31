@@ -4,10 +4,10 @@ import threading
 import locale
 
 from pathlib import Path
-from PySide6.QtCore import QEventLoop, Qt, QTimer
+from PySide6.QtCore import QCoreApplication, QEventLoop, QLibraryInfo, Qt, QTimer, QTranslator
 from PySide6.QtGui import QFont
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
-from utilities.i18n import install_translation
+from utilities.i18n import get_locale_dir, install_translation
 from utilities.media_utils import is_external_media_url
 
 
@@ -137,7 +137,16 @@ def initialize_modules(splash):
     splash.update_message(_("Loading configuration..."))
     import app_config
     from app_config import key_config
-    install_translation(app_config.prefs.prefs.get("language"))
+    translation = install_translation(app_config.prefs.prefs.get("language"))
+    # Standard Qt buttons and menus use Qt's own catalogs.
+    language = translation.info().get("language")
+    if language:
+        app = QCoreApplication.instance()
+        translator = QTranslator(app)
+        catalog = f"qtbase_{language}"
+        if (translator.load(catalog, str(get_locale_dir() / language))
+                or translator.load(catalog, QLibraryInfo.path(QLibraryInfo.TranslationsPath))):
+            app.installTranslator(translator)
     if app_config.prefs.prefs.get("should_restart"):
         app_config.prefs.prefs["should_restart"] = False
         app_config.prefs.save()

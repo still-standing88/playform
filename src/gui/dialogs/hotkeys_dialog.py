@@ -274,7 +274,8 @@ class HotkeysDialog(QDialog):
         button_layout.addWidget(self.apply_button)
         layout.addLayout(button_layout)
 
-    def _set_action_item_text(self, item, action, category, shortcut):
+    def _set_action_item_text(self, item, shortcut):
+        action, category = item.text(0), item.parent().text(0)
         # Both columns announce with the same Name and "{action} in
         # {category}, current shortcut: {seq}" description so every row
         # reads identically whichever cell has focus ("Play/Pause ...").
@@ -307,18 +308,20 @@ class HotkeysDialog(QDialog):
         self.tree.blockSignals(True)
         self.tree.clear()
         for category_name in key_config.key_dict.keys():
-            category_item = QTreeWidgetItem(self.tree, [category_name, ""])
+            category_item = QTreeWidgetItem(self.tree, [_(category_name), ""])
             # Selectable so screen-reader/keyboard users can actually reach
             # and read category rows -- stripping ItemIsSelectable made
             # arrow-key navigation skip them entirely (unreadable).
             category_item.setFlags(category_item.flags() & ~Qt.ItemFlag.ItemIsEditable)
             category_item.setData(0, Qt.ItemDataRole.AccessibleDescriptionRole,
-                                  _("Category: {category}").format(category=category_name))
+                                  _("Category: {category}").format(category=category_item.text(0)))
             if category_name in key_config.key_config:
                 for action, shortcut in key_config.key_config[category_name].items():
-                    action_item = QTreeWidgetItem(category_item, [action, shortcut])
-                    action_item.setData(0, Qt.ItemDataRole.UserRole, category_name)
-                    self._set_action_item_text(action_item, action, category_name, shortcut)
+                    # Keep the original identifiers for saved shortcuts, including legacy spellings.
+                    label = _("Preferences") if action == "Prefrences Dialog" else _(action)
+                    action_item = QTreeWidgetItem(category_item, [label, shortcut])
+                    action_item.setData(0, Qt.ItemDataRole.UserRole, (category_name, action))
+                    self._set_action_item_text(action_item, shortcut)
                     action_item.setFlags(
                         (action_item.flags() & ~Qt.ItemFlag.ItemIsEditable)
                         | Qt.ItemFlag.ItemIsUserCheckable
@@ -336,8 +339,7 @@ class HotkeysDialog(QDialog):
         if column != 0 or item.parent() is None:
             return
         key_config.set_hotkey_enabled(
-            item.parent().text(0),
-            item.text(0),
+            *item.data(0, Qt.ItemDataRole.UserRole),
             item.checkState(0) == Qt.CheckState.Checked,
         )
 
@@ -438,11 +440,10 @@ class HotkeysDialog(QDialog):
         )
 
     def apply_edit(self, item, sequence):
-        category = item.parent().text(0)
-        action = item.text(0)
+        category, action = item.data(0, Qt.ItemDataRole.UserRole)
         key_config.set_hotkey_sequence(category, action, sequence)
-        self._set_action_item_text(item, action, category, sequence)
-        self.edit_field.set_shortcut_context(action, category)
+        self._set_action_item_text(item, sequence)
+        self.edit_field.set_shortcut_context(item.text(0), item.parent().text(0))
 
     @Slot(bool)
     def on_capture_toggled(self, armed):
@@ -483,7 +484,8 @@ class HotkeysDialog(QDialog):
             has_match = False
             for action_index in range(category_item.childCount()):
                 action_item = category_item.child(action_index)
-                matches = not query or query in action_item.text(0).casefold()
+                matches = (not query or query in action_item.text(0).casefold()
+                           or query in action_item.data(0, Qt.ItemDataRole.UserRole)[1].casefold())
                 action_item.setHidden(not matches)
                 has_match = has_match or matches
             category_item.setHidden(not has_match)
@@ -498,8 +500,7 @@ class HotkeysDialog(QDialog):
         if item is None or item.parent() is None:
             return
         self.tree.setCurrentItem(item)
-        category = item.parent().text(0)
-        action = item.text(0)
+        category, action = item.data(0, Qt.ItemDataRole.UserRole)
         is_enabled = key_config.is_hotkey_enabled(category, action)
 
         menu = QMenu(self)
@@ -513,14 +514,11 @@ class HotkeysDialog(QDialog):
             self._set_action_item_enabled(item, category, action)
         elif selected_action == unbind_action:
             key_config.set_hotkey_sequence(category, action, "")
-            self._set_action_item_text(item, action, category, "")
+            self._set_action_item_text(item, "")
         elif selected_action == reset_action:
             key_config.reset_hotkey(category, action)
             self._set_action_item_text(
-                item,
-                action,
-                category,
-                key_config.get_hotkey_sequence(category, action),
+                item, key_config.get_hotkey_sequence(category, action),
             )
             self._set_action_item_enabled(item, category, action)
 

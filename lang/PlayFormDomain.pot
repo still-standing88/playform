@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PlayForm 1.3.1\n"
 "Report-Msgid-Bugs-To: support@joybytes.dev\n"
-"POT-Creation-Date: 2026-12-14 16:30+0100\n"
+"POT-Creation-Date: 2026-12-31 06:39+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Still Standing <support@joybytes.dev>\n"
 "Language-Team: Joybytes <support@joybytes.dev>\n"
@@ -19,13 +19,17 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "  [unsaved]"
-msgstr ""
-
 msgid " %"
 msgstr ""
 
 msgid " (Max retries reached)"
+msgstr ""
+
+#, python-brace-format
+msgid " (could not delete original — {error})"
+msgstr ""
+
+msgid " (kept changed source)"
 msgstr ""
 
 msgid " Hz"
@@ -52,10 +56,16 @@ msgstr ""
 msgid " — downloaded"
 msgstr ""
 
+msgid " — replace existing file"
+msgstr ""
+
 msgid "#"
 msgstr ""
 
 msgid "&About PlayForm..."
+msgstr ""
+
+msgid "&Add step"
 msgstr ""
 
 msgid "&Add step…"
@@ -113,9 +123,6 @@ msgid "&Forward"
 msgstr ""
 
 msgid "&Go to Time..."
-msgstr ""
-
-msgid "&Include"
 msgstr ""
 
 msgid "&Language:"
@@ -224,6 +231,13 @@ msgid "(no log files)"
 msgstr ""
 
 #, python-brace-format
+msgid ", Watch status: {status}"
+msgstr ""
+
+msgid ", downloaded"
+msgstr ""
+
+#, python-brace-format
 msgid "... and {count} more"
 msgstr ""
 
@@ -241,7 +255,9 @@ msgid ": {detail}"
 msgstr ""
 
 #, python-brace-format
-msgid "<b>A new version of {app} is available!</b><br>Your version: <b>{current}</b> -> New version: <b>{new}</b>"
+msgid ""
+"<b>A new version of {app} is available!</b><br>Your version: <b>{current}</"
+"b> -> New version: <b>{new}</b>"
 msgstr ""
 
 #, python-brace-format
@@ -320,13 +336,24 @@ msgstr ""
 msgid "A modern, accessible media player for audio and video files."
 msgstr ""
 
+msgid "A podcast directory search is already running."
+msgstr ""
+
 msgid "A running log of each completed, skipped, or failed file."
 msgstr ""
 
 msgid "A/V sync"
 msgstr ""
 
-msgid "ASS and SSA subtitles carry their own styling; this decides whether the settings above override it"
+msgid "AAC (raw)"
+msgstr ""
+
+msgid "ALAC (Apple Lossless, in M4A container)"
+msgstr ""
+
+msgid ""
+"ASS and SSA subtitles carry their own styling; this decides whether the "
+"settings above override it"
 msgstr ""
 
 msgid "ASS/SSA Styling:"
@@ -338,6 +365,9 @@ msgstr ""
 msgid "Abort Downloads"
 msgstr ""
 
+msgid "About"
+msgstr ""
+
 msgid "Accessibility"
 msgstr ""
 
@@ -347,17 +377,11 @@ msgstr ""
 msgid "Action for selected gesture"
 msgstr ""
 
-msgid "Action for selected gesture:"
-msgstr ""
-
 #, python-brace-format
-msgid "Action for {gesture}:"
+msgid "Action for {gesture}"
 msgstr ""
 
 msgid "Active Tools"
-msgstr ""
-
-msgid "Active — "
 msgstr ""
 
 msgid "Add"
@@ -414,16 +438,25 @@ msgstr ""
 msgid "Add From Text File..."
 msgstr ""
 
-msgid "Add Prefix/Suffix"
+msgid "Add Tracks"
 msgstr ""
 
-msgid "Add Tracks"
+msgid "Add a file or folder on the Source tab to preview effects."
+msgstr ""
+
+msgid "Add a file or folder to preview the effects."
+msgstr ""
+
+msgid "Add a microphone, camera, screen or other source to start recording."
 msgstr ""
 
 msgid "Add a source file or folder before previewing."
 msgstr ""
 
 msgid "Add an audio effect"
+msgstr ""
+
+msgid "Add an effect"
 msgstr ""
 
 msgid "Add at least one file or folder in the Source tab."
@@ -441,6 +474,12 @@ msgstr ""
 msgid "Add audio or video"
 msgstr ""
 
+msgid "Add bookmark"
+msgstr ""
+
+msgid "Add files…"
+msgstr ""
+
 msgid "Add new"
 msgstr ""
 
@@ -448,6 +487,9 @@ msgid "Add new path to library"
 msgstr ""
 
 msgid "Add source"
+msgstr ""
+
+msgid "Add source…"
 msgstr ""
 
 msgid "Add to Database"
@@ -460,6 +502,9 @@ msgid "Add to Player Queue"
 msgstr ""
 
 msgid "Add to Queue"
+msgstr ""
+
+msgid "Add to Up Next"
 msgstr ""
 
 msgid "Add to favorites"
@@ -486,10 +531,23 @@ msgid "Added audio effects"
 msgstr ""
 
 #, python-brace-format
+msgid "Added podcast episode to Up Next: {title}"
+msgstr ""
+
+#, python-brace-format
 msgid "Added {count} track(s) to playlist"
 msgstr ""
 
+msgid "Adding a source saves this session automatically."
+msgstr ""
+
 msgid "Additional download details"
+msgstr ""
+
+msgid "Adjust video brightness"
+msgstr ""
+
+msgid "Adjust volume"
 msgstr ""
 
 msgid "Advanced"
@@ -498,7 +556,13 @@ msgstr ""
 msgid "Advanced Format Options"
 msgstr ""
 
+msgid "Afrikaans"
+msgstr ""
+
 msgid "Age limit"
+msgstr ""
+
+msgid "Albanian"
 msgstr ""
 
 msgid "Album"
@@ -507,7 +571,13 @@ msgstr ""
 msgid "Album artist"
 msgstr ""
 
+msgid "Algorithm Quality"
+msgstr ""
+
 msgid "All"
+msgstr ""
+
+msgid "All Episodes"
 msgstr ""
 
 msgid "All Files"
@@ -516,22 +586,46 @@ msgstr ""
 msgid "All Files (*.*)"
 msgstr ""
 
+msgid "All Shows"
+msgstr ""
+
+msgid "All Statuses"
+msgstr ""
+
 msgid "All available effects have already been added."
 msgstr ""
 
 msgid "All categories"
 msgstr ""
 
+msgid "All devices are available."
+msgstr ""
+
 msgid "All formats"
 msgstr ""
 
+msgid "All frames"
+msgstr ""
+
 msgid "All languages"
+msgstr ""
+
+msgid "All steps are disabled. No effects will be applied."
 msgstr ""
 
 msgid "Allow ReplayGain clipping"
 msgstr ""
 
 msgid "Already in Database"
+msgstr ""
+
+msgid "Amharic"
+msgstr ""
+
+msgid "Amount"
+msgstr ""
+
+msgid "Amount (dB or factor)"
 msgstr ""
 
 #, python-brace-format
@@ -558,6 +652,12 @@ msgstr ""
 msgid "Announcements..."
 msgstr ""
 
+msgid "Another input has the same output name"
+msgstr ""
+
+msgid "Application"
+msgstr ""
+
 msgid "Application audio"
 msgstr ""
 
@@ -573,9 +673,6 @@ msgstr ""
 msgid "Apply"
 msgstr ""
 
-msgid "Apply Changes"
-msgstr ""
-
 msgid "Apply Cover"
 msgstr ""
 
@@ -585,13 +682,19 @@ msgstr ""
 msgid "Apply Filters"
 msgstr ""
 
-msgid "Apply Slide"
+msgid "Apply changes"
 msgstr ""
 
 msgid "Apply filters button"
 msgstr ""
 
 msgid "Apply once"
+msgstr ""
+
+msgid "Arabic"
+msgstr ""
+
+msgid "Arabic (Saudi Arabia)"
 msgstr ""
 
 msgid "Are you sure you want to clear all favorites?"
@@ -603,10 +706,25 @@ msgstr ""
 msgid "Are you sure you want to reset all hotkeys to default?"
 msgstr ""
 
+msgid "Armenian"
+msgstr ""
+
 msgid "Artist"
 msgstr ""
 
+msgid "Ask Each Time"
+msgstr ""
+
 msgid "Aspect Ratio"
+msgstr ""
+
+msgid "Assamese"
+msgstr ""
+
+msgid "Attack (ms)"
+msgstr ""
+
+msgid "Attack (s)"
 msgstr ""
 
 msgid "Audio"
@@ -618,7 +736,11 @@ msgstr ""
 msgid "Audio Device:"
 msgstr ""
 
-msgid "Audio Files (*.mp3 *.flac *.m4a *.aac *.aiff *.dsf *.ogg *.opus *.wav *.wv)"
+msgid "Audio Files"
+msgstr ""
+
+msgid ""
+"Audio Files (*.mp3 *.flac *.m4a *.aac *.aiff *.dsf *.ogg *.opus *.wav *.wv)"
 msgstr ""
 
 msgid "Audio Files (*.mp3 *.wav *.flac *.ogg *.m4a);;All Files (*)"
@@ -640,6 +762,9 @@ msgstr ""
 msgid "Audio bitrate"
 msgstr ""
 
+msgid "Audio clock"
+msgstr ""
+
 msgid "Audio codec"
 msgstr ""
 
@@ -647,6 +772,9 @@ msgid "Audio defaults"
 msgstr ""
 
 msgid "Audio device"
+msgstr ""
+
+msgid "Audio files"
 msgstr ""
 
 msgid "Audio formats"
@@ -700,7 +828,7 @@ msgstr ""
 msgid "Audiobook split finished"
 msgstr ""
 
-msgid "Audiobooks / Podcasts"
+msgid "Audiobooks and podcasts"
 msgstr ""
 
 msgid "Audiobooks combined successfully"
@@ -712,19 +840,25 @@ msgstr ""
 msgid "Auto"
 msgstr ""
 
+msgid "Auto Leveling"
+msgstr ""
+
 msgid "Auto Play"
 msgstr ""
 
-msgid "Auto Updates:"
+msgid "Auto Release"
 msgstr ""
 
-msgid "Auto check for updates"
+msgid "Auto Release Level"
 msgstr ""
 
 msgid "Automatic"
 msgstr ""
 
-msgid "Automatic Thumbnail Filter"
+msgid "Automatic (any)"
+msgstr ""
+
+msgid "Automatic (safe)"
 msgstr ""
 
 msgid ""
@@ -760,10 +894,13 @@ msgstr ""
 msgid "Available: {vars}"
 msgstr ""
 
-msgid "Back"
+msgid "Average"
 msgstr ""
 
-msgid "Back to setup"
+msgid "Azerbaijani"
+msgstr ""
+
+msgid "Back"
 msgstr ""
 
 msgid "Background Colour:"
@@ -773,6 +910,43 @@ msgid "Background colour"
 msgstr ""
 
 msgid "Backward"
+msgstr ""
+
+msgid "Band Pass"
+msgstr ""
+
+msgid "Band Reject"
+msgstr ""
+
+#, python-brace-format
+msgid "Band {band}"
+msgstr ""
+
+#, python-brace-format
+msgid "Band {band} Frequency (Hz)"
+msgstr ""
+
+#, python-brace-format
+msgid "Band {band} Gain (dB)"
+msgstr ""
+
+#, python-brace-format
+msgid "Band {band} Q"
+msgstr ""
+
+msgid "Band-Pass"
+msgstr ""
+
+msgid "Bashkir"
+msgstr ""
+
+msgid "Basque"
+msgstr ""
+
+msgid "Bass (Low Shelf)"
+msgstr ""
+
+msgid "Bass (Shelf)"
 msgstr ""
 
 msgid "Batch Conversion Finished"
@@ -793,10 +967,22 @@ msgstr ""
 msgid "Batch conversion started"
 msgstr ""
 
-msgid "Begin"
+msgid "Behavior"
 msgstr ""
 
-msgid "Behavior"
+msgid "Belarusian"
+msgstr ""
+
+msgid "Bengali"
+msgstr ""
+
+msgid "Bilinear"
+msgstr ""
+
+msgid "Bilinear (fastest)"
+msgstr ""
+
+msgid "Binaural (bs2b)"
 msgstr ""
 
 msgid "Bind"
@@ -820,6 +1006,9 @@ msgstr ""
 msgid "Bitrate"
 msgstr ""
 
+msgid "Blend (Octave)"
+msgstr ""
+
 msgid "Bold"
 msgstr ""
 
@@ -829,7 +1018,13 @@ msgstr ""
 msgid "Bookmarks list"
 msgstr ""
 
+msgid "Bosnian"
+msgstr ""
+
 msgid "Both"
+msgstr ""
+
+msgid "Breton"
 msgstr ""
 
 msgid "Brightness"
@@ -840,9 +1035,6 @@ msgid "Brightness: {value}%"
 msgstr ""
 
 msgid "Browse"
-msgstr ""
-
-msgid "Browse Video"
 msgstr ""
 
 msgid "Browse for default download folder"
@@ -858,6 +1050,9 @@ msgid "Browse…"
 msgstr ""
 
 msgid "Buffering"
+msgstr ""
+
+msgid "Bulgarian"
 msgstr ""
 
 msgid "Busy"
@@ -879,6 +1074,9 @@ msgid "Cache cleared successfully"
 msgstr ""
 
 msgid "Cached ahead"
+msgstr ""
+
+msgid "Cached feed may be stale"
 msgstr ""
 
 msgid "Camera"
@@ -911,13 +1109,16 @@ msgstr ""
 msgid "Cancelling..."
 msgstr ""
 
+msgid "Cannot open file for writing"
+msgstr ""
+
 msgid "Cannot start recipe"
 msgstr ""
 
-msgid "Capture Finished"
+msgid "Cantonese"
 msgstr ""
 
-msgid "Capture Processing…"
+msgid "Capture Finished"
 msgstr ""
 
 msgid "Capture and encoding settings"
@@ -932,7 +1133,7 @@ msgstr ""
 msgid "Capture error"
 msgstr ""
 
-msgid "Capture finished"
+msgid "Capture failed"
 msgstr ""
 
 msgid "Capture interval"
@@ -941,10 +1142,7 @@ msgstr ""
 msgid "Capture key"
 msgstr ""
 
-msgid "Capture progress and output files"
-msgstr ""
-
-msgid "Capture sessions"
+msgid "Capture session"
 msgstr ""
 
 msgid "Capture settings"
@@ -964,6 +1162,9 @@ msgstr ""
 
 #, python-brace-format
 msgid "Casting to {name}"
+msgstr ""
+
+msgid "Catalan"
 msgstr ""
 
 msgid "Catalog audio files"
@@ -994,13 +1195,28 @@ msgstr ""
 msgid "Category: {category}"
 msgstr ""
 
+msgid "Center Frequency (Hz)"
+msgstr ""
+
+msgid "Centre"
+msgstr ""
+
 msgid "Change Case"
+msgstr ""
+
+msgid "Change frame rate"
 msgstr ""
 
 msgid "Channel"
 msgstr ""
 
 msgid "Channel Downloads"
+msgstr ""
+
+msgid "Channel Mode"
+msgstr ""
+
+msgid "Channel linking"
 msgstr ""
 
 msgid "Channel name"
@@ -1010,6 +1226,9 @@ msgid "Channels"
 msgstr ""
 
 msgid "Chapter"
+msgstr ""
+
+msgid "Chapter timing"
 msgstr ""
 
 msgid "Chapters"
@@ -1024,19 +1243,39 @@ msgstr ""
 msgid "Chapters shifted successfully"
 msgstr ""
 
+msgid "Character"
+msgstr ""
+
 msgid "Check"
+msgstr ""
+
+msgid "Check at least one source to record."
 msgstr ""
 
 msgid "Check at least one video to download."
 msgstr ""
 
+msgid "Check devices"
+msgstr ""
+
+msgid "Check for Updates"
+msgstr ""
+
+msgid "Check for updates automatically"
+msgstr ""
+
 msgid "Check recipe"
 msgstr ""
 
-msgid "Check the videos to download. Right-click for sorting; use Select All to toggle every checkbox."
+msgid "Check the sources to include in the recording."
 msgstr ""
 
-msgid "Check whether each source's device is still connected/available."
+msgid ""
+"Check the videos to download. Right-click for sorting; use Select All to "
+"toggle every checkbox."
+msgstr ""
+
+msgid "Check which devices are connected."
 msgstr ""
 
 msgid "Checking available sources…"
@@ -1045,16 +1284,68 @@ msgstr ""
 msgid "Checking camera resolutions…"
 msgstr ""
 
+msgid "Checking devices…"
+msgstr ""
+
 msgid "Checking files and output names…"
+msgstr ""
+
+msgid "Chinese"
+msgstr ""
+
+msgid "Chinese (Simplified, China)"
+msgstr ""
+
+msgid "Chinese (Traditional, Taiwan)"
+msgstr ""
+
+msgid "Choose Episode Format"
+msgstr ""
+
+msgid "Choose Show Download Folder"
+msgstr ""
+
+msgid "Choose a Podcast"
 msgstr ""
 
 msgid "Choose a capture source"
 msgstr ""
 
+msgid "Choose a decay of at least 0.001"
+msgstr ""
+
 msgid "Choose a destination folder."
 msgstr ""
 
+msgid "Choose a frame automatically"
+msgstr ""
+
+msgid "Choose a local impulse response file"
+msgstr ""
+
+msgid "Choose a log file in an existing folder"
+msgstr ""
+
+#, python-brace-format
+msgid "Choose a media format for {title}:"
+msgstr ""
+
+msgid "Choose a positive delay and speed up to 2 Hz"
+msgstr ""
+
+msgid "Choose a positive echo delay"
+msgstr ""
+
+msgid "Choose a preset or enter a name to save one"
+msgstr ""
+
 msgid "Choose a save location first."
+msgstr ""
+
+msgid "Choose a separate log file"
+msgstr ""
+
+msgid "Choose a timestamp"
 msgstr ""
 
 msgid "Choose a valid audiobook file."
@@ -1075,6 +1366,9 @@ msgstr ""
 msgid "Choose a valid source folder."
 msgstr ""
 
+msgid "Choose an effect above to add the first step."
+msgstr ""
+
 msgid "Choose an existing save location."
 msgstr ""
 
@@ -1093,13 +1387,24 @@ msgstr ""
 msgid "Choose an output folder."
 msgstr ""
 
+msgid "Choose either variable quality or a bit rate"
+msgstr ""
+
+msgid "Choose selected show, all episodes, or continue watching."
+msgstr ""
+
 msgid "Choose where to save the cover image."
 msgstr ""
 
 msgid "Choose which kinds of events are announced by speech"
 msgstr ""
 
-msgid "Choose which kinds of events are announced by speech. The status bar always shows the text either way -- this only controls what gets spoken aloud."
+msgid ""
+"Choose which kinds of events are announced by speech. The status bar always "
+"shows the text either way -- this only controls what gets spoken aloud."
+msgstr ""
+
+msgid "Chorus"
 msgstr ""
 
 msgid "Chroma Scaler"
@@ -1153,10 +1458,16 @@ msgstr ""
 msgid "Clear Tracks"
 msgstr ""
 
+msgid "Clear Up Next"
+msgstr ""
+
 msgid "Clear all"
 msgstr ""
 
 msgid "Clear all cached data?"
+msgstr ""
+
+msgid "Clear all steps"
 msgstr ""
 
 msgid "Clear all tracks from this playlist?"
@@ -1168,7 +1479,7 @@ msgstr ""
 msgid "Clear library"
 msgstr ""
 
-msgid "Clear steps"
+msgid "Clear repeat loop"
 msgstr ""
 
 msgid "Click Count"
@@ -1177,7 +1488,9 @@ msgstr ""
 msgid "Click already in progress"
 msgstr ""
 
-msgid "Click center: Play/Pause | Click left: Backward | Click right: Forward | Click bar: Seek"
+msgid ""
+"Click center: Play/Pause | Click left: Backward | Click right: Forward | "
+"Click bar: Seek"
 msgstr ""
 
 #, python-brace-format
@@ -1199,13 +1512,25 @@ msgstr ""
 msgid "Click to view favorite stations"
 msgstr ""
 
+msgid "Clip"
+msgstr ""
+
+msgid "Clipping"
+msgstr ""
+
 msgid "Close"
+msgstr ""
+
+msgid "Close Currently playing Media"
 msgstr ""
 
 msgid "Codec"
 msgstr ""
 
 msgid "Codec Options"
+msgstr ""
+
+msgid "Coding Method"
 msgstr ""
 
 msgid "Color Adjustments"
@@ -1229,9 +1554,6 @@ msgstr ""
 msgid "Combine failed or was cancelled"
 msgstr ""
 
-msgid "Combined Audiobook Metadata (overrides CSV, optional)"
-msgstr ""
-
 msgid "Combining Audiobooks"
 msgstr ""
 
@@ -1248,13 +1570,31 @@ msgstr ""
 msgid "Comments saved to {path}"
 msgstr ""
 
+msgid "Compand"
+msgstr ""
+
 msgid "Compare original and processed audio"
+msgstr ""
+
+msgid "Compare the first 15 seconds with and without effects."
 msgstr ""
 
 msgid "Completed"
 msgstr ""
 
 msgid "Composer"
+msgstr ""
+
+msgid "Compress Factor"
+msgstr ""
+
+msgid "Compression"
+msgstr ""
+
+msgid "Compression Level"
+msgstr ""
+
+msgid "Compressor"
 msgstr ""
 
 msgid "Confidence estimates: red below 50%, amber below 80%, green otherwise."
@@ -1264,6 +1604,9 @@ msgid "Configure FFmpeg before using recipes."
 msgstr ""
 
 msgid "Configure Touch &Gestures..."
+msgstr ""
+
+msgid "Configure Touch Gestures"
 msgstr ""
 
 msgid "Configure Voice:"
@@ -1278,10 +1621,12 @@ msgstr ""
 msgid "Confirm Removal"
 msgstr ""
 
-msgid "Confirm destination options — "
+msgid "Confirm file changes"
 msgstr ""
 
-msgid "Connect HDMI or a wireless display in Extend mode for full mpv effects. Select TV audio in PlayForm’s audio device settings."
+msgid ""
+"Connect HDMI or a wireless display in Extend mode for full mpv effects. "
+"Select TV audio in PlayForm’s audio device settings."
 msgstr ""
 
 #, python-brace-format
@@ -1300,7 +1645,16 @@ msgstr ""
 msgid "Console output. Tab key won't insert tabs inside editor."
 msgstr ""
 
+msgid "Constant Skirt Gain"
+msgstr ""
+
+msgid "Constrained"
+msgstr ""
+
 msgid "Container"
+msgstr ""
+
+msgid "Continue Watching"
 msgstr ""
 
 msgid "Contrast"
@@ -1309,7 +1663,9 @@ msgstr ""
 msgid "Controls MPV's own on-video rendering; the list above is unaffected"
 msgstr ""
 
-msgid "Controls which file types are added to the media database when a folder is cataloged for search."
+msgid ""
+"Controls which file types are added to the media database when a folder is "
+"cataloged for search."
 msgstr ""
 
 msgid "Conversion Error"
@@ -1324,8 +1680,14 @@ msgstr ""
 msgid "Convert for compatibility"
 msgstr ""
 
+msgid "Convert subtitles"
+msgstr ""
+
 #, python-brace-format
 msgid "Converting {count} subtitle file(s)"
+msgstr ""
+
+msgid "Convolution Reverb"
 msgstr ""
 
 msgid "Copied"
@@ -1340,10 +1702,13 @@ msgstr ""
 msgid "Copy Path"
 msgstr ""
 
-msgid "Copy Source URI"
+msgid "Copy Source URL"
 msgstr ""
 
 msgid "Copy Stream URL"
+msgstr ""
+
+msgid "Copy Streaming URL"
 msgstr ""
 
 msgid "Copy URL"
@@ -1355,9 +1720,6 @@ msgstr ""
 msgid "Copy to Clipboard"
 msgstr ""
 
-msgid "Copy video stream without re-encoding (fast, no quality loss)"
-msgstr ""
-
 msgid "Copyright"
 msgstr ""
 
@@ -1366,6 +1728,9 @@ msgstr ""
 
 #, python-brace-format
 msgid "Could not check sources: {error}"
+msgstr ""
+
+msgid "Could not delete recipe"
 msgstr ""
 
 msgid "Could not find a downloadable media link for this episode"
@@ -1384,6 +1749,14 @@ msgstr ""
 
 #, python-brace-format
 msgid "Could not load {file}: {error}"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Could not play {title}. The enclosure may have expired or use an unsupported "
+"format.\n"
+"\n"
+"{details}"
 msgstr ""
 
 msgid "Could not prepare the selected track for the TV."
@@ -1410,7 +1783,16 @@ msgstr ""
 msgid "Could not save gestures"
 msgstr ""
 
+msgid "Could not save recipe"
+msgstr ""
+
+msgid "Could not save speech settings."
+msgstr ""
+
 msgid "Could not split the playlist with the current settings"
+msgstr ""
+
+msgid "Could not update chapters"
 msgstr ""
 
 #, python-brace-format
@@ -1444,17 +1826,41 @@ msgstr ""
 msgid "Create Playlist"
 msgstr ""
 
+msgid "Create from current effects…"
+msgstr ""
+
 msgid "Create log file"
 msgstr ""
 
 msgid "Create playlist from folder"
 msgstr ""
 
+msgid "Create recipe…"
+msgstr ""
+
+msgid "Create thumbnails…"
+msgstr ""
+
+msgid "Create thumbnail…"
+msgstr ""
+
 #, python-brace-format
 msgid "Created and loaded playlist '{playlist_name}' with {track_count} tracks"
 msgstr ""
 
-msgid "Current Convert settings — "
+msgid "Created new playlist"
+msgstr ""
+
+msgid "Croatian"
+msgstr ""
+
+msgid "Crossfeed"
+msgstr ""
+
+msgid "Crystalizer"
+msgstr ""
+
+msgid "Crystalizer (Transient Sharpening)"
 msgstr ""
 
 msgid "Current File"
@@ -1496,6 +1902,24 @@ msgstr ""
 msgid "Customize Toolbar..."
 msgstr ""
 
+msgid "Cut Frequency (Hz)"
+msgstr ""
+
+msgid "Cutoff Frequency (Hz)"
+msgstr ""
+
+msgid "Czech"
+msgstr ""
+
+msgid "Czech (Czech Republic)"
+msgstr ""
+
+msgid "Danish"
+msgstr ""
+
+msgid "Danish (Denmark)"
+msgstr ""
+
 msgid "Dark"
 msgstr ""
 
@@ -1529,6 +1953,15 @@ msgstr ""
 msgid "Date (Oldest First)"
 msgstr ""
 
+msgid "Date modified"
+msgstr ""
+
+msgid "De-Esser"
+msgstr ""
+
+msgid "De-esser"
+msgstr ""
+
 msgid "Deband"
 msgstr ""
 
@@ -1542,15 +1975,37 @@ msgid "Debug console initialized."
 msgstr ""
 
 msgid ""
-"Debug mode is unstable and is known to crash. It should only be used to diagnose a problem, not for normal playback.\n"
+"Debug mode is unstable and is known to crash. It should only be used to "
+"diagnose a problem, not for normal playback.\n"
 "\n"
 "Restart with debug mode enabled?"
+msgstr ""
+
+msgid "Decay"
+msgstr ""
+
+msgid "Decay (s)"
+msgstr ""
+
+msgid "Decays (pipe-separated)"
 msgstr ""
 
 msgid "Decode durations (slower, more accurate)"
 msgstr ""
 
+msgid "Decoder and output"
+msgstr ""
+
 msgid "Decoder dropped frames"
+msgstr ""
+
+msgid "Decoder only"
+msgstr ""
+
+msgid "Decrease"
+msgstr ""
+
+msgid "Default"
 msgstr ""
 
 msgid "Default Download Folder:"
@@ -1574,6 +2029,15 @@ msgstr ""
 msgid "Deinterlace"
 msgstr ""
 
+msgid "Delay"
+msgstr ""
+
+msgid "Delay (ms)"
+msgstr ""
+
+msgid "Delays (ms, pipe-separated)"
+msgstr ""
+
 msgid "Delete"
 msgstr ""
 
@@ -1586,6 +2050,9 @@ msgstr ""
 msgid "Delete all feeds and cache?"
 msgstr ""
 
+msgid "Delete current bookmark"
+msgstr ""
+
 msgid "Delete original files (not recommended)"
 msgstr ""
 
@@ -1593,14 +2060,14 @@ msgstr ""
 msgid "Delete playlist '{name}'? This cannot be undone."
 msgstr ""
 
+msgid "Delete preset"
+msgstr ""
+
 #, python-brace-format
 msgid "Delete preset \"{name}\"?"
 msgstr ""
 
 msgid "Delete recipe"
-msgstr ""
-
-msgid "Delete saved recipe?"
 msgstr ""
 
 msgid "Delete saved recipe…"
@@ -1612,7 +2079,18 @@ msgstr ""
 msgid "Delete session"
 msgstr ""
 
+msgid "Delete session…"
+msgstr ""
+
 msgid "Delete source"
+msgstr ""
+
+#, python-brace-format
+msgid "Delete the saved preset “{name}”?"
+msgstr ""
+
+#, python-brace-format
+msgid "Delete the saved recipe “{name}”?"
 msgstr ""
 
 msgid "Delete the selected track?"
@@ -1623,13 +2101,33 @@ msgid "Delete the selected {count} tracks?"
 msgstr ""
 
 #, python-brace-format
+msgid "Delete “{name}”? Recorded files will be kept."
+msgstr ""
+
+#, python-brace-format
 msgid "Deleted playlist '{name}'"
 msgstr ""
 
 msgid "Deno"
 msgstr ""
 
-msgid "Deno is a secure, modern JavaScript and TypeScript runtime built on V8. PlayForm doesn't use Deno directly - yt-dlp uses it as an optional JS runtime to resolve certain sites' streaming URLs. The binary is distributed as a zip archive and extracted automatically."
+msgid ""
+"Deno is a secure, modern JavaScript and TypeScript runtime built on V8. "
+"PlayForm doesn't use Deno directly - yt-dlp uses it as an optional JS "
+"runtime to resolve certain sites' streaming URLs. The binary is distributed "
+"as a zip archive and extracted automatically."
+msgstr ""
+
+msgid "Depth"
+msgstr ""
+
+msgid "Depth (0-1)"
+msgstr ""
+
+msgid "Depth (ms)"
+msgstr ""
+
+msgid "Depths (ms, pipe-separated)"
 msgstr ""
 
 msgid "Description"
@@ -1647,13 +2145,20 @@ msgstr ""
 msgid "Destination:"
 msgstr ""
 
+msgid "Desynchronized"
+msgstr ""
+
 msgid "Detail View"
 msgstr ""
 
 msgid "Details…"
 msgstr ""
 
-msgid "Detects the spoken language or uses your selection. Can translate to English."
+msgid "Detection"
+msgstr ""
+
+msgid ""
+"Detects the spoken language or uses your selection. Can translate to English."
 msgstr ""
 
 msgid "Device"
@@ -1662,7 +2167,17 @@ msgstr ""
 msgid "Device default"
 msgstr ""
 
+#, python-brace-format
+msgid "Devices not found: {count}"
+msgstr ""
+
 msgid "Dialogs & Windows"
+msgstr ""
+
+msgid "Dialogue Normalization (dB)"
+msgstr ""
+
+msgid "Difference Coefficient"
 msgstr ""
 
 msgid "Direct Media Link"
@@ -1677,6 +2192,9 @@ msgstr ""
 msgid "Direct playback"
 msgstr ""
 
+msgid "Directory Search Failed"
+msgstr ""
+
 msgid "Disable"
 msgstr ""
 
@@ -1686,10 +2204,31 @@ msgstr ""
 msgid "Disable or remove this step to continue."
 msgstr ""
 
+msgid "Disabled"
+msgstr ""
+
+msgid "Disabled: "
+msgstr ""
+
 msgid "Disc number"
 msgstr ""
 
-msgid "Displays the contents of the selected log file"
+msgid "Discontinuous Transmission"
+msgstr ""
+
+msgid "Discover Podcasts"
+msgstr ""
+
+msgid "Discover Podcasts…"
+msgstr ""
+
+msgid "Display (drop frames)"
+msgstr ""
+
+msgid "Display (resample audio)"
+msgstr ""
+
+msgid "Documentation"
 msgstr ""
 
 msgid "Documentation Not Found"
@@ -1704,6 +2243,15 @@ msgstr ""
 msgid ""
 "Done. All selected utilities have been processed.\n"
 "You may close this dialog."
+msgstr ""
+
+msgid "Double tap: centre third"
+msgstr ""
+
+msgid "Double tap: left third"
+msgstr ""
+
+msgid "Double tap: right third"
 msgstr ""
 
 msgid "Double-click an effect to edit its parameters"
@@ -1787,7 +2335,14 @@ msgstr ""
 msgid "Download a transcription model and select it first."
 msgstr ""
 
+msgid "Download cancelled"
+msgstr ""
+
 msgid "Download categories"
+msgstr ""
+
+#, python-brace-format
+msgid "Download size: {size:.1f} MiB"
 msgstr ""
 
 msgid "Download speed limit"
@@ -1797,6 +2352,12 @@ msgid "Download the runtime or select whisper-cli."
 msgstr ""
 
 msgid "Download this channel's videos, its shorts, or both?"
+msgstr ""
+
+msgid "Downloaded"
+msgstr ""
+
+msgid "Downloaded model size does not match catalog"
 msgstr ""
 
 #, python-brace-format
@@ -1812,8 +2373,15 @@ msgstr ""
 msgid "Downloading subtitle..."
 msgstr ""
 
+msgid "Downloading the whisper.cpp runtime..."
+msgstr ""
+
 #, python-brace-format
 msgid "Downloading {count} file(s), please wait…"
+msgstr ""
+
+#, python-brace-format
+msgid "Downloading {name}"
 msgstr ""
 
 #, python-brace-format
@@ -1835,19 +2403,40 @@ msgstr ""
 msgid "Downloads list"
 msgstr ""
 
+msgid "Downloads verified and installed."
+msgstr ""
+
 msgid "Downloads:"
 msgstr ""
 
 msgid "Downscaler"
 msgstr ""
 
+msgid "Downward"
+msgstr ""
+
 msgid "Draw subtitles on the video"
+msgstr ""
+
+msgid "Drive"
 msgstr ""
 
 msgid "Dropped frames"
 msgstr ""
 
-msgid "Dump Metadata to CSV"
+msgid "Dry Gain"
+msgstr ""
+
+msgid "Dry Level"
+msgstr ""
+
+msgid "Dry Mix"
+msgstr ""
+
+msgid "Dual channel"
+msgstr ""
+
+msgid "Ducking Amount"
 msgstr ""
 
 msgid "Dumping Metadata"
@@ -1862,13 +2451,53 @@ msgstr ""
 msgid "Duplicate recipe…"
 msgstr ""
 
+msgid "Duplicate session"
+msgstr ""
+
+msgid "Duplicate source"
+msgstr ""
+
 msgid "Duration"
 msgstr ""
 
-msgid "Duration (s) / Timestamp"
+msgid "Duration (s)"
 msgstr ""
 
-msgid "During horizontal seeking, move your finger vertically to seek more precisely. Brightness changes the video, not the display hardware."
+msgid "Duration (seconds)"
+msgstr ""
+
+#, python-brace-format
+msgid "Duration: {duration}"
+msgstr ""
+
+msgid "Dutch"
+msgstr ""
+
+msgid "Dutch (Netherlands)"
+msgstr ""
+
+msgid "Dynamic Normalize (even out loud/quiet parts)"
+msgstr ""
+
+msgid "Dynamic Normalizer"
+msgstr ""
+
+msgid "Dynamics"
+msgstr ""
+
+msgid "EBU R128 Loudness (loudnorm)"
+msgstr ""
+
+msgid "EQ"
+msgstr ""
+
+msgid "EWA Lanczos Sharp (best)"
+msgstr ""
+
+msgid "Earwax"
+msgstr ""
+
+msgid "Echo"
 msgstr ""
 
 msgid "Edit"
@@ -1886,6 +2515,9 @@ msgstr ""
 msgid "Edit library path"
 msgstr ""
 
+msgid "Edit note…"
+msgstr ""
+
 msgid "Edit recipe"
 msgstr ""
 
@@ -1893,6 +2525,9 @@ msgid "Edit recipe…"
 msgstr ""
 
 msgid "Edit session"
+msgstr ""
+
+msgid "Edit session…"
 msgstr ""
 
 msgid "Edit source"
@@ -1918,10 +2553,15 @@ msgstr ""
 msgid "Effect category"
 msgstr ""
 
-msgid "Effects that will be applied to this conversion, in order. Use Add Edit or Add Filter to add more; open the context menu on an entry to edit, remove, reorder it, or press Delete to remove it."
+msgid ""
+"Effects run from top to bottom. Press Delete to remove an effect or open the "
+"context menu for more options."
 msgstr ""
 
 msgid "Empty"
+msgstr ""
+
+msgid "Empty output"
 msgstr ""
 
 msgid "Enable"
@@ -1936,9 +2576,6 @@ msgstr ""
 msgid "Enable Equalizer"
 msgstr ""
 
-msgid "Enable Framerate Transformation"
-msgstr ""
-
 msgid "Enable MPV Logging"
 msgstr ""
 
@@ -1948,13 +2585,20 @@ msgstr ""
 msgid "Enable Verbose Output"
 msgstr ""
 
+msgid "Enable gestures on the video"
+msgstr ""
+
 msgid "Enable speech accessibility feedback"
 msgstr ""
 
-msgid "Enable touchscreen gestures on the video area"
+msgid "Enable yt-dlp Logging"
 msgstr ""
 
-msgid "Enable yt-dlp Logging"
+#, python-brace-format
+msgid "Enabled steps: {count}    Output: {format}"
+msgstr ""
+
+msgid "Encoding Complexity"
 msgstr ""
 
 msgid "End"
@@ -1966,10 +2610,31 @@ msgstr ""
 msgid "End Time"
 msgstr ""
 
-msgid "End Time / Duration:"
+msgid "End Time (s)"
+msgstr ""
+
+msgid "End must be after start"
+msgstr ""
+
+msgid "End or duration"
 msgstr ""
 
 msgid "End time or duration"
+msgstr ""
+
+msgid "Engine"
+msgstr ""
+
+msgid "English"
+msgstr ""
+
+msgid "English (United Kingdom)"
+msgstr ""
+
+msgid "English (United States)"
+msgstr ""
+
+msgid "Enhancement"
 msgstr ""
 
 msgid "Enter a URL."
@@ -1981,7 +2646,13 @@ msgstr ""
 msgid "Enter a name for the merged playlist"
 msgstr ""
 
+msgid "Enter a positive duration"
+msgstr ""
+
 msgid "Enter a proxy host, or turn the proxy off."
+msgstr ""
+
+msgid "Enter a recipe name."
 msgstr ""
 
 msgid "Enter a valid http(s) URL."
@@ -2008,6 +2679,9 @@ msgstr ""
 msgid "Enter station name..."
 msgstr ""
 
+msgid "Enter/exit fullscreen"
+msgstr ""
+
 msgid "Entry Detail Text"
 msgstr ""
 
@@ -2027,8 +2701,14 @@ msgstr ""
 msgid "Error"
 msgstr ""
 
+msgid "Error Details"
+msgstr ""
+
 #, python-brace-format
 msgid "Error fetching comments: {error}"
+msgstr ""
+
+msgid "Error fetching video information:"
 msgstr ""
 
 #, python-brace-format
@@ -2060,10 +2740,31 @@ msgstr ""
 msgid "Error: {error}"
 msgstr ""
 
+#, python-brace-format
+msgid "Estimated RAM for the unquantized model: {ram} MB"
+msgstr ""
+
 msgid "Estimated output FPS"
 msgstr ""
 
-msgid "Exchange chapter markers with an Audacity label-track text file — export an audiobook's existing chapters to labels for editing, or import an edited label file back as the book's new chapters."
+msgid "Estonian"
+msgstr ""
+
+msgid ""
+"Exchange chapter markers with an Audacity label-track text file — export an "
+"audiobook's existing chapters to labels for editing, or import an edited "
+"label file back as the book's new chapters."
+msgstr ""
+
+msgid "Exciter"
+msgstr ""
+
+msgid "Existing output files will be replaced."
+msgstr ""
+
+msgid ""
+"Existing output files will be replaced. Original files will be deleted after "
+"successful conversion."
 msgstr ""
 
 msgid "Exit"
@@ -2072,19 +2773,49 @@ msgstr ""
 msgid "Exit fullscreen"
 msgstr ""
 
+msgid "Expander"
+msgstr ""
+
+msgid "Expansion"
+msgstr ""
+
+msgid "Expansion Raise Per Half-Cycle"
+msgstr ""
+
+msgid "Expected Packet Loss %"
+msgstr ""
+
+msgid "Expected an ordered list of up to 128 steps"
+msgstr ""
+
+msgid "Expected conversion settings"
+msgstr ""
+
 msgid "Explorer"
 msgstr ""
 
 msgid "Explorer Toolbar"
 msgstr ""
 
-msgid "Export Chapters → Labels"
+msgid "Export OPML…"
 msgstr ""
 
-msgid "Export JSON…"
+msgid "Export Podcast Subscriptions"
 msgstr ""
 
 msgid "Export as a new file"
+msgstr ""
+
+msgid "Export chapters as labels"
+msgstr ""
+
+msgid "Export metadata"
+msgstr ""
+
+msgid "Export metadata to CSV"
+msgstr ""
+
+msgid "Export recipe…"
 msgstr ""
 
 msgid "Extension"
@@ -2093,25 +2824,16 @@ msgstr ""
 msgid "Extra MPV Options:"
 msgstr ""
 
-msgid "Extract"
+msgid "Extra Stereo"
 msgstr ""
 
-msgid "Extract All Frames"
+msgid "Extract"
 msgstr ""
 
 msgid "Extract Cover"
 msgstr ""
 
 msgid "Extract Cover Image"
-msgstr ""
-
-msgid "Extract N Images Per Second"
-msgstr ""
-
-msgid "Extract Range"
-msgstr ""
-
-msgid "Extract Single Frame"
 msgstr ""
 
 msgid "Extracted Playlist"
@@ -2151,6 +2873,10 @@ msgstr ""
 msgid "FAILED: {error}"
 msgstr ""
 
+#, python-brace-format
+msgid "FAILED: {path} — {error}"
+msgstr ""
+
 msgid "FFmpeg"
 msgstr ""
 
@@ -2163,17 +2889,22 @@ msgstr ""
 msgid "FFmpeg is required to extract audio from this file."
 msgstr ""
 
-msgid "FFmpeg path is not configured. Use Get/Update Utilities to download FFmpeg."
+msgid ""
+"FFmpeg path is not configured. Use Get/Update Utilities to download FFmpeg."
 msgstr ""
 
 msgid "FFmpeg produced an empty file."
 msgstr ""
 
-msgid "FFmpeg provides ffmpeg and ffprobe binaries used by PlayForm tools for media conversion, extraction, and thumbnail generation. The download installs the full ffmpeg package into PlayForm's bin folder."
+msgid ""
+"FFmpeg provides ffmpeg and ffprobe binaries used by PlayForm tools for media "
+"conversion, extraction, and thumbnail generation. The download installs the "
+"full ffmpeg package into PlayForm's bin folder."
 msgstr ""
 
 #, python-brace-format
-msgid "FFmpeg version is not sufficient. Required {required}.x+, found {found}."
+msgid ""
+"FFmpeg version is not sufficient. Required {required}.x+, found {found}."
 msgstr ""
 
 #, python-brace-format
@@ -2183,10 +2914,21 @@ msgstr ""
 msgid "FFmpeg was found but does not appear to be a valid ffmpeg executable."
 msgstr ""
 
-msgid "FFmpeg was not found at the configured path. Use Get/Update Utilities to install FFmpeg."
+msgid ""
+"FFmpeg was not found at the configured path. Use Get/Update Utilities to "
+"install FFmpeg."
 msgstr ""
 
 msgid "FULL ENTRY DATA"
+msgstr ""
+
+msgid "Fade"
+msgstr ""
+
+msgid "Fade In"
+msgstr ""
+
+msgid "Fade Out"
 msgstr ""
 
 msgid "Failed"
@@ -2290,6 +3032,21 @@ msgstr ""
 msgid "Failed: {filename} — {message}"
 msgstr ""
 
+msgid "Fall Rate"
+msgstr ""
+
+msgid "Falling sawtooth"
+msgstr ""
+
+msgid "Faroese"
+msgstr ""
+
+msgid "Fast"
+msgstr ""
+
+msgid "Faster"
+msgstr ""
+
 msgid "Faster multilingual transcription. English translation is unavailable."
 msgstr ""
 
@@ -2303,7 +3060,13 @@ msgstr ""
 msgid "Favorites list"
 msgstr ""
 
+msgid "Feed Level"
+msgstr ""
+
 msgid "Feed List"
+msgstr ""
+
+msgid "Feed Refresh Paused"
 msgstr ""
 
 msgid "Feed URL updated successfully"
@@ -2315,6 +3078,12 @@ msgstr ""
 msgid "Feed already exists"
 msgstr ""
 
+msgid "Feed could not be parsed"
+msgstr ""
+
+msgid "Feed refresh is paused"
+msgstr ""
+
 msgid "Feed refreshed successfully"
 msgstr ""
 
@@ -2322,6 +3091,9 @@ msgstr ""
 msgid ""
 "Feed validation failed:\n"
 "{error}"
+msgstr ""
+
+msgid "Feedback"
 msgstr ""
 
 msgid "Fetching comments... this may take a while."
@@ -2342,13 +3114,7 @@ msgstr ""
 msgid "File"
 msgstr ""
 
-msgid "File Content Preview (Live)"
-msgstr ""
-
 msgid "File Explorer"
-msgstr ""
-
-msgid "File List (manual order)"
 msgstr ""
 
 msgid "File Name"
@@ -2364,13 +3130,13 @@ msgstr ""
 msgid "File not found: {path}"
 msgstr ""
 
-msgid "File path or http(s):// URL"
-msgstr ""
-
 msgid "File size"
 msgstr ""
 
 msgid "Filename"
+msgstr ""
+
+msgid "Filename pattern"
 msgstr ""
 
 msgid "Filename:"
@@ -2379,13 +3145,16 @@ msgstr ""
 msgid "Files"
 msgstr ""
 
-msgid "Files and folders queued for processing. Right-click, or use the Add button, to add files or folders. Select an item and press Delete to remove it."
+msgid "Files (manual order)"
 msgstr ""
 
-msgid "Files for Conversion (Batch)"
+msgid ""
+"Files and folders queued for processing. Right-click, or use the Add button, "
+"to add files or folders. Select an item and press Delete to remove it."
 msgstr ""
 
-msgid "Files in processing order. Use the Move Up/Move Down buttons to reorder."
+msgid ""
+"Files in processing order. Use the Move Up/Move Down buttons to reorder."
 msgstr ""
 
 msgid "Files to transcribe"
@@ -2403,6 +3172,18 @@ msgstr ""
 msgid "Filter by Format"
 msgstr ""
 
+msgid "Filter episode status"
+msgstr ""
+
+msgid "Filter episodes by playback or download status."
+msgstr ""
+
+msgid "Filter podcast group"
+msgstr ""
+
+msgid "Filter shows and episodes by subscription group."
+msgstr ""
+
 msgid "Filter the downloads list by status or source"
 msgstr ""
 
@@ -2416,20 +3197,32 @@ msgstr ""
 msgid "Filtering by {filter_type}: {filter_value}..."
 msgstr ""
 
-msgid "Find an edit or filter"
-msgstr ""
-
-msgid "Find and Replace"
-msgstr ""
-
 msgid "Find:"
+msgstr ""
+
+msgid "Finer"
 msgstr ""
 
 #, python-brace-format
 msgid "Finished: {path}"
 msgstr ""
 
+msgid "Finnish"
+msgstr ""
+
+msgid "Finnish (Finland)"
+msgstr ""
+
 msgid "First 15 seconds of each version, before final encoding."
+msgstr ""
+
+msgid "First scheduled refresh: about one minute after startup"
+msgstr ""
+
+msgid "Fixed"
+msgstr ""
+
+msgid "Flanger"
 msgstr ""
 
 msgid "Flip Horizontal"
@@ -2438,19 +3231,50 @@ msgstr ""
 msgid "Flip Vertical"
 msgstr ""
 
+msgid "Flip horizontal"
+msgstr ""
+
+msgid "Flip vertical"
+msgstr ""
+
 msgid "Float"
+msgstr ""
+
+msgid "Focus explorer"
+msgstr ""
+
+msgid "Focus player"
+msgstr ""
+
+msgid "Focus playlists"
+msgstr ""
+
+msgid "Focus podcasts"
+msgstr ""
+
+msgid "Focus radio"
+msgstr ""
+
+msgid "Focus recents/favorites"
 msgstr ""
 
 msgid "Folder"
 msgstr ""
 
-msgid "Folder new downloads are saved to. Leave empty to use the application's own downloads folder."
+msgid "Folder (sorted)"
+msgstr ""
+
+msgid ""
+"Folder new downloads are saved to. Leave empty to use the application's own "
+"downloads folder."
 msgstr ""
 
 msgid "Folder path"
 msgstr ""
 
-msgid "Folder podcast episodes are saved to, each feed in its own subfolder. Leave empty to use the application's own podcasts folder."
+msgid ""
+"Folder podcast episodes are saved to, each feed in its own subfolder. Leave "
+"empty to use the application's own podcasts folder."
 msgstr ""
 
 #, python-brace-format
@@ -2463,7 +3287,14 @@ msgstr ""
 msgid "Font:"
 msgstr ""
 
-msgid "For live media choose Original media or direct URL, or use an extended display."
+msgid ""
+"For finer control while seeking, slide your finger up or down. Brightness "
+"adjustments affect only the video."
+msgstr ""
+
+msgid ""
+"For live media choose Original media or direct URL, or use an extended "
+"display."
 msgstr ""
 
 msgid "Format"
@@ -2473,6 +3304,10 @@ msgid "Format (extension):"
 msgstr ""
 
 msgid "Format ID"
+msgstr ""
+
+#, python-brace-format
+msgid "Format supports at most {limit} channels"
 msgstr ""
 
 msgid "Format:"
@@ -2491,17 +3326,43 @@ msgstr ""
 msgid "Frame Dropping"
 msgstr ""
 
+msgid "Frame Duration (ms)"
+msgstr ""
+
+msgid "Frame Length (ms)"
+msgstr ""
+
 msgid "Frame Rate"
 msgstr ""
 
 msgid "Frame rate"
 msgstr ""
 
+msgid "Frame selection"
+msgstr ""
+
 #, python-brace-format
-msgid "Frame: {frame} | Time: {time} | Bitrate: {bitrate:.2f} kbps | Speed: {speed:.2f}x"
+msgid ""
+"Frame: {frame} | Time: {time} | Bitrate: {bitrate:.2f} kbps | Speed: "
+"{speed:.2f}x"
+msgstr ""
+
+msgid "Frames per second"
 msgstr ""
 
 msgid "Free up space for a temporary media copy."
+msgstr ""
+
+msgid "French"
+msgstr ""
+
+msgid "French (France)"
+msgstr ""
+
+msgid "Frequency"
+msgstr ""
+
+msgid "Frequency Keep"
 msgstr ""
 
 msgid "From FPS:"
@@ -2510,16 +3371,19 @@ msgstr ""
 msgid "From File (ffprobe)..."
 msgstr ""
 
-msgid "From File List (manual order)"
-msgstr ""
-
-msgid "From Folder (one chapter per file, sorted)"
-msgstr ""
-
 msgid "From Playback (MPV)..."
 msgstr ""
 
+msgid "From Source (yt-dlp)..."
+msgstr ""
+
+msgid "Full Entry Data"
+msgstr ""
+
 msgid "Full Entry Details"
+msgstr ""
+
+msgid "Full Path"
 msgstr ""
 
 msgid "Full Playlist"
@@ -2531,16 +3395,22 @@ msgstr ""
 msgid "Gain"
 msgstr ""
 
+msgid "Gain (dB)"
+msgstr ""
+
+msgid "Galician"
+msgstr ""
+
 msgid "Gamma"
 msgstr ""
 
+msgid "Gate"
+msgstr ""
+
+msgid "Gaussian Window"
+msgstr ""
+
 msgid "General"
-msgstr ""
-
-msgid "Generate Thumbnail(s)"
-msgstr ""
-
-msgid "Generation Mode:"
 msgstr ""
 
 msgid "Generic families such as sans-serif and monospace are accepted"
@@ -2549,25 +3419,58 @@ msgstr ""
 msgid "Genre"
 msgstr ""
 
+msgid "Georgian"
+msgstr ""
+
+msgid "German"
+msgstr ""
+
+msgid "German (Germany)"
+msgstr ""
+
 msgid "Gesture"
+msgstr ""
+
+msgid "Gesture action"
 msgstr ""
 
 msgid "Gesture cancelled"
 msgstr ""
 
+msgid "Gesture preset"
+msgstr ""
+
+msgid "Gesture recognition"
+msgstr ""
+
+msgid "Gestures"
+msgstr ""
+
 msgid "Get/Update &Utilities..."
 msgstr ""
 
-msgid "Glob Pattern"
+msgid "Glob pattern"
 msgstr ""
 
-msgid "Glob pattern"
+msgid "Global"
 msgstr ""
 
 msgid "Go to Timestamp"
 msgstr ""
 
 msgid "Go to time"
+msgstr ""
+
+msgid "Greek"
+msgstr ""
+
+msgid "Greek (Greece)"
+msgstr ""
+
+msgid "Group name (leave blank for no group):"
+msgstr ""
+
+msgid "Gujarati"
 msgstr ""
 
 msgid "HDR Tone Mapping"
@@ -2577,10 +3480,28 @@ msgstr ""
 msgid "HTTP {status}"
 msgstr ""
 
+msgid "Haas"
+msgstr ""
+
+msgid "Haitian Creole"
+msgstr ""
+
 msgid "Hardware Decoding"
 msgstr ""
 
 msgid "Hardware decoding"
+msgstr ""
+
+msgid "Hausa"
+msgstr ""
+
+msgid "Hawaiian"
+msgstr ""
+
+msgid "Hebrew"
+msgstr ""
+
+msgid "Hebrew (Israel)"
 msgstr ""
 
 msgid "Hide"
@@ -2592,7 +3513,25 @@ msgstr ""
 msgid "Hide to status bar"
 msgstr ""
 
+msgid "Hide window"
+msgstr ""
+
 msgid "Hide/Show Side Panel"
+msgstr ""
+
+msgid "High Pass"
+msgstr ""
+
+msgid "High-Pass"
+msgstr ""
+
+msgid "Hindi"
+msgstr ""
+
+msgid "Hindi (India)"
+msgstr ""
+
+msgid "Horizontal swipe"
 msgstr ""
 
 msgid "Host:"
@@ -2601,14 +3540,26 @@ msgstr ""
 msgid "Hotkeys Configuration"
 msgstr ""
 
+msgid "Hotkeys dialog"
+msgstr ""
+
 msgid "Hotkeys updated"
 msgstr ""
 
 msgid "Hue"
 msgstr ""
 
+msgid "Hungarian"
+msgstr ""
+
+msgid "Hungarian (Hungary)"
+msgstr ""
+
 #, python-brace-format
 msgid "IR file: {name}"
+msgstr ""
+
+msgid "Icelandic"
 msgstr ""
 
 msgid "Icon View"
@@ -2623,6 +3574,9 @@ msgstr ""
 msgid "Image Preview"
 msgstr ""
 
+msgid "Image path or URL"
+msgstr ""
+
 msgid "Images"
 msgstr ""
 
@@ -2632,26 +3586,52 @@ msgstr ""
 msgid "Images Per Second"
 msgstr ""
 
+msgid "Import Complete"
+msgstr ""
+
 msgid "Import Failed"
 msgstr ""
 
-msgid "Import JSON…"
-msgstr ""
-
-msgid "Import Labels → Chapters"
+msgid "Import OPML…"
 msgstr ""
 
 msgid "Import Playlist"
 msgstr ""
 
+msgid "Import Podcast Subscriptions"
+msgstr ""
+
+msgid "Import labels as chapters"
+msgstr ""
+
 msgid "Import recipe"
+msgstr ""
+
+msgid "Import recipe…"
 msgstr ""
 
 #, python-brace-format
 msgid "Imported playlist '{name}'"
 msgstr ""
 
+msgid "Importing podcast feeds..."
+msgstr ""
+
+msgid "Impulse Response File"
+msgstr ""
+
 msgid "Impulse response — "
+msgstr ""
+
+msgid "In Progress"
+msgstr ""
+
+#, python-brace-format
+msgid "In Progress ({percent}%)"
+msgstr ""
+
+#, python-brace-format
+msgid "In use: {name}"
 msgstr ""
 
 msgid "Include all subfolders"
@@ -2660,13 +3640,25 @@ msgstr ""
 msgid "Include cover art in each segment"
 msgstr ""
 
+msgid "Include current format: "
+msgstr ""
+
 msgid "Include segment timestamps"
 msgstr ""
 
 msgid "Include the whisper.cpp CPU runtime"
 msgstr ""
 
+msgid "Increase"
+msgstr ""
+
+msgid "Independent"
+msgstr ""
+
 msgid "Index Statistics"
+msgstr ""
+
+msgid "Indonesian"
 msgstr ""
 
 msgid "Info"
@@ -2678,10 +3670,19 @@ msgstr ""
 msgid "Initializing player…"
 msgstr ""
 
+msgid "Input Balance"
+msgstr ""
+
 msgid "Input Encoding:"
 msgstr ""
 
 msgid "Input File Encoding:"
+msgstr ""
+
+msgid "Input Gain"
+msgstr ""
+
+msgid "Input Level"
 msgstr ""
 
 msgid "Install Error"
@@ -2690,7 +3691,24 @@ msgstr ""
 msgid "Install the casting dependencies from requirements-runtime.txt."
 msgstr ""
 
-msgid "Install whisper-cli and add it to PATH or select it in Transcription Settings."
+msgid ""
+"Install whisper-cli and add it to PATH or select it in Transcription "
+"Settings."
+msgstr ""
+
+msgid "Insufficient disk space for download"
+msgstr ""
+
+msgid "Integrated Loudness (LUFS)"
+msgstr ""
+
+msgid "Intensity"
+msgstr ""
+
+msgid "Intensity (-10 to 10)"
+msgstr ""
+
+msgid "Interpolation"
 msgstr ""
 
 msgid "Interpolation Scaler"
@@ -2726,16 +3744,82 @@ msgstr ""
 msgid "Invalid URL"
 msgstr ""
 
+msgid "Invalid conversion settings"
+msgstr ""
+
 msgid "Invalid feed format"
+msgstr ""
+
+#, python-brace-format
+msgid "Invalid or duplicate step {index}"
+msgstr ""
+
+#, python-brace-format
+msgid "Invalid recipe field: {field}"
 msgstr ""
 
 msgid "Invalid shortcut"
 msgstr ""
 
+#, python-brace-format
+msgid "Invalid value for {label}. Expected: {expected}"
+msgstr ""
+
+msgid "Invalid video format or codec"
+msgstr ""
+
+msgid "Italian"
+msgstr ""
+
+msgid "Italian (Italy)"
+msgstr ""
+
+msgid "JPEG quality"
+msgstr ""
+
+msgid "Japanese"
+msgstr ""
+
+msgid "Japanese (Japan)"
+msgstr ""
+
+msgid "Javanese"
+msgstr ""
+
 msgid "Job Progress"
 msgstr ""
 
+msgid "Joint Stereo"
+msgstr ""
+
+msgid "Jump to 10%"
+msgstr ""
+
+msgid "Jump to 30%"
+msgstr ""
+
+msgid "Jump to 50%"
+msgstr ""
+
+msgid "Jump to 70%"
+msgstr ""
+
+msgid "Jump to 90%"
+msgstr ""
+
+msgid "Jump to beginning"
+msgstr ""
+
+msgid "Jump to the end"
+msgstr ""
+
 msgid "Just This Video"
+msgstr ""
+
+msgid "Kannada"
+msgstr ""
+
+msgid "Kazakh"
 msgstr ""
 
 msgid "Keep Original"
@@ -2753,10 +3837,37 @@ msgstr ""
 msgid "Keep all HTML tags (input)"
 msgstr ""
 
+msgid "Keep subtitle styling"
+msgstr ""
+
+msgid "Keep subtitle styling, scale only"
+msgstr ""
+
 msgid "Keep temporary files (debugging)"
 msgstr ""
 
+msgid "Keep the format selected in Convert"
+msgstr ""
+
+msgid "Keep the original video encoding"
+msgstr ""
+
 msgid "Keep unknown HTML tags (input)"
+msgstr ""
+
+msgid "Khmer"
+msgstr ""
+
+msgid "Knee"
+msgstr ""
+
+msgid "Korean"
+msgstr ""
+
+msgid "Korean (South Korea)"
+msgstr ""
+
+msgid "LPC Algorithm"
 msgstr ""
 
 msgid "Label File (Audacity format)"
@@ -2780,19 +3891,69 @@ msgstr ""
 msgid "Language:"
 msgstr ""
 
+msgid "Lao"
+msgstr ""
+
 msgid "Last Scanned"
+msgstr ""
+
+#, python-brace-format
+msgid "Last refresh issue: {error}"
+msgstr ""
+
+#, python-brace-format
+msgid "Last successful refresh: {time}"
+msgstr ""
+
+msgid "Latin"
+msgstr ""
+
+msgid "Latvian"
+msgstr ""
+
+msgid "Left"
+msgstr ""
+
+msgid "Left Delay (ms)"
+msgstr ""
+
+msgid "Left Offset"
+msgstr ""
+
+msgid "Left/side"
 msgstr ""
 
 msgid "Library"
 msgstr ""
 
+msgid "Library Settings"
+msgstr ""
+
 msgid "License"
+msgstr ""
+
+msgid "License: MIT"
 msgstr ""
 
 msgid "Light"
 msgstr ""
 
 msgid "Likes"
+msgstr ""
+
+msgid "Limit"
+msgstr ""
+
+msgid "Limit (dB)"
+msgstr ""
+
+msgid "Limiter"
+msgstr ""
+
+msgid "Linear"
+msgstr ""
+
+msgid "Lingala"
 msgstr ""
 
 msgid "Link"
@@ -2816,7 +3977,9 @@ msgstr ""
 msgid "List of favorite media files"
 msgstr ""
 
-msgid "List of folders added to the media database, with file count and last scan time."
+msgid ""
+"List of folders added to the media database, with file count and last scan "
+"time."
 msgstr ""
 
 msgid "List of log files in the application's logs folder"
@@ -2826,6 +3989,9 @@ msgid "List of radio stations. Right-click or double-click for options."
 msgstr ""
 
 msgid "List of recently opened media files"
+msgstr ""
+
+msgid "Lithuanian"
 msgstr ""
 
 msgid "Live"
@@ -2869,6 +4035,9 @@ msgstr ""
 msgid "Loaded {count} subtitle events"
 msgstr ""
 
+msgid "Loading URL:"
+msgstr ""
+
 #, python-brace-format
 msgid "Loading URL: {url}"
 msgstr ""
@@ -2890,7 +4059,14 @@ msgid "Loading playlist: {title}"
 msgstr ""
 
 #, python-brace-format
+msgid "Loading podcast episode: {title}"
+msgstr ""
+
+#, python-brace-format
 msgid "Loading {filter_type}..."
+msgstr ""
+
+msgid "Loading:"
 msgstr ""
 
 #, python-brace-format
@@ -2906,13 +4082,13 @@ msgstr ""
 msgid "Log"
 msgstr ""
 
-msgid "Log File Viewer"
+msgid "Log contents"
 msgstr ""
 
 msgid "Log file path"
 msgstr ""
 
-msgid "Logs Files List"
+msgid "Log files"
 msgstr ""
 
 msgid "Logs Viewer"
@@ -2920,6 +4096,12 @@ msgstr ""
 
 #, python-brace-format
 msgid "Logs folder: {path}"
+msgstr ""
+
+msgid "Long press"
+msgstr ""
+
+msgid "Long press duration"
 msgstr ""
 
 msgid "Looking for Google Cast and DLNA TVs…"
@@ -2931,16 +4113,48 @@ msgstr ""
 msgid "Lost the Google Cast connection."
 msgstr ""
 
+msgid "Loudness"
+msgstr ""
+
+msgid "Loudness Range (LRA)"
+msgstr ""
+
+msgid "Low Pass"
+msgstr ""
+
+msgid "Low delay"
+msgstr ""
+
+msgid "Low-Pass"
+msgstr ""
+
+msgid "Lower Frequency Limit"
+msgstr ""
+
+msgid "Lowpass Cutoff (Hz)"
+msgstr ""
+
+msgid "Luxembourgish"
+msgstr ""
+
 msgid "Lyrics tag editor"
 msgstr ""
 
 msgid "Lyrics:"
 msgstr ""
 
+msgid "M4A / MPEG-4 Audio (AAC in MP4 container)"
+msgstr ""
+
+msgid "M4B / Audiobook (AAC in MP4 container)"
+msgstr ""
+
 msgid "M4B Audiobook (*.m4b)"
 msgstr ""
 
-msgid "MP3 Audio (*.mp3);;WAV Audio (*.wav);;OGG Audio (*.ogg);;FLAC Audio (*.flac);;All Files (*.*)"
+msgid ""
+"MP3 Audio (*.mp3);;WAV Audio (*.wav);;OGG Audio (*.ogg);;FLAC Audio "
+"(*.flac);;All Files (*.*)"
 msgstr ""
 
 msgid "MPV Logging:"
@@ -2952,10 +4166,34 @@ msgstr ""
 msgid "MPV reported no properties for the current media."
 msgstr ""
 
+msgid "Macedonian"
+msgstr ""
+
 msgid "Main Toolbar"
 msgstr ""
 
+msgid "Main interface"
+msgstr ""
+
 msgid "Main video playback area"
+msgstr ""
+
+msgid "Makeup Gain"
+msgstr ""
+
+msgid "Makeup Gain (dB)"
+msgstr ""
+
+msgid "Malagasy"
+msgstr ""
+
+msgid "Malay"
+msgstr ""
+
+msgid "Malayalam"
+msgstr ""
+
+msgid "Maltese"
 msgstr ""
 
 msgid "Manage &Database..."
@@ -2976,20 +4214,74 @@ msgstr ""
 msgid "Manage Database restored"
 msgstr ""
 
-msgid "Manual Frame Selection"
+msgid "Maori"
 msgstr ""
 
-msgid "Mappings"
+msgid "Marathi"
+msgstr ""
+
+msgid "Mark as Played"
+msgstr ""
+
+msgid "Mark as Unplayed"
 msgstr ""
 
 #, python-brace-format
 msgid "Mark {index}: {minutes:02d}:{seconds:02d}"
 msgstr ""
 
+msgid "Mark1 position"
+msgstr ""
+
+msgid "Mark10 position"
+msgstr ""
+
+msgid "Mark2 position"
+msgstr ""
+
+msgid "Mark3 position"
+msgstr ""
+
+msgid "Mark4 position"
+msgstr ""
+
+msgid "Mark5 position"
+msgstr ""
+
+msgid "Mark6 position"
+msgstr ""
+
+msgid "Mark7 position"
+msgstr ""
+
+msgid "Mark8 position"
+msgstr ""
+
+msgid "Mark9 position"
+msgstr ""
+
 msgid "Matching edits and filters"
 msgstr ""
 
+msgid "Max Bitrate (kbps)"
+msgstr ""
+
+msgid "Max Expansion Factor"
+msgstr ""
+
+msgid "Max Gain"
+msgstr ""
+
+msgid "Max Gain Factor"
+msgstr ""
+
 msgid "Max Parallel Downloads:"
+msgstr ""
+
+msgid "Max Treble Ducking (0-1)"
+msgstr ""
+
+msgid "Max True Peak (dBTP)"
 msgstr ""
 
 msgid "Maximize"
@@ -2998,7 +4290,16 @@ msgstr ""
 msgid "Maximize Controls"
 msgstr ""
 
+msgid "Maximum"
+msgstr ""
+
+msgid "Maximum images"
+msgstr ""
+
 msgid "Maximum parallel downloads"
+msgstr ""
+
+msgid "Maximum volume"
 msgstr ""
 
 msgid "Media"
@@ -3019,7 +4320,8 @@ msgstr ""
 msgid "Media Preview"
 msgstr ""
 
-msgid "Media preparation failed. Check FFmpeg, disk space and stream availability."
+msgid ""
+"Media preparation failed. Check FFmpeg, disk space and stream availability."
 msgstr ""
 
 msgid "MediaCap"
@@ -3031,7 +4333,9 @@ msgstr ""
 msgid "MediaCap could not read camera resolutions. You can use the default."
 msgstr ""
 
-msgid "MediaCap records audio and video from any input or output device, including applications and windows. It is used by the multi device capture tool."
+msgid ""
+"MediaCap records audio and video from any input or output device, including "
+"applications and windows. It is used by the multi device capture tool."
 msgstr ""
 
 msgid "Merge"
@@ -3041,9 +4345,6 @@ msgid "Merge Playlists"
 msgstr ""
 
 msgid "Merge Playlists..."
-msgstr ""
-
-msgid "Metadata Dump"
 msgstr ""
 
 msgid "Metadata Error"
@@ -3056,6 +4357,9 @@ msgstr ""
 msgid "Metadata dump finished ({count} rows)"
 msgstr ""
 
+msgid "Metadata overrides (optional)"
+msgstr ""
+
 msgid "MicroDVD"
 msgstr ""
 
@@ -3063,6 +4367,24 @@ msgid "Microphone"
 msgstr ""
 
 msgid "Microphone and system mix"
+msgstr ""
+
+msgid "Mid"
+msgstr ""
+
+msgid "Mid/side"
+msgstr ""
+
+msgid "Middle Source"
+msgstr ""
+
+msgid "Min Bitrate (kbps)"
+msgstr ""
+
+msgid "Min Silence Duration (ms)"
+msgstr ""
+
+msgid "Min Silence Duration (s)"
 msgstr ""
 
 msgid "Minimize"
@@ -3083,10 +4405,27 @@ msgstr ""
 msgid "Minimum Silence Duration"
 msgstr ""
 
+msgid "Minimum swipe distance"
+msgstr ""
+
+#, python-brace-format
+msgid "Missing FFmpeg encoders: {names}"
+msgstr ""
+
+#, python-brace-format
+msgid "Missing FFmpeg filters: {names}"
+msgstr ""
+
 msgid "Missing Playlist"
 msgstr ""
 
+msgid "Mix"
+msgstr ""
+
 msgid "Mixed audio"
+msgstr ""
+
+msgid "Mode"
 msgstr ""
 
 msgid "Model download progress"
@@ -3096,6 +4435,18 @@ msgid "Model required"
 msgstr ""
 
 msgid "Model specifications and languages"
+msgstr ""
+
+msgid "Modulation"
+msgstr ""
+
+msgid "Modulation Frequency (Hz)"
+msgstr ""
+
+msgid "Modulation Type"
+msgstr ""
+
+msgid "Mongolian"
 msgstr ""
 
 msgid "Monitor"
@@ -3111,6 +4462,15 @@ msgid "More Options"
 msgstr ""
 
 msgid "More playback options..."
+msgstr ""
+
+msgid "More recipe actions"
+msgstr ""
+
+msgid "More session actions"
+msgstr ""
+
+msgid "More step actions"
 msgstr ""
 
 msgid "Motion Interpolation"
@@ -3144,6 +4504,9 @@ msgstr ""
 msgid "Multiplier applied on top of the font size"
 msgstr ""
 
+msgid "Multiply"
+msgstr ""
+
 msgid "Mute"
 msgstr ""
 
@@ -3160,16 +4523,19 @@ msgstr ""
 msgid "Mute/Unmute"
 msgstr ""
 
+msgid "Myanmar"
+msgstr ""
+
 msgid "N/A"
 msgstr ""
 
 msgid "Name"
 msgstr ""
 
-msgid "Name (A\\u2013Z)"
+msgid "Name (A–Z)"
 msgstr ""
 
-msgid "Name (Z\\u2013A)"
+msgid "Name (Z–A)"
 msgstr ""
 
 msgid "Name:"
@@ -3184,19 +4550,31 @@ msgstr ""
 msgid "Narrator"
 msgstr ""
 
+msgid "Nearest neighbour"
+msgstr ""
+
+msgid "Nepali"
+msgstr ""
+
 msgid "Network"
 msgstr ""
 
 msgid "Network Proxy"
 msgstr ""
 
+msgid "Network error"
+msgstr ""
+
 msgid "Never"
+msgstr ""
+
+msgid "New"
 msgstr ""
 
 msgid "New Preset"
 msgstr ""
 
-msgid "New empty recipe…"
+msgid "New mark at current position"
 msgstr ""
 
 msgid "New playlist name:"
@@ -3208,16 +4586,16 @@ msgstr ""
 msgid "New session"
 msgstr ""
 
-msgid "New session..."
-msgstr ""
-
-msgid "New session…"
-msgstr ""
-
 msgid "New..."
 msgstr ""
 
 msgid "Newest first"
+msgstr ""
+
+msgid "New…"
+msgstr ""
+
+msgid "Next"
 msgstr ""
 
 msgid "Next Line"
@@ -3226,7 +4604,23 @@ msgstr ""
 msgid "Next Track"
 msgstr ""
 
+msgid "Next bookmark"
+msgstr ""
+
+msgid "Next repeat loop"
+msgstr ""
+
+#, python-brace-format
+msgid "Next scheduled refresh: {time}"
+msgstr ""
+
+msgid "Next subtitle line"
+msgstr ""
+
 msgid "Next track"
+msgstr ""
+
+msgid "No"
 msgstr ""
 
 msgid "No Destination"
@@ -3254,6 +4648,9 @@ msgid "No Media Found"
 msgstr ""
 
 msgid "No Metadata"
+msgstr ""
+
+msgid "No New Shows"
 msgstr ""
 
 msgid "No Output"
@@ -3287,10 +4684,23 @@ msgstr ""
 msgid "No active download — {summary}"
 msgstr ""
 
+msgid ""
+"No bundled whisper-cli runtime is available for this platform. Select an "
+"installed whisper-cli in Transcription Settings."
+msgstr ""
+
+msgid "No cached episodes are available while feed refresh is paused."
+msgstr ""
+
 msgid "No changes to save."
 msgstr ""
 
 msgid "No devices found. Check that your TV is on the same network."
+msgstr ""
+
+msgid ""
+"No devices or windows found. Connect a device or open a window, then select "
+"Refresh."
 msgstr ""
 
 msgid "No direct media link found for this entry."
@@ -3314,16 +4724,31 @@ msgstr ""
 msgid "No file loaded."
 msgstr ""
 
+msgid "No files matched the selected sources"
+msgstr ""
+
 msgid "No folder being scanned"
 msgstr ""
 
 msgid "No links could be resolved."
 msgstr ""
 
+msgid "No matching effects"
+msgstr ""
+
+msgid "No matching gestures. Try a different search."
+msgstr ""
+
 msgid "No media loaded"
 msgstr ""
 
 msgid "No models downloaded"
+msgstr ""
+
+msgid "No new podcast subscriptions were found."
+msgstr ""
+
+msgid "No new valid subscriptions were found."
 msgstr ""
 
 msgid "No output from yt-dlp"
@@ -3351,7 +4776,13 @@ msgstr ""
 msgid "No proxy"
 msgstr ""
 
+msgid "No readable audio stream"
+msgstr ""
+
 msgid "No recent files"
+msgstr ""
+
+msgid "No recipe"
 msgstr ""
 
 msgid "No release notes provided."
@@ -3370,9 +4801,6 @@ msgid "No session"
 msgstr ""
 
 msgid "No sources"
-msgstr ""
-
-msgid "No sources of this type are available. Connect the device or open the target, then refresh."
 msgstr ""
 
 msgid "No speech detected."
@@ -3406,13 +4834,56 @@ msgid ""
 "{count} line(s) were skipped."
 msgstr ""
 
+#, python-brace-format
+msgid "No usable {kind} measurement from FFmpeg"
+msgstr ""
+
 msgid "No zip archive found in this release."
 msgstr ""
 
 msgid "No."
 msgstr ""
 
+msgid "Noise Floor"
+msgstr ""
+
+msgid "Noise Floor (dB)"
+msgstr ""
+
+msgid "Noise Gate"
+msgstr ""
+
+msgid "Noise Reduction"
+msgstr ""
+
+msgid "Noise Reduction (FFT Denoiser)"
+msgstr ""
+
+msgid "Noise Reduction (FFT)"
+msgstr ""
+
+msgid "Noise Reduction (NLM)"
+msgstr ""
+
+msgid "Noise Reduction (dB)"
+msgstr ""
+
+msgid "Noise Type"
+msgstr ""
+
 msgid "None"
+msgstr ""
+
+msgid "Normalize Peak"
+msgstr ""
+
+msgid "Normalize RMS"
+msgstr ""
+
+msgid "Norwegian"
+msgstr ""
+
+msgid "Norwegian (Norway)"
 msgstr ""
 
 msgid "Not Found"
@@ -3421,10 +4892,10 @@ msgstr ""
 msgid "Not Supported"
 msgstr ""
 
-msgid "Note"
+msgid "Notch (Band-Reject)"
 msgstr ""
 
-msgid "Note…"
+msgid "Note"
 msgstr ""
 
 msgid "Notifications"
@@ -3444,10 +4915,10 @@ msgstr ""
 msgid "Now playing: {title} ({position}/{total})"
 msgstr ""
 
-msgid "Number of Images to Generate:"
+msgid "Number of images to generate from scene changes"
 msgstr ""
 
-msgid "Number of images to generate from scene changes"
+msgid "Nynorsk"
 msgstr ""
 
 msgid "OK"
@@ -3469,10 +4940,26 @@ msgstr ""
 msgid "OK: wrote {count} row(s)."
 msgstr ""
 
-msgid "Off"
+#, python-brace-format
+msgid "OK: {path} -> {output}"
 msgstr ""
 
-msgid "Off — "
+msgid "OPML Export Failed"
+msgstr ""
+
+msgid "OPML Import Failed"
+msgstr ""
+
+msgid "OPML files (*.opml *.xml)"
+msgstr ""
+
+msgid "OPML files (*.opml)"
+msgstr ""
+
+msgid "Occitan"
+msgstr ""
+
+msgid "Off"
 msgstr ""
 
 msgid "Oldest first"
@@ -3481,7 +4968,7 @@ msgstr ""
 msgid "Omit FPS declaration (output)"
 msgstr ""
 
-msgid "On / off"
+msgid "On"
 msgstr ""
 
 msgid "On-Video Rendering"
@@ -3490,7 +4977,7 @@ msgstr ""
 msgid "One or more update files failed to download. Please try again later."
 msgstr ""
 
-msgid "Only in fullscreen"
+msgid "One-finger swipes"
 msgstr ""
 
 msgid "Open"
@@ -3532,10 +5019,28 @@ msgstr ""
 msgid "Open URL"
 msgstr ""
 
+msgid "Open a text file or save speech as audio from the context menu."
+msgstr ""
+
+msgid "Open file"
+msgstr ""
+
+msgid "Open folder"
+msgstr ""
+
 msgid "Open in Explorer"
 msgstr ""
 
 msgid "Open media first."
+msgstr ""
+
+msgid "Open text file"
+msgstr ""
+
+msgid "Open the current effects in the recipe editor."
+msgstr ""
+
+msgid "Opened"
 msgstr ""
 
 msgid "Opening the next track…"
@@ -3547,6 +5052,9 @@ msgstr ""
 msgid "Optimized for English speech. Language selection is automatic."
 msgstr ""
 
+msgid "Optional"
+msgstr ""
+
 msgid "Optional if the CSV specifies output_path"
 msgstr ""
 
@@ -3556,7 +5064,10 @@ msgstr ""
 msgid "Ordered file list"
 msgstr ""
 
-msgid "Ordered steps. Activate to edit."
+msgid "Original Content Kept (0-1)"
+msgstr ""
+
+msgid "Original files will be deleted after successful conversion."
 msgstr ""
 
 msgid "Original format"
@@ -3583,7 +5094,13 @@ msgstr ""
 msgid "Output"
 msgstr ""
 
+msgid "Output &format"
+msgstr ""
+
 msgid "Output .m4b file path"
+msgstr ""
+
+msgid "Output Balance"
 msgstr ""
 
 msgid "Output CSV"
@@ -3604,23 +5121,40 @@ msgstr ""
 msgid "Output Format:"
 msgstr ""
 
+msgid "Output Gain"
+msgstr ""
+
+msgid "Output Level"
+msgstr ""
+
+msgid "Output Mode"
+msgstr ""
+
+msgid "Output already exists"
+msgstr ""
+
 msgid "Output audiobook file path"
 msgstr ""
 
-msgid "Output directory"
+msgid "Output folder"
 msgstr ""
 
 msgid "Output folder path"
 msgstr ""
 
-#, python-brace-format
-msgid "Output folder: {path}"
-msgstr ""
-
 msgid "Output frame rate"
 msgstr ""
 
+msgid "Output is a directory"
+msgstr ""
+
+msgid "Output missing video"
+msgstr ""
+
 msgid "Output must be a different file from the source."
+msgstr ""
+
+msgid "Output only"
 msgstr ""
 
 msgid "Output resolution"
@@ -3629,10 +5163,34 @@ msgstr ""
 msgid "Overall progress"
 msgstr ""
 
+msgid "Override with app settings"
+msgstr ""
+
+msgid "Override, keeping positions"
+msgstr ""
+
+msgid "Oversample"
+msgstr ""
+
 msgid "Overwrite existing files (not recommended)"
 msgstr ""
 
 msgid "Page Link"
+msgstr ""
+
+msgid "Pan down"
+msgstr ""
+
+msgid "Pan left"
+msgstr ""
+
+msgid "Pan right"
+msgstr ""
+
+msgid "Pan up"
+msgstr ""
+
+msgid "Pan video"
 msgstr ""
 
 #, python-brace-format
@@ -3642,7 +5200,10 @@ msgstr ""
 msgid "Panels"
 msgstr ""
 
-msgid "Parameters..."
+msgid "Parameters"
+msgstr ""
+
+msgid "Parametric EQ (3-Band)"
 msgstr ""
 
 msgid "Parent Directory"
@@ -3654,7 +5215,13 @@ msgid ""
 "Part 2: tracks {b}-{c}"
 msgstr ""
 
+msgid "Pashto"
+msgstr ""
+
 msgid "Password:"
+msgstr ""
+
+msgid "Patch Radius (ms)"
 msgstr ""
 
 msgid "Path"
@@ -3682,6 +5249,12 @@ msgstr ""
 msgid "Pause Download"
 msgstr ""
 
+msgid "Pause Feed Refreshes"
+msgstr ""
+
+msgid "Pause/Resume capture"
+msgstr ""
+
 msgid "Paused"
 msgstr ""
 
@@ -3689,13 +5262,43 @@ msgstr ""
 msgid "Paused — {label}"
 msgstr ""
 
+msgid "Peak"
+msgstr ""
+
 msgid "Per-file results"
+msgstr ""
+
+msgid "Persian"
+msgstr ""
+
+msgid "Phase"
+msgstr ""
+
+msgid "Phase (deg)"
+msgstr ""
+
+msgid "Phaser"
+msgstr ""
+
+msgid "Pinch"
 msgstr ""
 
 msgid "Pitch"
 msgstr ""
 
-msgid "Pitch (SAPI XML tag)"
+msgid "Pitch (SAPI)"
+msgstr ""
+
+msgid "Pitch Factor"
+msgstr ""
+
+msgid "Pitch Scale"
+msgstr ""
+
+msgid "Pitch Shift"
+msgstr ""
+
+msgid "Pitch Without Speed"
 msgstr ""
 
 msgid "Pixel format"
@@ -3704,10 +5307,16 @@ msgstr ""
 msgid "Play"
 msgstr ""
 
+msgid "Play Downloaded Copy"
+msgstr ""
+
 msgid "Play Entry"
 msgstr ""
 
 msgid "Play Station"
+msgstr ""
+
+msgid "Play from Beginning"
 msgstr ""
 
 msgid "Play original"
@@ -3735,6 +5344,9 @@ msgstr ""
 
 #, python-brace-format
 msgid "Playback error: {details}"
+msgstr ""
+
+msgid "Played"
 msgstr ""
 
 msgid "Player"
@@ -3835,7 +5447,28 @@ msgstr ""
 msgid "Please select at least two playlists to merge"
 msgstr ""
 
+msgid "Podcast Playback Error"
+msgstr ""
+
 msgid "Podcast Queue"
+msgstr ""
+
+msgid "Podcast Refresh Interval"
+msgstr ""
+
+msgid "Podcast Retention"
+msgstr ""
+
+msgid "Podcast episode"
+msgstr ""
+
+msgid "Podcast episode view"
+msgstr ""
+
+msgid "Podcast show"
+msgstr ""
+
+msgid "Podcast subscription added."
 msgstr ""
 
 msgid "Podcasts"
@@ -3850,7 +5483,25 @@ msgstr ""
 msgid "Podcasts folder"
 msgstr ""
 
+msgid "Poles"
+msgstr ""
+
+msgid "Polish"
+msgstr ""
+
+msgid "Polish (Poland)"
+msgstr ""
+
 msgid "Port:"
+msgstr ""
+
+msgid "Portuguese"
+msgstr ""
+
+msgid "Portuguese (Brazil)"
+msgstr ""
+
+msgid "Portuguese (Portugal)"
 msgstr ""
 
 msgid "Position"
@@ -3862,7 +5513,16 @@ msgstr ""
 msgid "Positive values delay audio, negative values advance it"
 msgstr ""
 
+msgid "Practice"
+msgstr ""
+
 msgid "Preamp"
+msgstr ""
+
+msgid "Prefer Audio"
+msgstr ""
+
+msgid "Prefer Video"
 msgstr ""
 
 msgid "Preferences"
@@ -3871,10 +5531,16 @@ msgstr ""
 msgid "Preferences saved"
 msgstr ""
 
+msgid "Preferred Episode Format"
+msgstr ""
+
 msgid "Preferred Language:"
 msgstr ""
 
 msgid "Preferred subtitle language"
+msgstr ""
+
+msgid "Prefix or suffix"
 msgstr ""
 
 msgid "Prefix:"
@@ -3883,7 +5549,11 @@ msgstr ""
 msgid "Preparing TV playback…"
 msgstr ""
 
-msgid "Preparing a seekable copy with FFmpeg. Long videos can take several minutes."
+msgid ""
+"Preparing a seekable copy with FFmpeg. Long videos can take several minutes."
+msgstr ""
+
+msgid "Preparing audio preview…"
 msgstr ""
 
 msgid "Preparing..."
@@ -3904,13 +5574,19 @@ msgstr ""
 msgid "Preset:"
 msgstr ""
 
+msgid "Press Enter to edit a step that has settings."
+msgstr ""
+
 msgid "Preview"
 msgstr ""
 
 msgid "Preview finished. Select Preview to run it again."
 msgstr ""
 
-msgid "Preview output — stereo WAV"
+msgid "Preview format: stereo WAV"
+msgstr ""
+
+msgid "Preview the first 15 seconds of"
 msgstr ""
 
 msgid "Preview this source"
@@ -3927,10 +5603,22 @@ msgstr ""
 msgid "Preview…"
 msgstr ""
 
+msgid "Previous"
+msgstr ""
+
 msgid "Previous Line"
 msgstr ""
 
 msgid "Previous Track"
+msgstr ""
+
+msgid "Previous bookmark"
+msgstr ""
+
+msgid "Previous repeat loop"
+msgstr ""
+
+msgid "Previous subtitle line"
 msgstr ""
 
 msgid "Previous track"
@@ -3959,7 +5647,7 @@ msgstr ""
 msgid "Processing file {current} of {total}: {filename}"
 msgstr ""
 
-msgid "Processing only — leave Convert unchanged"
+msgid "Processing order"
 msgstr ""
 
 msgid "Processing subtitle file"
@@ -3969,6 +5657,9 @@ msgid "Processing subtitle file..."
 msgstr ""
 
 msgid "Processing..."
+msgstr ""
+
+msgid "Profile"
 msgstr ""
 
 msgid "Progress"
@@ -4007,7 +5698,16 @@ msgstr ""
 msgid "Publisher"
 msgstr ""
 
-msgid "Quality (JPEG/WebP)"
+msgid "Pulsator"
+msgstr ""
+
+msgid "Pulse Width"
+msgstr ""
+
+msgid "Punjabi"
+msgstr ""
+
+msgid "Quadratic"
 msgstr ""
 
 msgid "Queue every YouTube video link listed in a text file"
@@ -4047,7 +5747,22 @@ msgstr ""
 msgid "Radio stations list"
 msgstr ""
 
+msgid "Raise Rate"
+msgstr ""
+
+msgid "Range"
+msgstr ""
+
+msgid "Range (dB)"
+msgstr ""
+
+msgid "Rate"
+msgstr ""
+
 msgid "Rate:"
+msgstr ""
+
+msgid "Ratio"
 msgstr ""
 
 msgid "Raw ffmpeg output streamed live as the job runs."
@@ -4063,6 +5778,10 @@ msgid "Ready"
 msgstr ""
 
 msgid "Ready - Enter search term or select filters"
+msgstr ""
+
+#, python-brace-format
+msgid "Ready: {ready}    Skipped: {skipped}    Errors: {failed}"
 msgstr ""
 
 msgid "Recent files list"
@@ -4083,13 +5802,19 @@ msgstr ""
 msgid "Recipe &name"
 msgstr ""
 
+msgid "Recipe exceeds 1 MiB"
+msgstr ""
+
+msgid "Recipe is nested too deeply"
+msgstr ""
+
+msgid "Recipe steps"
+msgstr ""
+
 msgid "Recipe steps and per-file results"
 msgstr ""
 
-msgid "Recipe to review and apply"
-msgstr ""
-
-msgid "Recipes"
+msgid "Recognized gesture"
 msgstr ""
 
 msgid "Record the next key combination you press instead of typing it."
@@ -4099,7 +5824,9 @@ msgid "Recording"
 msgstr ""
 
 #, python-brace-format
-msgid "Recording for {action}. Press the desired key combination; releasing it accepts. Escape cancels."
+msgid ""
+"Recording for {action}. Press the desired key combination; releasing it "
+"accepts. Escape cancels."
 msgstr ""
 
 msgid "Refresh"
@@ -4111,7 +5838,13 @@ msgstr ""
 msgid "Refresh Feed"
 msgstr ""
 
-msgid "Refresh status"
+msgid "Refresh Feeds Daily"
+msgstr ""
+
+msgid "Refresh feeds every (hours):"
+msgstr ""
+
+msgid "Refresh this show every 0 (use library setting) to 168 hours:"
 msgstr ""
 
 msgid "Refreshing feed..."
@@ -4126,7 +5859,13 @@ msgid ""
 "{url}..."
 msgstr ""
 
+msgid "Regeneration"
+msgstr ""
+
 msgid "Register Click"
+msgstr ""
+
+msgid "Release (ms)"
 msgstr ""
 
 msgid "Relink audio"
@@ -4138,10 +5877,13 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
+msgid "Remove All Silence Longer Than X ms"
+msgstr ""
+
 msgid "Remove Feed"
 msgstr ""
 
-msgid "Remove File"
+msgid "Remove Leading Silence"
 msgstr ""
 
 msgid "Remove Selected"
@@ -4156,7 +5898,18 @@ msgstr ""
 msgid "Remove This Track"
 msgstr ""
 
+msgid "Remove Trailing Silence"
+msgstr ""
+
+msgid "Remove Upcoming"
+msgstr ""
+
 msgid "Remove all added effects?"
+msgstr ""
+
+msgid ""
+"Remove feed episodes and watch history older than this many days (0 disables "
+"cleanup):"
 msgstr ""
 
 #, python-brace-format
@@ -4180,14 +5933,23 @@ msgstr ""
 msgid "Remove miscellaneous events"
 msgstr ""
 
-msgid "Remove this session?"
+msgid "Remove source"
+msgstr ""
+
+msgid "Remove source from this session"
 msgstr ""
 
 msgid "Remove this source from every session and delete it?"
 msgstr ""
 
 #, python-brace-format
-msgid "Remove {count} folder(s) from the database? Their indexed entries are deleted from the search index; nothing is touched on disk."
+msgid "Remove this source from “{name}”?"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Remove {count} folder(s) from the database? Their indexed entries are "
+"deleted from the search index; nothing is touched on disk."
 msgstr ""
 
 #, python-brace-format
@@ -4207,17 +5969,22 @@ msgstr ""
 msgid "Rename failed"
 msgstr ""
 
-msgid "Rendering preview. Some effects read the full file."
-msgstr ""
-
 #, python-brace-format
 msgid "Rendering speech to {path}..."
 msgstr ""
 
-msgid "Reorder tracks by dragging them or pressing Shift+Up / Shift+Down. Right-click for more options."
+msgid ""
+"Reorder tracks by dragging them or pressing Shift+Up / Shift+Down. Right-"
+"click for more options."
 msgstr ""
 
 msgid "Repeat all"
+msgstr ""
+
+msgid "Repeat loop end"
+msgstr ""
+
+msgid "Repeat loop start"
 msgstr ""
 
 msgid "Repeat mode"
@@ -4241,16 +6008,36 @@ msgstr ""
 msgid "Replace With:"
 msgstr ""
 
+msgid "Replace preset"
+msgstr ""
+
 msgid "Replace recipe"
 msgstr ""
 
+msgid "Replace text"
+msgstr ""
+
+#, python-brace-format
+msgid "Replace the saved preset “{name}”?"
+msgstr ""
+
+#, python-brace-format
+msgid "Replace the saved recipe “{name}”?"
+msgstr ""
+
 msgid "ReplayGain"
+msgstr ""
+
+msgid "ReplayGain (analyze + apply)"
 msgstr ""
 
 msgid "ReplayGain Preamp (dB)"
 msgstr ""
 
 msgid "Rescan Selected"
+msgstr ""
+
+msgid "Research Radius (ms)"
 msgstr ""
 
 msgid "Reset"
@@ -4274,10 +6061,13 @@ msgstr ""
 msgid "Restart Required"
 msgstr ""
 
+msgid "Restart application"
+msgstr ""
+
 msgid "Restart in &Debug Mode..."
 msgstr ""
 
-msgid "Restore Processing and Convert from before the recipe was applied?"
+msgid "Restore defaults"
 msgstr ""
 
 msgid "Results"
@@ -4287,6 +6077,9 @@ msgid "Resume"
 msgstr ""
 
 msgid "Resume Download"
+msgstr ""
+
+msgid "Resume feed refreshes before fetching updates."
 msgstr ""
 
 #, python-brace-format
@@ -4305,6 +6098,12 @@ msgid "Retrieved {count} videos..."
 msgstr ""
 
 msgid "Retrieving video list..."
+msgstr ""
+
+msgid "Retry"
+msgstr ""
+
+msgid "Retry Count"
 msgstr ""
 
 msgid "Retry Count:"
@@ -4328,22 +6127,81 @@ msgstr ""
 msgid "Return to this computer to take a screenshot."
 msgstr ""
 
+msgid "Reverb"
+msgstr ""
+
+msgid "Reverb (Algorithmic)"
+msgstr ""
+
+msgid "Reverb (Simple)"
+msgstr ""
+
+msgid "Reverse"
+msgstr ""
+
+msgid "Reverse Audio"
+msgstr ""
+
 msgid "Reverse Playback"
+msgstr ""
+
+msgid "Reverse playback"
 msgstr ""
 
 msgid "Reversing audio can require memory for the full recording."
 msgstr ""
 
-msgid "Review recipe batch"
+msgid "Review batch"
 msgstr ""
 
-msgid "Right-click for Open Text File and Save As."
+msgid "Review batch…"
+msgstr ""
+
+msgid "Right"
+msgstr ""
+
+msgid "Right Delay (ms)"
+msgstr ""
+
+msgid "Right Offset"
+msgstr ""
+
+msgid "Right/side"
+msgstr ""
+
+msgid "Rising sawtooth"
+msgstr ""
+
+msgid "Romanian"
+msgstr ""
+
+msgid "Romanian (Romania)"
+msgstr ""
+
+msgid "Room Size"
 msgstr ""
 
 msgid "Rotate"
 msgstr ""
 
+msgid "Rotate video"
+msgstr ""
+
 msgid "Routes downloads through the proxy configured below."
+msgstr ""
+
+msgid ""
+"Runtime directory already exists; remove the incomplete runtime before "
+"retrying"
+msgstr ""
+
+msgid "Russian"
+msgstr ""
+
+msgid "Russian (Russia)"
+msgstr ""
+
+msgid "SHA256 verification failed; download was not installed"
 msgstr ""
 
 msgid "SRT"
@@ -4356,6 +6214,9 @@ msgid "Sample format"
 msgstr ""
 
 msgid "Sample rate"
+msgstr ""
+
+msgid "Sanskrit"
 msgstr ""
 
 msgid "Saturation"
@@ -4412,10 +6273,13 @@ msgstr ""
 msgid "Save URLs"
 msgstr ""
 
-msgid "Save URLs:"
+msgid "Save and apply"
 msgstr ""
 
-msgid "Save and apply"
+msgid "Save as audio"
+msgstr ""
+
+msgid "Save audio…"
 msgstr ""
 
 msgid "Save failed"
@@ -4424,19 +6288,19 @@ msgstr ""
 msgid "Save location"
 msgstr ""
 
-msgid "Save session..."
+msgid "Save session…"
+msgstr ""
+
+msgid "Save to"
 msgstr ""
 
 msgid "Save to File..."
 msgstr ""
 
-msgid "Save..."
-msgstr ""
-
 msgid "Saved"
 msgstr ""
 
-msgid "Saved format — "
+msgid "Saved format: "
 msgstr ""
 
 #, python-brace-format
@@ -4462,10 +6326,10 @@ msgstr ""
 msgid "Scanning: {path}"
 msgstr ""
 
-msgid "Scene Change Threshold (0.0-1.0):"
+msgid "Scene change detection threshold"
 msgstr ""
 
-msgid "Scene change detection threshold"
+msgid "Scene change threshold (0 to 1)"
 msgstr ""
 
 msgid "Screenshot Format:"
@@ -4473,6 +6337,15 @@ msgstr ""
 
 #, python-brace-format
 msgid "Screenshot saved: {filename}"
+msgstr ""
+
+msgid "Scroll down to load more lines from the selected log file."
+msgstr ""
+
+msgid "Scroll down to load more lines."
+msgstr ""
+
+msgid "Scrub playback position"
 msgstr ""
 
 msgid "Search"
@@ -4497,14 +6370,26 @@ msgstr ""
 msgid "Search current folder..."
 msgstr ""
 
+msgid "Search effects"
+msgstr ""
+
 #, python-brace-format
 msgid "Search failed: {error}"
+msgstr ""
+
+msgid "Search files/folders"
 msgstr ""
 
 msgid "Search gestures or actions"
 msgstr ""
 
 msgid "Search hotkeys"
+msgstr ""
+
+msgid "Search podcast episodes"
+msgstr ""
+
+msgid "Search the podcast directory:"
 msgstr ""
 
 msgid "Search:"
@@ -4526,8 +6411,17 @@ msgstr ""
 msgid "Seek Offset:"
 msgstr ""
 
+msgid "Seek backward"
+msgstr ""
+
+msgid "Seek distance for a full swipe"
+msgstr ""
+
 #, python-brace-format
 msgid "Seek error: {details}"
+msgstr ""
+
+msgid "Seek forward"
 msgstr ""
 
 msgid "Seek playback to the next subtitle line"
@@ -4544,6 +6438,11 @@ msgid "Seeking unavailable"
 msgstr ""
 
 msgid "Segment Timeline Widget"
+msgstr ""
+
+msgid ""
+"Segment timestamps and confidence colors are available. The colors show "
+"estimates, not measured accuracy."
 msgstr ""
 
 msgid "Select"
@@ -4618,7 +6517,13 @@ msgstr ""
 msgid "Select Video File"
 msgstr ""
 
+msgid "Select a destination folder"
+msgstr ""
+
 msgid "Select a device and choose Connect."
+msgstr ""
+
+msgid "Select a gesture to change its action."
 msgstr ""
 
 msgid "Select a local media file or an HTTP stream."
@@ -4627,16 +6532,21 @@ msgstr ""
 msgid "Select a playlist to add the file to:"
 msgstr ""
 
-msgid "Select an effect to configure its parameters on the right, then choose OK to add it."
+msgid "Select a recipe to review its steps before applying it."
+msgstr ""
+
+msgid "Select a show to subscribe to:"
+msgstr ""
+
+msgid ""
+"Select an effect to configure its parameters on the right, then choose OK to "
+"add it."
 msgstr ""
 
 msgid "Select at least two playlists to merge, in order:"
 msgstr ""
 
 msgid "Select default output folder"
-msgstr ""
-
-msgid "Select from Scene Changes"
 msgstr ""
 
 msgid "Select how to filter stations"
@@ -4651,7 +6561,7 @@ msgstr ""
 msgid "Select or type a filter value"
 msgstr ""
 
-msgid "Select output directory"
+msgid "Select output folder"
 msgstr ""
 
 msgid "Select tools to display on the toolbar:"
@@ -4663,6 +6573,9 @@ msgstr ""
 msgid "Select whisper-cli or download the runtime"
 msgstr ""
 
+msgid "Selected Show"
+msgstr ""
+
 msgid "Selected download information"
 msgstr ""
 
@@ -4672,30 +6585,57 @@ msgstr ""
 msgid "Selected path is not a directory"
 msgstr ""
 
+#, python-brace-format
+msgid "Selected sources: {count}    Output: one {format} file"
+msgstr ""
+
 msgid "Send loaded text subtitles to Google Cast"
 msgstr ""
 
 msgid "Separate audio and video require automatic or converted playback."
 msgstr ""
 
-msgid "Session options…"
+msgid "Serbian"
+msgstr ""
+
+msgid "Session"
 msgstr ""
 
 #, python-brace-format
 msgid "Session {n}"
 msgstr ""
 
-#, python-brace-format
-msgid "Session: {name}"
-msgstr ""
-
-msgid "Sessions"
+msgid "Set Episode and History Retention…"
 msgstr ""
 
 msgid "Set Log File..."
 msgstr ""
 
+msgid "Set Refresh Interval…"
+msgstr ""
+
+msgid "Set Show Download Folder…"
+msgstr ""
+
+msgid "Set Show Group"
+msgstr ""
+
+msgid "Set Show Group…"
+msgstr ""
+
+msgid "Set Show Refresh Interval…"
+msgstr ""
+
+msgid "Set repeat loop end"
+msgstr ""
+
+msgid "Set repeat loop start"
+msgstr ""
+
 msgid "Settings"
+msgstr ""
+
+msgid "Settings…"
 msgstr ""
 
 msgid "Shadow Offset:"
@@ -4704,13 +6644,22 @@ msgstr ""
 msgid "Shadow offset"
 msgstr ""
 
+msgid "Shape"
+msgstr ""
+
 msgid "Sharpen"
+msgstr ""
+
+msgid "Shelf Frequency (Hz)"
+msgstr ""
+
+msgid "Shellac"
 msgstr ""
 
 msgid "Shift Time:"
 msgstr ""
 
-msgid "Shifts an existing audiobook's chapters in time and rewrites the file in place."
+msgid "Shona"
 msgstr ""
 
 msgid "Shortcut"
@@ -4752,6 +6701,12 @@ msgstr ""
 msgid "Show Manage Database"
 msgstr ""
 
+msgid "Show Refresh Interval"
+msgstr ""
+
+msgid "Show Settings"
+msgstr ""
+
 msgid "Show Side Panel"
 msgstr ""
 
@@ -4770,22 +6725,46 @@ msgstr ""
 msgid "Show favorites button"
 msgstr ""
 
-msgid "Show gesture feedback on video"
+msgid "Show gesture feedback on the video"
 msgstr ""
 
 msgid "Show more info"
 msgstr ""
 
+msgid "Show playback menu"
+msgstr ""
+
 msgid "Show playlist"
 msgstr ""
 
+msgid "Show playlist dialog"
+msgstr ""
+
 msgid "Show queue"
+msgstr ""
+
+msgid "Show queue dialog"
 msgstr ""
 
 msgid "Show subtitles on video"
 msgstr ""
 
 msgid "Show yt-dlp Downloader"
+msgstr ""
+
+msgid "Show/Hide explorer"
+msgstr ""
+
+msgid "Show/Hide player controls"
+msgstr ""
+
+msgid "Show/Hide playlists"
+msgstr ""
+
+msgid "Show/hide controls"
+msgstr ""
+
+msgid "Show/hide subtitles"
 msgstr ""
 
 #, python-brace-format
@@ -4814,10 +6793,43 @@ msgstr ""
 msgid "Shuffle: On"
 msgstr ""
 
+msgid "Side"
+msgstr ""
+
+msgid "Side Gain"
+msgstr ""
+
+msgid "Silence"
+msgstr ""
+
 msgid "Silence Detection Options"
 msgstr ""
 
 msgid "Silence Threshold"
+msgstr ""
+
+msgid "Silence Threshold (dB)"
+msgstr ""
+
+msgid "Simple EQ (10-Band)"
+msgstr ""
+
+msgid "Sindhi"
+msgstr ""
+
+msgid "Sine"
+msgstr ""
+
+msgid "Single frame"
+msgstr ""
+
+msgid "Single tap"
+msgstr ""
+
+msgid "Sinhala"
+msgstr ""
+
+msgid "Sinusoidal"
 msgstr ""
 
 msgid "Size"
@@ -4826,25 +6838,38 @@ msgstr ""
 msgid "Size mismatch"
 msgstr ""
 
+msgid "Skip back"
+msgstr ""
+
+msgid "Skip forward"
+msgstr ""
+
 msgid "Skip the volume reduction that prevents clipping"
 msgstr ""
 
-msgid "Slide"
+#, python-brace-format
+msgid "Skipped ({reason}) — {path}"
 msgstr ""
 
-msgid "Slide Duration"
+msgid "Slope"
 msgstr ""
 
-msgid "Slide Options"
+msgid "Slovak"
 msgstr ""
 
-msgid "Slide failed"
+msgid "Slovak (Slovakia)"
 msgstr ""
 
-msgid "Sliding Chapters"
+msgid "Slovenian"
 msgstr ""
 
-msgid "Sliding audiobook chapters..."
+msgid "Smooth Factor"
+msgstr ""
+
+msgid "Soft Knee"
+msgstr ""
+
+msgid "Somali"
 msgstr ""
 
 msgid ""
@@ -4877,6 +6902,9 @@ msgstr ""
 msgid "Sort order"
 msgstr ""
 
+msgid "Soundstage Width"
+msgstr ""
+
 msgid "Source"
 msgstr ""
 
@@ -4901,9 +6929,6 @@ msgstr ""
 msgid "Source folder"
 msgstr ""
 
-msgid "Source for the first 15 seconds"
-msgstr ""
-
 msgid "Source name"
 msgstr ""
 
@@ -4916,11 +6941,19 @@ msgstr ""
 msgid "Sources"
 msgstr ""
 
-#, python-brace-format
-msgid "Sources - {name}"
+msgid "Spanish"
+msgstr ""
+
+msgid "Spanish (Spain)"
+msgstr ""
+
+msgid "Spatial"
 msgstr ""
 
 msgid "Speak"
+msgstr ""
+
+msgid "Speak/Pause"
 msgstr ""
 
 msgid "Speech Converter"
@@ -4929,7 +6962,10 @@ msgstr ""
 msgid "Speech Interrupt:"
 msgstr ""
 
-msgid "Speech Parameters"
+msgid "Speech Normalizer"
+msgstr ""
+
+msgid "Speech Normalizer (boost quiet speech)"
 msgstr ""
 
 msgid "Speech Settings"
@@ -4946,11 +6982,35 @@ msgstr ""
 msgid "Speed"
 msgstr ""
 
+msgid "Speed (Hz)"
+msgstr ""
+
+msgid "Speed Factor"
+msgstr ""
+
 msgid "Speed Limit:"
+msgstr ""
+
+msgid "Speed Mode"
+msgstr ""
+
+msgid "Speed Without Pitch"
+msgstr ""
+
+msgid "Speed down"
+msgstr ""
+
+msgid "Speed up"
+msgstr ""
+
+msgid "Speed while holding"
 msgstr ""
 
 #, python-brace-format
 msgid "Speed: {speed:g}x"
+msgstr ""
+
+msgid "Speeds (Hz, pipe-separated)"
 msgstr ""
 
 msgid "Split"
@@ -4991,7 +7051,19 @@ msgstr ""
 msgid "Spoken Events:"
 msgstr ""
 
+msgid "Square"
+msgstr ""
+
 msgid "Start"
+msgstr ""
+
+msgid "Start Duration (s)"
+msgstr ""
+
+msgid "Start Periods"
+msgstr ""
+
+msgid "Start Threshold (dB)"
 msgstr ""
 
 msgid "Start Time"
@@ -5000,13 +7072,22 @@ msgstr ""
 msgid "Start Time (HH:MM:SS)"
 msgstr ""
 
-msgid "Start Time:"
+msgid "Start Time (s)"
+msgstr ""
+
+msgid "Start and duration"
+msgstr ""
+
+msgid "Start and end"
 msgstr ""
 
 msgid "Start batch"
 msgstr ""
 
 msgid "Start capture"
+msgstr ""
+
+msgid "Start conversion"
 msgstr ""
 
 msgid "Start download immediately"
@@ -5019,6 +7100,9 @@ msgid "Start normal forward playback first."
 msgstr ""
 
 msgid "Start time"
+msgstr ""
+
+msgid "Start with a blank recipe…"
 msgstr ""
 
 msgid "Starting application..."
@@ -5052,7 +7136,9 @@ msgid "Station name search"
 msgstr ""
 
 #, python-brace-format
-msgid "Station: {name}. Country: {country}. Language: {language}. Tags: {tags}. Codec: {codec}. Bitrate: {bitrate}."
+msgid ""
+"Station: {name}. Country: {country}. Language: {language}. Tags: {tags}. "
+"Codec: {codec}. Bitrate: {bitrate}."
 msgstr ""
 
 msgid "Status"
@@ -5064,23 +7150,56 @@ msgstr ""
 msgid "Step note"
 msgstr ""
 
+#, python-brace-format
+msgid "Step {index} ({effect}) — {error}"
+msgstr ""
+
+#, python-brace-format
+msgid "Step {index} ({key}) is unavailable. Disable or remove it."
+msgstr ""
+
 msgid "Stereo"
+msgstr ""
+
+msgid "Stereo Base"
+msgstr ""
+
+msgid "Stereo Tools"
+msgstr ""
+
+msgid "Stereo Widen"
 msgstr ""
 
 msgid "Stop"
 msgstr ""
 
+msgid "Stop Duration (s)"
+msgstr ""
+
 msgid "Stop Error"
 msgstr ""
 
-msgid "Stop and finalize the recording (files already captured are kept)."
+msgid "Stop Periods (-1 = all)"
+msgstr ""
+
+msgid "Stop Threshold (dB)"
 msgstr ""
 
 msgid "Stop and save"
 msgstr ""
 
+msgid "Stop capture"
+msgstr ""
+
 #, python-brace-format
 msgid "Stop error: {details}"
+msgstr ""
+
+msgid "Stop speaking"
+msgstr ""
+
+#, python-brace-format
+msgid "Stop {tool} or wait for it to finish before closing."
 msgstr ""
 
 msgid "Stopped"
@@ -5099,7 +7218,19 @@ msgstr ""
 msgid "Stream ({type})"
 msgstr ""
 
+msgid "Strength"
+msgstr ""
+
+msgid "Strip all styling"
+msgstr ""
+
 msgid "Style:"
+msgstr ""
+
+msgid "Subscription Failed"
+msgstr ""
+
+msgid "Subscriptions"
 msgstr ""
 
 msgid "Subtitle &Converter..."
@@ -5117,7 +7248,9 @@ msgstr ""
 msgid "Subtitle Editor"
 msgstr ""
 
-msgid "Subtitle Files (*.ass *.json *.sami *.smi *.srt *.ssa *.sub *.ttml *.txt *.vtt);;All Files (*)"
+msgid ""
+"Subtitle Files (*.ass *.json *.sami *.smi *.srt *.ssa *.sub *.ttml *.txt "
+"*.vtt);;All Files (*)"
 msgstr ""
 
 msgid "Subtitle conversion completed"
@@ -5127,6 +7260,9 @@ msgid "Subtitle conversion completed successfully."
 msgstr ""
 
 msgid "Subtitle conversion failed"
+msgstr ""
+
+msgid "Subtitle files"
 msgstr ""
 
 msgid "Subtitle font"
@@ -5173,6 +7309,28 @@ msgstr ""
 msgid "Summary and description of selected entry"
 msgstr ""
 
+msgid "Sundanese"
+msgstr ""
+
+msgid "Supported Media Files"
+msgstr ""
+
+#, python-brace-format
+msgid "Supported languages: {languages}"
+msgstr ""
+
+msgid "Swahili"
+msgstr ""
+
+msgid "Swedish"
+msgstr ""
+
+msgid "Swedish (Sweden)"
+msgstr ""
+
+msgid "Swipe and zoom sensitivity"
+msgstr ""
+
 msgid "System"
 msgstr ""
 
@@ -5191,6 +7349,9 @@ msgstr ""
 msgid "Tag Editor"
 msgstr ""
 
+msgid "Tagalog"
+msgstr ""
+
 msgid "Tags"
 msgstr ""
 
@@ -5205,7 +7366,46 @@ msgstr ""
 msgid "Tags saved successfully."
 msgstr ""
 
+msgid "Tajik"
+msgstr ""
+
 msgid "Take screenshot"
+msgstr ""
+
+msgid "Take snapshot"
+msgstr ""
+
+msgid "Tamil"
+msgstr ""
+
+msgid "Taps and holds"
+msgstr ""
+
+msgid "Target Peak"
+msgstr ""
+
+msgid "Target Peak (0-1)"
+msgstr ""
+
+msgid "Target Peak (dBFS)"
+msgstr ""
+
+msgid "Target RMS"
+msgstr ""
+
+msgid "Target RMS (dBFS)"
+msgstr ""
+
+msgid "Tatar"
+msgstr ""
+
+msgid "Telugu"
+msgstr ""
+
+msgid "Tempo Scale"
+msgstr ""
+
+msgid "Temporary fast playback while held"
 msgstr ""
 
 msgid "Terminate"
@@ -5247,6 +7447,12 @@ msgstr ""
 msgid "Text to speak"
 msgstr ""
 
+msgid "Thai"
+msgstr ""
+
+msgid "That feed URL is already subscribed."
+msgstr ""
+
 msgid "The DLNA renderer could not start this media."
 msgstr ""
 
@@ -5286,6 +7492,9 @@ msgid ""
 "Closing the application will stop these processes. Do you want to continue?"
 msgstr ""
 
+msgid "The media player could not open this enclosure."
+msgstr ""
+
 msgid "The multi-device capture has finished."
 msgstr ""
 
@@ -5293,6 +7502,9 @@ msgid "The next track could not be opened for TV playback."
 msgstr ""
 
 msgid "The saved device is unavailable. Select a device to update this source."
+msgstr ""
+
+msgid "The selected directory feed could not be validated."
 msgstr ""
 
 msgid "The selected format uses lossy compression."
@@ -5322,7 +7534,9 @@ msgstr ""
 msgid "This DLNA device does not support that control."
 msgstr ""
 
-msgid "This clears the entire media database and re-scans every previously cataloged folder. Continue?"
+msgid ""
+"This clears the entire media database and re-scans every previously "
+"cataloged folder. Continue?"
 msgstr ""
 
 msgid "This effect has no configurable parameters."
@@ -5353,13 +7567,16 @@ msgstr ""
 msgid "This session has no enabled sources."
 msgstr ""
 
+msgid "Threshold"
+msgstr ""
+
+msgid "Threshold (dB)"
+msgstr ""
+
 msgid "Thumbnail Generator"
 msgstr ""
 
 msgid "Thumbnail generation completed"
-msgstr ""
-
-msgid "Thumbnail generation completed successfully."
 msgstr ""
 
 msgid "Thumbnail generation failed"
@@ -5368,10 +7585,31 @@ msgstr ""
 msgid "Thumbnail generation mode"
 msgstr ""
 
+msgid "Thumbnails saved."
+msgstr ""
+
+msgid "Tibetan"
+msgstr ""
+
+msgid "Tilt Shelf"
+msgstr ""
+
 msgid "Time (hh:mm:ss or mm:ss):"
 msgstr ""
 
 msgid "Time Window && Segment Filtering"
+msgstr ""
+
+msgid "Time between taps"
+msgstr ""
+
+msgid "Time offset"
+msgstr ""
+
+msgid "Time range"
+msgstr ""
+
+msgid "Time-Based"
 msgstr ""
 
 #, python-brace-format
@@ -5423,16 +7661,34 @@ msgstr ""
 msgid "Toggle button not activated - Press to activate"
 msgstr ""
 
-msgid "Too many redirects"
+msgid "Toggle playlists"
 msgstr ""
 
-msgid "Tool Active"
+msgid "Toggle podcasts"
+msgstr ""
+
+msgid "Toggle radio"
+msgstr ""
+
+msgid "Toggle recents/favorites"
+msgstr ""
+
+msgid "Toggle repeat"
+msgstr ""
+
+msgid "Tone"
+msgstr ""
+
+msgid "Too many redirects"
 msgstr ""
 
 msgid "Tool Already Open"
 msgstr ""
 
 msgid "Tool closed"
+msgstr ""
+
+msgid "Tool in use"
 msgstr ""
 
 msgid "Toolbar Tools:"
@@ -5450,13 +7706,13 @@ msgstr ""
 msgid "Total tracks"
 msgstr ""
 
-msgid "Touch Gestures Configuration"
-msgstr ""
-
 msgid "Touch gesture mappings"
 msgstr ""
 
-msgid "Touch gesture settings could not be saved. Your changes are still available in this dialog."
+msgid "Touch gesture practice area"
+msgstr ""
+
+msgid "Touch gestures"
 msgstr ""
 
 msgid "Touch gestures updated"
@@ -5467,6 +7723,12 @@ msgstr ""
 
 #, python-brace-format
 msgid "Track ({type})"
+msgstr ""
+
+msgid "Track Noise Floor"
+msgstr ""
+
+msgid "Track Noise Floor Automatically"
 msgstr ""
 
 msgid "Track number"
@@ -5482,7 +7744,16 @@ msgstr ""
 msgid "Tracks:"
 msgstr ""
 
+msgid "Transcribe"
+msgstr ""
+
 msgid "Transcribe..."
+msgstr ""
+
+msgid ""
+"Transcribes offline on the CPU with whisper.cpp. Quantized models use less "
+"disk space. Larger models are usually more accurate but need more memory and "
+"time."
 msgstr ""
 
 msgid "Transcribing"
@@ -5494,9 +7765,6 @@ msgstr ""
 msgid "Transcription Models"
 msgstr ""
 
-msgid "Transcription Settings"
-msgstr ""
-
 msgid "Transcription finished"
 msgstr ""
 
@@ -5506,13 +7774,50 @@ msgstr ""
 msgid "Transfer"
 msgstr ""
 
+msgid "Transfer Points"
+msgstr ""
+
 msgid "Transfers"
 msgstr ""
 
 msgid "Translate speech to English"
 msgstr ""
 
-msgid "Tree of feed entries with title, date, and link. Right-click for options."
+msgid "Treble (High Shelf)"
+msgstr ""
+
+msgid "Treble (Shelf)"
+msgstr ""
+
+msgid ""
+"Tree of feed entries with title, date, and link. Right-click for options."
+msgstr ""
+
+msgid "Tremolo"
+msgstr ""
+
+msgid "Tremolo (Amplitude Modulation)"
+msgstr ""
+
+msgid "Triangle"
+msgstr ""
+
+msgid "Triangular"
+msgstr ""
+
+msgid "Trigger Intensity (0-1)"
+msgstr ""
+
+msgid "Trim"
+msgstr ""
+
+msgid "Trim (Start / End / Duration)"
+msgstr ""
+
+msgid "Trim By"
+msgstr ""
+
+msgid "Trim Silence Below Threshold (Advanced)"
 msgstr ""
 
 msgid "Trim Start"
@@ -5524,16 +7829,41 @@ msgstr ""
 msgid "Trim silence from segment edges"
 msgstr ""
 
+msgid "Try gestures here without affecting playback."
+msgstr ""
+
+msgid "Turkish"
+msgstr ""
+
+msgid "Turkish (Turkey)"
+msgstr ""
+
+msgid "Turkmen"
+msgstr ""
+
 msgid "Turn off and restore previous settings"
 msgstr ""
 
 msgid "Turn off recipe"
 msgstr ""
 
+msgid ""
+"Turn off this recipe and restore the previous effects and output format?"
+msgstr ""
+
+msgid "Two-finger drag"
+msgstr ""
+
+msgid "Two-finger gestures"
+msgstr ""
+
 msgid "Type a station name and press Enter to search"
 msgstr ""
 
 msgid "Type and press Enter to search entries..."
+msgstr ""
+
+msgid "Type extension"
 msgstr ""
 
 msgid "Type or paste text to speak..."
@@ -5557,20 +7887,41 @@ msgstr ""
 msgid "URL:"
 msgstr ""
 
+msgid "Ukrainian"
+msgstr ""
+
+msgid "Ukrainian (Ukraine)"
+msgstr ""
+
+msgid "Unable to probe file"
+msgstr ""
+
 #, python-brace-format
 msgid "Unavailable providers — {names}"
 msgstr ""
 
-msgid "Unavailable — "
+msgid "Unavailable: "
 msgstr ""
 
 msgid "Unbind shortcut"
 msgstr ""
 
-msgid "Undo step change"
+msgid "Undo"
+msgstr ""
+
+msgid "Undo last step change"
+msgstr ""
+
+msgid "Unexpected conversion option"
+msgstr ""
+
+msgid "Unexpected parameter"
 msgstr ""
 
 msgid "Unknown"
+msgstr ""
+
+msgid "Unknown conversion format"
 msgstr ""
 
 msgid "Unknown error"
@@ -5583,6 +7934,13 @@ msgid "Unlimited"
 msgstr ""
 
 msgid "Unmute"
+msgstr ""
+
+msgid "Unsupported recipe version. Expected version 1."
+msgstr ""
+
+#, python-brace-format
+msgid "Unsupported setting: {key}"
 msgstr ""
 
 msgid "Untitled"
@@ -5610,16 +7968,37 @@ msgstr ""
 msgid "Update Ready"
 msgstr ""
 
+msgid "Update chapters"
+msgstr ""
+
 msgid "Update download progress"
 msgstr ""
 
 msgid "Updater Not Found"
 msgstr ""
 
+msgid "Updating chapters"
+msgstr ""
+
+msgid "Updating chapters…"
+msgstr ""
+
 msgid "Uploaded"
 msgstr ""
 
+msgid "Upper Frequency Limit"
+msgstr ""
+
 msgid "Upscaler"
+msgstr ""
+
+msgid "Upward"
+msgstr ""
+
+msgid "Urdu"
+msgstr ""
+
+msgid "Use SAPI pitch control (XML)"
 msgstr ""
 
 msgid "Use Variable Bit Rate (Quality)"
@@ -5628,13 +8007,30 @@ msgstr ""
 msgid "Use a connected screen for authenticated media."
 msgstr ""
 
+msgid "Use a limit of at least -24.082 dB"
+msgstr ""
+
+msgid ""
+"Use a positive offset to move chapters later or a negative one to move them "
+"earlier. This changes the original file."
+msgstr ""
+
 msgid "Use filenames as chapter titles"
 msgstr ""
 
-msgid "Use pitch parameter through XML tags"
+msgid "Use gestures only in full screen"
 msgstr ""
 
-msgid "Use trusted TVs only. Direct online playback shares the media URL. Conversion takes time and temporary disk space. Reconnect to apply changed effects."
+msgid "Use scene changes"
+msgstr ""
+
+msgid "Use touchscreen gestures here. Playback is not changed."
+msgstr ""
+
+msgid ""
+"Use trusted TVs only. Direct online playback shares the media URL. "
+"Conversion takes time and temporary disk space. Reconnect to apply changed "
+"effects."
 msgstr ""
 
 msgid "Used for the session when an enabled video source is available."
@@ -5664,16 +8060,28 @@ msgstr ""
 msgid "Utility:"
 msgstr ""
 
+msgid "Uzbek"
+msgstr ""
+
+msgid "VBR Mode"
+msgstr ""
+
 msgid "Validating feed..."
 msgstr ""
 
 msgid "Validating new feed URL..."
 msgstr ""
 
+msgid "Validating selected podcast feed..."
+msgstr ""
+
 msgid "Value:"
 msgstr ""
 
 msgid "Verbose Output:"
+msgstr ""
+
+msgid "Version"
 msgstr ""
 
 #, python-brace-format
@@ -5684,6 +8092,18 @@ msgid "Vertical Position:"
 msgstr ""
 
 msgid "Vertical position"
+msgstr ""
+
+msgid "Vertical swipe: left half"
+msgstr ""
+
+msgid "Vertical swipe: right half"
+msgstr ""
+
+msgid "Vibrato"
+msgstr ""
+
+msgid "Vibrato (Pitch Modulation)"
 msgstr ""
 
 msgid "Video"
@@ -5710,6 +8130,9 @@ msgstr ""
 msgid "Video File:"
 msgstr ""
 
+msgid "Video Files"
+msgstr ""
+
 msgid "Video Information"
 msgstr ""
 
@@ -5729,6 +8152,9 @@ msgid "Video codec"
 msgstr ""
 
 msgid "Video defaults"
+msgstr ""
+
+msgid "Video details"
 msgstr ""
 
 msgid "Video display area"
@@ -5755,10 +8181,19 @@ msgstr ""
 msgid "Video output"
 msgstr ""
 
+msgid "Video output needs a video stream"
+msgstr ""
+
 msgid "Videos"
 msgstr ""
 
 msgid "Videos to download"
+msgstr ""
+
+msgid "Vietnamese"
+msgstr ""
+
+msgid "Vietnamese (Vietnam)"
 msgstr ""
 
 msgid "View"
@@ -5779,6 +8214,9 @@ msgstr ""
 msgid "Views"
 msgstr ""
 
+msgid "Vinyl"
+msgstr ""
+
 msgid "Voice"
 msgstr ""
 
@@ -5789,10 +8227,22 @@ msgstr ""
 msgid "Voice changed to {voice_name}"
 msgstr ""
 
+msgid "Voice settings"
+msgstr ""
+
+msgid "Voice settings…"
+msgstr ""
+
 msgid "Voice:"
 msgstr ""
 
 msgid "Volume"
+msgstr ""
+
+msgid "Volume (Increase / Decrease / Multiply)"
+msgstr ""
+
+msgid "Volume Down"
 msgstr ""
 
 msgid "Volume Error"
@@ -5801,8 +8251,17 @@ msgstr ""
 msgid "Volume Offset:"
 msgstr ""
 
+msgid "Volume Up"
+msgstr ""
+
+msgid "Volume down"
+msgstr ""
+
 #, python-brace-format
 msgid "Volume error: {details}"
+msgstr ""
+
+msgid "Volume up"
 msgstr ""
 
 msgid "Volume:"
@@ -5815,7 +8274,28 @@ msgstr ""
 msgid "Votes"
 msgstr ""
 
+msgid "Waiting for a gesture…"
+msgstr ""
+
 msgid "Warning"
+msgstr ""
+
+msgid "WavPack (lossless)"
+msgstr ""
+
+msgid "Waveform"
+msgstr ""
+
+msgid "Website"
+msgstr ""
+
+msgid "Welsh"
+msgstr ""
+
+msgid "Wet Gain"
+msgstr ""
+
+msgid "Wet Level"
 msgstr ""
 
 msgid "What would you like to do?"
@@ -5827,13 +8307,32 @@ msgstr ""
 msgid "Whisper &executable:"
 msgstr ""
 
+#, python-brace-format
+msgid "Whisper CPU runtime installed (MIT): {url}"
+msgstr ""
+
 msgid "Whisper required"
+msgstr ""
+
+msgid "White noise"
+msgstr ""
+
+msgid "Width"
+msgstr ""
+
+msgid "Width (Q)"
+msgstr ""
+
+msgid "Width Type"
 msgstr ""
 
 msgid "Window"
 msgstr ""
 
 msgid "Working..."
+msgstr ""
+
+msgid "Would replace an input, asset or log"
 msgstr ""
 
 msgid "Would you like to load just this video, or the full playlist?"
@@ -5849,6 +8348,12 @@ msgid "Year"
 msgstr ""
 
 msgid "Yes"
+msgstr ""
+
+msgid "Yiddish"
+msgstr ""
+
+msgid "Yoruba"
 msgstr ""
 
 msgid "You need at least two playlists to merge."
@@ -5869,13 +8374,22 @@ msgstr ""
 msgid "YouTube Videos"
 msgstr ""
 
-msgid "YouTube videos, playlists, channels, and other video downloads. Playlists and channels expand to their entries; right-click for pause, resume, remove, and open location."
+msgid ""
+"YouTube videos, playlists, channels, and other video downloads. Playlists "
+"and channels expand to their entries; right-click for pause, resume, remove, "
+"and open location."
+msgstr ""
+
+msgid "Your changes are still here. Try saving again."
 msgstr ""
 
 msgid "Zoom &In"
 msgstr ""
 
 msgid "Zoom &Out"
+msgstr ""
+
+msgid "Zoom video"
 msgstr ""
 
 #, python-brace-format
@@ -5892,10 +8406,12 @@ msgid "copy path"
 msgstr ""
 
 #, python-brace-format
-msgid "current shortcut: {shortcut}. Type a combination such as Ctrl+Shift+P, or use Capture key to record one."
+msgid ""
+"current shortcut: {shortcut}. Type a combination such as Ctrl+Shift+P, or "
+"use Capture key to record one."
 msgstr ""
 
-msgid "delete originals after success"
+msgid "device not found"
 msgstr ""
 
 msgid "e.g. 00:01:30 or 90 (optional)"
@@ -5917,11 +8433,14 @@ msgstr ""
 msgid "ffprobe is available and meets the minimum version requirement."
 msgstr ""
 
-msgid "ffprobe path is not configured. Use Get/Update Utilities to download FFmpeg (ffprobe ships alongside it)."
+msgid ""
+"ffprobe path is not configured. Use Get/Update Utilities to download FFmpeg "
+"(ffprobe ships alongside it)."
 msgstr ""
 
 #, python-brace-format
-msgid "ffprobe version is not sufficient. Required {required}.x+, found {found}."
+msgid ""
+"ffprobe version is not sufficient. Required {required}.x+, found {found}."
 msgstr ""
 
 #, python-brace-format
@@ -5931,13 +8450,24 @@ msgstr ""
 msgid "ffprobe was found but does not appear to be a valid ffprobe executable."
 msgstr ""
 
-msgid "ffprobe was not found at the configured path. Use Get/Update Utilities to install FFmpeg."
+msgid ""
+"ffprobe was not found at the configured path. Use Get/Update Utilities to "
+"install FFmpeg."
+msgstr ""
+
+msgid "hidden"
 msgstr ""
 
 msgid "https://..."
 msgstr ""
 
 msgid "https://example.com/file.mp3"
+msgstr ""
+
+msgid "is already open. Please close it before opening another tool."
+msgstr ""
+
+msgid "is not a valid URL. Check the URL format and try again."
 msgstr ""
 
 #, python-brace-format
@@ -5953,15 +8483,7 @@ msgstr ""
 msgid "none"
 msgstr ""
 
-#, python-brace-format
-msgid "recording - {m:02d}:{s:02d}"
-msgstr ""
-
-#, python-brace-format
-msgid "recording -> {path}"
-msgstr ""
-
-msgid "replace existing outputs"
+msgid "recording"
 msgstr ""
 
 msgid "seconds, optional"
@@ -5970,11 +8492,13 @@ msgstr ""
 msgid "selected"
 msgstr ""
 
-msgid "stopped"
+msgid "size"
 msgstr ""
 
-#, python-brace-format
-msgid "stopped -> {path}"
+msgid "status"
+msgstr ""
+
+msgid "stopped"
 msgstr ""
 
 msgid "unknown"
@@ -6025,7 +8549,10 @@ msgstr ""
 msgid "yt-dlp failed: {error}"
 msgstr ""
 
-msgid "yt-dlp is a feature-rich command-line audio/video downloader with support for thousands of sites. PlayForm uses yt-dlp to download media from online sources such as YouTube and other streaming platforms."
+msgid ""
+"yt-dlp is a feature-rich command-line audio/video downloader with support "
+"for thousands of sites. PlayForm uses yt-dlp to download media from online "
+"sources such as YouTube and other streaming platforms."
 msgstr ""
 
 msgid "yt-dlp is available."
@@ -6068,10 +8595,6 @@ msgstr ""
 
 #, python-brace-format
 msgid "{app} is up to date (version {version})."
-msgstr ""
-
-#, python-brace-format
-msgid "{count} active steps • {format}"
 msgstr ""
 
 #, python-brace-format
@@ -6119,11 +8642,21 @@ msgid "{depth}-bit"
 msgstr ""
 
 #, python-brace-format
+msgid "{effect} frequency must be below {limit:g} Hz"
+msgstr ""
+
+#, python-brace-format
 msgid "{filename}, {size}, {status}"
 msgstr ""
 
 #, python-brace-format
-msgid "{found} video link(s) found. {skipped} line(s) were skipped because they were not single-video links."
+msgid "{file} missing from runtime archive"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"{found} video link(s) found. {skipped} line(s) were skipped because they "
+"were not single-video links."
 msgstr ""
 
 #, python-brace-format
@@ -6132,6 +8665,14 @@ msgstr ""
 
 #, python-brace-format
 msgid "{gesture}, action: {action}"
+msgstr ""
+
+#, python-brace-format
+msgid "{gesture}: {action}"
+msgstr ""
+
+#, python-brace-format
+msgid "{kind} — {duration} s, {channels} ch, {rate} Hz"
 msgstr ""
 
 #, python-brace-format
@@ -6152,10 +8693,6 @@ msgstr ""
 
 #, python-brace-format
 msgid "{names} (Merged)"
-msgstr ""
-
-#, python-brace-format
-msgid "{name}  ({count} sources)"
 msgstr ""
 
 #, python-brace-format
@@ -6191,11 +8728,14 @@ msgid "{name} is available."
 msgstr ""
 
 #, python-brace-format
-msgid "{name} is not executable. Check the file permissions and configured path."
+msgid ""
+"{name} is not executable. Check the file permissions and configured path."
 msgstr ""
 
 #, python-brace-format
-msgid "{name} was not found. Set its path in Preferences > Advanced or download it from Options > Get/Update Utilities."
+msgid ""
+"{name} was not found. Set its path in Preferences > Advanced or download it "
+"from Options > Get/Update Utilities."
 msgstr ""
 
 #, python-brace-format
@@ -6219,10 +8759,6 @@ msgid "{rate} kbps"
 msgstr ""
 
 #, python-brace-format
-msgid "{ready} ready, {skipped} skipped, {failed} failed checks"
-msgstr ""
-
-#, python-brace-format
 msgid "{resolution} @ {fps}fps"
 msgstr ""
 
@@ -6239,7 +8775,9 @@ msgid "{tag} tag editor"
 msgstr ""
 
 #, python-brace-format
-msgid "{text} is not a valid key combination for {action}. Enter something like Ctrl+Shift+P, or use Capture key."
+msgid ""
+"{text} is not a valid key combination for {action}. Enter something like "
+"Ctrl+Shift+P, or use Capture key."
 msgstr ""
 
 #, python-brace-format
@@ -6248,273 +8786,4 @@ msgstr ""
 
 #, python-brace-format
 msgid "{title} has finished downloading."
-msgstr ""
-
-#, python-brace-format
-msgid ", Watch status: {status}"
-msgstr ""
-
-msgid ", downloaded"
-msgstr ""
-
-msgid "Add to Up Next"
-msgstr ""
-
-msgid "All Episodes"
-msgstr ""
-
-msgid "All Statuses"
-msgstr ""
-
-msgid "Choose Episode Format"
-msgstr ""
-
-#, python-brace-format
-msgid "Choose a media format for {title}:"
-msgstr ""
-
-msgid "Clear Up Next"
-msgstr ""
-
-msgid "Continue Watching"
-msgstr ""
-
-msgid "Downloaded"
-msgstr ""
-
-msgid "Export OPML…"
-msgstr ""
-
-msgid "Export Podcast Subscriptions"
-msgstr ""
-
-msgid "Feed could not be parsed"
-msgstr ""
-
-msgid "Filter episode status"
-msgstr ""
-
-msgid "Import Complete"
-msgstr ""
-
-msgid "Import OPML…"
-msgstr ""
-
-msgid "Import Podcast Subscriptions"
-msgstr ""
-
-msgid "Importing podcast feeds..."
-msgstr ""
-
-msgid "In Progress"
-msgstr ""
-
-#, python-brace-format
-msgid "In Progress ({percent}%)"
-msgstr ""
-
-#, python-brace-format
-msgid "Last refresh issue: {error}"
-msgstr ""
-
-#, python-brace-format
-msgid "Last successful refresh: {time}"
-msgstr ""
-
-msgid "Mark as Played"
-msgstr ""
-
-msgid "Mark as Unplayed"
-msgstr ""
-
-msgid "New"
-msgstr ""
-
-msgid "No new valid subscriptions were found."
-msgstr ""
-
-msgid "OPML Export Failed"
-msgstr ""
-
-msgid "OPML Import Failed"
-msgstr ""
-
-msgid "OPML files (*.opml *.xml)"
-msgstr ""
-
-msgid "OPML files (*.opml)"
-msgstr ""
-
-msgid "Play Downloaded Copy"
-msgstr ""
-
-msgid "Play from Beginning"
-msgstr ""
-
-msgid "Played"
-msgstr ""
-
-msgid "Podcast episode"
-msgstr ""
-
-msgid "Refresh Feeds Daily"
-msgstr ""
-
-msgid "Remove Upcoming"
-msgstr ""
-
-msgid "Selected Show"
-msgstr ""
-
-#, python-brace-format
-msgid "Duration: {duration}"
-msgstr ""
-
-msgid "Set Refresh Interval…"
-msgstr ""
-
-msgid "Podcast Refresh Interval"
-msgstr ""
-
-msgid "Refresh feeds every (hours):"
-msgstr ""
-
-msgid "Feed Refresh Paused"
-msgstr ""
-
-msgid "Feed refresh is paused"
-msgstr ""
-
-msgid "First scheduled refresh: about one minute after startup"
-msgstr ""
-
-#, python-brace-format
-msgid "Next scheduled refresh: {time}"
-msgstr ""
-
-msgid "Pause Feed Refreshes"
-msgstr ""
-
-msgid "Resume feed refreshes before fetching updates."
-msgstr ""
-
-msgid "Cached feed may be stale"
-msgstr ""
-
-msgid "Discover Podcasts…"
-msgstr ""
-
-msgid "Search the podcast directory:"
-msgstr ""
-
-msgid "A podcast directory search is already running."
-msgstr ""
-
-msgid "Directory Search Failed"
-msgstr ""
-
-msgid "No New Shows"
-msgstr ""
-
-msgid "No new podcast subscriptions were found."
-msgstr ""
-
-msgid "Choose a Podcast"
-msgstr ""
-
-msgid "Select a show to subscribe to:"
-msgstr ""
-
-msgid "Podcast subscription added."
-msgstr ""
-
-msgid "Subscription Failed"
-msgstr ""
-
-msgid "The selected directory feed could not be validated."
-msgstr ""
-
-msgid "Validating selected podcast feed..."
-msgstr ""
-
-msgid "That feed URL is already subscribed."
-msgstr ""
-
-msgid "Set Show Refresh Interval…"
-msgstr ""
-
-msgid "Show Refresh Interval"
-msgstr ""
-
-msgid "Refresh this show every 0 (use library setting) to 168 hours:"
-msgstr ""
-
-msgid "Set Episode and History Retention…"
-msgstr ""
-
-msgid "Podcast Retention"
-msgstr ""
-
-msgid "Remove feed episodes and watch history older than this many days (0 disables cleanup):"
-msgstr ""
-
-msgid "No cached episodes are available while feed refresh is paused."
-msgstr ""
-
-msgid "All Shows"
-msgstr ""
-
-
-msgid "Ask Each Time"
-msgstr ""
-
-
-msgid "Choose Show Download Folder"
-msgstr ""
-
-
-msgid "Discover Podcasts"
-msgstr ""
-
-
-msgid "Group name (leave blank for no group):"
-msgstr ""
-
-
-msgid "Prefer Audio"
-msgstr ""
-
-
-msgid "Prefer Video"
-msgstr ""
-
-
-msgid "Preferred Episode Format"
-msgstr ""
-
-
-msgid "Set Show Download Folder…"
-msgstr ""
-
-
-msgid "Set Show Group"
-msgstr ""
-
-
-msgid "Set Show Group…"
-msgstr ""
-
-#, python-brace-format
-msgid ""
-"Could not play {title}. The enclosure may have expired or use an unsupported format.\n"
-"\n"
-"{details}"
-msgstr ""
-
-
-msgid "Podcast Playback Error"
-msgstr ""
-
-
-msgid "The media player could not open this enclosure."
 msgstr ""
