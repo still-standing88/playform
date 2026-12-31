@@ -6,7 +6,7 @@
 
 ## 3.1. Shortcuts
 
-PlayForm has **101 configurable keyboard shortcuts** organized into six categories: **Global**, **Main interface**, **Explorer**, **Player**, **Multi Device Capture**, and **Speech Converter**. All shortcuts can be remapped via the Hotkeys dialog (**Options > Manage Hotkeys**, F4).
+You can change PlayForm's keyboard shortcuts in **Options > Manage Hotkeys…** (F4). They are grouped under **Global**, **Main interface**, **Explorer**, **Player**, **Multi Device Capture**, and **Speech Converter**.
 
 > **Note:** The Multi Device Capture and Speech Converter shortcuts are dialog-scoped: they only work while that tool's window has focus, unlike the Global shortcuts.
 
@@ -31,7 +31,7 @@ The buttons along the bottom behave as follows:
 | **OK** | Saves your changes and closes the dialog. |
 | **Cancel** | Discards changes made since the last Apply and closes the dialog. |
 
-Shortcut settings are saved to `data/key_config.cfg`. If this file is missing or corrupted, PlayForm automatically restores the factory defaults.
+Shortcut settings are saved to `key_config.cfg` in the [settings folder](#where-playform-stores-files). If this file is missing or corrupted, PlayForm automatically restores the factory defaults.
 
 ---
 
@@ -162,15 +162,17 @@ These shortcuts only work while the Speech Converter window has focus. See [Sect
 | Stop speaking | F8 |
 | Open text file | Ctrl+O |
 | Save as audio | Ctrl+S |
-| Parameters | Ctrl+F |
+| Voice settings (listed as Parameters in Manage Hotkeys) | Ctrl+F |
 
 ---
 
 ## 3.2. Preferences
 
-The Preferences dialog (**Options > Manage Preferences**, Ctrl+P) allows you to configure PlayForm's behavior. Settings are organized into seven tabs: **General**, **Media**, **Subtitles**, **Accessibility**, **Advanced**, **Database**, and **Downloads**.
+Open **Options > Manage Preferences…** (Ctrl+P) to change how PlayForm behaves. Settings are grouped into seven tabs: **General**, **Media**, **Subtitles**, **Accessibility**, **Advanced**, **Database**, and **Downloads**.
 
-Preferences are stored in `data/prefs.json`. If the file is missing or corrupted, PlayForm automatically restores the factory defaults. Changes to certain settings (language, MPV logging, extra MPV options, or debug level) require an application restart, which PlayForm will prompt you to perform.
+Choose **Apply** to save changes and keep Preferences open, or **OK** to save and close. **Cancel** discards changes made since the last Apply. Language, MPV logging, extra MPV options, and debug-level changes require a restart; PlayForm prompts you when one is needed.
+
+Preferences are stored in `prefs.json` in the [settings folder](#where-playform-stores-files). If the file is missing or unreadable, PlayForm uses the defaults.
 
 ### General Tab
 
@@ -219,7 +221,9 @@ Preferences are stored in `data/prefs.json`. If the file is missing or corrupted
 - **YouTube Cookies File** — enter the path or browse for a `cookies.txt` file exported from your browser. PlayForm uses a copy of the file for authenticated content.
 - **yt-dlp Logging** — enables debug output from yt-dlp. While it's on, a **Verbose Output** checkbox appears for full detail.
 
-Use **Utility Paths…** to set the directories for FFmpeg, Deno, yt-dlp, and MediaCap. Select a utility, then type a path or use **Browse**. Click **OK** to keep the paths in the Preferences draft, then **Apply** or **OK** in Preferences to save them.
+Use **Utility Paths…** to set the locations of FFmpeg, Deno, yt-dlp, MediaCap, and **Audio Transcription (whisper-cli)**. Select a utility, then type a path or use **Browse**. For whisper-cli, you can select the executable or its folder; leave it empty for automatic discovery. Choose **OK** to return to Preferences, then **Apply** or **OK** to save.
+
+Choose the transcription **Models folder** in [Audio Transcription > Settings](04-tools.md#choose-where-models-are-stored), separately from the runtime's location.
 
 ### Database Tab
 
@@ -243,6 +247,21 @@ Use **Utility Paths…** to set the directories for FFmpeg, Deno, yt-dlp, and Me
 
 **Network:**
 - **Proxy Settings…** — opens the network proxy dialog; the current proxy is summarized next to the button ("No proxy" while disabled).
+
+### Where PlayForm stores files
+
+PlayForm keeps writable files in your user account unless you use a portable copy.
+
+| How you run PlayForm | Writable home for utilities, models, downloads, and screenshots | Settings folder |
+|---|---|---|
+| Installed app on Windows | `~/.playform` | `%APPDATA%\joybytes\playform` |
+| Packaged app on macOS or Linux | `~/.playform` | `~/.playform` |
+| Portable app, with a `data` folder beside the executable | The executable's folder | The `data` folder beside it |
+| From source | The checkout folder | `data` inside the checkout |
+
+Here, `~` means your user home folder, such as `C:\Users\Alex` on Windows. Installing the program somewhere under that folder does not make it portable; the `data` folder beside the packaged executable selects portable mode.
+
+Transcription models default to `bin/models` under the writable home. The transcription model and runtime paths follow that home when saved inside it. A custom path outside it stays tied to that location. To move a portable copy with its settings and models, move the whole folder.
 
 ---
 

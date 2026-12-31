@@ -50,7 +50,7 @@
 <hr>
 <h1 id="3-customization-and-options">3. Customization and Options</h1>
 <h2 id="31-shortcuts">3.1. Shortcuts</h2>
-<p>PlayForm has <strong>101 configurable keyboard shortcuts</strong> organized into six categories: <strong>Global</strong>, <strong>Main interface</strong>, <strong>Explorer</strong>, <strong>Player</strong>, <strong>Multi Device Capture</strong>, and <strong>Speech Converter</strong>. All shortcuts can be remapped via the Hotkeys dialog (<strong>Options &gt; Manage Hotkeys</strong>, F4).</p>
+<p>You can change PlayForm's keyboard shortcuts in <strong>Options &gt; Manage Hotkeys…</strong> (F4). They are grouped under <strong>Global</strong>, <strong>Main interface</strong>, <strong>Explorer</strong>, <strong>Player</strong>, <strong>Multi Device Capture</strong>, and <strong>Speech Converter</strong>.</p>
 <blockquote>
 <p><strong>Note:</strong> The Multi Device Capture and Speech Converter shortcuts are dialog-scoped: they only work while that tool's window has focus, unlike the Global shortcuts.</p>
 </blockquote>
@@ -90,7 +90,7 @@
 </tr>
 </tbody>
 </table>
-<p>Shortcut settings are saved to <code>data/key_config.cfg</code>. If this file is missing or corrupted, PlayForm automatically restores the factory defaults.</p>
+<p>Shortcut settings are saved to <code>key_config.cfg</code> in the <a href="#where-playform-stores-files">settings folder</a>. If this file is missing or corrupted, PlayForm automatically restores the factory defaults.</p>
 <hr>
 <h3 id="default-shortcut-reference">Default Shortcut Reference</h3>
 <h4 id="global-shortcuts">Global Shortcuts</h4>
@@ -500,15 +500,16 @@
 <td>Ctrl+S</td>
 </tr>
 <tr>
-<td>Parameters</td>
+<td>Voice settings (listed as Parameters in Manage Hotkeys)</td>
 <td>Ctrl+F</td>
 </tr>
 </tbody>
 </table>
 <hr>
 <h2 id="32-preferences">3.2. Preferences</h2>
-<p>The Preferences dialog (<strong>Options &gt; Manage Preferences</strong>, Ctrl+P) allows you to configure PlayForm's behavior. Settings are organized into seven tabs: <strong>General</strong>, <strong>Media</strong>, <strong>Subtitles</strong>, <strong>Accessibility</strong>, <strong>Advanced</strong>, <strong>Database</strong>, and <strong>Downloads</strong>.</p>
-<p>Preferences are stored in <code>data/prefs.json</code>. If the file is missing or corrupted, PlayForm automatically restores the factory defaults. Changes to certain settings (language, MPV logging, extra MPV options, or debug level) require an application restart, which PlayForm will prompt you to perform.</p>
+<p>Open <strong>Options &gt; Manage Preferences…</strong> (Ctrl+P) to change how PlayForm behaves. Settings are grouped into seven tabs: <strong>General</strong>, <strong>Media</strong>, <strong>Subtitles</strong>, <strong>Accessibility</strong>, <strong>Advanced</strong>, <strong>Database</strong>, and <strong>Downloads</strong>.</p>
+<p>Choose <strong>Apply</strong> to save changes and keep Preferences open, or <strong>OK</strong> to save and close. <strong>Cancel</strong> discards changes made since the last Apply. Language, MPV logging, extra MPV options, and debug-level changes require a restart; PlayForm prompts you when one is needed.</p>
+<p>Preferences are stored in <code>prefs.json</code> in the <a href="#where-playform-stores-files">settings folder</a>. If the file is missing or unreadable, PlayForm uses the defaults.</p>
 <h3 id="general-tab">General Tab</h3>
 <ul>
 <li><strong>Language</strong> — the user interface language (English, French, Arabic, Spanish). Requires a restart.</li>
@@ -550,7 +551,8 @@
 <p><strong>yt-dlp Settings:</strong><br>
 - <strong>YouTube Cookies File</strong> — enter the path or browse for a <code>cookies.txt</code> file exported from your browser. PlayForm uses a copy of the file for authenticated content.<br>
 - <strong>yt-dlp Logging</strong> — enables debug output from yt-dlp. While it's on, a <strong>Verbose Output</strong> checkbox appears for full detail.</p>
-<p>Use <strong>Utility Paths…</strong> to set the directories for FFmpeg, Deno, yt-dlp, and MediaCap. Select a utility, then type a path or use <strong>Browse</strong>. Click <strong>OK</strong> to keep the paths in the Preferences draft, then <strong>Apply</strong> or <strong>OK</strong> in Preferences to save them.</p>
+<p>Use <strong>Utility Paths…</strong> to set the locations of FFmpeg, Deno, yt-dlp, MediaCap, and <strong>Audio Transcription (whisper-cli)</strong>. Select a utility, then type a path or use <strong>Browse</strong>. For whisper-cli, you can select the executable or its folder; leave it empty for automatic discovery. Choose <strong>OK</strong> to return to Preferences, then <strong>Apply</strong> or <strong>OK</strong> to save.</p>
+<p>Choose the transcription <strong>Models folder</strong> in <a href="04-tools.html#choose-where-models-are-stored">Audio Transcription &gt; Settings</a>, separately from the runtime's location.</p>
 <h3 id="database-tab">Database Tab</h3>
 <ul>
 <li><strong>Catalog audio files</strong> / <strong>Catalog video files</strong> — which file types are indexed when a folder is cataloged for search (both on by default).</li>
@@ -569,6 +571,41 @@
 - <strong>Podcasts Folder</strong> — where podcast episodes are saved, each feed in its own subfolder. Leave empty to use the application's own podcasts folder.</p>
 <p><strong>Network:</strong><br>
 - <strong>Proxy Settings…</strong> — opens the network proxy dialog; the current proxy is summarized next to the button ("No proxy" while disabled).</p>
+<h3 id="where-playform-stores-files">Where PlayForm stores files</h3>
+<p>PlayForm keeps writable files in your user account unless you use a portable copy.</p>
+<table>
+<thead>
+<tr>
+<th>How you run PlayForm</th>
+<th>Writable home for utilities, models, downloads, and screenshots</th>
+<th>Settings folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Installed app on Windows</td>
+<td><code>~/.playform</code></td>
+<td><code>%APPDATA%\joybytes\playform</code></td>
+</tr>
+<tr>
+<td>Packaged app on macOS or Linux</td>
+<td><code>~/.playform</code></td>
+<td><code>~/.playform</code></td>
+</tr>
+<tr>
+<td>Portable app, with a <code>data</code> folder beside the executable</td>
+<td>The executable's folder</td>
+<td>The <code>data</code> folder beside it</td>
+</tr>
+<tr>
+<td>From source</td>
+<td>The checkout folder</td>
+<td><code>data</code> inside the checkout</td>
+</tr>
+</tbody>
+</table>
+<p>Here, <code>~</code> means your user home folder, such as <code>C:\Users\Alex</code> on Windows. Installing the program somewhere under that folder does not make it portable; the <code>data</code> folder beside the packaged executable selects portable mode.</p>
+<p>Transcription models default to <code>bin/models</code> under the writable home. The transcription model and runtime paths follow that home when saved inside it. A custom path outside it stays tied to that location. To move a portable copy with its settings and models, move the whole folder.</p>
 <hr>
 <h2 id="33-manage-database">3.3. Manage Database</h2>
 <p>The Manage Database dialog (<strong>Options &gt; Manage Database…</strong>) lists every folder cataloged for Explorer search, with its file count and last-scanned time. Folders are added here or via Explorer's <strong>Add Current Folder to Database</strong> action.</p>

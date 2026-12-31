@@ -4,338 +4,345 @@
 
 # 4. Tools
 
-PlayForm includes a suite of built-in tools accessible from the **Tools** menu (see [Section 2.1.1](02-interface-tour.md#211-menubar) for the exact menu layout). Each tool opens in its own dialog window, and only one tool can be open at a time — trying to open a second tool while one is already open shows a "Tool Already Open" message until the first is closed.
+Open the **Tools** menu and choose what you want to do:
 
-Tool dialogs have no native close (X) button; instead they offer **Hide** and **Close**:
-- **Hide** leaves the tool running in the background and adds a "Show *Tool Name*" restore button to the menu-bar corner (see [Section 2.1.1](02-interface-tour.md#211-menubar)).
-- **Close** (or clicking Hide/Close's window-close equivalent) is blocked with a "Tool Active" warning while a job is still running in that tool — wait for it to finish or cancel it first.
+| Task | Tool |
+|---|---|
+| Convert files or apply a sequence of audio effects | [Batch Converter](#411-batch-converter) |
+| Extract audio, video, or still images | [Media Extractor](#412-media-extractor) |
+| Create a video thumbnail | [Thumbnail Generator](#413-thumbnail-generator) |
+| Build an audiobook, split it into chapters, or change its cover | [M4B Tools](#42-m4b-tools) |
+| Convert subtitles or adjust their timing and text | [Subtitle Tools](#43-subtitle-tools) |
+| Change an audio file's title, artist, album, or other tags | [Tag Editor](#44-tag-editor) |
+| Read text aloud or save it as speech | [Speech Converter](#45-speech-converter) |
+| Record microphones, cameras, screens, or application audio | [Multi Device Capture](#46-multi-device-capture) |
+| Turn recorded speech into text | [Audio Transcription](#47-audio-transcription) |
+| Read logs when something goes wrong | [Other Tools](#48-other-tools) |
 
-Most tools depend on FFmpeg (minimum version 6 required). If FFmpeg is not found, the tool will not open and a message directs you to **Options > Get/Update Utilities** to download it. Tag Editor, Subtitle Converter, Subtitle Editor, and Speech Converter do not require FFmpeg to open — Speech Converter only calls on it when saving speech to a compressed audio format.
+You can keep one tool open at a time. **Hide** lets you return to the player while the tool stays open; use the **Show** button in the top-right corner of the menu bar to bring it back. Recordings and background jobs continue while hidden. Reading text aloud in Speech Converter stops when you hide it. Stop or finish a running job before choosing **Close**.
+
+The conversion, extraction, thumbnail, and audiobook tools need FFmpeg 6 or later. Multi Device Capture needs MediaCap, and also FFmpeg when recording more than one video source. Install missing utilities through **Options > Get/Update Utilities…**. If you already have them, set their locations in [Preferences > Advanced > Utility Paths](03-customization-options.md#advanced-tab).
 
 ---
 
 ## 4.1. FFmpeg Tools
 
-Reached via **Tools > FFmpeg Tools**.
-
 ### 4.1.1. Batch Converter
 
-**Access:** Tools > FFmpeg Tools > Batch Converter
+Open **Tools > FFmpeg Tools > Batch Converter…** to convert several files with the same settings. You can also apply audio edits and filters as part of the conversion.
 
-**Purpose:** Convert multiple audio or video files between formats in a single batch operation, with an optional chain of audio edits/filters and a saveable preset system.
+#### Convert a batch
 
-The dialog has a **Preset** row at the top (an editable name combo plus **Save** and **Delete** buttons) above four tabs — **Source**, **Convert**, **Processing**, **Destination** — and a **Begin** button.
+1. In **Source**, choose **Add Files…** or **Add Folder…**. For a folder, choose which formats to include and whether to include subfolders.
+2. In **Convert**, choose **Audio** or **Video**, then select the output format. Leave sample rate, resolution, or frame rate at **Keep Original** unless you want to change them.
+3. If you want audio effects, add them in **Processing**. They run in the order shown. Double-click a step to change its settings, or right-click to move or remove it.
+4. In **Destination**, choose whether to save beside the originals or in another folder. When using another folder, **Preserve subfolder structure** keeps the layout of folders you added recursively.
+5. Choose **Start conversion**. If a recipe is active, choose **Review batch…**, check the results, then choose **Start batch**.
 
-**Source tab:**
-- **Add Files...** — multi-select file dialog filtered to PlayForm's known audio/video extensions.
-- **Add Folder...** — adds a folder, with **Include all subfolders** and a format-scope choice (**Audio formats** [default], **Video formats**, **All formats**, or a **Custom format**); only files matching the chosen scope are picked up per folder when the job runs.
-- Right-click an entry for **Add ▶** (**Add File(s)...**, **Add Folder...**), **Remove**, and **Clear All**; pressing Delete removes the selected entries.
+Leave **Delete original files** and **Overwrite existing files** off when you want to keep your sources and earlier conversions. Deleting originals happens after a successful conversion. An output path that would replace its own input is skipped; existing output files are skipped unless you allow overwriting.
 
-**Convert tab** — a mode switch between **Audio** (default) and **Video**:
-- **Audio:** **Format** (MP3, Ogg Vorbis, Opus, AAC, M4A, M4B, FLAC, WAV, AIFF, WMA, AC-3, WavPack, MP2, AMR-NB, ALAC), **Sample Rate** ("Keep Original" or a rate ladder appropriate to the format), **Bit Rate** ("Keep Original" or a kbps ladder — hidden for lossless-only formats), **Use Variable Bit Rate (Quality)** (where the format supports VBR), **Bit Depth** (for FLAC/WAV/AIFF/WavPack/ALAC), and a **Codec Options** panel that rebuilds itself per format (e.g. MP3's encoder quality and joint-stereo toggle, Opus's VBR mode/complexity/application/frame duration, FLAC's compression level, AC-3's dialogue normalization, and so on).
-- **Video:** **Format** (MP4/H.264, MKV/H.264, WebM/VP9, AVI/MPEG-4, MOV/H.264), **Resolution** ("Keep Original" or 3840×2160/1920×1080/1280×720/854×480), **Video Bit Rate** ("Keep Original" or 500k–12000k), **Frame Rate** ("Keep Original" or 24/25/30/50/60).
+The progress window lists each file's result and has a **Live Log** tab for details. **Pause** waits between files; **Cancel** stops the batch after the current file. Use **When finished** to choose whether you receive a system tray notification.
 
-**Processing tab** — builds an ordered effects chain applied during conversion:
-- The list shows the **applied** effects in order. **Add Edit...** and **Add Filter...** are the only buttons; everything else is done on the entry itself — right-click for **Edit...**, **Remove**, **Move Up**, **Move Down**, and **Clear All**, or double-click to edit and press Delete to remove the selected entry.
-- **Add Edit...** / **Add Filter...** open a categorized picker over the built-in effects catalog:
-  - **Edits:** Loudness (Normalize Peak, Normalize RMS, EBU R128/loudnorm, ReplayGain), Volume (increase/decrease/multiply), Silence (remove leading/trailing/all silence, trim below threshold), Fade (in/out), Trim (start/end/duration), Reverse.
-  - **Filters:** EQ (10-band, 3-band parametric, high/low/band-pass, notch), Dynamics (compressor, limiter, expander, noise gate), Pitch (speed without pitch, pitch without speed), Time-Based (delay, echo, algorithmic reverb, chorus, flanger, phaser, and convolution reverb — the one effect that needs a secondary Impulse Response File plus dry/wet gain).
-  - Each effect has its own parameter form (ranges and defaults shown per field) that appears when it's selected.
+#### Choose quality and effects
 
-**Destination tab:**
-- **Store all files in their original folders** (default) or **Store all files in this folder:** (with a **Preserve subfolder structure** option for recursively-added folders).
-- **Overwrite existing files**, **Delete original files**, and **Create log file** (with a log path picker) options.
-- Output files keep the original base filename with the new format's extension. If a resolved output path would be identical to an input file, or an output file already exists and Overwrite is off, that file is skipped and noted in the log/progress rather than being touched.
+Audio formats include MP3, Ogg Vorbis, Opus, AAC, M4A, M4B, FLAC, WAV, AIFF, WMA, AC-3, WavPack, MP2, AMR-NB, and ALAC. The available quality controls depend on the format. Lossless formats offer bit depth where supported; formats with variable bit rate offer a quality setting. **Codec Options** contains the encoder's extra settings.
 
-**Presets:** **Save** stores the current Convert tab settings and Processing effects chain under a name (prompting for one if the combo is empty); selecting a saved preset loads both back; **Delete** removes the currently named preset. Presets do not capture Source or Destination tab state.
+Video output choices include MP4/H.264, MKV/H.264, WebM/VP9, AVI/MPEG-4, and MOV/H.264. You can change the resolution, video bit rate, and frame rate.
 
+In **Processing**, use **Add Edit…** for changes such as volume, normalization, silence removal, fades, trimming, and reverse audio. Use **Add Filter…** for equalizers, compression, limiting, noise gates, pitch or speed changes, delay, echo, reverb, and modulation effects. Convolution reverb needs an impulse-response audio file: a recording used to give the sound a particular room or reverb character.
+
+#### Save a preset
+
+To reuse your **Convert** settings and **Processing** effects, enter a name in **Preset** and choose **Save**. Select that name to load it again. **Delete** removes the saved preset. Source files and destination folders are not included.
 
 #### Recipes
 
-Recipes add a reusable layer above the existing Batch Converter. The Source and Destination tabs remain session-specific, while a recipe stores an ordered set of the current Processing edits and filters and can optionally store Convert settings.
+A recipe lets you name and reuse an ordered list of audio effects. Unlike a preset, it can keep disabled steps and notes, and it lets you decide whether to include the output format.
 
-Use the **Recipe** row to choose **Off**, edit a saved recipe, preview it, or open **Recipes** for these actions:
+To make one from your effects:
 
-- **New empty recipe** creates a recipe with no processing steps.
-- **Capture Processing** starts from the current ordered Processing list.
-- **Duplicate recipe** makes an independent copy.
-- **Import JSON** and **Export JSON** exchange versioned recipe files. Convolution reverb impulse-response files must be selected again after import.
-- **Delete saved recipe** removes a recipe from the user preset database.
-- **Turn off and restore previous settings** returns Processing and Convert to the values from before the recipe was applied.
+1. Add a source file so you can listen to a preview.
+2. Choose **Create recipe…**, or open **More > Create from current effects…** in the Recipe row. To start without effects, choose **More > Start with a blank recipe…**.
+3. Enter a name. Under **Add an effect**, search or choose a category, select an effect, and choose **Add step**. Effects with settings open a form before they are added.
+4. In **Processing order**, select a step to edit, disable, move, or remove it. **More** offers notes, duplication, and clearing the list; **Undo** reverses the last step change.
+5. Under **Output format**, keep the format selected in Convert or include it in the recipe.
+6. Choose **Apply once** to use the recipe for this session, or **Save and apply** to keep it for another batch.
 
-The recipe editor supports searching the complete current PlayForm effects catalog, adding and editing steps, moving or duplicating steps, disabling a step without deleting it, adding notes, clearing steps, and undoing step changes. Step order is preserved exactly. The editor validates parameter ranges, output compatibility, required assets, and unsupported effects before applying or saving.
+Choosing a saved recipe opens it for review before applying it. Use **Edit recipe…** to change the active recipe. Choose **No recipe**, or **More > Turn off and restore previous settings**, to return to the effects and format you had before applying it. Loading a preset also turns off the active recipe.
 
-**Preview** renders the first 15 seconds of a selected source to temporary WAV files and provides buttons to play the original and processed audio. Analysis effects can inspect the full source while the preview is prepared. Temporary files are removed when the preview closes.
+**Preview…** compares the first 15 seconds of a source with and without the effects. Choose **Play original** and **Play processed** to listen. This preview uses stereo WAV before final encoding, so it does not demonstrate any quality loss from your chosen output format. Some normalization steps need to analyze the whole source before the preview is ready.
 
-Starting a recipe batch opens a preflight review. It checks input streams, sample rates, channel limits, effect requirements, output paths, collisions, existing files, and source protection. Files that are skipped or fail validation are shown individually. The run uses the same FFmpeg binary, effect order, progress callbacks, pause, cancel, logging, overwrite, subfolder, and delete-after-success behavior as the Batch Converter.
+With a recipe active, **Review batch…** checks the sources, effects, output names, and required files. Review the ready, skipped, and error results before choosing **Start batch**. If you enabled overwriting or deleting originals, you must confirm those changes here.
 
-Use **Apply once** to try the recipe, or **Save and apply** to keep it in the Recipe list. You can still change enabled steps from Processing. Choose **Details** in the recipe editor to check the filter order and encoder settings. A trim with an end of zero continues through the end of the file.
+Recipe effects use the first audio stream. In video output, trimming or changing the audio speed can put sound out of sync because the video timing stays unchanged. Check the preview and save to another folder before replacing files.
 
-Recipe processing uses the first audio stream. Video output keeps the first video stream and its timing. Trimming or changing audio speed can put it out of sync. Check the preview and the review screen before replacing files. A failed or skipped conversion keeps the original.
+Use **More > Export recipe…** to share a recipe as a JSON file, and **Import recipe…** to load one. After importing convolution reverb, edit that step to select its impulse-response file again.
 
-If a filter or encoder is missing, check which FFmpeg installation PlayForm uses. Choose an available format or install a build with the required feature and a matching FFprobe. For an unavailable effect, disable or remove its step. For a missing impulse response, edit the convolution step and browse to a local audio file. Export to a new JSON filename to keep earlier copies.
-
-Selecting a saved preset loads Convert and Processing through the original Preset row and turns off the active recipe. Saved recipes stay in their own list.
-
-**Running a job:** Click **Begin**. A progress dialog shows an overall progress bar plus **Progress** (per-file OK/Skipped/FAILED results) and **Live Log** (raw FFmpeg output) tabs, a **When finished:** notification choice (system tray notification or stay silent), and **Pause**/**Cancel** buttons — Pause holds the job between files, Cancel finishes the current file then stops; both buttons give way to a **Close** button once the run ends.
+If a recipe cannot run, read the message beside the affected file or step. Disable or remove unavailable effects, select missing impulse-response files, or check that your FFmpeg installation includes the required filter or encoder. **Details…** in the editor shows the processing order and output settings.
 
 ### 4.1.2. Media Extractor
 
-**Access:** Tools > FFmpeg Tools > Media Extractor
+Open **Tools > FFmpeg Tools > Media Extractor…** to save audio, video, or images from one file.
 
-**Purpose:** Extract an audio track, a video track, or image frames from a single source file. Audio and video extraction share the exact same format/quality controls as the Batch Converter's Convert tab.
+1. Browse to the **Source File**.
+2. Choose **Audio**, **Video**, or **Images**.
+3. Set the options for your choice, as described below.
+4. Choose **Extract**, then select an output folder.
 
-**How to use:**
+For **Audio**, choose a format and quality as you would in Batch Converter. To extract part of the file, enter a **Start time** and an **End or duration**. A value such as `00:01:30` means an end position; `90` means a duration of 90 seconds. The output name ends in `_audio`.
 
-1. Browse to or type the path of a source file.
-2. Choose a mode: **Audio**, **Video**, or **Images**.
-3. **Audio mode** — pick a target format and quality settings (same options as Batch Converter's Audio panel). Optionally set a **Start Time** (`HH:MM:SS`) and an **End Time / Duration** (a value with a colon is treated as an absolute end time; a plain number is treated as a duration in seconds). Output is saved as `{filename}_audio.{extension}`.
-4. **Video mode** — pick a target format/resolution/bitrate/frame rate (same options as Batch Converter's Video panel), or check **Copy video stream without re-encoding (fast, no quality loss)** (checked by default) to remux the source's video without recompressing it. Output is saved as `{filename}_video{extension}`.
-5. **Images mode** — choose an **Extraction Mode**:
-   - **Extract All Frames** — every frame, named `frame-0001.png`, `frame-0002.png`, …
-   - **Extract Range** — frames within a Start Time + Duration window.
-   - **Extract N Images Per Second** — a configurable frames-per-second rate (1–60, default 1).
-   - **Extract Single Frame** — one frame at the Start Time, saved as `frame.{ext}`.
-   
-   Also choose an **Image Format** (PNG, JPEG, BMP, WebP, TIFF) and, for JPEG/WebP, a **Quality** value (1–100, default 90).
-6. Click **Extract** and choose an output directory. Progress is shown with elapsed time and speed; errors are reported in a message box on completion.
+For **Video**, leave **Keep the original video encoding** checked to copy the video without recompressing it. Uncheck it to choose a different format or quality. The output name ends in `_video`.
+
+For **Images**, choose all frames, a time range, a set number of images per second, or a single frame. Select PNG, JPEG, BMP, WebP, or TIFF; JPEG and WebP also offer a quality setting. Extracting every frame can create many files, so use a separate output folder.
 
 ### 4.1.3. Thumbnail Generator
 
-**Access:** Tools > Thumbnail Generator
+Open **Tools > Thumbnail Generator…**, select a video, and choose how to pick its thumbnail:
 
-**Purpose:** Generate thumbnail images from a video file using three different methods. All output is PNG.
+| Frame selection | What it saves |
+|---|---|
+| **Choose a timestamp** | One PNG at the time you enter. |
+| **Choose a frame automatically** | One PNG chosen by FFmpeg's thumbnail filter. |
+| **Use scene changes** | Several PNGs from detected scene changes, up to **Maximum images**. A lower threshold detects smaller changes. |
 
-**How to use:**
-
-1. Browse to or type the path of a video file.
-2. Choose a generation mode:
-
-| Mode | Description | Output |
-|---|---|---|
-| **Manual Frame Selection** | Specify a timestamp (`HH:MM:SS`, default `00:00:15`). Extracts a single frame at that position. | `thumbnail.png` |
-| **Automatic Thumbnail Filter** | Uses FFmpeg's `thumbnail` filter to automatically pick the most representative frame. | `thumbnail_auto.png` |
-| **Select from Scene Changes** | Detects scene transitions and extracts a frame from each. Configurable number of images (default 5) and scene-change threshold (0.0–1.0, default 0.4). | `scene-01.png`, `scene-02.png`, … |
-
-3. Click **Generate Thumbnail(s)** and choose an output directory.
+Choose **Create thumbnail…** or **Create thumbnails…**, then select an output folder.
 
 ---
 
 ## 4.2. M4B Tools
 
-Reached via **Tools > M4B Tools**. Two tools, grouped by workflow rather than one-per-operation: **Audiobook Tools** for single-book operations, and **Audiobook Combiner** for multi-book, CSV/glob-driven batch operations.
+Use **Tools > M4B Tools** for chaptered audiobooks. **Audiobook Tools** works on one book; **Audiobook Combiner** brings several books or recordings together.
 
 ### 4.2.1. Audiobook Tools (Bind / Split / Slide / Labels / Cover)
 
-**Access:** Tools > M4B Tools > Audiobook Tools (Bind/Split/Slide/Labels/Cover)
+Open **Tools > M4B Tools > Audiobook Tools (Bind/Split/Slide/Labels/Cover)…** and choose a tab.
 
-**Purpose:** Create and manage a single `.m4b` audiobook, one book at a time, across five tabs.
+#### Make an audiobook with Bind
 
-**Bind tab** — combine multiple audio files into one chaptered `.m4b`:
-- Source: **From Folder** (one chapter per file, sorted — default) or **From File List** (manually add/remove/reorder files to control chapter order).
-- Options: **Use filenames as chapter titles**, **Decode durations (slower, more accurate)**, **Keep temporary files (debugging)**.
-- Metadata: **Author**, **Title**, **Date**, **Bitrate** (32k–320k, default 128k), and a **Cover Image**.
-- Choose an output `.m4b` path and click **Bind Audiobook**.
+1. Choose **Folder (sorted)** for files in sorted order, or **Files (manual order)** to add and arrange them yourself.
+2. Choose whether to use filenames as chapter titles. If reported durations are inaccurate, enable **Decode durations (slower, more accurate)**.
+3. Enter the author, title, date, bit rate, and optional cover image.
+4. Choose an output `.m4b` file and select **Bind Audiobook**.
 
-**Split tab** — split an existing audiobook into per-chapter/per-segment files:
-- Split by **Embedded Chapters** (default) or **Detected Silence** (with a minimum silence duration, silence threshold in dB, and an option to trim silence from segment edges).
-- Optional **Start Time**/**End Time** window, a minimum segment length, and end padding.
-- Output format uses the same Format/Sample Rate/Bit Rate/VBR/Bit Depth/Codec Options controls as Batch Converter's Convert tab.
-- A **Naming Template** field controls output filenames (default `{book_title}/{chapter_num:02d} - {chapter_title}.{ext}`), with placeholders for book title, chapter number/title, author, narrator, genre, year, extension, original filename, and duration. **Include cover art in each segment** is checked by default.
-- Choose an output folder and click **Split Audiobook**.
+#### Split a book into files
 
-**Slide tab** — shift an existing audiobook's chapter markers in time, **rewriting the file in place** (a confirmation prompt is shown before this happens):
-- **Slide Duration** (positive delays chapters, negative pulls them earlier), an optional **Trim Start** amount, and a re-encode bitrate.
-- Click **Apply Slide**.
+1. In **Split**, select the source audiobook.
+2. Choose **By Embedded Chapters**, or **By Detected Silence** if you want breaks based on quiet passages.
+3. If needed, limit the start and end times, set a minimum segment length, or add end padding.
+4. Choose the output format and quality.
+5. Check **Naming Template** and the output folder, then choose **Split Audiobook**.
 
-**Labels tab** — exchange chapter markers with an Audacity label-track text file:
-- **Export Chapters → Labels** writes the audiobook's current chapters to a label file you can edit in Audacity.
-- **Import Labels → Chapters** reads an edited label file back and re-applies it as the book's new chapters, rewriting the audiobook file in place (confirmation prompt shown).
+The default naming template creates a folder for the book and names each file with its chapter number and title. You can also use the listed placeholders for author, narrator, year, and other details. **Include cover art in each segment** copies the book's cover to the split files where supported.
 
-**Cover tab** — extract or apply cover art:
-- **Extract Cover Image** saves the audiobook's embedded cover to an image file.
-- **Apply Cover Image** embeds a chosen image into a new copy of the audiobook (the output must be a different file from the source).
+#### Adjust chapter timing
 
-Bind and Split show progress in a pausable/cancelable job dialog like Batch Converter's; Slide, Labels, and Cover run as single-outcome jobs without a pause option.
+**Chapter timing** is the tab for the operation called Slide in the Tools menu. It rewrites the audiobook you select. Keep a backup before applying changes.
+
+Enter a positive **Time offset** to move chapters later, or a negative value to move them earlier. You can also trim time from the beginning. Choose **Update chapters** and confirm the change.
+
+#### Exchange chapters with Audacity
+
+In **Labels**, choose an audiobook and a label-file path. **Export chapters as labels** saves the markers as an Audacity label-track text file.
+
+To bring edited labels back, select the label file and choose **Import labels as chapters**. This rewrites the selected audiobook; keep a backup before confirming.
+
+#### Change or save cover art
+
+In **Cover**, use **Extract Cover Image** to save the embedded image. To add an image, select it and use **Apply Cover Image**. Save the result to a different file from the source audiobook.
 
 ### 4.2.2. Audiobook Combiner (Combine / Metadata Dump)
 
-**Access:** Tools > M4B Tools > Audiobook Combiner (Combine/Metadata Dump)
+Open **Tools > M4B Tools > Audiobook Combiner (Combine/Metadata Dump)…**.
 
-**Purpose:** Multi-book, batch-driven operations across two tabs.
+In **Combine**, choose your sources:
 
-**Combine tab** — merge several audiobooks/audio files into one `.m4b`:
-- Source: a **CSV File** (default), a **Glob Pattern** (e.g. `C:\Books\*.m4b`), or a manually ordered **File List**.
-- **Combined Audiobook Metadata** fields (Title, Author, Narrator, Genre, Year, Description, Cover — a local path or an `http(s)://` URL) override anything specified in the CSV.
-- Options: **Preserve each source file's existing chapters**, a combine **Bitrate** (32k–256k, default 64k), and **Keep temporary files (debugging)**.
-- The **CSV format** supports optional `#key,value` metadata header lines (`title`, `author`, `narrator`, `genre`, `year`, `description`, `output_path`, `cover_path`) followed by a data table with a `file` column and an optional per-file `title` column; relative file paths resolve against the CSV's own folder.
-- Choose (or let the CSV specify) an output path and click **Combine Audiobooks**.
+- **Files (manual order)** lets you add files and arrange them.
+- **Filename pattern** finds matching files, for example `C:\Books\*.m4b`.
+- **CSV File** reads a list with a required `file` column and optional `title` column. Relative file paths are read from the CSV's folder.
 
-**Metadata Dump tab** — probe a batch of audio/audiobook files and export one CSV row per chapter:
-- Add files/folders the same way as Batch Converter's Source tab.
-- Choose an output CSV path and click **Dump Metadata to CSV**.
+A CSV can begin with metadata lines such as `#title,Collected Stories`. Supported keys include title, author, narrator, genre, year, description, output_path, and cover_path. Fields you fill in under **Metadata overrides (optional)** take precedence over the CSV.
+
+Choose whether to preserve existing chapters, set the output bit rate and file path, then choose **Combine Audiobooks**.
+
+To export chapter information instead, open **Export metadata**, add files or folders, choose an output CSV path, and select **Export metadata to CSV**.
 
 ---
 
 ## 4.3. Subtitle Tools
 
-Reached via **Tools > Subtitle Tools**.
-
 ### 4.3.1. Subtitle Converter
 
-**Access:** Tools > Subtitle Tools > Subtitle Converter
+Open **Tools > Subtitle Tools > Subtitle Converter…** to change subtitle format or text encoding.
 
-**Purpose:** Batch convert subtitle files between different formats with encoding control.
+1. Choose **Add Files** and select the subtitle files.
+2. Choose an **Output Format**: SRT, ASS, SSA, MicroDVD, JSON, MPL2, TMP, or VTT.
+3. Check the detected **Input Encoding**. Leave **Output Encoding** at UTF-8 unless another program needs a different encoding.
+4. If needed, enable **Remove miscellaneous events** to remove non-dialogue events, or change **Advanced Format Options** for SRT tags and MicroDVD frame-rate declarations.
+5. Choose **Convert subtitles** and select an output folder.
 
-**Supported input formats:** ASS, JSON, SAMI, SMI, SRT, SSA, SUB, TTML, TXT, VTT.
-
-**Supported output formats:** SRT, ASS, SSA, MicroDVD, JSON, MPL2, TMP, VTT.
-
-**How to use:**
-
-1. Click **Add Files** to load one or more subtitle files. Each file's encoding is auto-detected; the first file's detected encoding seeds the Input Encoding field.
-2. Set the **Output Format** from the dropdown.
-3. Optionally adjust **Input Encoding** and **Output Encoding** (default UTF-8; a set of common encodings is offered).
-4. Optionally check **Remove miscellaneous events** to strip non-dialogue subtitle events.
-5. Expand **Advanced Format Options** for format-specific settings — SRT: keep unknown/all HTML tags on input, keep SSA tags on output; MicroDVD: omit the FPS declaration on output.
-6. Click **Convert** and choose an output directory. Each file is written as `{original_basename}.{output_format}`.
+Inputs can be ASS, JSON, SAMI, SMI, SRT, SSA, SUB, TTML, TXT, or VTT. Output files keep the original base name with the selected format's extension. Choose another folder if that name and extension would match a source file.
 
 ### 4.3.2. Subtitle Editor
 
-**Access:** Tools > Subtitle Tools > Subtitle Editor
+Open **Tools > Subtitle Tools > Subtitle Editor…** to change one subtitle file's timing or text. The editor keeps the input filename and format, so choose a different output folder to keep the original.
 
-**Purpose:** Edit a single subtitle file's timing and text with a live preview. Unlike the Converter, the Editor never changes the file's format — output keeps the same filename and extension as the input.
-
-**How to use:**
-
-1. Click **Load File** to open a single subtitle file (same format list as the Converter). Encoding is auto-detected and shown in an editable **Input File Encoding** field.
-2. The right-hand panel shows a live preview table with four columns: **No.**, **Start**, **End**, **Text**.
-3. Use the **Timing Editor** tab:
-   - **Shift Time:** enter an offset such as `1.5s` or `-1m10s` to shift every event by that amount.
-   - **Enable Framerate Transformation:** convert timing between a **From FPS** and **To FPS** value (defaults 23.976 → 25.000).
-4. Use the **Text Editor** tab — pick a **Text Operation**: **None**, **Find and Replace** (with a Case Sensitive option), **Add Prefix/Suffix**, or **Change Case** (UPPERCASE / lowercase / Title Case). Text-operation changes are reflected live in the preview table.
-5. Click **Apply Changes** and choose an output directory — because the output filename matches the input, choose a different folder than the source to avoid overwriting the original file.
+1. Choose **Load File** and check **Input File Encoding** if the text looks wrong.
+2. In **Timing Editor**, enter a **Shift Time** such as `1.5s` to delay the subtitles or `-1m10s` to move them earlier. Enable **Change frame rate** only when correcting timing for a different video frame rate.
+3. In **Text Editor**, choose **Replace text**, **Prefix or suffix**, or **Change Case** if needed.
+4. Review the text and times in **Preview**.
+5. Choose **Apply changes** and select an output folder.
 
 ---
 
 ## 4.4. Tag Editor
 
-**Access:** Tools > Tag Editor
+Open **Tools > Tag Editor…** to change tags in MP3, FLAC, M4A, AAC, AIFF, DSF, OGG, Opus, WAV, or WavPack files. Saving writes the tags to the original audio files.
 
-**Purpose:** View and edit metadata tags on audio files.
+1. Choose **Add files…** and select your audio files.
+2. Select a file in the list to see its tags.
+3. Edit the title, artist, album, composer, track and disc numbers, genre, year, comment, or lyrics.
+4. Choose **Save Current File** for the selected file, or **Save All Files** for all changed files.
 
-**Supported file formats:** MP3, FLAC, M4A, AAC, AIFF, DSF, OGG, Opus, WAV, WavPack.
-
-**How to use:**
-
-1. Click **Add Files** to load one or more audio files. Files appear in a list on the left.
-2. Select a file to display its current metadata in the right panel.
-3. Edit any of the following fields:
-   - **Track Title**, **Artist**, **Album**, **Album Artist**, **Composer**
-   - **Track Number**, **Total Tracks**, **Disc Number**, **Total Discs**
-   - **Genre**, **Year**, **Comment**, **Lyrics**
-4. Changes are tracked per-field. Use **Save Current File** to save changes for the selected file, or **Save All Files** to bulk-save all modified files.
-5. **Remove File** removes a file from the editing session (does not delete the file from disk).
+**Remove** takes an entry out of the editing list and leaves the file on disk.
 
 ---
 
 ## 4.5. Speech Converter
 
-**Access:** Tools > Speech Converter
+Open **Tools > Speech Converter…** to read text aloud.
 
-**Purpose:** Text-to-speech — type or load text, speak it aloud through the operating system's TTS engine, and optionally render it to an audio file.
+1. Type or paste your text. To open a text file, press Ctrl+O or right-click the text box and choose **Open Text File…**.
+2. Choose **Voice settings…** to select a language and voice, and adjust volume, speed, or pitch. Available voices depend on your operating system.
+3. Choose **Speak** or press F7. Press it again to pause or resume if the voice engine supports pausing. **Stop** or F8 ends speech.
 
-**How to use:**
+Voice settings are remembered when you close the tool or restart PlayForm. On Windows, **Use SAPI pitch control (XML)** enables the pitch control offered by the SAPI5 voice engine.
 
-1. Type or paste text into the main text box, or use **Open Text File...** (Ctrl+O) to load a `.txt` file.
-2. Click **Speak** (or press F7) to have the text read aloud. **Pause**/**Resume** (F7 while speaking) and **Stop** (F8) are available while speaking, when the active engine supports pausing.
-3. Click **Parameters...** (Ctrl+F) to adjust:
-   - **Volume** (0–100%, default 100)
-   - **Speed** (-100 to 100, default 0)
-   - **Pitch** (-100 to 100, default 0)
-   - On Windows, an additional **Use pitch parameter through XML tags** option routes speech through SAPI5's own `<pitch>` markup, which gives more reliable pitch control than the normalized Pitch slider (SAPI5 otherwise ignores it).
-4. Click **Save...** (Ctrl+S) to render the current text to an audio file (**MP3**, **WAV**, **OGG**, or **FLAC**). This requires the **Windows SAPI5 engine** — on other platforms, or if SAPI5 isn't available, saving to a file is disabled and speaking aloud is the only option. Non-WAV formats are transcoded from a temporary WAV via FFmpeg after SAPI renders it.
+To save the speech, choose **Save audio…** or press Ctrl+S, then choose MP3, WAV, OGG, or FLAC. Saving requires Windows SAPI5; reading aloud is also available on other platforms. Formats other than WAV need FFmpeg.
 
-The TTS engine itself (SAPI5 on Windows, the platform's native engine on macOS/Linux) is selected automatically — there is no manual engine picker.
+Hiding the tool stops reading aloud. Its shortcuts work while the tool has focus and can be changed in [Manage Hotkeys](03-customization-options.md#speech-converter-shortcuts).
 
 ---
 
 ## 4.6. Multi Device Capture
 
-**Access:** Tools > Multi Device Capture
+Open **Tools > Multi Device Capture…** to record several sources into **one file per recording session**. Audio sources are mixed together. Multiple video sources are saved as separate video tracks in that file, so they are not arranged into a picture-in-picture or grid view.
 
-**Purpose:** Record from several cameras, monitors, windows, and audio devices at the same time, each source saved to its own output file, with pause/resume and live per-source status. Like every other tool, it opens as a single dialog (Hide/Close, one-tool-at-a-time) — it is not a dock panel, so a capture keeps running if you Hide the dialog, but the dialog's own Close is blocked while a capture is active.
+Install MediaCap through **Options > Get/Update Utilities…** before opening the tool. Recording more than one video source also needs FFmpeg to combine the video tracks.
 
-### Sessions and Sources
+### Set up a recording session
 
-- A **Session** is a named group of sources that share one output folder and container format (MKV, MP4, or MOV).
-- A **Source** is one capturable device — a camera, monitor, window, audio input, or audio output — that belongs to one or more sessions. Sources are managed per-session: the Sources list always shows only the sources in the currently selected session.
-- Opening the tool with no sessions yet auto-creates and selects an in-memory "Untitled session"; it's only saved for real (as "Session N") once you add its first source, so you never have to create a session before adding a source. Use **New session...** (right-click the Sessions list) to create and name a session explicitly at any time.
+1. Choose **New…** in the **Session** area, enter a name, and select an output folder. You can also start with **Untitled session**; adding its first source saves it automatically.
+2. Set an **Audio-only format** and a **Video format**. The recording uses the video format when an enabled video source is available; otherwise it uses the audio-only format.
+3. Choose **Add source…** and follow the steps below. Repeat for each source.
+4. Check the sources you want to record. **Save to** shows the output folder, and the summary shows the selected source count and output format.
+5. Choose **Check devices** if you have connected, disconnected, or changed a device.
 
-### Configuring a session
+Use **Edit session…** to change the name, output folder, or formats. **More** offers **Duplicate session** and **Delete session…**. Deleting a session keeps its recorded files.
 
-The **Sessions** list (left) and the session-scoped **Sources** list (right) sit side by side:
+Audio-only formats are M4A, WAV, FLAC, MP3, and Opus. Video formats are MKV, MP4, and WebM. MKV is the default for sessions with video; WAV is the default for audio alone.
 
-- Right-click a session for **Edit**, **Duplicate**, **Delete**, or (for the pending "Untitled" session) **Save session...**.
-- Each source row shows its status (e.g. "48000 Hz - 2 ch" for audio, "1920x1080 @ 30fps" for a camera); a checkbox enables or disables it for the next capture without removing it from the session.
-- **Add source** opens the source wizard (below). **Refresh status** re-checks whether each source's device is still connected — a source whose device has disappeared is flagged in red.
-- **Settings** opens the settings dialog (below); **Start capture** begins recording using every enabled source in the selected session.
+### Add and check a source
 
-### Adding or editing a source
+Microphone preview can play through your speakers. Use headphones to avoid feedback. The source wizard has three pages:
 
-The Add/Edit Source wizard walks through up to three pages:
+1. **Choose a capture source:** select its type and device, then give it a name you will recognize. Use **Refresh** after connecting a device or opening a window.
+2. **Capture and encoding settings:** leave the defaults to start, or adjust audio gain and quality, camera settings, or video size, frame rate, and quality.
+3. **Preview:** check **Preview this source** to see the video or check audio activity before saving it.
 
-1. **Type and device** — pick a **Source type** (**Audio input**, **Audio output**, **Camera**, **Monitor**, or **Window**) and a **Device** from a background-probed list (with a **Refresh** button). Likely system-audio-loopback devices (VB-Cable, Stereo Mix, VoiceMeeter, etc.) are labeled "(likely loopback)". Give the source a **Friendly name**.
-2. **Settings** — shown only if the type has configurable options:
-   - **Audio** (input/output): **Sample rate** (44100/48000/96000/192000 Hz), **Channels** (Mono/Stereo), **Volume** (0–300%, where over 100% applies real gain).
-   - **Camera**: **Resolution** and **Frame rate**, populated from the device's actual supported capture formats.
-   - **Monitor**/**Window**: **Frame rate** (1–240, default 30) and **Capture mouse cursor**.
-3. **Preview** — an opt-in **Enable live preview** checkbox:
-   - Camera/Monitor/Window show a live video feed.
-   - Audio input plays the microphone back through your speakers so you can actually hear it, plus a level meter.
-   - Audio output (loopback) shows a level meter only — it deliberately doesn't play the audio back, to avoid feedback.
+The source types offered depend on your platform and MediaCap's capabilities:
 
-### Settings dialog
+| Source | What it records |
+|---|---|
+| **Audio input** | A microphone or another input device. |
+| **Audio output** | Sound playing through an output device. |
+| **Application audio** | Audio from a selected application process. |
+| **Microphone and system mix** | A microphone and system output, with separate gain controls. |
+| **Camera** | A camera feed. |
+| **Monitor** | A whole screen. |
+| **Window** | One available window. |
 
-Opened via the **Settings** button on the Configure view:
-- **General**: default output directory, default container format (MKV/MP4/MOV), a **Notify when a capture finishes** toggle (via the system tray), and **Keep intermediate segment files after a paused session** (off by default — see "How pause/resume works" below).
-- **Audio defaults** / **Video defaults**: pre-fill values (sample rate/channels/volume for new audio sources; frame rate/cursor-capture for new monitor/window sources) used when you create a new source.
+For a mixed audio source, choose the microphone and system output on the settings page. Avoid adding the same system audio again as another source, or it can be recorded twice.
 
-### Recording
+Select a source and choose **Edit source…** to change its settings. Uncheck it to leave it out of the next recording, or choose **Remove** to take it out of this session. The source's context menu also offers duplication and deletion from every session.
 
-Click **Start capture** to switch to the Capture view, which shows a status label (**Idle** / **Starting...** / **Recording** / **Paused** / **Stopping...**), a live per-source status list (waiting → recording, with elapsed time → stopped, or an error message if a device fails mid-capture), and **Pause**/**Cancel** buttons.
+### Record, pause, and save
 
-- **Pause** (toggles to **Resume**) pauses every source together; the elapsed time shown keeps counting through a pause rather than resetting.
-- **Cancel** actually means **Stop and finalize** — despite the label, anything already captured is kept, not discarded.
-- When the capture stops, the view automatically switches back to the Configure view.
+Choose **Start capture**. Recording status, elapsed time, and the source list stay in the same window.
 
-Three transport hotkeys (start, pause/resume, and stop capture) are active only while the tool's dialog has focus; they're remappable under the "Multi Device Capture" category in **Options > Manage Hotkeys** — see [Section 3.1](03-customization-options.md#multi-device-capture-shortcuts).
+- **Pause** pauses the recording; **Resume** continues it. Paused time is excluded from the recording.
+- **Stop and save** finishes the file. Wait for the saved-path message before closing the tool.
+- **Hide** lets the recording continue while you use the main player. Restore it with **Show Multi Device Capture** in the menu-bar corner.
 
-### How pause/resume works, and output files
+Setup controls are unavailable during recording. Use the status beside each source to check whether it started or reported an error. If one source cannot start, check which other sources are recording before continuing.
 
-Each enabled source records through its own capture process. Pausing gracefully finalizes each source's current segment; resuming starts a new segment for the same device. When you stop, a source's segment(s) are losslessly joined into one final file named `{source name}_{date}_{time}.{container}` in the session's output folder. The intermediate segment files created by a pause/resume cycle are deleted after joining, unless **Keep intermediate segment files after a paused session** is enabled in Settings.
+Each recording gets a filename based on the session name, date, time, and a unique suffix. With multiple video tracks, finalizing can take a little longer. If combining them fails, the error gives the folder containing the recordings so you can recover them.
 
-### Platform notes
+The default output folder is `captures` inside your system's Videos folder. **Settings…** lets you change defaults for new sessions and sources, and choose whether to receive a completion notification. Existing sessions have their own output folder and formats.
 
-- **Windows**: camera and microphone capture use DirectShow; monitor/window capture uses GDI. There is **no system-audio-output loopback** — capture a virtual audio device instead (VB-Audio Cable, VoiceMeeter, Stereo Mix) added as an **Audio input** source; PlayForm flags such devices as likely loopback automatically.
-- **macOS**: camera, screen, and microphone all go through AVFoundation. There is no per-window capture (whole-screen only) and no system-audio loopback — as on Windows, install a virtual audio device (e.g. BlackHole) and add it as an Audio input.
-- **Linux**: camera capture uses Video4Linux2, monitor/window capture uses X11 (window capture needs the `wmctrl` utility installed). Audio uses PulseAudio/PipeWire with an ALSA fallback — Linux is the one platform with genuine "Audio output" loopback support out of the box.
+The default shortcuts are Ctrl+Alt+R to start, Ctrl+Alt+P to pause or resume, and Ctrl+Alt+S to stop and save. They work while the tool has focus; change them under [Manage Hotkeys](03-customization-options.md#multi-device-capture-shortcuts).
+
+### If a source is missing
+
+Choose **Check devices**, then edit the affected source and select the device again. For window capture, open the window before refreshing. Check the operating system's microphone, camera, or screen-recording permissions if the device is listed but capture fails. Availability of system audio, application audio, and window capture varies by platform.
 
 ---
 
-## 4.7. Other Tools
+## 4.7. Audio Transcription
+
+Open **Tools > Audio Transcription…** to turn speech in local audio or video files into text. Once a model and the whisper-cli runtime are installed, transcription runs offline on your computer.
+
+### Download a model
+
+1. Open **Settings** in Audio Transcription and choose **Download Models…**.
+2. Filter by language if needed. Select a model to read its download size, estimated memory use, and supported languages.
+3. Check the model you want. Leave **Include the whisper.cpp CPU runtime** checked if it is offered and you do not already have the runtime.
+4. Choose **Download** and wait for it to finish. Return to Settings and select the downloaded model.
+
+Larger models usually need more memory and time. English-only models are for English speech. Multilingual models can detect the language or use your selection; models labeled turbo do not offer translation to English.
+
+If PlayForm cannot download a runtime for your platform, install whisper-cli yourself and select its executable or folder in **Options > Manage Preferences… > Advanced > Utility Paths… > Audio Transcription (whisper-cli)**. Leave the path empty to let PlayForm find a downloaded runtime or one on PATH.
+
+### Choose where models are stored
+
+In the transcription **Settings** tab, leave **Use default model folder** checked to use `bin/models` under [PlayForm's writable home](03-customization-options.md#where-playform-stores-files). The displayed **Models folder** shows the full location.
+
+To use another folder, uncheck that option and browse to it. New model downloads go there, and matching models already in the folder appear in the Model list. Changing the folder does not move existing model files. Models in the older `models/whisper` folder remain available when using the default setting.
+
+The folder choice survives restarts. Paths inside PlayForm's writable home follow that home when it moves; paths to external folders keep their location. A download or transcription already in progress continues using the location it started with.
+
+### Transcribe and save text
+
+FFmpeg is needed to extract audio from video and from formats the runtime cannot read directly. Source files are left unchanged.
+
+1. In **Files**, choose **Add Files…** and select audio or video files. You can also right-click a local file in Explorer or the player and choose **Transcribe…**.
+2. In **Settings**, choose the model and **Spoken language**, or leave the language at **Auto**. Enable **Translate speech to English** if your model supports it and you want English output.
+3. Choose whether to include segment timestamps or confidence colors.
+4. Choose **Transcribe**.
+5. In the progress window, open **Results**, select a processed file, review the text, and choose **Save Transcript…** to save a UTF-8 text file.
+
+**Status** shows per-file results; **Output** shows processing messages and errors. There is no pause control. **Cancel** stops the active transcription and the remaining files. After the job ends, **View Results** reopens its results while the tool remains open. Save transcripts you want to keep before starting another batch or closing the tool.
+
+Confidence colors are estimates: red is below 50%, amber is below 80%, and green is 80% or above. They do not measure transcription accuracy. Review names, technical terms, and unclear speech before using the text.
+
+If **Model required** appears, download and select a model, or check the model folder. If **Whisper required** appears, check the runtime path in Preferences. For a failed file, read **Output**; **No speech detected** means the run returned no transcript.
+
+---
+
+<a id="47-other-tools"></a>
+
+## 4.8. Other Tools
 
 ### Logs Viewer
 
-**Access:** Tools > Debug > View Logs…
+Open **Tools > Debug > View Logs…** and select a file on the left. The folder path appears above the file list.
 
-The Logs Viewer opens a dialog (titled "Logs Viewer") listing every log file in the `logs/` directory on the left; selecting one displays its contents in a read-only view on the right. A **Close** button dismisses the dialog. Useful for troubleshooting or reviewing application activity.
+The viewer starts with up to 300 lines. Scroll toward the bottom to load the next group of lines; repeat until you reach the part you need. Text is read-only, but you can select and copy it. The viewer loads content as you scroll rather than following new messages live.
 
 ### Debug Console Dock
 
-**Access:** Tools > Debug > Show Console Dock
+Use **Tools > Debug > Show Console Dock** to see application messages as they arrive. You can move or float the panel like the Player, and use the same menu item to hide it.
 
-The Debug Console is a dockable panel that displays real-time application output, including logging messages and system output. It starts tabbed together with the Player at the bottom of the main window; it can be moved and floated, but not closed — use **Show Console Dock** to toggle it. This tool is intended for developers and advanced troubleshooting.
+For more detail when troubleshooting, **Tools > Debug > Restart in Debug Mode…** restarts PlayForm with debug output enabled. Save your work before restarting.
 
 ---
 

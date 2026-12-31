@@ -52,7 +52,7 @@
 <hr>
 <h2 id="21-main-ui">2.1. Main UI</h2>
 <p>When you first launch PlayForm, the main window displays the <strong>Recents &amp; Favorites</strong> panel docked on the left and the <strong>Player</strong> panel docked across the bottom. All other panels — Explorer, Playlists, Radio Browser, and Podcasts — start hidden and can be toggled on when needed via the <strong>View</strong> menu or keyboard shortcuts.</p>
-<p>The window is divided into dockable panels (see <a href="#214-docking-panels">Section 2.1.4</a>), each of which can be repositioned by dragging its title bar. The main window also contains a <strong>menubar</strong> at the top, a <strong>toolbar</strong> below it, and a <strong>status bar</strong> at the bottom.</p>
+<p>Drag a panel's title bar to move it, or drag its borders to resize it (see <a href="#214-docking-panels">Docking Panels</a>). The main window also contains a <strong>menubar</strong> at the top, a <strong>toolbar</strong> below it, and a <strong>status bar</strong> at the bottom.</p>
 <hr>
 <h3 id="211-menubar">2.1.1. Menubar</h3>
 <p>The menubar contains six menus: <strong>File</strong>, <strong>Media</strong>, <strong>View</strong>, <strong>Tools</strong>, <strong>Downloads</strong>, and <strong>Options</strong>. Each is detailed below.</p>
@@ -70,24 +70,12 @@
 <td>Submenu containing Open File, Open Folder, Open Playlist, and Open URL.</td>
 </tr>
 <tr>
-<td><em>separator</em></td>
-<td></td>
-</tr>
-<tr>
 <td><strong>Close Media</strong></td>
 <td>Stops and unloads the currently playing media.</td>
 </tr>
 <tr>
-<td><em>separator</em></td>
-<td></td>
-</tr>
-<tr>
 <td><strong>Recent Files ▶</strong></td>
 <td>A submenu listing up to 10 recently played files. Hovering over an entry shows its full path as a tooltip. Selecting one plays it immediately. Shows "No recent files" (disabled) when the list is empty.</td>
-</tr>
-<tr>
-<td><em>separator</em></td>
-<td></td>
 </tr>
 <tr>
 <td><strong>Minimize to Tray</strong></td>
@@ -125,16 +113,8 @@
 <td>Ends TV playback or cancels preparation and returns control to the local player.</td>
 </tr>
 <tr>
-<td><em>separator</em></td>
-<td></td>
-</tr>
-<tr>
 <td><strong>Mute/Unmute</strong></td>
 <td>Toggles audio mute on or off.</td>
-</tr>
-<tr>
-<td><em>separator</em></td>
-<td></td>
 </tr>
 <tr>
 <td><strong>Forward</strong></td>
@@ -145,20 +125,12 @@
 <td>Seeks backward by the configured offset amount.</td>
 </tr>
 <tr>
-<td><em>separator</em></td>
-<td></td>
-</tr>
-<tr>
 <td><strong>Previous</strong></td>
 <td>Jumps to the previous track in the playlist.</td>
 </tr>
 <tr>
 <td><strong>Next</strong></td>
 <td>Jumps to the next track in the playlist.</td>
-</tr>
-<tr>
-<td><em>separator</em></td>
-<td></td>
 </tr>
 <tr>
 <td><strong>Toggle Repeat</strong></td>
@@ -174,36 +146,7 @@
 </tr>
 </tbody>
 </table>
-<h5 id="playing-on-a-tv">Playing on a TV</h5>
-<p>Open a file or stream and choose <strong>Media → Cast to TV…</strong>. Select a device with the arrow keys and choose <strong>Connect</strong>. Use <strong>Refresh</strong> after turning on a TV or connecting a display.</p>
-<p><strong>For the full set of mpv features</strong>, connect the TV by HDMI or as a wireless display. On Windows, press <strong>Windows+P</strong> and choose <strong>Extend</strong>. Keep PlayForm on the computer screen and select the TV under <strong>Connected display</strong>. Choose the TV as the audio output if needed. The computer still renders the video, so changes to filters, subtitle styling and other local controls take effect immediately.</p>
-<p><strong>For Google Cast or DLNA</strong>, connect both devices to the same trusted private network. Enable casting or MediaRenderer support on the TV. Keep PlayForm running and the computer awake. Select a network playback mode before connecting.</p>
-<table>
-<thead>
-<tr>
-<th>Mode</th>
-<th>When to use it</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Automatic</strong></td>
-<td>Start here for local files. PlayForm sends compatible media directly and uses FFmpeg when it needs to combine streams, apply supported effects or change formats.</td>
-</tr>
-<tr>
-<td><strong>Original media or direct URL</strong></td>
-<td>Use for compatible files or live streams. The TV decodes the original media without PlayForm filters. For online media, the receiver gets the full URL, which can include temporary access tokens. Only share URLs with a trusted device.</td>
-</tr>
-<tr>
-<td><strong>Convert for compatibility</strong></td>
-<td>Try this if the TV rejects a file. PlayForm prepares an MP4 with H.264 video and AAC audio, or an MP3 for audio alone.</td>
-</tr>
-</tbody>
-</table>
-<p>When FFmpeg is needed, PlayForm finishes a temporary, seekable copy before playback starts. Allow time and disk space for the entire item. Conversion uses the first video and audio streams, with stereo sound. Set the equalizer, supported audio effects and picture adjustments before connecting. Reconnect to apply changes. For live streams that require sign-in, separate audio or special headers, use a connected display.</p>
-<p><strong>Controls and subtitles.</strong> Use PlayForm to pause, play, change tracks and manage the queue. Repeat One and Repeat All use the selected TV. After Stop or the end of a playlist, press Play to restart the current item on the TV or open another item. Seeking, bookmarks, volume and mute depend on receiver support. Google Cast can also request playback speed changes. For Google Cast subtitles, load and show timed text before connecting and leave <strong>Send loaded text subtitles to Google Cast</strong> checked. The TV controls their appearance. Use an extended display for precise loops, screenshots, reverse playback, embedded subtitle styling or subtitles on a DLNA TV.</p>
-<p><strong>Returning and troubleshooting.</strong> Choose <strong>Media → Return to this computer</strong> to resume at the last reported position for seekable media. Paused media stays paused. If the network connection fails, local playback stays paused. PlayForm closes the temporary HTTP server and removes temporary copies when the session ends. Local files and captions travel over unencrypted HTTP using temporary links restricted to the selected receiver's address.</p>
-<p>If the TV is missing, check that both devices can communicate over IPv4 and that the network allows multicast discovery. Guest Wi-Fi often isolates devices. If the TV appears but playback fails, check that the firewall allows PlayForm on the private network and try <strong>Convert for compatibility</strong> with a short local video.</p>
+<p>For setup, playback controls, and troubleshooting, see <a href="#28-tv-casting">TV Casting</a>.</p>
 <h4 id="view-menu">View Menu</h4>
 <table>
 <thead>
@@ -222,24 +165,12 @@
 <td>Scales the entire user interface down.</td>
 </tr>
 <tr>
-<td><em>separator</em></td>
-<td></td>
-</tr>
-<tr>
 <td><strong>Minimize Player</strong></td>
 <td>Checkable — hides the Player panel entirely (see <a href="#player-panel-minimization">Player Panel Minimization</a>).</td>
 </tr>
 <tr>
-<td><em>separator</em></td>
-<td></td>
-</tr>
-<tr>
 <td><strong>Panels ▶</strong></td>
 <td>Checkable toggles for each panel: <strong>Show Recents/Favorites</strong>, <strong>Show Explorer</strong>, <strong>Show Playlists</strong>, <strong>Show Radio Browser</strong>, and <strong>Show Podcasts</strong>.</td>
-</tr>
-<tr>
-<td><em>separator</em></td>
-<td></td>
 </tr>
 <tr>
 <td><strong>Window ▶</strong></td>
@@ -269,10 +200,6 @@
 <td>Submenu with two entries: <strong>Subtitle Converter</strong> and <strong>Subtitle Editor</strong>.</td>
 </tr>
 <tr>
-<td><em>separator</em></td>
-<td></td>
-</tr>
-<tr>
 <td><strong>Tag Editor</strong></td>
 <td>Opens the Tag Editor for viewing and editing audio metadata.</td>
 </tr>
@@ -285,12 +212,12 @@
 <td>Opens the Speech Converter text-to-speech tool.</td>
 </tr>
 <tr>
-<td><strong>Multi Device Capture</strong></td>
-<td>Opens the Multi Device Capture tool for recording several cameras, screens, and audio devices at once.</td>
+<td><strong>Audio Transcription…</strong></td>
+<td>Turns speech in local audio or video files into text.</td>
 </tr>
 <tr>
-<td><em>separator</em></td>
-<td></td>
+<td><strong>Multi Device Capture</strong></td>
+<td>Records cameras, screens, and audio sources into one file per session.</td>
 </tr>
 <tr>
 <td><strong>Debug ▶</strong></td>
@@ -314,10 +241,6 @@
 <tr>
 <td><strong>Download From Text File…</strong></td>
 <td>Imports every link found in a text file into the yt-dlp Download Manager, after a review step.</td>
-</tr>
-<tr>
-<td><em>separator</em></td>
-<td></td>
 </tr>
 <tr>
 <td><strong>Download Center…</strong></td>
@@ -363,20 +286,12 @@
 <td>Opens the About dialog with version and license information.</td>
 </tr>
 <tr>
-<td><em>separator</em></td>
-<td></td>
-</tr>
-<tr>
 <td><strong>Check for Updates…</strong></td>
 <td>Checks for a newer version of PlayForm. You can minimize the download dialog and keep using PlayForm. When the download finishes, PlayForm asks whether to restart and apply the update.</td>
 </tr>
 <tr>
 <td><strong>Get/Update Utilities…</strong></td>
-<td>Opens the utility download dialog (for downloading or updating FFmpeg and yt-dlp).</td>
-</tr>
-<tr>
-<td><em>separator</em></td>
-<td></td>
+<td>Downloads or updates utilities such as FFmpeg, yt-dlp, and MediaCap, and offers transcription models and the whisper-cli runtime.</td>
 </tr>
 <tr>
 <td><strong>Documentation…</strong></td>
@@ -457,9 +372,6 @@
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>Note:</strong> The Radio Browser and Podcasts panels are created only when you first toggle them on — they do not consume resources until needed.</p>
-</blockquote>
 <h4 id="panels-toolbar">Panels Toolbar</h4>
 <p>A dedicated toolbar below the main toolbar lists every panel — Player, Recents/Favorites, Explorer, Playlists, Radio, Podcasts, and Console. Each entry has a Show button (labeled <strong>Minimize</strong> for the Player) and a <strong>Float</strong> checkbox. Checking <strong>Float</strong> detaches the panel into its own window; the checkbox is only enabled while the panel is visible.</p>
 <h4 id="player-panel-minimization">Player Panel Minimization</h4>
@@ -468,10 +380,10 @@
 <p>The dock layout (positions and visibility state) is saved automatically and restored the next time you open PlayForm.</p>
 <hr>
 <h2 id="22-player">2.2. Player</h2>
-<p>The Player panel is the heart of PlayForm. It is divided into these areas, from top to bottom:</p>
+<p>The Player panel shows your media and playback controls, arranged from top to bottom:</p>
 <ol>
 <li><strong>Video Display</strong> — The area where video content is rendered. For audio-only files, this area remains black. A loading overlay appears while online media is being resolved.</li>
-<li><strong>Segment Timeline</strong> — A bar for managing loop segments and bookmarks. It shows no playback position: click a segment to select it, drag a segment's edge to resize it, or drag a bookmark marker left or right to move it. Clicking an empty spot creates a new loop segment around that point, while Shift- or Ctrl-clicking adds a bookmark instead. See <a href="#bookmarks--repeat-loops">Bookmarks &amp; Repeat Loops</a>.</li>
+<li><strong>Segment Timeline</strong> — A bar for managing loop segments and bookmarks. It shows no playback position: click a segment to select it, drag a segment's edge to resize it, or drag a bookmark marker left or right to move it. Clicking an empty spot creates a new loop segment around that point, while Shift- or Ctrl-clicking adds a bookmark instead. See <a href="#bookmarks-repeat-loops">Bookmarks &amp; Repeat Loops</a>.</li>
 <li><strong>Player Controls</strong> — The main transport bar with all playback buttons, the seek slider, volume controls, and more.</li>
 <li><strong>Side Panel</strong> — A collapsible accordion of seven sections, toggled with the <strong>Show/Hide Side Panel</strong> button. Click a section's header to open it; only one is open at a time.</li>
 </ol>
@@ -517,7 +429,13 @@
 <p><strong>Audio Sync</strong> holds timing and loudness fixes: <strong>Audio Delay (seconds)</strong> (from –10 to 10, with a Reset button) shifts the soundtrack against the video, and <strong>ReplayGain</strong> can be switched between <strong>Off</strong>, <strong>Track</strong>, and <strong>Album</strong> with a preamp in dB (–15 to 15) and an <strong>Allow ReplayGain clipping</strong> checkbox.</p>
 <h3 id="player-controls-transport-bar">Player Controls (Transport Bar)</h3>
 <p>The transport bar is organized into three rows:</p>
-<p><strong>Row 1 — Track Info:</strong> The current track's filename is displayed on the left. Right-clicking it — or the video display — opens a context menu: <strong>Copy</strong> contains <strong>Copy Path</strong> for a local file or <strong>Copy Source URI</strong> for a stream. Local files also offer <strong>Open in Explorer</strong>. For YouTube sources <strong>Show YouTube Info</strong>, <strong>Download Subtitle…</strong>, and <strong>View Comments…</strong>; and for local files or supported URLs, <strong>View Media Metadata ▶</strong> with <strong>From File (ffprobe)…</strong> for on-disk metadata or <strong>From Playback (MPV)…</strong> for what the player knows about the stream.</p>
+<p><strong>Row 1 — Track Info:</strong> The label shows the current track. Right-click it or the video display for these actions:</p>
+<ul>
+<li><strong>Copy &gt; Copy Path</strong> appears for local files. Online media offers <strong>Copy Source URL</strong> for the page or source address and <strong>Copy Streaming URL</strong> for the resolved media link. Streaming links can expire.</li>
+<li><strong>Open in Explorer</strong> opens a local file's folder on Windows. <strong>Transcribe…</strong> sends a local file to <a href="04-tools.html#47-audio-transcription">Audio Transcription</a>.</li>
+<li>For YouTube, use <strong>Show YouTube Info</strong>, <strong>Download Subtitle…</strong>, or <strong>View Comments…</strong>. These refer to the playing video, including when it belongs to a playlist.</li>
+<li><strong>View Media Metadata</strong> offers <strong>From File (ffprobe)…</strong> for a local file or <strong>From Source (yt-dlp)…</strong> for a supported online source. <strong>From Playback (MPV)…</strong> shows what the running player reports.</li>
+</ul>
 <p><strong>Row 2 — Seek bar:</strong> A full-width slider showing the playback position. Drag it to seek anywhere in the track.</p>
 <p><strong>Row 3 — Buttons:</strong> A wrapping row of icon-only buttons, each with a tooltip. They include: minimize/restore the control area; previous track, backward, play/pause, forward, next track; the repeat-mode and shuffle toggles; show playlist and show queue; bookmarks, go to time, and screenshot; and finally mute/unmute followed by a volume slider (0–300), the time display, and the <strong>⋯</strong> button that opens the More Options menu.</p>
 <p><strong>Show playlist</strong> opens a window listing the current playlist with a "Now playing" header; <strong>Show queue</strong> opens the playback queue, where tracks added through the various <strong>Add to Queue</strong> actions wait their turn — queued tracks play before the playlist order resumes. Double-click any entry to jump to it.</p>
@@ -574,7 +492,8 @@
 <h4 id="fullscreen">Fullscreen</h4>
 <p>Press F11 or use the More menu to enter fullscreen. Press Esc to exit. In fullscreen mode, the video fills the entire screen.</p>
 <h4 id="screenshots">Screenshots</h4>
-<p>Click the <strong>Screenshot</strong> button or press Ctrl+S to capture the current video frame. Screenshots are saved to the <code>Screenshots/</code> folder inside the PlayForm data directory. The image format (JPG, PNG, or TIFF) is configurable in Preferences (default: PNG).</p>
+<p>Click the <strong>Screenshot</strong> button or press Ctrl+S to capture the current video frame. Screenshots are saved to the <code>Screenshots</code> folder inside <a href="03-customization-options.html#where-playform-stores-files">PlayForm's writable home</a>. The image format (JPG, PNG, or TIFF) is configurable in Preferences (default: PNG).</p>
+<p>If PlayForm reports that mpv is missing or could not be loaded, follow the instructions in the error message and restart the app. On a packaged Windows or macOS installation, reinstalling PlayForm restores the bundled media engine; on Linux, install libmpv with your package manager. Explorer remains available for browsing files while playback is unavailable.</p>
 <h3 id="bookmarks-repeat-loops">Bookmarks &amp; Repeat Loops</h3>
 <p>The Player supports two navigation features that help you mark and revisit positions in a track.</p>
 <h4 id="bookmarks">Bookmarks</h4>
@@ -595,7 +514,7 @@
 <p>The Player has a comprehensive set of keyboard shortcuts covering playback control, seeking, volume, fullscreen, bookmarks, repeat loops, and screenshots. All shortcuts are configurable and can be remapped via <strong>Options &gt; Manage Hotkeys</strong> (F4). See <a href="03-customization-options.html#31-shortcuts">Section 3.1</a> for the complete Player shortcut reference.</p>
 <hr>
 <h2 id="23-explorer">2.3. Explorer</h2>
-<p>The Explorer panel is a full-featured file browser integrated into PlayForm. Toggle it with Ctrl+E or <strong>View &gt; Panels &gt; Show Explorer</strong>.</p>
+<p>Use Explorer to browse folders and preview media without leaving PlayForm. Open it with Ctrl+E or <strong>View &gt; Panels &gt; Show Explorer</strong>.</p>
 <h3 id="layout">Layout</h3>
 <p>The Explorer panel is split into two main sections:</p>
 <p><strong>Left section — Library:</strong> A list of saved folder paths that serve as quick-access bookmarks to your media directories. Right-click a folder in the file view and choose <strong>Add to library</strong> to save it here.</p>
@@ -640,7 +559,7 @@
 </ul>
 <h3 id="file-operations-and-context-menu">File Operations and Context Menu</h3>
 <p>Right-clicking a file or folder opens a context menu:</p>
-<p><strong>For files:</strong> <strong>Open</strong>, <strong>Copy Path</strong>, <strong>Add to playlist</strong>, <strong>Add to Queue</strong> (media files only), <strong>Open in Explorer</strong>, and <strong>Add to favorites</strong>.</p>
+<p><strong>For files:</strong> <strong>Open</strong>, <strong>Copy Path</strong>, <strong>Add to playlist</strong>, <strong>Add to Queue</strong> (media files only), <strong>Open in Explorer</strong>, and <strong>Add to favorites</strong>. Audio and video files also offer <strong>Transcribe…</strong>.</p>
 <p><strong>For folders:</strong> <strong>Navigate to folder</strong>, <strong>Add to library</strong>, <strong>Create playlist from folder</strong>, and <strong>Add to Database</strong> — which is shown disabled as "Already in Database" if the folder is already cataloged.</p>
 <p>Both menus continue with <strong>View ▶</strong> (<strong>Detail View</strong> / <strong>Icon View</strong>), <strong>Sort by ▶</strong> (<strong>Name (A–Z)</strong>, <strong>Name (Z–A)</strong>, <strong>Newest first</strong>, <strong>Oldest first</strong>), <strong>Filter ▶</strong> (<strong>All Files</strong>, <strong>Audio</strong>, <strong>Video</strong>, <strong>Images</strong>, or <strong>Custom Format…</strong> — which prompts for an extension to show only files of that format), and <strong>Refresh</strong>. Search results use the same menu, except that Sort by is not offered there.</p>
 <h3 id="file-info">File Info</h3>
@@ -701,7 +620,7 @@
 <p><strong>Reordering tracks:</strong> Drag and drop tracks within the list, press Shift+Up / Shift+Down, or use Move Up/Move Down from the context menu.</p>
 <p><strong>Playing a track:</strong> Double-click a track row or press Enter on a selected track to start playing the playlist from that position.</p>
 <h3 id="storage">Storage</h3>
-<p>Playlists are saved in the <code>data/playlists/</code> directory, one file per playlist; the registry that maps playlist names to their file paths is kept in the application database. Playlists are automatically saved when you switch between them and when the application closes.</p>
+<p>Playlists are saved automatically when you switch between them or close PlayForm. Their files are in the <code>playlists</code> folder inside the <a href="03-customization-options.html#where-playform-stores-files">settings folder</a>.</p>
 <hr>
 <h2 id="25-recents-and-favorites">2.5. Recents and Favorites</h2>
 <p>The Recents &amp; Favorites panel is docked on the left by default and provides quick access to your most frequently used media. It contains two tabs:</p>
@@ -888,8 +807,8 @@
 </tbody>
 </table>
 <p>Downloaded episodes are saved to the Podcasts Folder (each feed gets its own subfolder) — see the <a href="03-customization-options.html#downloads-tab">Downloads preferences</a>.</p>
-<p>Use <strong>View &gt; Playlist</strong> to reorder upcoming episodes, remove one upcoming item, or clear the upcoming playlist while the current episode continues playing. Episode progress is saved while playing and when playback stops or changes.</p>
-<p>Keyboard shortcuts for navigating the entries tree (select, page, jump to first/last, play) are listed in <a href="03-customization-options.html#31-shortcuts">Section 3.1</a>.</p>
+<p>Use the player's <strong>Show playlist</strong> button to reorder upcoming episodes, remove one upcoming item, or clear the upcoming playlist while the current episode continues playing. Episode progress is saved while playing and when playback stops or changes.</p>
+<p>Use the arrow keys to select an episode, Page Up or Page Down to move through the list, Home or End to reach its ends, and Enter to play.</p>
 <hr>
 <h3 id="262-radio">2.6.2. Radio</h3>
 <p>The Radio Browser panel connects to the <a href="https://www.radio-browser.info/">Radio Browser</a> community directory, which catalogs thousands of free internet radio stations worldwide. Toggle it with Ctrl+3 or <strong>View &gt; Panels &gt; Show Radio Browser</strong>.</p>
@@ -1006,6 +925,65 @@
 </ul>
 <p>Playlists, channels, and link files first open a review dialog where you can select exactly which videos to download.</p>
 <p>Closing the window while downloads are running offers to keep them going minimized — the queue is preserved.</p>
+<hr>
+<p><a id="playing-on-a-tv"></a></p>
+<h2 id="28-tv-casting">2.8. TV Casting</h2>
+<p>Use <strong>Media &gt; Cast to TV…</strong> to play on a connected display, Google Cast receiver, or DLNA TV. A connected display keeps PlayForm's full playback features; network casting lets the TV play the media itself.</p>
+<h3 id="connect-a-display-by-hdmi-or-wireless-display">Connect a display by HDMI or wireless display</h3>
+<ol>
+<li>Connect the TV and set your operating system to extend the desktop. On Windows, press Windows+P and choose <strong>Extend</strong>.</li>
+<li>Open your media in PlayForm.</li>
+<li>Choose <strong>Media &gt; Cast to TV…</strong>, select the TV under <strong>Connected display</strong>, and choose <strong>Connect</strong>. Use <strong>Refresh</strong> if you connected it after opening the dialog.</li>
+<li>If sound stays on the computer, select the TV under <strong>Options &gt; Manage Preferences… &gt; Media &gt; Audio Device</strong>.</li>
+</ol>
+<p>PlayForm renders the video on the TV while its controls stay on the computer. Filters, styled subtitles, screenshots, and other local playback features remain available.</p>
+<h3 id="connect-through-google-cast-or-dlna">Connect through Google Cast or DLNA</h3>
+<p>Turn on the TV's casting or MediaRenderer support and connect it to the same private network as the computer. Keep PlayForm running and the computer awake while casting.</p>
+<ol>
+<li>Open the file or stream you want to play.</li>
+<li>Choose <strong>Media &gt; Cast to TV…</strong> and select the receiver.</li>
+<li>Leave <strong>Network playback</strong> at <strong>Automatic</strong> to start. Choose another mode from the table below if needed.</li>
+<li>For Google Cast captions, load the text subtitles in PlayForm, enable <strong>Show subtitles on video</strong>, and leave <strong>Send loaded text subtitles to Google Cast</strong> checked.</li>
+<li>Choose <strong>Connect</strong>. If PlayForm needs to prepare a copy, wait for the preparation to finish.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Network playback</th>
+<th>When to choose it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Automatic</strong></td>
+<td>Start here for local files. Compatible media plays directly; FFmpeg handles supported effects, separate audio and video, or format changes when needed.</td>
+</tr>
+<tr>
+<td><strong>Original media or direct URL</strong></td>
+<td>Use for media the TV can decode, including compatible live streams. PlayForm's audio and picture filters are not applied.</td>
+</tr>
+<tr>
+<td><strong>Convert for compatibility</strong></td>
+<td>Try this if the TV rejects a file. PlayForm prepares H.264/AAC in MP4 for video, or MP3 for audio.</td>
+</tr>
+</tbody>
+</table>
+<p>Preparing media needs FFmpeg and enough temporary disk space for the entire item. Playback starts after that copy is ready, so a long video can take time. Conversion uses the first video and audio streams with stereo sound.</p>
+<p>Set supported audio effects and picture adjustments before connecting. Reconnect to apply later changes. Use a connected display for features the receiver cannot reproduce, such as precise A-B loops, reverse playback, screenshots, full subtitle styling, or live streams that need sign-in, special headers, or separate audio and video.</p>
+<h3 id="control-playback-and-keep-using-the-tv">Control playback and keep using the TV</h3>
+<p>Use the main player, toolbar, Media menu, or your configured shortcuts to play, pause, stop, mute, and change tracks. The selected TV remains the destination through track changes, queue playback, Repeat One, and Repeat All.</p>
+<p><strong>Stop</strong> stops the item and keeps the TV selected. Press Play to restart it there, or open another file or playlist. Reaching the end of a playlist also keeps the TV selected. Pause or mute settings carry into the next item when the receiver supports those controls.</p>
+<p>Seeking, bookmarks, volume, and mute depend on receiver support. Google Cast also supports requests to change playback speed. Network volume is limited to 100%. Google Cast displays sent text captions using its own styling; use a connected display for subtitles on a DLNA TV.</p>
+<p>Choose <strong>Media &gt; Return to this computer</strong> to end casting or cancel preparation. For seekable media, local playback uses the last position reported by the TV. Paused media stays paused.</p>
+<h3 id="if-the-tv-does-not-appear-or-playback-fails">If the TV does not appear or playback fails</h3>
+<ul>
+<li><strong>No receiver listed:</strong> choose <strong>Refresh</strong>, check that casting is enabled, and confirm the devices are on the same network. Guest Wi-Fi can prevent them from communicating. Discovery needs IPv4 and multicast support.</li>
+<li><strong>Receiver listed but playback fails:</strong> allow PlayForm through the firewall on your private network. Try <strong>Convert for compatibility</strong> with a short local video.</li>
+<li><strong>Live stream will not prepare:</strong> choose <strong>Original media or direct URL</strong> if the TV supports the stream, or use a connected display.</li>
+<li><strong>A control has no effect:</strong> check the message in PlayForm. Some receivers do not support every control; a connected display uses the local player's controls.</li>
+<li><strong>Connection lost:</strong> local playback stays paused. Reconnect to the receiver, or choose <strong>Return to this computer</strong> to continue locally.</li>
+</ul>
+<p>Connect only to a receiver you trust. Direct online playback shares the full media URL with it, which can include temporary access tokens. Local media and captions are shared over unencrypted HTTP through temporary links restricted to that receiver's address. PlayForm releases temporary files and its local sharing server when the item or casting session ends.</p>
 <hr>
 <p><strong>Previous:</strong> <a href="documentation.html">1. Software Overview</a> | <strong>Next:</strong> <a href="03-customization-options.html">3. Customization and Options →</a></p>
 </body>
